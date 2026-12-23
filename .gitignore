@@ -1,0 +1,5 @@
+*.exoc
+exo-cache.sqlite3
+exo-*.jsonl
+__pycache__/
+.ruff_cache/

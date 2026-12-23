@@ -1,0 +1,2599 @@
+
+/******************************************************************************* }*/
+/** Sym - High Priority **************************************************************/
+/******************************************************************************* {*/
+
+// sym is on every explore map (except swamp / hunting) once mem_met_sym is true
+
+=== symMourning ==============================================
+	~if chara = _high_sym
+	// block any happier events while you're in mourning for something not caught above
+	~if status = mourning
+	~if repeat
+	
+	Sym aparece ao seu lado, uma figura sombria e solene vestida com roupas pretas rasgadas. "Você parece abatido", ele diz, gentilmente. "Quer conversar sobre isso?"
+	
+	
+=== symGlowRepeat ==============================================
+	~if chara = _high_sym
+	~if season = glow
+	~if repeat
+	// same as symGlow except doesn't show a speech bubble
+	// replace symGlow once sym has nothing else to say (for now)
+	~if mem_symGlow_wormhole
+	~if mem_symGlow_nocti || !mem_met_noctilucent
+	~if mem_symGlow_faceless || !story_exploreGlowTimeLord
+	
+	// this prints two ... continues first whatever just copypaste
+	//~call story(symGlow)
+	
+	~set bg = glow
+	
+	Sombras se sobrepõem em “Glow”, movendo-se umas contra as outras, tremeluzindo sob a penumbra das árvores como fantasmas. A floresta está tão silenciosa quanto uma criatura que exala seu último suspiro.
+	
+	Agora você sabe procurar pelo Sym nas cavidades das árvores. Seus olhos brilham na escuridão constante.
+	
+	-
+	~set left = sym_happy
+	
+	"Olá de novo, querida," ele diz, com um sorriso. "Você está ficando bem habilidosa em se orientar no escuro."
+	
+	-
+	
+	Sym continua caminhando. "Cuidado com as vagalumes", ele diz, desviando-se para permitir que um enxame de insetos multicoloridos passasse.
+	
+	
+=== symGlow ==============================================
+	~if chara = high_sym
+	~if season = glow
+	// blocks all other sym events during glow including symRepeat
+	~if repeat
+	
+	~set bg = glow
+	
+	Sombras se sobrepõem em “Glow”, movendo-se umas contra as outras, tremeluzindo sob a penumbra das árvores como fantasmas. A floresta está tão silenciosa quanto uma criatura que exala seu último suspiro.
+	
+	[if first]
+		Você não consegue ver Sym até estar praticamente bem perto dele.
+		
+	[else]
+		Agora você sabe procurar pelo Sym nas cavidades das árvores. Seus olhos brilham na escuridão constante.
+	[end]
+	
+	-
+	~set left = sym_happy
+	
+	[if first]
+		"Oi, _queridinha_", ele ri, segurando você pelos ombros. "Sentiu minha falta? Quase que _não_."
+	
+	[else]
+		"Olá de novo, querida," ele diz, com um sorriso. "Você está ficando bem habilidosa em se orientar no escuro."
+	
+	[end]
+	
+	* ...
+		~if !first
+		
+		> continue
+	
+	* "Eu te vi lá, com certeza."
+		~if first
+		~ifd skill_perception >= 70
+		~set left = sym
+		
+		Sym sorri. "Claro que sim. Você parece ter nascido para estar aqui."
+		
+		> continueFirst
+	
+	* "Ah!"
+		~if first
+		~set skill_stress + 5
+		~set left = sym
+	
+		Você quase dá um pulo, e Sym ri. "Que adorável! Você realmente vive a vida assim, de forma desajeitada, com seus sentidos limitados, não é?"
+		
+		> continueFirst
+		
+	*= continueFirst
+		~set left = sym
+		
+		Sym começa a caminhar pela floresta, seus passos encontrando o caminho com facilidade. "Esta é a minha época do ano favorita, sabe?", ele diz. "Tenho a impressão de que vocês, humanos, têm medo dela."
+		
+		** "Bem, geralmente, as coisas tendem a nos atacar."
+		
+			"Isso é verdade", responde Sym, inclinando a cabeça com uma expressão engraçada. "Esses ataques não são naturais, como você deve ter adivinhado. O brilho não é nada perigoso. É adorável!"
+		
+			> continueFirst2
+			
+		** "Os seres humanos têm naturalmente medo da escuridão."
+		
+			"Hum, isso é verdade. Você certamente não foi projetada para enxergar no escuro", responde Sym. "Mas a Glow não é perigosa de forma alguma! Ela é adorável!"
+			
+			> continueFirst2
+		
+		**= continueFirst2
+			~set left = sym_happy
+		
+			Ele sorri. "O período de 'Glow' é, na verdade, um momento de cura. É um tempo para que as criaturas deste planeta entrem em um estado de dormência, para que reflitam sobre si mesmas e fortaleçam os laços com outras formas de vida."
+
+			"É claro que o planeta o repele", ele acrescenta, levantando a mão para agitar uma nuvem de esporos brilhantes que pairam acima de suas cabeças. "Você não se conecta. Você é como um espinho preso à sua pele."
+			
+			> continue
+			
+	*= continue
+		~set left = sym
+		
+		// can come back (immediately) three times and ask three questions
+	
+		~setif mem_met_noctilucent && !mem_symGlow_nocti ? var_hasQuestion
+		~setif story_exploreGlowTimeLord && !mem_symGlow_faceless ? var_hasQuestion
+		~setif !mem_symGlow_wormhole ? var_hasQuestion
+		
+		[if !var_hasQuestion]
+			Sym continua caminhando. "Cuidado com as vagalumes", ele diz, desviando-se para permitir que um enxame de insetos multicoloridos passasse.
+		[else if first]
+			Sym continua caminhando. "Tenho certeza de que você tem algumas perguntas para mim, como de costume", ele diz, com um tom irônico.
+		[else]
+			Sym avança pela floresta escura com facilidade, convidando você a segui-la. "Vocês vieram para me fazer mais perguntas?"
+		[end]
+		
+		** "Será que o Noctilucent é quem está nos atacando?"
+			~if mem_met_noctilucent
+			~if !mem_symGlow_nocti
+			~set mem_symGlow_nocti
+			
+			Sym sorri e olha para o horizonte. "Ah, então vocês já se conheceram. Meus pêsames. As opiniões deles... são difíceis de conciliar com as minhas, embora eu as compreenda perfeitamente."
+			
+			"A Noctilucent é responsável pelo controle de espécies invasoras", acrescenta Sym. "Portanto, sim, afastar você faz parte de suas responsabilidades. O método mais óbvio, como você notou, são os ataques anuais, embora existam outros métodos mais sutis para impedir o crescimento. Pragas e fomes, por exemplo."
+			
+			"Não precisa ser assim", ele suspira.
+			
+		** "O que aconteceu com aquele personagem sem rosto que eu vi?"
+			~if story_exploreGlowTimeLord
+			~if !mem_symGlow_faceless
+			~set mem_symGlow_faceless
+			
+			"Ah", diz Sym, com um sorriso gentil. "Constellation. Você a viu? Isso é muito sortudo, sabe."
+			
+			"Não me pergunte como ela faz isso, mas ela consegue se esgueirar pela floresta como um fantasma. Os Faceless não foram exatamente projetados com a sutileza em mente." Ele solta uma risada divertida. "Mas ela é outra coisa agora."
+			
+			-
+			
+			"Não se preocupe", ele continua. "Você só a verá em áreas escuras - ela não gosta da luz do sol. E, a menos que você inale seus esporos, ela é inofensiva."
+			
+			Você o olha com incredulidade, e ele encolhe os ombros. "Foi uma grande surpresa quando ela se separou do grupo e começou a definhar", ele responde. "Mas, como vocês, humanos, dizem, a vida sempre encontra um caminho."
+			
+		** "Sério, o que está acontecendo com o Buraco de Minhoca?"
+			~if !mem_symGlow_wormhole
+			~set mem_symGlow_wormhole
+			
+			~set left = sym_sad // surprised
+			
+			Sym ri. "Assim tão fácil? Você quer que eu desvende os mistérios do universo para você? Digamos apenas que, mesmo que eu explicasse tudo o que sei, acho que você não conseguiria entender completamente."
+			
+			Ele olha para o buraco de minhoca com uma expressão pensativa. "Para ser sincero, o buraco de minhoca é mais antigo do que este próprio planeta", ele murmura. "Ele opera em um nível de espaço e tempo que está além da minha compreensão. O universo é vasto e incompreensível de uma forma impossível."
+			
+			-
+			~set left = sym
+			
+			"Tenho certeza de que você já notou que isso está relacionado à sua capacidade de prever o futuro, certo?", ele pergunta, e você acena com a cabeça. Seus sonhos – ou o que quer que sejam – sempre parecem pior em Wet and Glow, quando o buraco de minhoca está próximo do planeta. "Muitas pessoas, como você, são sensíveis aos efeitos de um buraco de minhoca no tempo e no espaço – flutuações e perturbações no fluxo linear normal da realidade."
+			
+			"Pense nisso como um eco - apenas, não o seu. Pense nisso como se uma versão sua estivesse neste local e gritasse, depois avançasse no tempo antes de ouvir o retorno da própria voz de [seus|a dela|seu]. _Você_ pode ouvir esses ecos: escolhas que a pessoa fez e eventos que [eles|ela|ele] experimentou que podem não acontecer para você. "
+			
+			*** "Então, posso mudar o futuro?"
+			
+				Sym inclina a cabeça. "Sim, mas... me perdoe por ser direto, mas isso não é o que te torna especial."
+				
+				"_Tudo_ o que vive muda o futuro, simplesmente por existir", ele diz. "_Você_ vislumbra fragmentos do que pode acontecer à medida que age."
+				
+			*** "Eu não sou a única pessoa?"
+			
+				Sym balança a cabeça. "Não, embora você possa ser o único _humano_."
+				
+				"Nós, os Jardineiros, vivemos sob este buraco de minhoca há milhares de anos", ele acrescenta. "Alguns de nós também desenvolveram uma sensibilidade a ele. Nós o utilizamos para nos guiar nos cuidados com o planeta."
+				
+	*= end
+		~set left = sym
+		
+		[if !var_hasQuestion]
+			"Temo que não posso ficar para conversar mais", ele disse. "O período do 'Glow' é... uma época do ano bastante movimentada nesta região, como vocês devem saber. Preciso ir."
+		[else]
+			Sym para de andar e sorri educadamente. "Bem, isso é o suficiente por enquanto. As árvores têm ouvidos, sabe."
+		[end]
+		
+		[if mem_date_sym]
+			Ele te abraça e beija sua testa. "Viaje com segurança, meu amor."
+		[end]
+
+			
+=== symSecretAdmirer ==============================================
+	~if chara = high_sym
+	~if mem_quest_secretAdmirer
+	// an easter eggie :)
+	
+	~set bg = exploreClose
+	~set left = sym
+	
+	Sym saúda você. "Saudações, [Name]!"
+	
+	_Alguém_ te deu uma pulseira de dados. Poderia ter sido a Sym?
+			
+	* "Você é meu admirador secreto?"
+		~set mem_flirt_sym
+		
+		A testa de Sym se enruga. "Seu... segredo... o quê? Eu deveria ter sabido?"
+		
+		Pensando melhor, provavelmente a Sym não conseguiu criar um “databand” para você, nem o inseriu no jogo Vertumnalia. Que pena...
+		
+	* Deixe-o em paz por enquanto.
+		
+		Pensando melhor, provavelmente a Sym não conseguiu criar um “databand” para você, nem o inseriu no jogo Vertumnalia. Que pena...
+		
+	* Isso não tem sentido. Eu não quero saber.
+		// end secret admirer phase
+		~set mem_quest_secretAdmirer = false
+		
+		Você guarda a fita de dados no bolso e decide que tem coisas mais importantes para fazer do que descobrir quem a lhe entregou.
+	
+			
+			
+/******************************************************************************* }*/
+/** Sym - Direct Calls ***********************************************************/
+/******************************************************************************* {*/
+
+=== symData2 ==============================================
+	// triggered in symRepeat when mem_quest_symData = done
+	~if location = none
+	
+	~set mem_quest_symData = false
+	~set bg = exploreClose
+	~set left = sym
+	
+	"Eu _sabia_!" exclama Sym. "Eu sonhei sobre isso ontem à noite, no meu tanque."
+	
+	* "No seu o quê, agora?"
+	
+		Sym acena as mãos de forma desdenhosa. "Não importa. Deixe-me ter o disco de dados!"
+		
+		>>>
+	
+	* "Aqui, é seu."
+		= give
+		~set mem_symGaveData
+		~set left = sym_happy
+
+		Você entrega o disco de dados e Sym o pega com reverência, olhando como se pudesse ver o que está dentro. "Maravilhoso", ele diz. "É como uma carga genética, só que com dados digitais em vez de matéria orgânica. O que eu vou aprender com este tesouro, será que posso imaginar?"
+		
+		Você ainda está refletindo sobre as implicações da expressão _carga genética_ enquanto ele continua: "Os outros Jardineiros são tão _entediosos_ e obcecados com seu trabalho", ele reclama. "Eles estão mais preocupados em manter o equilíbrio do que em vivenciar coisas novas. Eles não entendem que a novidade é o que torna a vida interessante!"
+		
+		-
+		
+		Ele coloca o dispositivo de armazenamento de dados no bolso da manga. "Obrigado, [Name]! Eu vou guardar isso com muito carinho."
+		
+	* "Sim, mas responda a uma pergunta primeiro!"
+		~set mem_symGaveData
+		
+		Sym suspira e cruza os braços, mas pelo sorriso dele, é possível perceber que ele está divertido com essa sua pequena brincadeira. "Tudo bem, eu vou responder exatamente _uma_ pergunta", ele diz. "Qual é?"
+		
+		** "Outras pessoas sabem sobre você?"
+		
+			"Tem o outro jovem, Dys," responde Sym. "Às vezes, ele me traz vídeos para assistir, e não pede _nada_ em troca."
+
+			A voz dele é carregada de sarcasmo, e ele estende a mão, esperando algo.
+			
+			> give
+		
+		** "Os Jardineiros querem nos prejudicar?"
+		
+			Sym suspira. "Eu esperava que sua pergunta fosse algo mais divertido."
+			
+			Ele respira fundo e responde, com cuidado: "Não é que nós _quiséssemos_ te machucar", ele diz. "Não é algo pessoal, nem mesmo malicioso. É como lidar com uma espécie invasora: às vezes é preciso recorrer a métodos drásticos para eliminá-la, antes que ela destrua todo o ecossistema."
+			
+			Ele estende a mão, esperando. "Talvez essa não seja a resposta que você queria ouvir", ele diz, gentilmente, "mas não é _nossa_ culpa a forma como você é."
+				
+			> give
+		
+		** "O que são aquelas ruínas imponentes?"
+			~if mem_job_artifacts
+			
+			"Como seus exploradores suspeitam, eles foram criados por aqueles que vocês chamam de _Domínio Convergente_", ele diz a você. "Eles construíram cidades e criaram os Jardineiros... depois destruíram tudo e partiram. Há cerca de vinte mil anos, mais ou menos."
+			
+			*** "Eles criaram _você_?"
+			
+				Sym balança o dedo. "Eu disse _uma_ pergunta, e já te contei demais."
+				
+				> give
+				
+			*** "Mas o que esses equipamentos realmente _fazem_?"
+			
+				"Eles nos ajudam a cumprir nosso objetivo", responde Sym, de forma concisa. "E isso já é uma pergunta demais."
+				
+				Ele faz movimentos como se estivesse tentando alcançar o disco de dados.
+			
+				> give
+				
+		** "Como você sabe falar a minha língua?"
+		
+			"Eu aprendo rápido", responde Sym, com um sorriso travesso. "Minha amiga Dys também me mostra vídeos, e eu aprendo com eles."
+			
+			"_Ele_ não espera _nada_ em troca, de forma alguma", acrescenta Sym, com ênfase, e estende a mão.
+			
+			> give
+		
+	* "Mudei de ideia."
+		~set left = sym_sad
+	
+		Sym já não parece mais divertido. Seu sorriso desaparece.
+		
+		"Você tem certeza disso?", ele pergunta.
+		
+		** "Sim, eu não vou te dar isso."
+			~set left = sym_angry
+			
+			A expressão de Sym se torna fria. "Hum," ele diz. "Eu te interpretei mal, [Name]. Achei que tínhamos um acordo."
+			
+		** "Ah, desculpe, não foi isso que eu quis dizer."
+		
+			>> start
+			
+			
+=== date_sym ==============================================
+	~if location = none
+	
+	~set bg = exploreClose
+	~set left = sym
+	
+	Sym sorri, como se soubesse de algo. "Humhum", ele murmura. "Concordo."
+	
+	* Você faz uma caminhada...
+		~if random
+		~set bg = explore
+		~set left = sym
+			
+		Você e Sym saem para uma caminhada na natureza, de mãos dadas, e simplesmente conversam sobre diversos assuntos. Você conta a ele sobre a vida na colônia, e ele aponta vários pontos de interesse e explica como ele moldou essa parte do planeta para que ela seja como é.
+		
+		Cada inseto, cada planta, até mesmo as pedras que estalam sob seus pés, ganham uma nova vida através de suas palavras.
+		
+		-
+		~set left = sym_happy
+		~set skill_stress - 20
+		
+		Depois de caminhar por um tempo, Sym para e olha para você com carinho. "Eu gostaria que outros humanos fossem tão abertos de espírito quanto você", ele suspira. "Talvez eu não sentisse tanta desesperança em relação ao futuro da sua espécie se pudesse conversar com eles da mesma forma aberta com que converso com você. Nunca tive motivos para temer o futuro, mas... você me dá um motivo para temer. É emocionante, sim, mas... eu preferiria poder protegê-lo."
+		
+		Você encosta a cabeça no ombro dele, tentando controlar as lágrimas de impotência que ameaçam brotar em seus olhos. De fato, vocês são amantes predestinados.
+	
+	* Você tem um encontro pessoal tradicional...
+		~if random
+		~if age > 18
+		
+		"Vamos fazer algo que os humanos fazem quando estão em um _encontro_", diz Sym, sorrindo enquanto saboreia a palavra. "Se eu fosse um de vocês, humanos da colônia, o que vocês sugeririam que fizéssemos?"
+		
+		Você responde que um jantar e um filme são um ritual clássico de namoro na Terra, e Sym bate palmas animadamente. "Ah, sim! Isso parece maravilhoso."
+		
+		-
+		~set bg = explore
+		~set left = sym_sad // surprised
+		
+		Você e Sym encontram um lugar relativamente confortável para se aconchegar juntos, e você ativa os arquivos holográficos para que ele escolha o filme, enquanto você retira suas rações de viagem. Desde que se tornou um adulto aos olhos da colônia, você teve acesso a alguns títulos... digamos, _bastante_ interessantes.
+		
+		"_Mulheres exuberantes, número 12, doze polegadas e contando..._" ele murmura para si mesmo. "Oh, acho que existem alguns vídeos aqui que _não_ estavam nos arquivos de dados que você me forneceu!" Ele fica em silêncio enquanto continua a navegar, absorvendo o conteúdo. "Is-so é... normal para humanos?"
+		
+		-
+		~set skill_stress - 20
+		~set left = sym_happy
+		
+		Você diz a ele que não é _comum_, exatamente; é possível, sim, mas não é o normal. E, de qualquer forma, todos estão envolvidos nessas coisas.
+		
+		Sym parece aliviado. "Quero dizer... é possível para mim editar este corpo de acordo com suas preferências", diz ele, colocando você debaixo do braço enquanto você seleciona um vídeo muito mais _manso_. "Você só precisa perguntar."
+	
+	* A floresta está mudando...
+		~if random
+		
+		De repente, o silêncio toma conta da natureza ao seu redor. Você olha ao redor, confuso – as árvores ainda se movem, e os insetos continuam voando, mas é como se alguém tivesse cobrido seus sentidos. Sym se aproxima e o abraça.
+		
+		-
+		~set left = sym_happy
+		~set skill_stress - 20
+		
+		"Isso, admito, é um certo abuso das minhas habilidades como Jardineiro", ele murmura em seu ouvido, "mas, nas próximas horas, nada e ninguém poderá perceber o que estamos fazendo aqui."
+		
+		Ele lambe os lábios. "Como vamos aproveitar o tempo, minha querida?"
+		
+		Você elabora algumas ideias.
+	
+	* Você explora um lugar escuro...
+		~if random
+		~set bg = cave_array
+		~set left = sym
+		
+		Sym leva você a um de seus muitos _quartos_ subterrâneos e depois se vira para você com um sorriso que parece... quase _tímido_. "Você é diferente de qualquer humano que já conheci", diz ele, passando as costas dos dedos pela sua bochecha. "Eu gostaria de tentar algo... possivelmente conhecê-lo tão intimamente quanto conheço outros jardineiros."
+		
+		Ele gesticula em direção ao tanque de regeneração, que emite um brilho suave na penumbra. "Por favor, se puder."
+		
+		-
+		~set left = sym_happy
+		
+		Você se desveste e entra no recipiente. Sym se junta a você alguns instantes depois, igualmente nua, e vocês dois se submergem juntos no gel frio. Imediatamente, você sente a conexão entre sua mente e a de Sym, e sabe, sem pensar, que o gel não irá afogá-los.
+		
+		Você respira profundamente, permitindo que o ar preencha seus pulmões, e sente tanto o orgulho quanto a paixão de Sym enquanto ele te beija profundamente.
+		
+		-
+		~set bg = darkness
+		~set effect = fadeSexy
+		~set skill_stress - 20
+		
+		O que acontece depois, você não precisa de palavras para entender.	
+	
+	* Ele alivia a sua tensão...
+		~if random
+		~if skill_stress > 75 && mem_symGated
+	
+		A mão de Sym pousa no seu braço. "Você parece muito tensa", ele diz, suavemente. "Talvez você queira que eu ajude a aliviar um pouco do seu estresse antes que façamos algo mais... exigente?"
+		
+		-
+		~set bg = cave_array
+		~set left = sym
+		
+		A tensão que você sente na região dos olhos confirma isso. Sym o conduz para um dos seus quartos subterrâneos, um lugar de escuridão acolhedora, e pede que você retire as roupas que se sentir confortável, para então se aproximar de você.
+		
+		"Relaxe", ele murmura, segurando seu rosto entre as mãos. Seus olhos são tão profundos e escuros que você já sente que está se perdendo neles. "Eu vou cuidar muito bem de você."
+		
+		-
+		~set effect = fadeSexy
+		~set bg = darkness
+		~set skill_stress - 20
+		
+		Você faz, e ele também. Vocês passam as próximas horas em um estado de felicidade plena, tocando um ao outro e recebendo toques em troca. É a sensação mais feliz que você sentiu em semanas.
+		
+
+/******************************************************************************* }*/
+/** Sym ************************************************************************/
+/******************************************************************************* {*/
+
+=== sym1Follow ==============================================
+	~if chara = sym
+	~if age <= 15 || hog_overseer
+	// if we're here in lategame due to a hog, make sure we didn't just get it
+	~if !story_sym8Overseer
+	// sym love only goes up in these stages
+	~set love_sym += 10
+	
+	Você está seguindo uma trilha de animais pela mata fechada quando uma mudança no som ambiente faz você parar e prestar atenção. Você sente que não está sozinho.
+	
+	Até agora, você já deve estar se acostumando com a sensação de estar sendo observado.
+	
+	* "Sym? Apenas me leve para conhecer o Supervisor."
+		~if hog_overseer
+	
+		Sym surge casualmente de trás de uma rocha, com uma expressão curiosa em seu rosto elegante.
+		
+		"Você sabe sobre o meu chefe?", ele pergunta. "...como isso é possível?"
+		
+		-
+		
+		Você conta a ele tudo o que consegue lembrar dos seus sonhos: como o chefe dele é o “Supervisador”, um “software” orgânico que funciona na rede fúngica e opera como uma inteligência artificial praticamente consciente. Você descreve a caverna em detalhes e diz que quer que o Sym o leve até lá.
+		
+		Ele está visivelmente surpreso, mas é impossível negar que você _realmente_ sabe do que está falando. Ele concorda em levá-la para o Supervisor.
+		
+		-
+		
+		~set mem_overseerShortcut
+		~call story(sym8Overseer)
+	
+	* "Eu sei que você está aí, Sym."
+	
+		Você recebe como resposta o silêncio, e surge na sua mente a breve ideia de que, se você estiver certo, provavelmente pareceu muito interessante.
+		
+		E se você não estiver, e estiver falando sozinho na selva como um idiota, pelo menos ninguém estará por perto para ver.
+		
+		> wait
+		
+	* Espere para ver o que acontece.
+		= wait
+		
+		~set left = sym
+		
+		Uma figura alta surge despreocupadamente de trás de uma rocha.
+		
+		"Olá novamente", diz Sym, sorrindo. Ele faz uma reverência, como um cortesão, um gesto que lhe cai muito bem, mas que, mesmo assim, transmite uma sensação profunda de ainda ser um _estrangeiro_.
+		
+		Você aproveita a oportunidade para observá-lo com atenção. Ele parece _um_ ser humano... mas não é. Não é apenas um organismo geneticamente modificado, ele é uma espécie completamente diferente. Um alienígena. Um _Jardineiro_, quer dizer o que for que isso signifique.
+		
+		É muita informação para processar.
+		
+		-
+		
+		"Você parece," ele coloca o dedo no queixo, em uma expressão exagerada de contemplação, "...como um bichinho de açúcar com olhos arregalados." O cabelo dele escorrega pelas laterais da cabeça, como se estivesse tentando te observar melhor.
+		
+		Você encontra sua voz e emite um som rouco:
+		
+		** "Por que você continua me seguindo?"
+			=why
+			~set mem_xeno_snapbladder++
+		
+			"Porque, meu querido, você está prestes a se meter em uma confusão com um bando de jovens impetuosos. Pensei que você poderia precisar de ajuda novamente."
+			
+			Sem dúvida, você percebe que consegue ouvir seus miados à frente. Até mesmo os filhotes podem ser perigosos em grande número.
+		
+			"E com esse aviso, acredito que meu trabalho aqui está concluído", ronrona Sym, e se vira para sair.
+			
+			*** "Espere!"
+			
+				Você o chama, mas ele desaparece na floresta sem deixar vestígios.
+				
+			*** Deixe-o ir.
+			
+				Que figura estranha, não é? 
+				
+		** "Ninguém acredita que você exista..."
+			~ifd mem_toldParentsSym
+			
+			Sym inclina a cabeça e o observa com curiosidade. "Isso é uma coisa boa, não é? Se _meus_ companheiros soubessem que estou falando _com você_, eu estaria em sérios problemas. Não é a mesma coisa para você?"
+
+			Ele sorri. "Pense em mim como sua... fada madrinha. Este é um conceito da Terra que você conhece, certo? Você certamente precisa de uma."
+			
+			*** "O que você quer dizer?"
+			
+				> why
+		
+		** "Eu não falei de você para ninguém."
+			~ifd !mem_toldParentsSym
+			
+			"Isso é o melhor que pode acontecer", Sym murmura. "Se o _meu_ povo soubesse que estou falando com _você_, eu estaria em sérios problemas. Imagino que seria mais ou menos a mesma coisa para você."
+
+			Ele sorri. "Pense em mim como sua... fada madrinha. Este é um conceito da Terra que você conhece, certo? Você certamente precisa de uma."
+			
+			*** "O que você quer dizer?"
+			
+				> why
+			
+	* "Simplesmente me deixe em paz, Sym!"
+		
+		Há um barulho nas árvores, e então, silêncio. Talvez você o tenha assustado?
+		
+		-
+		
+		~set skill_stress + 50
+		~set mem_xeno_snapbladder++
+	
+		Pouco depois, você se depara diretamente com um ninho de filhotes de peixe-dragão.
+		
+		Você tem apenas meio segundo de aviso antes que seus lamentáveis miados se transformem em um rugido voraz ao avistarem sua presa, e centenas de minúsculos e terríveis dentes rasguem sua carne.
+		
+		É uma tortura.
+		
+		Você mal consegue se defender e rasteja pela floresta, quase cego devido ao veneno que corre em suas veias. Você não se lembra de ter voltado para o veículo de transporte, mas, por um milagre, você consegue.
+		
+		-
+		
+		~set speaker = none
+
+		Um dos seus companheiros colonos cuida de suas feridas, admirado com sua sorte. "São pequenos e insignificantes, mas compensam isso por serem ferozes. Eles ficam juntos, choram e fingem ser indefesos, até que algo se aproxima deles."
+		
+		Ele balança a cabeça. "As mães abandonam seus filhotes ao nascer. Se não fizessem isso, provavelmente as criaturas os matariam e comeriam. Você teve sorte de estar vivo, [Name]."
+		
+		
+=== sym2Sandwich ==============================================
+	~if chara = sym
+	~if age <= 15
+	~set love_sym += 10
+	
+	Você está sentado no topo de uma colina, comendo um sanduíche, quando Sym sai casualmente da selva, quase sem fazer barulho ao passar pelos arbustos.
+	
+	Ele senta-se perto de você, cruzando as pernas de forma elegante sobre o chão. Ele observa você atentamente, sem dizer uma palavra.
+	
+	* "Olá, Sym."
+	
+		Ele parece estar escolhendo suas palavras com cuidado, ponderando o que dizer.
+		
+		Finalmente, ele responde simplesmente: "Olá, [Name]". Ele acena com a cabeça em direção à sua refeição. "Está bom?"
+		
+		> continue
+	
+	* Continue comendo.
+	
+		Ele observa você enquanto você come. Parece que ele está escolhendo suas palavras com cuidado, ponderando o que dizer.
+		
+		Finalmente, ele quebra o silêncio e pergunta: "É... agradável comer essa comida?"
+		
+		> continue
+	
+	* "...o que você quer?"
+	
+		Ele parece estar escolhendo suas palavras com cuidado, ponderando o que dizer.
+		
+		Finalmente, ele responde: "O que você vai comer no almoço?"
+		
+		> continue
+		
+	*= continue
+	
+		** Ofereça a ele um pedaço do seu sanduíche.
+		
+			Ele pega um pedaço, agradece e experimenta, mastigando com atenção e em silêncio.
+			
+			"Hum," ele responde, com uma expressão neutra. "O que tem dentro?"
+			
+			*** "Abobrinha. É um vegetal que vem da terra."
+			
+				> continue2
+			
+		** "É apenas um sanduíche de abobrinha."
+		
+			Sua testa se enruga. "O que é abobrinha?"
+			
+			*** "É uma planta comestível originária da Terra."
+			
+				> continue2
+		
+		** "Quem e o que você é, exatamente?"
+		
+			Sym observa você por um momento antes de responder.
+			
+			"Eu aprendi que é falta de educação responder a uma pergunta com outra pergunta", ele disse, inclinando a cabeça para o lado para que seus longos cabelos se afastassem de seu rosto, revelando sua curiosidade.
+			
+			"Eu entendo a sua motivação, mas vamos com calma. Você não precisa saber tudo sobre este planeta... pelo menos, não ainda. Tudo o que posso dizer por enquanto é que meu nome é Sym e eu sou um dos Jardineiros, os protetores deste lugar."
+			
+			-
+			
+			Você tem muitas outras perguntas, mas ele a interrompe:
+			
+			"Por que você não me conta sobre aquele almoço que você está fazendo?"
+			
+			>>>
+	
+		** "Eu não vou entrar nos seus jogos, alienígena."
+			
+			Ele parece desapontado.
+			
+			"Mas... os jogos são divertidos...", ele resmunga, colocando um dedo comprido na bochecha.
+			
+			*** "Explique-se, ou vá embora."
+			
+				Ele pondera isso por um longo tempo, observando você. Você morde seu sanduíche de forma desafiadora e o encara diretamente, fixando o olhar em seus olhos estranhos.
+			
+				> continue3
+
+	*= continue2
+		
+		Você explica para Sym que o abobrinha é sem graça, mas é uma das poucas coisas que crescem bem aqui. E o pão é feito com grãos que são cultivados em hidroponia, que são moídos para virar farinha, e depois misturados com fermento e sal, e assados em um forno.
+		
+		Sym está completamente atenta. "O que mais?"
+		
+		** "Tem... maionese?"
+		
+			Sym pronuncia a palavra “_maionese_” silenciosamente.
+			
+			"Do que é feito _aquilo_?"
+			
+			*** "Óleo e água, emulsionados pela proteína de soja."
+				~ifd skill_biology > 20
+				
+				Você explica que, normalmente, a receita seria feita com ovos em vez de proteína de soja, mas a decisão de usar mais proteínas vegetais foi tomada muito antes do seu nascimento, com o objetivo de reduzir o impacto ambiental de manter animais domesticados a bordo da Stratospheric.
+				
+				Sym acena com a cabeça, demonstrando atenção. "E por que duas fatias de pão em vez de uma? Por que o pão fica por fora?"
+				
+				**** "Isso acontece porque... espere... por que você se importa?"
+					> continue3
+				
+			*** "Isso simplesmente sai da máquina...?"
+			
+				Você encolhe os ombros e diz para Sym que você realmente não sabe. Talvez soja? Algum tipo de óleo?
+				
+				Sym acena com a cabeça, pensativa. "E por que duas fatias de pão em vez de uma? Por que o pão fica por fora?"
+				
+				**** "Isso acontece porque... espere... por que você se importa?"
+					> continue3
+
+	*= continue3
+		
+		"É que vocês, humanos, são tão _fascinantes_!", exclama Sym.
+		
+		Ele pisca e endireita os ombros. "Quero dizer, ah... é só isso, meu povo... conceituam o tempo em uma escala bem diferente da dos humanos, então somos bastante... chatos. Ou, não, _previsível_ é mais a palavra correta. Ele se presta a um grau muito menor de caos."
+
+		Ele sorri. "Os _humanos_, no entanto; vocês são uma espécie bastante caótica, não é? Em apenas uma geração, vocês reinventaram completamente a sua sociedade para se adaptar à vida em outro planeta. A novidade é algo... bem... uma _novidade_ em um sistema tão estável como este."
+		
+		-
+		
+		Ele ajeita a bainha desgastada de suas roupas. "Até isso é novo. Não preciso cobrir meu corpo por proteção, e certamente não sinto nenhuma obrigação social ou moral para isso."
+		
+		Sym estende o braço, exibindo-se. "O que acharam do meu desempenho?"
+		
+		** "Você tem algo que precisa ser coberto?"
+			~set mem_flirt_sym
+			
+			Sym pisca rapidamente e sorri. "Bem, essa é uma forma interessante de expressar a ideia. Independentemente do que esteja sob minhas roupas, a forma como você fez a pergunta sugere que eu sentiria a necessidade de cobrir algo. E a resposta para essa pergunta é: não, eu não sinto que _preciso_ cobrir nada do meu corpo."
+			
+			Ele cruza as mãos no colo. "Talvez não seja a resposta que você deseja. Mas é a resposta que você merece, por enquanto."
+			
+			> continue4
+			
+		** "Está ótimo!"
+		
+			Sym parece satisfeito consigo mesmo. "Muito obrigado. A moda não é algo que permiti que dominasse meus pensamentos. Acho fascinante."
+			
+			> continue4
+			
+		** "Bem..."
+		
+			Sym abaixa a mão novamente para o colo, sem se importar. "Não está totalmente correto? Isso é aceitável para mim. Afinal, eu não sou humano; embora sua _moda_ seja fascinante para mim, não posso permitir que ela domine meus pensamentos."
+			
+			> continue4
+			
+	*= continue4
+
+		~set card = sym1
+		// He calls himself a 'Gardener' and is fascinated by humans.
+		~call charafact(sym, more)
+		
+		Você tem um milhão de perguntas sobre Sym. Como ele fala a sua língua? Onde ele conseguiu aquelas roupas? Como ele sabia o seu nome?
+		
+		Sym apenas levanta a mão com um sorriso melancólico. "Eu responderia às suas perguntas se pudesse. No entanto, temo que simplesmente não seja o momento certo. O que a Terra está dizendo? As árvores têm ouvidos?"
+		
+		Ele se levanta, sem se preocupar em sacudir a poeira da roupa. "Eu gosto de como essas palavras soam quando as pronuncio. Sua língua é tão bela e complexa."
+		
+		-
+		
+		Você observa Sym descendo a colina e desaparecendo entre as árvores, como se ele nunca tivesse estado ali. Nem mesmo a grama está amassada no local onde ele estava sentado.
+		
+		
+=== sym3Data ==============================================
+	~if chara = sym
+	~set love_sym += 10
+	
+	~set bg = explore
+	
+	Você está caminhando por uma trilha quando é surpreendido: é o Sym! E ele está... correndo? Você é empurrado para o lado enquanto ele passa por você, correndo na direção oposta, sem sequer lhe dar uma olhada.
+	
+	Você grita e corre atrás dele, mas depois de alguns segundos fica claro que não há como encontrar Sym quando ele não quer ser encontrado. Você se vira e continua pelo caminho, e ao fazer a próxima curva, você avista um rosto familiar:
+
+	-
+	
+	~set charas = none
+	~set midleft = utopia
+
+	Utopia. Ela está coletando amostras de rochas com um picareta, como uma garimpeira da antiguidade.
+	
+	"Quem diabos era essa pessoa?", ela pergunta, exigindo uma resposta.
+		
+	* "Quem? Eu não vi ninguém."
+		~set skill_rebellion++
+	
+		Utopia olha para você, franzindo a testa. "O homem que acabou de passar... aquele cara alto, vestido de preto? Como você não o viu?"
+		
+		Ela tira o picareta do ombro. "Que seja, só tome cuidado para não correr e se machucar. O cascalho aqui está solto. E talvez você devesse consultar o Dr. Instance e fazer um exame de vista."
+		
+		> continue
+	
+	* "Ah, essa é só uma amiga..."
+	
+		"Uma das suas amigas da escola?", diz Utopia, limpando a testa com as costas da mão. "Vocês crianças crescem muito rápido. Ou será que o Dys tem um irmão mais velho que eu não conheço?"
+		
+		Ela tira o picareta do ombro. "Que seja, só tome cuidado para não correr e se machucar, tudo bem? A pedrinha está solta por aqui."
+	
+		> continue
+	
+	* "Ah, é apenas um alienígena chamado Sym."
+		~set skill_rebellion--
+		~set var_narc
+	
+		Utopia te encara com seu humor característico e sarcástico. "Um alienígena, hein? Isso é alguma espécie de jogo de interpretação?"
+
+		Ela tira o picareta do ombro. "Que seja, só tome cuidado para não correr e se machucar, tudo bem? A pedrinha está solta por aqui."
+		
+		> continue
+		
+	*= continue
+	
+		~set charas = none
+	
+		Você concorda, aliviado por poder sair dessa conversa sem problemas, e continua seu caminho antes que Utopia faça mais perguntas.
+		
+		Você caminha por alguns minutos até avistar Sym novamente.
+		
+		-
+		
+		~set mem_quest_symData = start
+		~set bg = exploreClose
+		~set midright = sym
+		
+		Ele parece estar de bom humor, apesar do susto. "Ah!", ele diz, apoiando-se em uma árvore, "é cansativo ter que ser tão discreto!". Ele limpa os olhos, brilhando de alegria. "É um prazer estar perto de vocês, de você e da Dys, e não ter que me esconder."
+		
+		[if var_narc]
+			Ele se recompõe rapidamente. "Seria melhor que vocês agissem com cautela", ele diz. "Não é o momento certo para que os Jardineiros sejam formalmente apresentados. Fazê-lo muito cedo causaria um grande grau de confusão."
+		[else]
+			Ele se recompõe rapidamente. "Agradeço muito a sua discrição", ele diz. "Não é o momento certo para apresentar formalmente os Jardineiros. Fazê-lo muito cedo causaria um grande grau de confusão."
+		[end]
+		
+		"Sim... até a topógrafa, que é mulher", ele continua. "Eu a aprecio, mas aprendi com minha experiência limitada com pessoas como você que adultos da sua espécie não reagem bem a surpresas."
+		
+		-
+		
+		"É bom que você esteja aqui", continua Sym, "porque preciso de algo de você: dados."
+		
+		** "O quê??"
+		
+			Sym levanta as mãos. "Por favor, não se assustem", ele diz, tentando acalmar a situação. "Não me refiro a informações confidenciais, como dados de pessoal ou detalhes de segurança. Refiro-me apenas... ao conteúdo do seu arquivo digital de cultura."
+			
+			*** "Tipo, vídeos holográficos?"
+			
+				Sym sorri. "Sim, exatamente. Suas gravações holográficas de filmes, músicas, livros... apenas artefatos culturais, eu prometo."
+				
+				**** "Por quê?"
+					
+					"Bem," diz Sym, "não é óbvio? Eu gostaria de saber mais sobre vocês. Eu gostaria de aprender como..."
+					
+					Ele se esforça para encontrar a expressão certa. "Eu gostaria de aprender a agir de uma maneira que não seja tão... desconfortável para as pessoas."
+					
+					***** "Eu não acredito em você."
+					
+						O sorriso gentil de Sym se desfaz. "Ah... realmente?", ele murmura. "Eu percebo que não fui totalmente transparente em relação à verdade... mas eu nunca _menti_ para você."
+						
+						****** "Tudo bem, vou pensar a respeito."
+						
+							> continue2
+						
+					***** "Eu farei isso."
+					
+						O sorriso gentil de Sym se torna mais caloroso. "Sério?", ele pergunta, juntando as mãos. "Ah, eu achei que seria preciso muito mais para convencê-lo. Você _é_ surpreendente. É um prazer."
+						
+						> continue2
+	*= continue2
+		
+		Você diz a Sym que provavelmente pode encontrar um dispositivo de memória no departamento de Engenharia e preenchê-lo com os dados que ele deseja.
+		
+		** Mas você tem algumas perguntas próprias.
+		
+			"Isso é justo", diz Sym. "Deve ser frustrante sentir que a verdade está sendo escondida de você. A ignorância não é um fardo que seu tipo de pessoa suporta facilmente."
+			
+			"Por favor, acreditem em mim quando digo que minha incapacidade de responder às suas perguntas é resultado de circunstâncias que estão além do meu controle, e não de falta de vontade da minha parte", ele continua. "Tenho plena confiança de que vocês saberão tudo em breve."
+			
+		** Mas você solicita um tipo diferente de pagamento.
+			~set mem_flirt_sym
+			
+			Sym se assusta e ri, levantando a mão para cobrir a boca. "Oh! Você é muito ousada, [Name]! Essa é uma qualidade que eu realmente admiro em você. Que presente maravilhoso é poder simplesmente expressar o que está em sua mente, sem o peso do planejamento prévio."
+			
+			Ele toca os lábios, pensativo. "Talvez assistir aos seus vídeos holográficos me ajude a compreender as nuances do seu pedido."
+			
+		** E desejei-lhe um adeus.
+		
+			Sym acena com a cabeça. "Obrigado pela sua ajuda, [Name]."
+		
+
+=== sym4Boss ==============================================
+	~if chara = sym
+	~if age >= 13
+	~set love_sym += 10
+	
+	~set left = sym
+	
+	Desta vez, você vê o Sym antes que ele veja você.
+	
+	Ele está agachado, logo à beira da trilha, olhando fixamente para uma flor, com uma expressão vazia no rosto. Ele não reage quando você se aproxima, então você o observa por um tempo. Ele está tão imóvel que você poderia pensar que _ele_ também é uma planta. Seus olhos estão fixos em um ponto indefinido. Será que ele está acessando alguma espécie de interface mental?
+	
+	-
+	
+	Eventualmente, você pigarreia. Sym se levanta cuidadosamente e se vira para você. Por um momento, você não tem certeza se ele te reconhece, mas então ele balança a cabeça e um sorriso ilumina seu rosto.
+	
+	"[Name]! Me pegaram enquanto eu estava entrando em contato com o chefe."
+	
+	* "O supervisor?"
+		~if story_sym8Overseer
+		
+		> continue
+	
+	* "É aquela flor o seu chefe?"
+		~if !story_sym8Overseer
+		
+		Sym sorri. "Haha, não! Claro que não. Aquela flor é minha tia-avó."
+		
+		Você observa a flor – ela faz parte de uma trepadeira densa que cobre grande parte desta extremidade do vale. Você não tem certeza se ele está brincando desta vez.
+		
+		> boss
+	
+	* "Você tem um chefe?"
+		~if !story_sym8Overseer
+		= boss
+		
+		"Meu chefe... hum... como eu te disse, eles não gostam muito de mudanças", ele responde. "Eles também são muito parecidos com a sua chefe, ah, qual o nome dela... Utopia?"
+		
+		Ele inclina a cabeça para o lado. "O nome dela é apropriado, não é?" Ele coloca um dedo no queixo. "Aprecio o fato de que ela sempre te lembra de não se colocar em perigo. Gostaria que você a ouvisse."
+		
+		** "Ela me deu uma tarefa para fazer."
+		
+			"E eu tenho meu trabalho", responde Sym, "que é proteger este lugar."
+			
+			Ele ri. "Parece que proteger você se tornou meu hobby."
+			
+			> continue
+		
+		** "Eu consigo me cuidar sozinha(o)."
+		
+			"Hum," responde Sym. Ele levanta uma sobrancelha, expressando-se de forma eloquente. "Não sei se você tem noção de quantas vezes eu já tive que te ajudar com isso."
+			
+			> continue
+	
+	*= continue
+	
+		[if story_sym8Overseer]
+			"Sim, o Supervisor ainda está considerando o... _problema_ envolvendo seres humanos. Enquanto isso, recebi ordens para evitar o contato direto com você."
+		[else]
+			"Se o chefe descobrir que estou falando com você, estou perdido. Então, shhh," ele murmura, e coloca o dedo nos lábios.
+		[end]
+		
+		** "Então, por que continuar falando comigo?"
+		
+			Sym sorri calorosamente. "Porque você é o _[pessoa|menina|menino]_ dos meus sonhos, literalmente", ele responde. "Parece que não consigo ficar longe de você."
+		
+			"E porque... vocês humanos são _diferentes_", ele continua. "Estou tão entediado de todos os outros neste planeta. Os outros Jardineiros... meu chefe... eles têm tudo em Vertumna exatamente do jeito que gostam, e não querem que a menor coisa mude."
+			
+			Ele suspira. "É muito _chato_."
+		
+			-
+			
+			"Veja aquela árvore?" Sym aponta para uma árvore grande, com muitos galhos longos que se estendem e tocam o chão.
+			
+			"Aquela árvore era uma criatura pequena durante parte de seu ciclo de vida. Vocês a chamam de Vriki. Uma vez que ela fixa suas raízes, é ali que ela permanece pelo resto de sua vida."
+			
+			-
+			
+			"Os Jardineiros também passam tempo como árvores, às vezes por centenas de anos. Se você fizer isso por tempo suficiente, começa a _pensar_ como uma árvore, ficando muito apegado aos seus próprios padrões."
+			
+			Ele abre os braços, com uma expressão sincera no rosto. "Quando eu te observo... quando converso com você e aprendo sobre sua espécie... eu me sinto inspirado. Eu me sinto _jovem_ novamente."
+			
+			*** "Às vezes, sinto que tenho centenas de anos."
+				~if hog_overseer // for the icon
+				~if story_sym8Overseer
+				~set left = sym_sad // oh
+				
+				"Você está falando sobre sua percepção do tempo, certo?", ele pergunta. "Peço desculpas se eu 'repetir' o que já disse."
+				
+				Você diz a ele que não _lembra_ sempre de coisas específicas que as pessoas dizem, mas sim que tem uma sensação vaga de que você sabe mais sobre uma pessoa do que deveria.
+				
+				-
+				
+				Sym olha para você com curiosidade, claramente se perguntando o quanto você já sabe sobre ele. Em seguida, ele inclina a cabeça como se estivesse ouvindo e levanta uma mão.
+		
+				"Sinto muito", ele disse, com uma expressão que sugeria que ele estivesse realmente ouvindo a flor, "mas preciso ir."
+				
+				-
+				~set charas = none
+				
+				E com isso, ele se foi, para fazer o que quer que ele sempre faz nesse momento do relacionamento, quando ainda é reservado e misterioso.
+				
+			*** "Espere, qual _é_ a sua idade?"
+			
+				"Eu gosto de pensar que sou jovem de espírito", responde Sym, com um sorriso travesso.
+				
+				> continue2
+			
+			*** "Espera, você consegue _mudar de forma_?"
+			
+				"Você não acha que o fato de eu parecer humano ser um pouco por acaso?", ele responde, e gesticula para o próprio corpo com um movimento sensual do pulso. "É _um_ corpo bastante atraente, não acha? Eu, particularmente, acho que me saí muito bem."
+				
+				**** "_Eu_ direi."
+					~set mem_flirt_sym
+					
+					> continue2
+					
+				**** "Se você diz."
+			
+					> continue2
+							
+	*= continue2
+	
+		Você tem tantas perguntas para fazer a esse homem, ou... jardineiro, ou o que quer que ele seja, mas assim que você abre a boca para fazer outra pergunta, Sym inclina a cabeça como se estivesse ouvindo e levanta uma mão.
+		
+		"Sinto muito", ele disse, com uma expressão que sugeria que ele estivesse realmente ouvindo a flor, "mas preciso ir."
+		
+		-
+		
+		~set charas = none
+		
+		E com isso, ele se foi, indo proteger a natureza, resgatar donzelas ou o que quer que seja. Ou talvez ele esteja apenas evitando suas perguntas.
+		
+		
+=== sym5Mistake ==============================================
+	~if chara = sym
+	~if age >= 15
+	~set love_sym += 10
+	
+	~set bg = exploreClose
+	~set left = sym
+	
+	~set mem_xeno_skyfish++
+	
+	Você está aproveitando um segundo dia relativamente tranquilo, coletando dados para uma das pesquisas geológicas de Utopia, quando...
+	
+	-
+	~set effect = screenShake
+	~setif !hog_symMistake ? skill_stress + 20
+	
+	[if hog_symMistake]
+		Você sente uma premonição repentina... essa situação parece estranhamente familiar... ah... você precisa se mover, AGORA!
+		
+		Você se esquiva no último segundo e vê Sym caindo do céu, exatamente onde você estaria, enquanto luta com um peixe voador quase do mesmo tamanho que ele.
+	[else]
+		O mundo ao seu redor se transforma em um eixo distorcido quando Sym surge repentinamente, como se viesse do nada, lutando com uma criatura marinha voadora quase do mesmo tamanho que ele.
+		
+		"Cuidado!", ele grita para você, embora já seja tarde demais. O chão se aproxima rapidamente, e tudo o que você consegue fazer é fechar os olhos e proteger a cabeça.
+	[end]
+	
+	-
+	
+	[if hog_symMistake]
+		Na confusão que se seguiu, eles destruíram completamente o delicado equipamento de varredura que você acabara de configurar. A Utopia vai ficar muito chateada...
+	[else]
+		Para piorar a situação, durante a confusão que se seguiu, eles destruíram completamente o delicado equipamento de varredura que você acabara de configurar. A Utopia vai ficar muito chateada...
+	[end]
+	
+	* "Ai!"
+		~if !hog_symMistake
+		
+		Você se levanta e faz uma avaliação rápida de si mesmo. Nada está quebrado, mas você se sente bastante machucado. Provavelmente, você descobrirá novas formas de sentir dor nas próximas horas ou dias.
+		
+		>! continue
+		
+	* "Que diabos foi isso?!"
+		
+		Você grita com Sym, que apenas encolhe os ombros, impotente, enquanto tenta manter a criatura marinha aérea afastada. É uma confusão completa! O que ele está fazendo, lutando a socos com essa criatura?! Sério!
+		
+		>! continue
+		
+	* "Oh... não..."
+	
+		Você observa, impotente, a destruição ao seu redor, enquanto Sym mantém a criatura voadora afastada.
+		
+		>! continue
+		
+	*= continue
+	
+		O peixe-céu se contorce de forma lamentável, depois volta a planar no céu e voa para longe, emitindo sons de angústia. Na verdade, nem sequer parecia perigoso.
+		
+		-
+	
+		"[Name]", Sym resmunga, e você volta sua atenção para ele. Sangue jorra de uma ferida em seu peito, onde uma das espinhas da criatura voadora deve ter perfurado sua pele, que até então parecia perfeita. É algo que certamente deixará uma cicatriz, ou algo pior.
+		
+		Holding the wound closed, Sym smiles sheepishly. "I guess my future-sight isn't always 20/20."
+		
+		** "Meu Deus, você vai ficar bem?"
+		
+			Ele acena com a mão que não está segurando o que quer que seja que o mantém unido. "É apenas um ferimento superficial", ele diz, e então sorri. "Eu disse isso certo? É de um dos seus filmes da Terra. Eu gostei bastante."
+			
+			Ele tosse. "Ele e eu somos igualmente difíceis de eliminar completamente."
+			
+			> future
+		
+		** "Você consegue prever o futuro?"
+			= future
+			
+			Ele sorri. "Você acha que é apenas uma coincidência que eu esteja sempre lá, no momento exato, para te salvar?"
+			
+			"À noite, quando estou... quando estou dormindo", ele se corrige, "às vezes tenho visões de coisas que vão acontecer. Ou, pelo menos, que _poderiam_ acontecer."
+		
+			> continue2
+		
+		** "Sim, você pode dizer isso novamente."
+		
+			"Acho que minha capacidade de prever o futuro nem sempre é precisa...", ele responde, e então ri. "Eu entendo o que você quis dizer. E sinto muito por ter danificado suas ferramentas. Bem, os peixes celestiais ajudaram."
+			
+			"Isso realmente poderia ter te machucado, ou pelo menos, poderia ter. Eu sonhei com isso ontem à noite, quando eu estava... bem, quando eu estava dormindo", ele se corrige.
+			
+			> continue2
+		
+	*= continue2
+			
+		"Meus sonhos nem sempre são verdadeiros", diz Sym, contorcendo-se enquanto pressiona a ferida. "Os caminhos se bifurcam e se encontram. O tempo é mais como uma teia do que uma linha, eu acho..."
+		
+		Ele sorri, fracamente. "...mas sempre, no centro, está você."
+		
+		** "Provavelmente porque sou eu, o escolhido."
+		
+			Você estava apenas brincando, mas ele encolhe os ombros e diz: "Talvez."
+			
+			"Alguns Jardineiros têm a capacidade de perceber o que acontece entre diferentes linhas do tempo e de _lembrar_ de coisas que podem acontecer no futuro, mas isso leva centenas, ou até milhares de anos, para se desenvolver."
+			
+			Ele encontra seu olhar. "A menos que eu esteja enganado, você também possui essa mesma habilidade, mas você nasceu com ela."
+			
+		** "Você também está no centro da minha rede."
+			~set mem_flirt_sym
+			
+			Sym tosse. "Fico lisonjeada, querida. Não sabia que você pensava assim de mim."
+			
+			** "Em alguns momentos, fomos amantes."
+				~if hog_love_sym
+				~set mem_flirt_sym
+				
+				"Apenas em alguns casos?", diz Sym. "Eu não tenho me esforçado o suficiente."
+				
+				Ele sorri novamente. "Mas... é bom saber que meus esforços não foram em vão."
+				
+		** "Prever o futuro é uma grande dor de cabeça."
+			~if hog_overseer // for the icon
+			~if story_sym8Overseer
+			
+			"Deve ser difícil para você", ele diz com tristeza, "ter a capacidade sem o treinamento. Não conseguir silenciar os sonhos."
+			
+			Você diz a ele que, com certeza, é difícil, mas que, pelo menos, as coisas que você _lembra_ geralmente desaparecem rapidamente, assim como os sonhos comuns.
+			
+			-
+			~set left = sym_sad // oh
+			
+			"É fascinante que você seja a única pessoa com essa habilidade", diz Sym, inclinando a cabeça para te observar. "E você adquiriu tudo isso de uma vez, quando chegou a Vertumna?"
+			
+			"Demorei mais de cem anos de meditação para ter apenas vislumbres dessa teia", ele me diz. "Um dia, gostaria de estudar sua habilidade mais a fundo."
+			
+		** "Eu também consigo prever o futuro!"
+			~if !story_sym8Overseer
+		
+			"Você consegue?", Sym ri. "Bem, parece que você também não é muito bom nisso."
+			
+			Você tenta explicar. Você diz a ele que é mais ou menos como recordar, mas nos seus sonhos. Isso acontece desde que você era criança, como se você estivesse relembrando coisas que ainda não aconteceram. Você admite que alguns deles são bem perturbadores, como visões de pessoas morrendo.
+			
+			Sym acena com a cabeça em concordância enquanto você explica. "Alguns Jardineiros possuem essa habilidade", ele diz, "mas leva centenas, até milhares de anos para se desenvolver. Parece que você nasceu com ela."
+			
+	*= end
+		~set hog_symMistake
+	
+		"Não posso explicar como essa capacidade de prever o futuro funciona", continua Sym. "Para ser honesto, eu mesmo não sei. Mas, se você estiver curioso..."
+		
+		Ele está claramente passando por algo, e não apenas por causa da ferida que sangra lentamente em seu peito. Sua voz se torna mais baixa. "...você pode procurar respostas sob a luz do buraco de minhoca em Glow", ele confessa.
+		
+		Você insiste para que ele diga mais, mas ele implora para que você o deixe em paz, para que ele possa cuidar de seu ferimento tranquilamente.
+
+
+=== sym6Death ==============================================
+	~if chara = sym
+	~if age >= 16
+	~set love_sym += 10
+	
+	~set bg = exploreClose
+	// let's just assume you've seen one by now
+	~set mem_xeno_manticore++
+	
+	Você acha que viu Sym correndo entre as árvores, à frente, perto da beira de um penhasco.
+	
+	Você tenta chamá-lo, mas sua voz é abafada por um rugido estridente que faz tremer a floresta. É uma manticora!
+	
+	-
+	
+	Você está sentindo uma notável falta de cuidado consigo mesmo hoje, então você guarda seu scanner e segue o barulho pela mata...
+	
+	-
+	~set left = manticore2
+	~set right = sym_sad // surprise
+	~set effect = screenShake
+	
+	Para encontrar Sym, que estava defendendo-se não de um, mas de _três_ mantícoras na beira do precipício, com as costas voltadas para o abismo!
+
+	Ele está sangrando abundantemente na região da testa, e seu braço esquerdo está pendurado, inútil, ao lado do corpo. Ele nem sequer percebe a sua presença enquanto tenta acalmar as criaturas com sons suaves.
+	
+	-
+	~set charas = none
+	~set left = manticore2
+	~set right = manticore
+	~set effect = screenShake
+	
+	Um dos mantícoros derruba Sym dos pés, e seu coração dispara ao ver uma chuva de pedras caindo pela encosta. As criaturas o têm completamente sob seu controle.
+	
+	-
+	
+	As patas delicadas da mantícora líder prendem as roupas rasgadas de Sym ao chão, enquanto saliva escorre de suas mandíbulas deformadas, e você observa a expressão de Sym se contorcer com uma emoção que nunca havia visto nele antes:
+	
+	Medo.
+	
+	* Salve a Sym!
+		~call battle(combat_hard)
+		
+	* É muito perigoso!
+		~set charas = none
+		
+		Você se esconde na vegetação rasteira, rezando para que o vento não mude e não carregue o cheiro do seu medo em direção à quimera.
+		
+		O restante da batalha é quase irrelevante. Você fecha os olhos. Os gritos de dor de Sym atingem o ápice e, de repente, cessam. Após alguns minutos de sons que você nunca poderá esquecer, resta apenas o silêncio.
+	
+		> noPinup
+		
+	*= win
+		~set charas = none
+		~set left = sym_happy
+		
+		De alguma forma, usando toda a sua força e até mesmo mais, você derrota a mantícora líder.
+		
+		Os dois menores se dispersam, emitindo sons de descontentamento e mordendo uns aos outros. Com a morte de seu líder, a necessidade de ajustar suas novas relações dentro do grupo deve distraí-los por um tempo.
+		
+		** "Você está bem?!"
+			~set left = sym
+		
+			Sym acena com a mão que não está pendurada ao seu lado. "Estou bem", ele ofega, "sinto dor, mas ela não controla meu comportamento tanto quanto parece fazer com os humanos."
+			
+			*** ...
+				~if mem_flirt_sym
+				
+				Sym mal consegue se manter em pé após aquela batalha. De fato, ele não foi de muita ajuda desta vez... e parece que, apesar de todos os seus esforços, a força dele está diminuindo rapidamente. Ele tropeça e esbarra em você, derrubando vocês dois no chão.
+				
+				Ele cai em cima de você, suas pernas se entrelaçam e o peso dele te pressiona contra o chão. "Uf," ele ofega. Você sente cada centímetro do corpo dele, longo e próximo ao seu, e a adrenalina da luta intensifica a sensação.
+				
+				"Meu herói", ele murmura. Seus olhos se fixam em seus lábios.
+				
+				**** Beije-o!
+					~set mem_flirt_sym = true // to show the flirt icon
+					> kiss
+
+				**** Empurre-o para longe.
+					~set mem_flirt_sym = false
+					
+					Você empurra Sym de você de forma abrupta, e ele ri enquanto se vira de costas.
+					
+					"Não?", pergunta Sym, sem demonstrar preocupação. "Peço desculpas. Minha pesquisa sobre relacionamentos humanos, baseada nos seus vídeos holográficos, me deu a impressão de que é o que sua espécie faz após uma experiência de quase morte. É algo bastante emocionante!"
+					
+					> nokiss
+					
+			*** ...
+				~if !mem_flirt_sym
+				
+				Você e Sym caem no chão, ofegantes. Sua cabeça está girando por causa da adrenalina – e, para ser honesto, um pouco por causa da perda de sangue. Ao olhar para Sym, você percebe que ele também parece estar atordoado.
+				
+				"Isso foi impressionante, [Name]", ele disse. "Eu não fazia ideia de que você era um... guerreiro tão habilidoso. É realmente emocionante."
+				
+				Seu olhar se fixa nos seus lábios, e então volta para seus olhos.
+				
+				**** "Bem, fico feliz _que_ isso tenha acabado."
+					~set mem_flirt_sym = false
+					> nokiss
+				
+				**** Beije-o!
+					~set mem_flirt_sym = true
+					> kiss
+				
+	*= lose
+		~set charas = none
+		
+		Uma das criaturas, uma mancorra, ataca você, arremessando-o para fora da luta e de volta para a floresta. Você solta um grito enquanto seu corpo rasga a vegetação rasteira e se enrosca em torno do tronco de uma árvore.
+		
+		Com o ar completamente expulso dos pulmões, tudo o que você consegue fazer é permanecer ali, deitado, ouvindo os gritos de Sym em agonia, e então, um silêncio terrível.
+		
+		> noPinup
+		
+	*= noPinup
+		~set charas = none
+		~set mem_dead_sym = Killed after falling off a cliff during a manticore attack. // taken back later
+		~set status = mourningSym
+		~set skill_stress + 20
+		
+		Eventualmente, você se arrasta por entre a vegetação rasteira em direção à borda do precipício.
+		
+		A Sym, ou o que restava da Sym, está absolutamente irreconhecível, espalhada e salpicada por toda parte. Você sente o enjoo subir e a vontade de vomitar, e se afasta daquela visão horrível.
+		
+		-
+		~set card = sym2
+		
+		Você se acostumou com a morte na colônia, mas não é como se pudesse trazer os restos de Sym para casa para serem reciclados junto com os outros materiais orgânicos. É um pequeno consolo saber que, pelo menos aqui, não demorará muito para que a natureza siga seu curso.
+		
+		Sym provavelmente teria desejado isso.
+		
+		Você pensa.
+		
+		> gohome
+
+	*= kiss
+		~set mem_symKiss
+		~setif mem_relationship = monogamous ? mem_sym_cheat
+		
+		Você se aproxima, pressionando seus lábios nos de Sym. Ele emite um som de surpresa que logo se transforma em deleite, e então, surpresa novamente, quando você coloca uma perna sobre a dele e, suavemente, rola por cima, assumindo o controle do beijo.
+		
+		-
+		
+		Sym beija com uma inocência encantadora no início, claramente improvisando seu primeiro beijo, embora ele responda rapidamente ao seu toque. Você roça a língua nos lábios dele e ele abre a boca, permitindo que você o beije profundamente, enquanto sua mão direita aperta sua lateral.
+		
+		Não demora muito para que ele retribua, e vocês dois estão ofegantes, respirando na boca um do outro, enquanto abandonam qualquer noção de decoro e se esfregam um contra o outro na terra.
+		
+		-
+		
+		"Oh", Sym exclamou, enquanto você faz uma pausa para respirar. Ele parece atordoado. "Isso... é isso, é sempre assim?"
+		
+		[if !call_dating]
+			Você não sabe, mas mesmo assim acena com a cabeça. Sym emite um som de desejo e volta a beijar você, com paixão.
+		[else if mem_date_marz or mem_date_rex]
+			De repente, você se lembra, de forma intensa, de beijar [=call_whodate()] – e também percebe que, não, nem sempre é assim. Beijar a Sym é... diferente. Revigorante. Seu coração dispara enquanto você balança a cabeça, e a Sym emite um som de desejo e se inclina para beijá-lo novamente.
+			
+			[if mem_date_marz]
+				Você tem quase certeza de que Marz acharia isso interessante, se você pudesse contar para ela.
+			[else]
+				Você tem quase certeza de que Rex acharia isso interessante, se você pudesse contar para ele.
+			[end]
+
+		[else]
+			De repente, você se lembra vividamente do seu compromisso com [=call_whodate()] – e também da constatação de que, não, nem sempre é assim. Beijar a Sym é... diferente. Excitante. Seu coração dispara enquanto você balança a cabeça, e a Sym emite um som de desejo e se inclina para beijá-lo novamente.
+			
+			Você decide adiar a discussão sobre a questão do [=call_whodate()] para uma data posterior.
+		[end]
+		
+		** "Eu queria fazer isso há muito tempo."
+			Sym pareceu estranhamente tímido. "Eu também," ele disse.
+			
+			>! humanlove
+		
+		** "Eu não sabia que você se sentia assim!"
+			Sym pareceu estranhamente tímido. "Fui muito sutil", murmurou ele, "e por isso, peço minhas desculpas."
+		
+			>! humanlove
+			
+		**= humanlove
+		
+			"Tudo o que aprendi sobre o amor foi através da pesquisa de seus vídeos holográficos", ele continua, em tom baixo. "Eu não sabia que era possível. Eu... não tinha palavras para descrever esse sentimento."
+			
+			"Eu... amo este planeta, profundamente", ele diz. Você ouve atentamente, brincando com um fio de cabelo dele. "E eu amo... o meu propósito aqui. Eu amo todas as criaturas vivas, e me sinto reconfortado ao saber que nossos destinos estão inevitavelmente interligados."
+			
+			-
+			
+			Sym coloca a mão sobre o seu peito. "Mas não existem palavras para descrever a sensação que tenho, aqui, quando te vejo. É como uma dor que me atrai para você. Eu imagino coisas com você que... que são impossíveis de explicar."
+			
+			-
+			
+			Ele desvia o olhar, e você percebe que suas bochechas estão ficando vermelhas. "Peço desculpas pela minha falta de tato, mas... eu... eu conheço o... o imperativo biológico de toda a vida. Jardineiros não compartilham desse imperativo, e não sentem a necessidade de, ah... _expressar-se fisicamente..._, mas... c-com você, eu..."
+			
+			Ele morde o lábio. "Talvez seja por causa do meu corpo. Talvez seja... por sua causa. Tudo o que eu sei é que eu gostaria muito de te beijar de novo, e não gostaria de parar."
+			
+			-
+			
+			~set effect = screenShake
+			~set charas = none
+			~set midright = manticore
+
+			Você está prestes a realizar o desejo dele quando ambos são assustados por um estrondo vindo das árvores. Vocês se separam rapidamente, e no momento em que olham, uma das duas mantícoras restantes emerge da linha de árvores e ruge para vocês, cuspindo sangue e saliva de suas mandíbulas famintas.
+			
+			Não há sinal da outra mantícora, que claramente é de menor porte.
+			
+			-
+		
+			"Corre!" Sym exala, puxando vocês dois para cima. Ele te empurra e vocês começam a correr paralelamente ao penhasco, tentando ganhar distância antes de ser seguro voltar para a mata.
+		
+			Você não ouve a Sym atrás de você.
+		
+			> pinup
+		
+	*= nokiss
+	
+		~set effect = screenShake
+		~set charas = none
+		~set midright = manticore
+		
+		Vocês dois se assustam com um estrondo vindo das árvores. Uma das duas mantícoras restantes emerge da linha de árvores e ruge para vocês, expelindo sangue e saliva de suas mandíbulas famintas.
+		
+		Não há sinal da outra mantícora, que claramente é de menor porte.
+		
+		-
+		
+		"Corre!" Sym exala, puxando vocês dois para cima. Ele te empurra e vocês começam a correr paralelamente ao penhasco, tentando ganhar distância antes de ser seguro voltar para a mata.
+		
+		Você não ouve a Sym atrás de você.
+		
+		> pinup
+		
+	*= pinup
+		~set charas = none
+		
+		Você se vira no momento exato para ver Sym confrontar a mantícora, que o agarra com suas enormes garras dianteiras, empurrando-o em direção à beira do precipício com uma força surpreendente.
+		
+		-
+		
+		"Vai!" grita Sym. Pedras se espalham pela encosta aos seus pés. "Por favor, [Name]! Apenas vá!"
+		
+		Você nem tem a chance de ser um herói. A mantícora agarra o pescoço de Sym com suas mandíbulas, e ele grita de dor.
+		
+		-
+		~set bg = pinup_sym_fall
+		
+		Sym fixa o olhar em você mais uma vez, enquanto o tempo parece desacelerar, e então acelera quando ele agarra a mantícora e se lança para trás, saltando do penhasco.
+		
+		-
+		
+		Eles desaparecem antes mesmo que você consiga gritar. Você corre para a beira, mas já é tarde demais para alcançar nem mesmo o pedaço rasgado de seu casaco.
+		
+		-
+		
+		É uma distância enorme, e o vento bate violentamente no seu rosto. Você tenta afastar a imagem de seus corpos caindo no ar, uma imagem que agora está gravada em sua memória.
+		
+		-
+		~set mem_dead_sym = Killed after falling off a cliff during a manticore attack. // taken back later
+		~set status = mourningSym
+		~set skill_stress + 20
+		~set card = sym2
+		
+		Você se vira, tentando ignorar as manchas na base do penhasco, mas ainda consegue vê-la. Você senta, atordoado, e permanece assim por um longo tempo.
+		
+		Como é possível que ele tenha ido embora assim? Morto.
+		
+		-
+		~set bg = exploreClose
+		
+		Não haverá nenhum funeral para ele, o alienígena que poderia ter sido humano. Não é como se pudéssemos levar seus restos mortais para casa para serem devidamente reciclados. É um pequeno consolo saber que, pelo menos aqui, não demorará muito para que a natureza siga seu curso.
+		
+		Sym provavelmente teria desejado isso.
+		
+		Você pensa.
+		
+		> goHome
+		
+	*= goHome
+		~set bg = expeditionsReturn
+		~setif !mem_dead_dys ? left = dys
+		
+		Com o coração pesado, você retorna à estação de transporte. Tudo o que você quer é voltar para casa.
+		
+		** Volte para casa.
+			// you have to go home because Sym won't disappear
+			~call goHome()
+		
+		
+=== sym7Alive ==============================================
+	// six months after he dies (age 16)
+	~if chara = high_sym
+	// overrides hiding dead character from the map in CharaSwitcher
+	~if mem_dead_sym
+	// he won't show up for 6 months after his 'death'
+	// speed this up if you've done all this before
+	~if story_sym6Death >= 6 || hog_overseer
+	~set love_sym += 10
+	
+	~set mem_dead_sym = false
+	~set status = remove_mourningSym
+	
+	~set left = sym
+	
+	Você está coletando uma amostra na base de uma árvore quando sente algo cair na sua cabeça e se espalhar no chão. É... uma noz? Isso é estranho, geralmente essa espécie não...
+	
+	Você levanta a cabeça e sente um aperto no estômago ao perceber que estava sendo observado durante todo esse tempo. Um par de olhos familiares espreita você dos galhos. É... o Sym?! 
+	
+	Ele sorri para você. "Ora, ora, ora... então é você, a pequena humana. Veio me visitar, querida?"
+	
+	* "Mas... eu vi você morrer!"
+		
+		"Você fez isso?", ele pergunta, com um sorriso malicioso. "Hum. Você diria que eu me lembraria disso."
+	
+		>! continue
+	
+	* "O Sym morreu. Quem diabos você é?"
+	
+		"Temo que eu não entenda do que você está falando", ronrona Sym. Ele inclina a cabeça como se estivesse confuso. "Sou o Symbiosis, como sempre. Você chegou a experimentar aquela erva alucinógena?"
+	
+		>! continue
+	
+	* "É um fantasma alienígena! Aaaah!"
+	
+		Você cai para trás, na terra, e Sym apenas ri como um pássaro do seu lugar, até que você se acalme.
+		
+		>! continue
+		
+	*= continue
+	
+		"Se você testemunhou minha morte, peço desculpas", continua Sym. Ele se inclina do galho, com seus longos cabelos balançando logo abaixo, fora de alcance. "Imagino que eu também não tenha gostado muito disso."
+		
+		** "Como é possível morrer e voltar...?"
+			~if once
+		
+			"É uma coisa da Gardener," ele responde, de forma desdenhosa. Ele parece tão despreocupado com isso. "Eu faço backups regularmente, só por precaução."
+			
+			*** "Cópias de segurança?"
+			
+				Sym sorri levemente. "Com certeza, _agora_ você já deve saber que não posso divulgar detalhes específicos sobre o meu papel aqui."
+				
+				**** "Isso não impede que você dê dicas."
+				
+					O sorriso de Sym se alarga, e ele solta uma risada. "Eu sei! Ah, ter um segredo é muito mais gratificante do que eu imaginava."
+				
+					>> continue
+					
+				**** "Acho que não."
+					
+					>> continue
+			
+			*** Sim, não, isso parece normal.
+			
+				>> continue
+		
+		** "Vamos concluir o que ficou pendente..."
+			~if once
+			~if mem_symKiss
+			~set mem_flirt_sym // for the icon
+			
+			Você faz beicinho e tenta parecer atraente para Sym, mas ele apenas te olha, sem entender.
+			
+			"Peço desculpas," ele diz, "mas não estou totalmente certo do que você quer dizer. Sobre o quê você está falando?"
+			
+			*** "Você realmente não se lembra?"
+			
+				Os lábios finos de Sym se retraem ainda mais. "Temo que não. Aconteceu algo que a ofendeu? A morte tem uma maneira de... apagar tudo."
+				
+				Ele lhe dá um pequeno sorriso. "Sou eu, sou a lousa."
+				
+				[if mem_sym_cheat && !call_dating] // you were dating someone, then broke it off after kissing Sym
+					A vergonha queima por dentro. Você não consegue encontrar as palavras para explicar o momento que compartilhou naquele penhasco. E o que é pior, você destruiu um relacionamento perfeito por causa disso.
+				[else]
+					A vergonha queima por dentro. Você não consegue encontrar as palavras para explicar o momento que vocês compartilharam no penhasco.
+				[end]
+				
+				>> continue
+	
+		** "Acho que... fico feliz que você esteja vivo(a)?"
+		
+			Sym suspira, demonstrando insatisfação. "Eu gostaria que todos pensassem assim", murmura ele. "Um dos meus colegas parece ter uma opinião diferente."
+			
+			Ao ver sua expressão de confusão, ele acena com a mão. "Um dos outros Jardineiros: Noctilucent. Eles realmente não gostam muito dos humanos, temo. E eles sabem que eu demonstrei interesse em você."
+			
+			-
+			
+			Com um leve _estalido_, Sym sai graciosamente da árvore e sacode a poeira de si.
+			
+			[if mem_work_hunt]
+				"Você está se colocando em uma situação arriscada ao caçar esses animais", ele disse. "Eles estão ficando cada vez mais irritados com isso, e em breve não conseguirei convencê-los a não tomar medidas por conta própria."
+				
+				Ele bate no seu ombro. "Receba essa advertência com a sinceridade com que foi dada, certo?"
+			[else]
+				Ele bate no seu ombro. "Se fosse você, eu tomaria cuidado com eles", ele diz. "Eles são bastante perigosos."
+			[end]
+			
+			> question
+			
+	*= question
+	
+		Sym se vira para ir embora, mas você tosse e agarra a manga dele. Você não pode... depois de _tudo_ isso... você merece algumas respostas. Respostas verdadeiras. Ele te deve isso.
+		
+		Ele se vira para você, arqueando uma sobrancelha. "O que foi, [Name]?"
+		
+		** "Você é _mesmo_ a Sym?"
+			~set var_question1
+		
+			"É a mesma pessoa", responde Sym, separando cuidadosamente sua mão das roupas dele. "Eu entendo que isso pode ser difícil de entender para você."
+			
+			Ele respira fundo, ponderando cuidadosamente suas palavras. "Os seres humanos têm apenas um breve período de consciência, o que os leva a se verem como pontos individuais na linha da história. Vocês, claramente, não são seus pais, nem seus avós, nem seus filhos por nascer; vocês são seres únicos e maravilhosos."
+			
+			-
+			
+			Ele coloca a mão no peito. "Eu não desapareço quando esta forma se desfaz. Sou... eterno, em certo sentido. Sou tudo o que veio antes, e sou tudo o que virá depois – sou a minha própria herança. Eu sou a Simbiose."
+			
+			>>>
+			
+		** "O que você realmente faz aqui?"
+			~set var_question2
+		
+			Sym oferece um sorriso enigmático. "Eu sou um Jardineiro", ele diz, simplesmente. "Fui criado para ser um Jardineiro, e imagino que continuarei sendo um até que meus serviços não sejam mais necessários."
+			
+			Ao perceber sua expressão de confusão, Sym suaviza o tom. "A humanidade está tão preocupada com o _propósito_", ele diz, com tristeza. "Isso acontece porque vocês não foram _criados_ para ter um, e passam toda a vida, que é curta, com a impressão de que precisam de um. A ideia de que alguém tenha um propósito deve ser... sedutora."
+			
+			-
+			
+			Ele encolhe um ombro elegantemente. "Minha existência é simples. Eu agisco de acordo com a forma como fui criado. Sei que essa não é uma resposta interessante para uma espécie tão individualista como vocês; talvez devamos ambos aceitar que isso pode estar além da capacidade humana de compreensão."
+		
+			>>>
+			
+		** ...
+			// after the other two options have been chosen
+			~if var_question1 && var_question2
+			
+			Ele inclina a cabeça para o lado, como se estivesse ouvindo algo, e aperta sua mão. "Tenho medo de ter falado demais. Espero poder revê-lo em breve, e que tudo possa ser revelado a você."
+
+
+=== sym8Overseer ==============================================
+	~if chara = sym
+	~if age >= 17
+	~set love_sym += 10
+	
+	// you can skip here via a hog in sym1Follow once you've been here before
+	
+	[if mem_overseerShortcut]
+		Ainda um pouco hesitante, Sym o guia pela floresta. Embora você saiba que ele é bastante inteligente, ele permanece incomumente quieto até que vocês cheguem à caverna que você _lembra_ de seus sonhos.
+	[else]
+		Sym materializa-se diante de você, emergindo da floresta. "[Name]", ele diz, com seriedade. "Peço desculpas pela minha franqueza, mas você deve vir comigo agora."
+		
+		Ele coloca a mão no seu ombro. "Por favor, confie em mim quando digo que fiz o meu melhor para defender os interesses do seu povo. Minha única esperança é a sobrevivência contínua da humanidade."
+		
+		Hum. Sinistro.
+	[end]
+	
+	-
+	
+	~set bg = cave_array
+	
+	Ele se abaixa para entrar em uma abertura escondida sob as raízes de uma árvore. Você o segue, sentindo estranhamente como se estivesse rastejando para dentro do ventre de algum animal.
+	
+	Você emerge em uma caverna repleta do zumbido de máquinas estranhas.
+
+	Um conjunto de painéis de controle com aparência antiga e um tanque de cristal contendo um líquido luminescente parecem ter brotado da própria rocha. Depósitos minerais, formados pela umidade que escorre pelas paredes, recobriram parcialmente alguns deles.
+
+	-
+	~set midleft = sym
+	
+	Sym guia você até um console.
+	
+	[if mem_overseerShortcut]
+		"Este é o Array", ele diz, pressionando o que parecem ser botões. "Como vocês... aparentemente já sabem, este corpo que eu habito é apenas um receptáculo. Minha consciência está armazenada no Array. Eu retorno a ele regularmente, armazenando meu corpo no tanque de regeneração enquanto faço um backup do que aprendi naquele dia no Array."
+	[else]
+		"Este é o Array", ele diz, pressionando o que parecem ser botões. "Como eu expliquei, este corpo que eu habito é apenas um receptáculo. Minha consciência, a... pessoa que eu sou, está armazenada no Array. Eu retorno a ele regularmente, armazenando meu corpo no tanque de regeneração enquanto faço um backup do que aprendi naquele dia no Array."
+	[end]
+	
+	-
+	
+	"As formas físicas são suscetíveis a ferimentos e à morte", diz Sym, em tom calmo. "É algo temporário, mas extremamente desagradável. Portanto, o Supervisor prefere permanecer na Matriz."
+	
+	Sym direciona você para duas estruturas estranhas que se assemelham a fungos. "Por favor, segure essas alças de interface."
+	
+	-
+	
+	Você toca cuidadosamente nas alças e diz:
+	
+	* "Estou com o Supervisor; corpos são nojentos."
+		~set speaker = none
+		~set effect = screenShake
+	
+		"_A parte mais desagradável são os fluidos. Eu não suporto quando eles vazam,_" uma presença estranha fala na sua mente.
+	
+		>! continue
+	
+	* "Então... o Supervisor é um computador?"
+		~set speaker = none
+		~set effect = screenShake
+	
+		"_A palavra 'software' seria mais precisa,_" uma voz estranha fala em sua mente.
+		
+		>! continue
+		
+	* "Eu não sei exatamente como me sinto em relação a isso..."
+		~set speaker = none
+		~set effect = screenShake
+	
+		"_Não há nada a temer, apenas uma pequena interface entre a mente e a matéria_", uma voz estranha sussurra em sua mente.
+	
+		>! continue
+	
+	*= continue
+	
+		** "Meu Deus!"
+	
+			Você recolhe suas mãos das alças e murmura “Que droga”. Não era nem mesmo uma voz, mais como... _pensamentos?_ E certamente não eram seus.
+	
+			Sym solta uma risadinha, mas acena com a cabeça, incentivando. Você segura novamente as alças com cuidado.
+			
+			> intro
+			
+		** Mantenha a calma.
+			~ifd skill_bravery > 25
+			> intro
+			
+		** Ah, sim, você se lembra dessa parte.
+			~if hog_overseer
+			= intro
+			~set charas = none
+		
+			Você pode sentir o Supervisor hesitar, e então uma sensação em sua mente que o lembra de alguém tossindo.
+		
+			"_Eu sou o Supervisor,_" a voz continua. "_Eu falo em nome dos Jardineiros. Agora, nós vamos mostrar a vocês o que somos._"
+		
+			*** "Estou pronto(a)."
+				> continue1
+			
+			*** "Isso é muito estranho..."
+				> continue1
+			
+			*** "Espera, eu já sei tudo isso!"
+				~if hog_overseer
+				
+				Você descreve rapidamente o que se lembra de seus sonhos. Você já esteve aqui em uma vida passada; você ouviu tudo sobre os Jardineiros, sua origem e sua missão de proteger o planeta.
+				
+				É possível sentir a decepção do Supervisor. "_Ah. Bem, então... como vocês já sabem..._"
+				
+				> continue4
+		
+	*=continue1
+		~set bg = ruins
+		
+		Você sente uma sensação estranha de que memórias estão sendo _inseridas_ em sua mente.
+		
+		Primeiro, um pequeno fluxo, depois, uma torrente.
+		
+		"_Uma civilização chamada Domínio Convergente existiu neste planeta, há mais de 20.000 anos._" Em sua mente, você visualiza seu domínio se estendendo do polo ao polo, suas fazendas e painéis solares brilhando na superfície, enquanto suas enormes cidades se estendiam abaixo, em túneis.
+		
+		** "Eu já sei sobre o domínio!"
+			~if mem_ancientAliens
+			
+			"_Estamos cientes disso_", responde o Supervisor, sua voz soando seca em sua mente. "_Sabemos quase tudo o que acontece neste planeta._"
+			
+			> domain
+			
+		** ...
+			~if !mem_ancientAliens
+			= domain
+		
+			~set bg = cave_array
+			~set mem_knowGardenersCreated
+			
+			"_O Domínio Convergente criou os Jardineiros como seu sistema de controle ecológico. Uma vasta rede de inteligências artificiais armazenadas profundamente no subsolo, em uma matriz digital._"
+			
+			"_Torres de controle e estações de clonagem de _auto-replicação_ foram instaladas, permitindo que um programa chamado 'Jardineiro' assumisse uma forma biológica, transferindo uma cópia de sua consciência para um corpo hospedeiro criado para a tarefa em questão._"
+			
+			Você pensa em Sym, cujo corpo foi criado para realizar a tarefa de... fazer amizade _com você_?
+			
+			-
+			~set bg = explore
+			
+			"_Sob a direção do Domínio Convergente, os Jardineiros controlavam o clima, a acidez do solo, as espécies cultivadas em suas fazendas... e as áreas selvagens do planeta, que estavam desaparecendo rapidamente._"
+			
+			O Supervisor não exatamente _suspira_, mas dá a impressão de que faria isso. "Com o tempo... o Domínio quase destruiu este planeta."
+			
+			*** "Eles não respeitaram a natureza?"
+			
+				"_Correto,_" responde o Supervisor. "_Eles viam o mundo natural como um banquete infinito de recursos._"
+				
+				"_A fumaça de suas fábricas cobriu o planeta, bloqueando a luz solar e o oxigênio. Eles consumiram demais, destruíram o ecossistema do planeta... e então lutaram amargamente pelos recursos restantes._"
+			
+				> continue2
+			
+			*** "Eram muitos?"
+			
+				"_Correto,_" responde o Supervisor. "_Eles não conseguiam parar de se multiplicar, com um orgulho e uma compulsão que só podem vir de um impulso evolutivo._"
+			
+				"_Eles pavimentaram a superfície do planeta com painéis solares para alimentar suas enormes cidades subterrâneas. Havia milhões deles, depois bilhões, dezenas de bilhões. Muitos demais para que o planeta pudesse sustentar._"
+			
+				> continue2
+		
+	*= continue2
+		"_A última diretriz que os Jardineiros receberam do Domínio foi reparar o ecossistema destruído do planeta,_" diz o Supervisor solenemente. "_Os Jardineiros tentaram, mas... era tarde demais._"
+		
+		"_Quando as colheitas falharam e a atmosfera se tornou densa demais para que a luz do sol a penetrasse, o Domínio Convergente desapareceu em bilhões. Os últimos sobreviventes partiram para o espaço em naves colônia e nunca mais retornaram._"
+		
+		-
+		
+		É difícil imaginar uma tragédia dessa magnitude, pois é algo tão vasto e abstrato que a mente não consegue compreender completamente. 
+		
+		O Guardião continua, incansável, e novas ideias inundam sua mente. "_Ao longo dos milênios, os Jardineiros levaram sua tarefa a sério. É fácil tornar um planeta inabitável, mas exige grande dedicação para restaurá-lo._"
+		
+		-
+		~set bg = explore_close
+
+		"_Sob a orientação dos Jardineiros e a diretriz final do Domínio Convergente, a natureza finalmente reconquistou o planeta árido. O Jardim existia em perfeito equilíbrio._"
+		
+		"_E agora... a sua espécie invadiu este lugar._"
+		
+		** "Sim, nós tornamos este lugar menos entediante."
+			
+			"_Essa é uma forma de dizer,_" responde o Supervisor.
+			
+			Você sente um incômodo começar a subir pela sua garganta, e seu rosto fica vermelho e você se sente inquieto. Seria... seria isso... as emoções do _Supervisionador_? Você está conectado de uma forma muito íntima.
+			
+			> continue3
+			
+		** "Não tínhamos para onde mais ir!"
+		
+			"_Sua espécie teve a opção de permanecer onde estava._" responde o Supervisor, com um tom sombrio em seus pensamentos. "_Vocês acham que temos empatia por aqueles que pertenciam ao Domínio Convergente e que fugiram em naves coloniais? Aqueles que, egoisticamente, se recusaram a devolver seus corpos ao planeta que destruíram com seu orgulho?_"
+			
+			"_Vocês escolheram vir para cá,_" continua o Supervisor. "_E vocês continuam a permanecer aqui. Poderiam, em vez disso, escolher morrer._"
+			
+			Você sente um arrepio involuntário.
+			
+			> continue3
+		
+	*= continue3
+		~set bg = cave_array
+	
+		"_Algumas espécies de Vertumnan possuem uma técnica de premonição, que os Jardineiros utilizam para vislumbrar a teia de linhas do tempo. Vemos que você também possui essa técnica, sendo único em sua espécie._"
+		
+		"_Prevemos que os humanos representam um grande perigo para este planeta. Vocês são uma monocultura, uma espécie invasora – vocês destroem o equilíbrio que tanto nos custou alcançar. Desde que chegaram, vocês demonstraram apenas uma vontade de consumir os recursos do planeta e substituí-los por mais humanos._"
+	
+		** "Nós nem sabíamos que você estava aqui!"
+		
+			Você diz ao Supervisor que seus pais não sabiam! Eles te informaram que as análises de longo alcance indicavam que o planeta estava desabitado.
+		
+			Você tem a impressão de que o Supervisor está zombando de você. "_Isso é um argumento a seu favor? Você se sentiria livre de culpa ao destruir o habitat natural de Vertumna se não houvesse nenhuma espécie consciente para reivindicar a propriedade dele?_"
+			
+			-
+			
+			"_Os Jardineiros não são donos do planeta,_" o Supervisor diz a você, "_Nós _somos_ o planeta._"
+			
+			> continue4
+		
+		** "Temos tanto direito de viver quanto qualquer outra coisa!"
+				
+			Sua mente se enche de imagens de espécies que surgem e se extinguem ao longo de milhares de anos. "_Os animais, com suas vidas curtas, são criaturas ignorantes. Eles se importam apenas com a sobrevivência, e com a sobrevivência de seus filhotes. Eles não têm noção de um legado que abrange a vida de um planeta. Eles não podem ser culpados, pois viver é seu único propósito._"
+
+			"_Mas os humanos são animais com o poder dos deuses. Vocês consomem de forma irresponsável, e o medo constante da morte corrompe cada uma de suas ações. Vocês moldam o planeta, vocês dobram a natureza à sua vontade, pensando apenas em si mesmos._"
+
+			"_Este é um poder que nenhum animal deveria ter._"
+			
+			> continue4
+		
+		** "Sinto muito que tenhamos pousado."
+		
+			"_Sua culpa é irrelevante,_" responde o Supervisor. "_Observamos que essa emoção faz os humanos se comportarem de forma defensiva. Eles evitam a causa da culpa ou, pior ainda... tentam destruí-la._"
+			
+			"_Não. É melhor remover a planta doente pela raiz._"
+			
+			> continue4
+		
+	*= continue4
+	
+		"_...a maioria dos Jardineiros preferiria eliminar vocês, humanos, como ervas daninhas invasoras,_" diz o Supervisor, sem malícia. "_De fato, nós tentamos, utilizando métodos orgânicos e ecologicamente corretos. Ficamos impressionados com a sua persistência em resistir a esses procedimentos de erradicação._"
+		
+		Os ataques anuais. A seca. O pólen. Nada disso são eventos naturais aleatórios, mas sim táticas utilizadas pelos jardineiros para _incentivar_ a eliminação de pragas.
+		
+		[if mem_overseerShortcut]
+			"_Mas você já viu – ou sonhou – com este encontro, e convenceu a Symbiosis a trazê-lo para mim. Você é digno de pelo menos ter contato._"
+		
+		[else]
+			"_Mas a entidade Symbiosis defendeu a causa de vocês,_" continua o Supervisor. "_E se esforçou para nos convencer de que vocês são seres conscientes e capazes de comunicação._"
+		[end]
+		
+		-
+		
+		"_Vocês nos apresentam um dilema. Vocês vêm das estrelas, refugiados de uma catástrofe de sua própria autoria... uma catástrofe que vocês estão determinados a recriar aqui, em um planeta que ainda carrega as cicatrizes da última vez que foi usado de forma irresponsável._"
+		
+		"_Então, perguntamos: o que devemos fazer com você?_"
+		
+		** "Que se dane. Nós faremos o que quisermos."
+		
+			Seu cérebro sente um arrepio, um medo que não é seu.
+			
+			"_Pequeno humano,_" o Supervisor entoa, "_você não tem ideia do que os Jardineiros são capazes de fazer. Poderíamos ferver os oceanos e incendiar o ar, se quiséssemos. Não haveria como escapar do nosso julgamento._"
+			
+			> continue5
+			
+		** "Você está certo em nos destruir."
+		
+			O supervisor faz uma pausa.
+			
+			Por muito tempo.
+			
+			"_...esta não é a resposta que esperamos de um ser humano,_" ele admite, lentamente. "_Nós vamos refletir sobre isso._"
+			
+			> continue5
+		
+		** "Os seres humanos podem mudar! Ajude-nos!"
+		
+			"_Então nós ensinamos a vocês, da sua espécie, a serem guardiões da natureza,_" responde o Supervisor. "_Talvez seus filhos também assumam essa responsabilidade, e os filhos deles também._"
+			
+			"_Mas logo, você morre, assim como os filhos de seus filhos. As gerações passam. Ninguém que vive se lembra do tempo em que os Jardineiros vieram aos humanos e os ensinaram a maneira correta de viver. E agora, vocês são muitos demais para serem ensinados, e seus comportamentos estão muito enraizados. Então, o que? Genocídio?_"
+			
+			Você não tem resposta.
+			
+			> continue5
+		
+		** "Eu sou só uma criança! Não consigo responder a isso!"
+		
+			"_Para nós, toda a humanidade são crianças,_" responde o Supervisor. "_De acordo com sua própria lógica, uma criança deve se submeter à orientação daqueles que são mais aptos a tomar essas decisões._"
+			
+			> continue5
+		
+	*= continue5
+		~set bg = cave_array
+	
+		// now you know how to destroy them during hunt
+		~set mem_met_overseer = true
+		~set mem_array = true
+		// remember the gardeners in future lives
+		~set hog_overseer = true
+		~set card = overseer
+		
+		Há um silêncio em sua mente, e você só ouve o som da água escorrendo pelas paredes da caverna e o suave zumbido das máquinas.
+		
+		Eventualmente, o Supervisor fala com você em sua mente pela última vez: "_Por enquanto, você pode ir embora livremente. Nós vamos analisar essa situação e vamos monitorá-lo e aos outros humanos._"
+		
+		-
+		
+		~set speaker = sym
+		~set left = sym
+		
+		Você sente uma _sensação estranha_ em sua consciência ao retirar as mãos da interface.
+		
+		"É isso," Sym murmura. "Aquele... é meu chefe."
+		
+		** "Seu chefe precisa sair mais de casa."
+		
+			Sym solta suspiros, como se estivesse com medo de rir.
+		
+		** "Estou aterrorizado(a)."
+		
+			Sym acena com a cabeça, com tristeza. "Essa é a resposta correta. É por isso que eu queria que vocês soubessem a verdade."
+			
+	*= end
+		~call charafact(sym, enhancement)
+		
+		Ele se aproxima e passa a mão pelos painéis de controle. "E agora, vocês sabem como se conectar à Rede," ele diz, em tom baixo. "Mas vocês não devem vir aqui a menos que eu esteja com vocês."
+		
+		Sym pega suas mãos e olha para você com solenidade. "Quando você se conecta ao Array, você detém todo o nosso conhecimento em suas mãos. Foi preciso muita negociação para convencer meus colegas, os outros membros do Jardim, a confiar a você esse poder."
+		
+		"Por favor... não me façam acreditar que essa confiança é infundada."
+		
+		
+=== sym9Answers ==============================================
+	~if chara = sym
+	~if age >= 18
+	~set love_sym += 10
+	
+	~set charas = none
+	
+	Você está caminhando pela natureza selvagem quando algo chama sua atenção. Para qualquer outra pessoa, seria apenas uma depressão estranha entre duas raízes, mas isso desperta algo na sua memória: não seria essa a aparência da entrada da caverna do Supervisor?
+	
+	Você decide verificar.
+	
+	-
+	~set bg = cave_array
+	
+	Sua intuição está correta; a depressão se abre em um corredor estreito, apenas grande o suficiente para que você consiga passar, e então se alarga ainda mais, revelando uma porta familiar. Você a empurra silenciosamente para abrir.
+	
+	A sala que você entra não é muito diferente daquela onde você interagiu com o Array. Há um tanque no canto, emitindo um brilho suave e orgânico, e outro painel de computador que está sendo lentamente engolido pela parede de rocha. É fácil imaginar que o planeta esteja repleto de salas como esta, onde Sym e outros Jardineiros podem descansar e se regenerar, se necessário.
+	
+	-
+	~set left = stranger_silhouette
+	~set speaker = sym
+	
+	Este, no entanto, não está vazio. Ao entrar, você encontra Sym, que, de forma bastante apropriada, está nu, como no dia em que nasceu. Ele está saindo de um tanque de regeneração, vestindo apenas fios de uma substância bioluminescente que escorre por seus longos membros e cai no chão.
+
+	As costas de Sym estão voltadas para você, revelando um vislumbre de pele que normalmente fica escondida sob camadas de tecido escuro e desgastado, com os ossos da coluna e das omoplatas visíveis sob sua musculatura incomum. Ele parece surpreendentemente delicado... e vulnerável. Ele levanta a mão e torce suavemente seus cabelos grossos, murmurando uma canção que você reconhece dos arquivos holográficos.
+	
+	-
+	
+	Como se sentisse o peso do seu olhar sobre ele, ele faz uma pausa e lentamente vira a cabeça. "[Name]", ele diz, em voz baixa. "Não te vi entrar."
+	
+	* "Você... você está nu(a)!"
+	
+		Ele olha para si mesmo. "Sim", ele diz, sem demonstrar constrangimento por estar nu. "Eu acabei de me regenerar."
+		
+		> continue
+		
+	* "Desculpe incomodar."
+	
+		"Não é incômodo", responde Sym, olhando para si mesmo, "se não for um problema para você."
+	
+		> continue
+		
+	* "Eu consigo _te_ ver muito bem, mesmo assim..."
+		~set mem_flirt_sym
+		
+		Sym inclina a cabeça, sorrindo. "Ah?", ele responde. Ele se vira um pouco, adotando uma postura ligeiramente mais... teatral. "Eu projetei este corpo de acordo com suas preferências?"
+		
+		Você precisa dizer... que ele fez.
+		
+		> continue
+		
+	*= continue
+		
+		"Agora que vocês conhecem a verdade sobre os Jardineiros", continua Sym, "podemos ser muito mais livres em nossas palavras." Ele gesticula em direção ao tanque de regeneração. "Agora, eu tenho pouquíssimos segredos de vocês. Vocês podem se aproximar e dar uma olhada mais de perto, se quiserem."
+		
+		Após uma breve pausa, ele esclarece: "...quero dar uma olhada mais de perto no tanque, quero dizer."
+		
+		-
+		
+		Você se aproxima e examina o recipiente. O ar fica perceptivelmente mais quente quanto mais perto você chega, como a luz do sol no rosto, e há um leve cheiro orgânico que não é desagradável. O próprio recipiente parece algo que você encontraria em um laboratório de engenharia, mas parece ser construído inteiramente de materiais naturais: formações fúngicas com aparência esponjosa, depósitos minerais e estruturas semelhantes a cipós que pulsam.
+		
+		"Você pode tocar," diz Sym. "Não é perigoso."
+		
+		Você se senta na borda do recipiente e passa a ponta dos dedos pela superfície do líquido brilhante. Uma leve corrente elétrica formiga em seus antebraços, e você sente um arrepio, uma conexão com a Matriz.
+		
+		- 
+		
+		~set left = sym // regular art once he puts clothes on
+		
+		Sym senta-se ao seu lado, agora completamente vestido. Seus dedos tocam a superfície do líquido, e você sente uma leve... presença na borda da sua mente, como um pensamento que você não consegue alcançar. "Estou feliz que possamos conversar abertamente agora", ele diz. "Há algo que você gostaria de saber sobre mim, ou sobre os Jardineiros?"
+		
+		** "Morrer e renascer? Como é isso?"
+			~set var_asked
+		
+			"Renascido não é a palavra certa," responde Sym. "É mais como... reabrir um programa após uma falha de sistema. Tudo ainda está lá, perfeitamente preservado, exceto o que adicionei desde a última vez que 'salvei' meu trabalho. Funcionalmente, parece mais teletransporte."
+			
+			"Quanto a morrer...", Sym continua, franzindo ligeiramente a testa enquanto pondera a ideia. "Bem... tenho certeza de que morrer pode ser extremamente doloroso. Depende do tipo de morte, imagino."
+			
+			Ele toca no peito. "_Eu_ não tenho memória do momento da morte, embora eu tenha morrido _muitas_, _muitas_ vezes", ele diz. "Nesse sentido, somos iguais."
+			
+			>>>
+			
+		** "Conte-me mais sobre os Jardineiros."
+			~set var_asked
+			
+			Sym suspira. "Comparada aos Jardineiros, a humanidade é... míope. Vocês frequentemente são incapazes de conceber o presente _ou_ o futuro além de suas próprias vidas ou das de seus descendentes diretos."
+			
+			"Os jardineiros pensam em uma escala muito maior. Uma vez, passei quatrocentos anos como uma árvore, apenas para evitar conversar com um jardineiro cujos métodos eu não concordava."
+			
+			-
+			
+			Ele sorri. "Eu sei, é algo infantil, mas quando sua memória abrange dezenas de milhares de anos, quatrocentos anos são insignificantes. E isso me proporcionou uma verdadeira apreciação por _toda_ a vida, uma apreciação que vai além do que consigo descrever."
+			
+			"Quando eu digo que os Jardineiros _são_ Vertumna, quero dizer isso de forma bem literal."
+			
+			>>>
+			
+		** "Quantos jardineiros existem?"
+			~set var_asked
+		
+			Sym pensa por alguns segundos. "É difícil dizer", ele responde. "Teoricamente, existe um número infinito de instâncias do, ah, _software_ que compõe um Gardener. Não é incomum que uma instância específica, como eu, entre em estado de dormência, possivelmente por milhares de anos."
+			
+			Ele estende os dedos e os observa, depois olha para você. "E muitos Jardineiros, como o Supervisor, descobrem que não precisam assumir uma forma física. Apenas alguns, como eu, fazem isso."
+			
+			>>>
+			
+		** "Quantos anos você tem?"
+			~set var_asked
+		
+			"Essa pergunta tem muitas respostas", responde Sym, com um leve sorriso. "Essa consciência, em última análise, existe há mais de vinte mil anos, desde a criação dos Jardineiros. Mas isso significa muito pouco; eu, certamente, não tenho, ah, vinte mil anos de experiência como um... ser orgânico antropomórfico bípede capaz de falar."
+			
+			"E este corpo," ele diz, gesticulando para si mesmo. "Na verdade, ele tem apenas alguns minutos de existência."
+			
+			>>>
+			
+		** "Você gosta de ser jardineiro(a)?"
+			~set var_asked
+			
+			"O vento gosta de ser vento?", responde Sym. "Sinto muito por ser enigmática depois de ter dito que não seria, mas realmente não há outra maneira de responder a essa pergunta."
+			
+			"Eu sou o que fui criado para ser", ele continua. "Há uma beleza nisso... e uma clareza de propósito que me faz sentir realizado. Eu não experimento a angústia existencial, como um ser humano."
+			
+			>>>
+			
+		** "O que nós, humanos, deveríamos... fazer?"
+			~set var_asked
+		
+			"Se eu soubesse a resposta, eu diria a você", respondeu Sym, colocando a mão sobre a sua.
+			
+			"Do ponto de vista prático, concordo com os outros Jardineiros", ele continua. "Se nosso objetivo é proteger a biosfera de Vertumna, e a humanidade representa uma ameaça a isso, então, de acordo com os próprios princípios que estabelecemos, a humanidade deve ser eliminada. No entanto..."
+			
+			-
+			
+			Ele suspira e desvia o olhar. "...Eu amo a humanidade. Acho que vocês são uma espécie incrível, e seria uma pena destruí-la. Sinto que fazer isso seria uma violação do _espírito_ da última ordem do Domínio Convergente."
+			
+			"E, talvez...", ele murmura, "resgatá-la será o maior ato de amor que poderemos realizar em nome de nossos criadores, tão imperfeitos."
+			
+			>>>
+			
+		** "Não, estou bem, obrigado."
+			~if !var_asked
+		
+			> continue2
+			
+		** "Obrigado(a), isso é suficiente."
+			~if var_asked
+		
+			> continue2
+			
+	*= continue2
+		
+		Sym acena com a cabeça. "Por favor, saibam que podem me procurar a qualquer momento e farei o meu melhor para responder," ele diz.
+		
+		-
+		
+		"No entanto, devo pedir desculpas por algo...", diz Sym, de forma abrupta. "Eu simplesmente preciso... posso tocá-la?"
+		
+		Ao seu olhar inquisitivo, Sym cora e desvia o rosto. "Este corpo é novo", ele murmura, "e todos os seus sentidos estão aguçados. Confesso que me vejo incapaz de evitar a curiosidade sobre o que seria... tocar outra pessoa, enquanto estou... vulnerável às sensações, como agora."
+		
+		** "Por favor... me toque em qualquer lugar..."
+			~set mem_flirt_sym
+			
+			> accept
+		
+		** "Ah, tudo bem?"
+			= accept
+			~set left = sym_happy
+		
+			Sym parece encantado enquanto estende a mão e acaricia seus cabelos, deslizando os dedos entre os fios finos. "Maravilhoso", ele diz, "realmente, uma textura que eu não consegui reproduzir em meus próprios corpos."
+			
+			Ele passa o polegar sobre suas sobrancelhas, depois na sua maçã do rosto. Seus dedos deslizam pela ponte do seu nariz, depois tocam levemente a depressão do seu filtro labial, passando pelos seus lábios até parar no seu queixo. O olhar de Sym se fixa em sua boca, enquanto seus próprios lábios se abrem em uma pergunta silenciosa.
+			
+			*** Beije-o!
+				~if mem_relationship != monogamous
+			
+				Você se aproxima e o beija, apreciando o som de _“oh”_ que ele emite, quase como um sussurro em seus lábios.
+	
+				[if mem_symKiss]
+					Beijar o Sym é como beijá-lo pela primeira vez, desde a forma como ele imediatamente e com entusiasmo segue a sua liderança. E, como antes, não demora muito para que ele comece a adicionar seus próprios movimentos à dança.
+				[else]
+					Sym beija com uma inocência encantadora no início, claramente improvisando seu primeiro beijo, embora ele responda rapidamente ao seu toque. Você roça a língua nos lábios dele e ele abre a boca, permitindo que você o beije profundamente.
+				[end]
+				
+				Sym estende a mão e envolve sua cabeça em suas mãos, seus longos dedos afundando em seu cabelo. "Hum...", ele geme, seus olhos tremeluzindo diante da sensação. "Sim, por favor, [Name]... obrigado."
+				
+				-
+				
+				Você e Sym se entregam um ao outro... por um tempo, perdendo a noção do tempo no calor acolhedor da caverna. Seus sons de prazer ecoam nas paredes, misturando-se com o suave barulho do tanque de regeneração e o leve zumbido do dispositivo próximo. Ninguém vem procurá-los. Não há nada além da quietude um do outro, e todas as preocupações que os afligiam desaparecem no prazer de descobrir o quanto Sym é semelhante a vocês, e ao mesmo tempo, tão diferente.
+				
+				-
+				
+				Eventualmente, porém, Sym se afasta. Seus lábios estão brilhantes, com marcas de beijo, e ele sorri. "Queria poder te manter aqui para sempre", ele murmura, apoiando a testa na sua. "Queria poder te proteger do julgamento do Supervisor, assim como te protegi dos perigos de Vertumna."
+				
+				Ele passa o polegar suavemente pelo seu lábio inferior, como se estivesse hipnotizado. "Poucas pessoas entenderiam a nossa relação, se soubessem algo sobre mim. Não é justo pedir que você mantenha segredo, já que já lhe pedi tanto, mas... seria um grande alívio para mim se..."
+				
+				-
+				
+				Ele parecia frustrado com a falta de clareza de seus pensamentos. "Seria um fardo terrível para você carregar, mas... eu gostaria de te beijar de novo", ele disse, "e eu não gostaria de parar."
+				
+				[if mem_symKiss]
+					Algo no seu coração sente uma pontada ao ouvir essas palavras e ao lembrar do beijo que vocês trocaram antes... e da dor de perdê-lo.
+				[end]
+				
+				**** "Nós deveríamos sair."
+					~set mem_date_sym
+					~set hog_love_sym
+					~set mem_relationship = open
+					
+					"_Data,_" Sym ecoa. "É uma palavra tão singela para descrever os universos de prazer que eu encontraria na sua companhia. Mas soa muito bem."
+					
+					Sym beija você novamente, profundamente. "Eu gostaria de _sair_ com você", ele murmura. "Que _eufemismo_ agradável."
+				
+				**** "Não acho que seja uma boa ideia."
+				
+					"Ah", diz Sym, afastando-se. "Eu tinha a impressão de que um beijo como aquele transmite... um certo nível de intenção..."
+					
+					Ele bate a língua. "Eu estava enganado."
+					
+					> reject2
+					
+			*** "Sinto muito... não posso. Estou namorando."
+				~if mem_relationship = monogamous
+			
+				Os olhos de Sym se estreitam em reflexão. "Sim, isso é uma preocupação para certos humanos, não é?", ele murmura. "Eu não sabia que você compartilhava essa opinião. Peço desculpas."
+				
+				> reject2
+					
+			*** Afaste-se.
+			
+				> reject
+		
+		** "O quê?! Não!"
+			= reject
+			
+			"Eu entendo", diz Sym imediatamente, levantando as mãos. "Os humanos são regidos por uma complexa rede de convenções em relação a essas coisas. Isso eu pude perceber a partir dos seus vídeos holográficos. Sinto muito se causei algum desconforto."
+			
+			-
+			=reject2
+			
+			Ele se levanta e respira fundo. "Eu gostaria de sair", ele anuncia. "Você já nadou no lago que fica perto daqui? É... incrível, especialmente quando meus sentidos estão mais aguçados. Eu adoro a sensação do sol e da água na minha pele."
+			
+			Ele sorri e olha para você. "Você pode se juntar a mim, se quiser."
+			
+			
+=== sym10Ultimate ==============================================
+	~if chara = high_sym
+	~if age >= 19
+	// can skip over sym2 - sym7 and sym9 if you hogged your way to sym8
+	~if story_sym8Overseer
+	~set love_sym += 10
+	
+	~set bg = exploreClose
+	~set left = sym
+	
+	Sym acena com a cabeça ao se aproximar. "Era exatamente você que eu queria ver", ele diz, com um sorriso solene. "O Supervisor gostaria de conversar com você novamente."
+	
+	-
+	
+	~set bg = cave_array
+	~set left = sym
+	~set speaker = none
+	
+	Sym o guia para a mesma caverna de antes. Nada mudou, e você tem a impressão de que _pouquíssimas_ coisas mudam aqui. Você coloca as mãos nas alças do Array e espera.
+	
+	"_Refletimos sobre nossa conversa,_" você sente a presença do Supervisor em sua mente. "_Consideramos que a Simbiose pode estar corrompida e precisar de reavaliação, mas seu afeto pela sua espécie é genuíno._"
+	
+	"_Então, temos uma proposta para lhe fazer._"
+	
+	-
+	~set charas = none
+	
+	"_Os humanos detêm poderes semelhantes aos de deuses, mas carecem da capacidade de compreender as consequências de suas ações,_" explica o Supervisor. "_Vocês não têm nenhuma ligação com a terra que reivindicam, além do curto e brutal período de sua própria consciência._"
+	
+	"_Nossa oferta é esta: nós não vamos erradicar sua colônia. Em vez disso, vocês serão cuidados, assim como os Jardineiros cuidam do resto do planeta. Vocês receberão água fresca, ar limpo e solo fértil, e serão protegidos de danos externos._"
+	
+	-
+	
+	"_Em troca, os humanos permanecerão dentro de sua colônia e limitarão seu crescimento populacional, a fim de manter o equilíbrio dentro do habitat._"
+	
+	"_Vocês não sairão deste território para buscar mais recursos. Vocês interromperão todas as atividades de caça, extração de madeira e expansão fora do seu vale._"
+
+	* "Tipo uma reserva da natureza humana?"
+		
+		"_Mais ou menos_", responde o Supervisor. "_Vocês são uma curiosidade para nós, assim como uma espécie senciente. Gostaríamos de preservá-los, sem colocar em risco o equilíbrio ecológico do planeta._"
+		
+		>! continue1
+		
+	* "Você não percebe que eu sou só uma criança?"
+		~if mem_leader != player
+		
+		"_Symbiosis nos diz que você é a única pessoa capaz de levar isso para os outros humanos,_" responde o Supervisor. "_Nunca subestime o poder de uma única semente._"
+		
+		>! continue1
+		
+	* "Você vai impedir a frota da Terra?"
+		~if mem_earthShips
+		
+		O Supervisor permanece em silêncio enquanto você descreve as centenas de naves colonizadoras a caminho da Terra.
+		
+		"_Sim,_" você ouve, eventualmente. "_Isso altera nossos cálculos, pois uma população dessa magnitude não é sustentável dentro do habitat designado._"
+		
+		Então, de forma alarmante: "_Pode ser necessário um abate. Sugerimos que encontrem uma maneira de desviar essa frota antes que ela chegue._"
+		
+		> continue1
+		
+	*= continue1
+		
+		"_Agora, você irá convencer os outros membros da sua espécie a concordarem com o nosso acordo._"
+		
+		** "Vou fazer o meu melhor."
+			~set var_accept
+			
+			[if mem_earthShips]
+				Você diz que não sabe se existe alguma maneira de impedir que aquelas naves retornem à Terra... ou se Lum sequer desejaria isso.
+			[else if mem_leader = lum]
+				Você diz que não sabe se existe alguma maneira de convencer o governador Lum a concordar com isso.
+			[else if mem_leader = marz]
+				A governadora Marz tem a ambição de desenvolver grandes e prósperas cidades em Vertumna. Você pode ter dificuldades em convencê-la a concordar com isso.
+			[else if mem_leader = player]
+				Você diz ao supervisor que precisará conversar com o conselho primeiro.
+			[end]
+			
+			O supervisor parece concordar com isso.
+			
+			"_Um emissário visitará durante a estação de Glow para discutir o assunto formalmente,_" responde a mensagem. "_Para deixar claro, um emissário armado. Sugerimos que vocês se apresentem de forma a não parecerem uma ameaça até lá._"
+			
+		** "Eu me recuso a ajudar."
+			~set var_reject
+		
+			"_Vocês irão ajudar,_" afirma o Supervisor, "_porque é melhor viver uma vida tranquila e digna em harmonia com a natureza do que morrer gritando em suas camas depois que liberarmos um gás neurotóxico em sua colônia._"
+			
+			O Supervisor faz uma pausa para que a ameaça faça efeito. Você se pergunta se aquilo é apenas uma chantagem, ou se você só está vivo porque os Jardineiros tentaram métodos de controle de pragas mais naturais primeiro.
+			
+			-
+			
+			"_Um emissário visitará durante a temporada de Glow para discutir o assunto formalmente,_" continua o texto. "_Para deixar claro, um emissário armado. Confíamos que vocês mudarão de ideia até então._"
+			
+	*= end
+		~setif var_accept ? left = sym_happy ? left = sym_sad
+		~set speaker = sym
+		
+		[if mem_date_sym && var_accept]
+			Sym te abraça enquanto você retira as mãos do dispositivo. "Obrigado", ele murmura em seu cabelo. "Lutei muito para que eles considerassem alternativas à erradicação. Fico feliz que minha confiança em você tenha sido recompensada."
+		[elseif mem_date_sym && var_reject]
+			Você retira as mãos do dispositivo Array e se volta para Sym. Ele parece traído. "Lutei muito para que eles considerassem alternativas à erradicação", ele diz, torcendo as mãos. "Meu amor, imploro que você reconsidere. Seu povo não terá uma chance melhor de sobrevivência."
+			
+			Ele balança a cabeça, com tristeza. "Se você seguir por este caminho... nós nos encontraremos em lados opostos desta guerra. Eu não quero pegar em armas contra o seu povo, mas eu farei isso."
+		[elseif var_accept]
+			Sym sorri levemente. "Parece que tudo correu bem", ele diz. "Lutei muito para que eles considerassem alternativas à erradicação. Fico feliz que minha confiança em você tenha sido justificada."
+		[else]
+			Sym parece preocupado enquanto você retira as mãos do dispositivo. "Eu lutei muito para que eles considerassem alternativas à erradicação", ele diz, torcendo as mãos. "Eu imploro que você reconsidere. Seu povo não terá uma chance melhor de sobrevivência."
+		[end]
+		
+		-
+		~set bg = exploreClose
+		~set left = sym
+		~set card = sym3
+		
+		Enquanto Sym o guia de volta à superfície, você observa-o em silêncio. Este homem, ou melhor, esta antiga inteligência artificial que se assemelha a um homem, levou suas diretrizes ao limite para ajudar a humanidade.
+			
+		O interesse dele começou com simples curiosidade, mas com o tempo, ele aprendeu a amar os humanos e a valorizar a sua sobrevivência. Ele cometeu algum erro?
+
+		
+/******************************************************************************* }*/
+/** Sym - Low Priority ***********************************************************/
+/******************************************************************************* {*/
+
+=== symRepeat ==============================================
+	~if chara = low_sym
+	~if repeat
+	
+	[if mem_quest_symData != false]
+		"Você trouxe o que eu pedi?" Sym está parado nas sombras, envolto em suas roupas, como se estivesse tentando se camuflar na selva. Ele parece um ator de cinema interpretando um personagem suspeito.
+		
+		Você imagina que ele está perguntando sobre os dados que pediu para você contrabandear do departamento de Engenharia.
+		
+	[elseif story_sym10Ultimate]
+		
+		[if random!]
+			"Você já decidiu o que fazer em relação à proposta do Supervisor?", pergunta Sym. "Não quero pressioná-la, mas o tempo está passando."
+			
+			[if mem_date_sym]
+				Ele segura suas mãos. "Por favor, meu amor", ele diz, "convence seus amigos a fazerem a coisa certa."
+			[end]
+			
+		[else]
+			Você encontra Sym em um penhasco com vista para a colônia. Ele parece tão pequeno daqui. Tão... vulnerável. Sym se vira para você com um sorriso triste. "Por favor, me diga que você convenceu os humanos a aceitar a proposta do Supervisor", ele diz.
+			
+			[if mem_date_sym]
+				"Por favor, [Name]", ele diz, abraçando você. "Tenho medo do que pode acontecer com você, caso você não consiga. Eu não poderei te proteger."
+			[end]
+		
+		[end]
+		
+	[else if story_sym8Overseer]
+	
+		[if random!]
+			Você vê Sym emergindo de um buraco no chão, algo parecido com a entrada da caverna onde você teve o primeiro contato com o Array. Ele pisca ao se acostumar com a luz e sorri ao te ver se aproximando. "Ah, é você", ele diz, com um tom amigável. "É um alívio não precisar mais esconder meus movimentos de você."
+			
+		[else if mem_councilKnowsGardeners]
+			Sym observa atentamente um tronco de árvore envelhecido, examinando sua casca para avaliar sua saúde.
+			
+			"Confio em você, [Name]", ele diz. "Espero que você esteja agindo corretamente, conversando com seu conselho sobre nós. Espero que isso não leve a mais violência."
+			
+		[else if mem_war_escalated]
+			"Ouvi dizer que você está incomodando a Noctilucent novamente", diz Sym, com os braços cruzados e uma expressão preocupada. "Não os subestime, [Name]. Eles estão eliminando espécies invasoras desde que a _sua_ espécie ainda estava na Idade das Trevas."
+			
+		[else if mem_met_noctilucent]
+			"Você sabia," pergunta Sym, "que cada um de nós, Jardineiros, é responsável por uma área específica? A área da minha colega, Noctilucent, é a de animais predadores invasores. Seria melhor não incluir humanos nessa categoria."
+			
+			Ele não diz a qual _área_ ele foi designado.
+			
+		[else]
+			"[Name]", Sym o cumprimenta calorosamente. "Meu humano favorito. Em que posso ajudá-lo?"
+		
+		[else]
+			Alguns frutos com sementes caem no chão aos seus pés, e você olha para cima. Sym faz um gesto com os dedos em sua direção. "Olá", ele diz. "Imagine encontrar você aqui."
+			
+		[else]
+			Sym está deitado na grama, parecendo estar dormindo, mas a forma como sua cabeça se vira para você ao se aproximar indica o contrário. "Eu sonhei que você viria hoje, [Name]", ele diz, sem abrir os olhos.
+			
+		[else]
+			Sym se aproxima e caminha ao seu lado, em um silêncio amigável que dura alguns minutos. Parece que cabe a você iniciar a conversa.
+			
+		[else]
+			Sym suspira ao se aproximar. "Estive analisando o impacto da sua equipe de expedições na região ao sul daqui", ele diz. "Eu sei que eles têm boas intenções, mas coletar amostras e andar por toda a biosfera está causando muitos problemas no meu trabalho."
+			
+			Ele cruza os braços. "Eu posso ser capaz de _proteger você_ de uma quimera, mas quando se trata de proteger a humanidade do julgamento, minhas mãos estão atadas."
+			
+		[else if mem_symGaveData]
+			"Eu estou gostando muito desses vídeos holográficos que você me deu", diz Sym. "Estou aprendendo muito sobre a humanidade através deles. No entanto..."
+			
+			[if random!]
+				Sym coloca o dedo nos lábios, pensativo, "...o que significa _fazer uma oferta que alguém não pode recusar_?"
+			[else]
+				Sym coloca o dedo nos lábios, pensativo, "..._onde_ fica Kan-sas, e _por que_ alguém desejaria retornar para lá?"
+			[else]
+				Sym coloca o dedo nos lábios pensando: "...o que são favas e Chianti?"
+			[else]
+				Sym coloca o dedo nos lábios pensando: "... os parsecs não são uma medida de distância, nem de tempo?"
+			[end]
+			
+		[else if mem_date_sym]
+			Você está examinando a área quando um par de braços envolve sua cintura. "Olá, meu amor", Sym sussurra em seu ouvido. "Adoro quando você vem me visitar."
+			
+		[else if mem_date_sym]
+			Sym se aproxima de você e o cumprimenta com um beijo entusiasmado. "Olá, meu amor", ele diz, enquanto empurra uma mecha de cabelo atrás da sua orelha. "O que me traz aqui?"
+			
+		[else if mem_date_sym]
+			Você está caminhando pela natureza selvagem quando algo chama sua atenção: _aquela_ flor não é nativa deste bioma, nem sequer desta _estação do ano_. Você toca suas pétalas e olha ao redor; há outra a uma curta distância, e outra além dela.
+			
+			Vocês seguem até um pequeno bosque, completamente coberto por pequenas flores, e no meio, está Sym. É claro. Ele abre os braços e se aproxima de você. "Olá, meu amor", ele diz, beijando sua bochecha. "Você gostou? Eu me inspirei em gestos românticos dos seus vídeos holográficos para criar essa decoração."
+			
+		[else if mem_date_sym]
+			Você avista Sym em um penhasco, de onde se tem uma vista da direção da colônia, que é apenas uma pequena mancha no horizonte. Você o abraça e apoia a cabeça em seu ombro. "Olá, meu amor", ele diz, entrelaçando seus dedos sobre sua barriga. "Eu estava apenas pensando em você."
+			
+			Você sente que ele tem mais coisas em mente do que aparenta, mas decide não insistir no assunto.
+			
+		[else if mem_date_sym]
+			"O Vigilante está em todos os lugares", diz Sym, aproximando-se tanto que até os olhares mais curiosos não conseguiriam perceber como ele segurou suas mãos. "Mas, a cada dia, me importo menos e menos com o que os outros Jardineiros podem pensar sobre o quanto estou encantado por você."
+			
+		[end]
+		
+	[else]
+		
+		[if random!]
+			"[Name]", Sym o cumprimenta calorosamente. "Meu humano favorito. Em que posso ajudá-lo?"
+		
+		[else if mem_war_escalated]
+			Sym surge repentinamente à sua frente, parecendo ter aparecido do nada, em meio às árvores.
+			
+			"Não foi prudente chamar a atenção do meu colega", ele o adverte. "A empresa Noctilucent foi encarregada de manter o equilíbrio das populações animais de Vertumna, e, ao longo de milênios, eles nunca falharam nessa tarefa."
+			
+		[else]
+			Alguns frutos com sementes caem no chão aos seus pés, e você olha para cima. Sym faz um gesto com os dedos em sua direção. "Olá", ele diz. "Imagine encontrar você aqui."
+
+		[else]
+			Sym está deitado na grama, parecendo estar dormindo, mas a forma como sua cabeça se vira para você ao se aproximar indica o contrário. "Eu sonhei que você viria hoje, [Name]", ele diz, sem abrir os olhos.
+
+		[else]
+			O rugido de um dinossauro sacode as árvores, e você se enrijece ao perceber, por um instinto, a superioridade de um predador no topo da cadeia alimentar. Você está prestes a se virar e correr quando ouve algo diferente: a risada peculiar de Sym.
+		
+			"Ah, que prazer", ele diz, limpando a garganta. "Ainda não perdi a prática."
+			
+		[else]
+			Você percebe Sym observando você em silêncio, escondido entre as árvores. Quando ele vê que você o notou, ele sai do meio das árvores e caminha em sua direção, completamente silencioso. Quando você abre a boca para cumprimentá-lo, ele simplesmente coloca o dedo sobre seus lábios.
+			
+			"Shhh," ele murmura. "Estou observando você. Você é realmente uma criatura fascinante. Todos os humanos são como você?"
+			
+		[else]
+			Você encontra Sym em profunda contemplação de uma fruta. "O que você diria que é o propósito dessa fruta?", ele pergunta, enquanto você se aproxima. "Depende de quem você pergunta. Para a árvore, o propósito da fruta é abrigar a semente e atrair outros seres para que a consumam, levando-a para longe da árvore, para um lugar onde ela possa germinar."
+			
+			Ele levanta a fruta. "Para os bushbub, o propósito da fruta é nutrir o corpo. Eles não se importam com a semente. Então, como podemos determinar o propósito de qualquer coisa?"
+			
+		[else]
+			Sym está segurando um pedaço de equipamento da Expedições que foi descartado. "Eu encontrei isso, ali perto", ele diz, gesticulando para a área selvagem. "Não sei se foi descartado ou simplesmente perdido, mas vocês deveriam ter mais cuidado. Vocês são visitantes neste planeta."
+			
+		[else]
+			Você quase tropeça nos pés de Sym antes de ver o homem. "Cuidado", diz Sym, de onde está sentado em um galho acima de você. "Você deveria ser mais cuidadoso. É um planeta perigoso."
+			
+		[else]
+			Você está caminhando pela região selvagem quando Sym surge diretamente à sua frente. "Não vá por este caminho", ele aconselha. "Apenas... confie em mim, ok?"
+			
+		[else]
+			Sym acompanha você enquanto você caminha pela região selvagem. "Para onde vamos hoje?", ele pergunta. "Vamos observar uma planta? Uma rocha? Talvez vamos escrever números em objetos e fixar o olhar na distância, preocupados com esses números."
+			
+		[else]
+			De repente, Sym surge de trás de um tronco de árvore, o que parece um truque de mágica, porque você poderia ter _jurado_ que o espaço era muito estreito para que nem mesmo Sym conseguisse passar.
+			
+			"Ora, ora, se não é o pequeno bichinho doce!", ele exclama. "Em que posso ajudá-lo?"
+		
+		[else]
+			Você encontra Sym praticando algo que se assemelha a yoga. Seu corpo se move de maneiras muito estranhas, como se ele tivesse articulações dobradas.
+			
+			"Há tantas possibilidades neste corpo", ele observa. "Não consigo deixar de pensar que os humanos não apreciam os limites de suas formas. Sinto-me incrivelmente _jovem_."
+			
+		[else if mem_symGaveData]
+			"Eu estou gostando muito desses vídeos holográficos que você me deu", diz Sym. "Estou aprendendo muito sobre a humanidade através deles. No entanto..."
+			
+			[if random!]
+				Sym coloca o dedo nos lábios, pensativo, "...o que significa _fazer uma oferta que alguém não pode recusar_?"
+			[else]
+				Sym coloca o dedo nos lábios, pensativo, "..._onde_ fica Kan-sas, e _por que_ alguém desejaria retornar para lá?"
+			[else]
+				Sym coloca o dedo nos lábios pensando: "...o que são favas e Chianti?"
+			[else]
+				Sym coloca o dedo nos lábios pensando: "... os parsecs não são uma medida de distância, nem de tempo?"
+			[end]
+			
+		[else if mem_xeno_faceless]
+			"Você já viu um Ser Sem Rosto?", pergunta Sym. "Sabia que eles não são criaturas naturais? Eles foram criados pelos Jardineiros para controlar populações maiores que se reproduzem descontroladamente. Eles se alimentam, mas não se reproduzem naturalmente."
+
+			Sym sorri. Ele parece orgulhoso. "Eles nascem sabendo o cheiro de suas presas. Assustador, não é?"
+					
+		[else if mem_xeno_unisaur]
+			Ao se aproximar, Sym coloca o dedo nos lábios e pede que você se aproxime silenciosamente. "Olhe, por aqui", ele sussurra.
+			
+			Através de uma clareira entre as árvores, um pequeno dinossauro, semelhante a um potro, dá seus primeiros passos hesitantes. Sua mãe está próxima, com o corpo ofegante e brilhando de suor. "Apenas alguns minutos de vida e já está andando", admira Sym. "Incrível, não é?"
+			
+		[end]
+		
+	[end]
+	
+	[if story_sym5Mistake < 6]
+		Você percebe que a ferida no peito dele, causada no outro dia, desapareceu. Uau, ele está se recuperando muito rápido.
+	[end]
+	
+	* "Eu tenho os dados que você pediu."
+		~if mem_quest_symData == done
+		~call story(symData2)
+	
+	* "Aqui, eu trouxe algo para você."
+		~if mem_foundCollectible
+		~ifd call_canGift(sym)
+		~call preventSeenSkip
+		
+		// sym does not take your gifts or gain love
+		~call chooseGift(sym, false)
+		
+		**= card_whiteFlower
+			Sym admira a flor de astrantia por vários minutos.
+			
+			"É lindo", ele diz, entregando-o de volta, "e eu entendo a importância que ele tem para você, mas não posso aceitá-lo. Isso veio da Terra, e pertence à sua colônia, não deve ficar aqui comigo."
+		
+		**= card_device
+			Sym examina o dispositivo por um momento e, em seguida, devolve-o a você. "Acho que é melhor você guardar isso, [Name]", ele diz. "Você pode precisar dele mais tarde."
+				
+		**= card_crystal
+			Sym examina o cristal por um momento e, em seguida, devolve-o a você. "Acho que você deveria guardar isso, [Name]", ele diz. "Você pode precisar dele mais tarde."
+			
+		**= card_cake
+			"Um bolo!" exclama Sym. "Uma das invenções humanas mais maravilhosas..." Ele gira o bolo nas mãos, cheira, e então pega um pouco do glacê com o dedo e coloca na boca.
+			
+			"Fantástico!" ele exclama novamente, enquanto devolve o bolo para você. "Eu adorei. Espero que as outras pessoas com quem você compartilhar gostem tanto quanto eu."
+			
+		**= card_default
+			Sym examina o presente com muita atenção e faz diversas perguntas sobre onde e quando você o encontrou. Ele murmura para si mesmo enquanto o gira nas mãos, com um sorriso largo no rosto.
+			
+			"Incrível, [Name], simplesmente incrível", ele diz ao devolver o presente. "Você é realmente a pessoa mais atenciosa na hora de presentear. Aproveitei muito o seu presente."
+			
+			Você tenta explicar que ele pode ficar com isso, mas ele apenas sorri novamente e balança a cabeça.
+	
+	* "Você poderia me ajudar a me acalmar?"
+		~if mem_symGated
+		// once a day; never happened (-1) or happened last week (1) or earlier (2+)
+		~if story_symGated != 0
+		~set story_symGated
+		
+		"Claro", Sym murmura, aproximando-se de você. Suas mãos frias tocam suas bochechas, inclinando sua cabeça para que você olhe em seus olhos. Em questão de instantes, você sente o peso do seu dia se dissipar, como um balão que se desprende e flutua para o céu.
+		
+		-
+		~set skill_stress - 5
+		
+		[if mem_date_sym]
+			Você sente que está afundando no abraço de Sym, e ele a coloca no chão e se deita ao seu lado, apoiando a cabeça em seu braço. Ele cobre seu rosto com beijos, murmurando palavras que você não tenta entender.
+			
+			"Descanse, meu amor," é a única coisa que consigo entender. "Eu vou te proteger."
+			
+		[else]
+			Sua consciência retorna algum tempo depois, e você se encontra nos longos braços de Sym. Você pisca para dissipar a névoa mental e se recompõe, agradecendo a ele pela experiência.
+			
+			Sym sorri. "Foi um prazer, [Name]. Tenha cuidado."
+		[end]
+		
+	// tailies (and Sym) don't get twenties
+	
+	* Analise mais detalhadamente o produto Sym.
+		~ifd skill_perception >= 40
+		~if mem_symUnlock == 0
+		~set mem_symUnlock = 1
+		~set card = spying
+		
+		É justo que você observe Sym da mesma forma que ele frequentemente observa você: com atenção e, muitas vezes, escondido atrás de uma árvore. Você finge ir embora e depois volta, observando-o de uma certa distância. Você espera ver o que ele faz quando você não está por perto.
+		
+		-
+		
+		Sym parece um humano, se um alienígena tivesse que desenhar um humano apenas com base em uma descrição escrita. Ele é muito alto, excessivamente _longo_, seus olhos são muito escuros e sua _postura_ é estranhamente atenta. O que mais chama a atenção são seus cabelos: incrivelmente bem cuidados para alguém que parece viver no meio do nada, e... às vezes, você _jura_ que eles se movem de maneiras que cabelos não deveriam, como na primeira vez que você viu um vídeo em time-lapse de uma flor se voltando para o sol.
+		
+		-
+		~set left = sym_happy
+		~set skill_perception++
+		
+		Você observa em silêncio por quase dez minutos, mas Sym _não faz absolutamente nada_. Ele inclina a cabeça como se estivesse ouvindo o vento. Então, ele se inclina para observar um pedaço aleatório de grama por um tempo excessivamente longo.
+		
+		Eventualmente, ele se vira e fixa o olhar no local onde você está escondido. "Hum?", ele pergunta, com um tom suave. "Você está gostando do que vê, querida?"
+	
+		** "Você sabe que eu faço."
+			~set mem_flirt_sym
+			
+			Sym sorri timidamente. "Ótimo", ele responde. 
+			
+			>! observe
+			
+		** "Eu só estou olhando."
+			= observe
+			
+			Ele joga o cabelo comprido por cima do ombro e estende as mãos, como se se oferecesse para ser examinado. "Não é crime ser curioso", ele diz. "Na verdade, estou muito curioso sobre você."
+		
+			Você parece satisfeita, agora que ele se ofereceu. Você se sente constantemente atraída pelos seus olhos prateados e profundos, e pelo movimento hipnotizante de seus cabelos. E em questão de segundos, você se sente... mais relaxada?
+			
+			-
+			~set mem_symGated
+			
+			O sorriso quase imperceptível de Sym preenche sua visão, obscurecendo todos os outros sentidos. "Não se assuste", ele diz. Sua voz parece vir do fundo de um poço. "Eu tenho a capacidade de induzir um efeito sedativo leve em seres orgânicos. Acho útil para reduzir seus níveis de cortisol, para que eu possa cuidar deles com mais facilidade."
+			
+			"Se você achar que isso pode te trazer alívio, terei prazer em aplicar em você, se você desejar. Basta pedir."
+		
+	* Analise a fundo a plataforma Sym.
+		~ifd skill_perception >= 80
+		~if mem_symUnlock == 1
+		~set mem_symUnlock = 2
+		~set card = weird // That Was Weird
+		
+		_Desta_ vez, você vai flagrar Sym fazendo algo estranho e alienígena. Você envia um drone de vigilância para segui-lo e observa, através do seu dispositivo holográfico, enquanto ele entra na floresta.
+		
+		Ele chega a um lago calmo e se abaixa na beira, observando atentamente a água. Em seguida, com um movimento rápido do pulso, ele agarra uma enguia das profundezas e morde a cabeça dela, arrancando-a completamente!
+		
+		-
+		~set left = sym_happy
+		~set skill_perception++
+		
+		...então ele olha para o drone e acena para você de forma animada, como se soubesse que ele estava ali o tempo todo.
+		
+		Espere, o Sym _geralmente_ come animais crus e vivos... ou ele estava fazendo isso porque _sabia_ que você estava tentando pegá-lo fazendo algo estranho?
+		
+	* "Vamos passar um tempo juntos."
+		~if mem_date_sym
+		~if !story_date_sym || story_date_sym > 6
+		~if season != glow
+		~set mem_flirt_sym // for the icon
+		~call preventSeenSkip
+		~call story(date_sym)
+	
+	* "Acho que precisamos terminar."
+		~if mem_date_sym
+	
+		Sym observa você com atenção.
+	
+		** "Estou brincando!"
+			Sym continua a encarar, como se estivesse tentando entender você.
+			
+			"Este senso de humor humano nunca deixa de me surpreender." Ele diz.
+		
+		** "Sinto muito..."
+			~set !mem_date_sym
+			~set mem_relationship = single
+			
+			Sym suspira. "Eu sei...", ele responde. "Eu pude perceber isso na forma como você me olhava. Sinto muito que as coisas tenham chegado a este ponto."
+			
+			Ele pega suas mãos e lhe lança um olhar suplicante. "Por favor, saiba que eu continuarei defendendo a humanidade, independentemente do que aconteça com você."
+	
+	* Concluído.
+	

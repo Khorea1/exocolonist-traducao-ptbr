@@ -1,0 +1,2928 @@
+
+/******************************************************************************* }*/
+/** Nomi - High Priority ***********************************************************/
+/******************************************************************************* {*/
+
+=== nomiMourning ==============================================
+	~if chara = _high_nomi
+	// block any happier events while you're in mourning for something not caught above
+	~if status = mourning
+	~if repeat
+	
+	[if mem_dead_dad && story_main_shimmerEnd <= 2]
+		Nomi tira algo do bolso e entrega para você: uma garça de origami branca, amassada. "E-eu... sinto muito pela sua situação com seu pai", ela gagueja. "Ele parecia ser uma pessoa muito legal."
+		
+	[else if mem_dead_sym && story_sym6Death <= 2]
+		Nomi se mexe desajeitadamente nos dedos dos pés. "Hum... desculpe, não tenho certeza do que está acontecendo, mas espero que você se sinta melhor em breve."
+		
+	[else]
+		Nomi se mexe desajeitadamente nos dedos dos pés. "Hum... desculpe, eu nunca realmente soube o que dizer quando coisas ruins acontecem..."
+	[end]
+	
+	
+=== nomiIntro ==============================================
+	~if chara = high_nomi
+	~if story_main_newShip < 12
+	~if mem_newShip
+
+	// Helio names aren't automatically known (and if you miss this event, tough tits)
+	~call charafact(nomi, name)
+	
+	Você já viu o Nomi-Nomi desde que a nave Heliopause chegou. Eles têm aproximadamente a sua idade e mal chegam a um metro e meio de altura, ficando quase na altura do seu ombro. Você nunca viu ninguém se vestir de forma tão peculiar.
+		
+	// set in code after any time their sprite appears in a story
+	[if !mem_met_nomi]
+		"Olá!" A voz é aguda e rápida. "Eu sou Nomi-Nomi! É uma abreviação de 'Nomeação'."
+	[else]
+		"Olá novamente!" A voz é aguda e rápida. "Eu sou Nomi-Nomi! É um apelido, uma abreviação de 'Nomeação'."
+	[end]
+	
+	Eles fazem um pequeno giro e fazem uma reverência.
+	
+	Você se apresenta e...
+	
+	* Pergunte sobre a roupa que eles estão usando.
+	
+		"Ah, essa coisa antiga? Eu mesma a criei! É uma peça original da Nomi-Nomi, inspirada no figurino que a Lavendula Starlifter usa na terceira temporada de Turbogirl Hyperjet Transform, quando ela precisa trabalhar disfarçada como a vocalista principal de um grupo de ídolos!"
+		
+		Eles esticam a perna para fora. "...eu só modifiquei a parte inferior, e, claro, preciso usar minhas luvas de jogos. Eu as chamo de luvas de jogos, mas na verdade são luvas de traje de proteção ambiental que eu modifiquei para poder jogar jogos holográficos através delas. Você gosta de jogos? Meus jogos favoritos são “Laser Fable” e “Dig Dig Diggerdog”. “Laser Fable” é... _então._ Está muito mais divertido agora que podemos brincar ao ar livre e temos espaço para correr. Que tipos de jogos holográficos as crianças da Strato gostam de jogar?"
+		
+		Nomi-Nomi para para recuperar o fôlego, exausta após aquela longa explosão de emoções.
+		
+		> continue
+	
+	* Pergunte sobre o gênero deles.
+		"O quê? Ah, sim, eu fiquei tão feliz quando pousamos e descobri que vocês, colonos, também têm pessoas que não são nem meninos nem meninas!"
+
+		"Às vezes, as pessoas da colônia Helio não entendiam, mas, honestamente, eu cresci com elas, então elas meio que se acostumaram. Sempre me disseram quando era criança que a sua colônia era meio atrasada e estranha, e que provavelmente encontraríamos vocês todos batendo pedras e emitindo grunhidos como homens das cavernas. Imagine minha surpresa quando cheguei aqui e vi que vocês têm pessoas adultas de verdade, assim como eu! Uau!"
+		
+		-
+		
+		[if call_genderpronouns = nonbinary]
+			A Nomi oferece um “high-five” especial, quebrando as normas de gênero. É basicamente como um “high-five” comum, mas com um significado diferente.
+		[end]
+		
+		"Anyway, you probably already know I use they/them, as in: 'Nomi-Nomi sure has their act together' and 'Gosh Nomi-Nomi is so cool; they have the unbeaten high score in Laser Fable for two years running. I doubt anyone can beat them!'"
+		
+		> continue
+	
+	* Pergunte o que eles fazem para se divertir.
+		"_Bem._," O evento Nomi-Nomi está começando. "É um pouco de tudo? Gosto de criar looks, ler mangás, aprender sobre dinossauros e fauna alienígena interessante, robôs e alienígenas, e, ah, assistir animes e, claro, jogar Laser Fable!"
+		
+		"Ultimamente, tenho jogado principalmente Laser Fable. É muito divertido jogar ao ar livre, em meio à natureza vasta e infinita!"
+		
+		Nomi-Nomi dança em círculo, agitando os braços e gesticulando em direção ao ambiente ao seu redor.
+		
+		> continue
+		
+	*= continue
+	
+		** Faça com que a Nomi-Nomi se acalme.
+			
+			Eles fazem uma respiração profunda.
+			
+			"Sim... às vezes me deixo levar", eles dizem com um sorriso. "O Rex diz que meu superpoder é o 'entusiasmo ilimitado'."
+			
+			"Pessoalmente, eu gostaria de ter o poder de voar. Ou de ficar invisível. Hummm... ou de poder comer o quanto eu quisesse, e fazer com que a comida fosse parar no estômago de outra pessoa, e não no meu. Vocês têm comida _muito_ boa aqui em Vertumna, sabem? Eu realmente gosto de..."
+			
+			"Ah, sim," Nomi-Nomi faz uma pausa ao perceber seu olhar. "Respire fundo."
+			
+			>>>
+		
+		** Desafie-os para uma partida de Laser Fable.
+			"Você está. _Em._!"
+		
+			O Nomi-Nomi ajuda você a instalar o aplicativo no seu dispositivo Holopalm e explica as regras.
+			
+			Laser Fable é um jogo de realidade aumentada, no qual você reflete lasers holográficos em objetos reais próximos. O jogo é baseado na velocidade, então você corre e se esbarra com os outros jogadores, e existem regras específicas sobre quando é permitido bloquear os lasers dos outros.
+			
+			-
+			
+			~call battle(combat)
+			
+			***= win
+				~set love_nomi++
+				~set skill_kudos++
+				
+				"Exatamente, [amigo|irmã|irmão]!"
+				
+				Nomi lhe dá um “high five” e, com alguns movimentos rápidos em sua luva, parabeniza você pela vitória. Ela explica que é assim que eles sempre jogam Laser Fable com as crianças da Heliosphere.
+				
+				"A maioria deles não quer mais jogar... eles dizem que estão _velhos demais_ para isso. Eles só querem ser soldados agora. Exceto o Rex, ele ainda é legal."
+			
+			***= lose
+				"Pague o que deve, [amigo|irmã|irmão]!"
+				
+				A Nomi explica que as crianças da escola Helio sempre jogam Laser Fable para ganhar pontos de “Kudos”, para que isso seja contabilizado. Apenas um ponto de “Kudos”, já que este não era um jogo de torneio com classificação.
+				
+				**** Dê a eles os parabéns.
+					~ifd skill_kudos >= 1
+					~set love_nomi++
+					~set skill_kudos--
+					
+					A justiça deve prevalecer.
+					
+				**** Recusar-se a pagar.
+					~set love_nomi--
+					
+					Você acha que as apostas diminuem o valor do jogo. E talvez a Nomi-Nomi tenha inventado a parte das apostas depois que elas ganharam.
+					
+					Nomi balança a cabeça, desapontada. "Quebrar o acordo implícito de Laser Fable... não é nada legal, [Name]. Só um completo idiota faria isso."
+		
+		** Saia da situação de forma educada.
+			Você sempre inventa desculpas, alegando que tem algum compromisso.
+			
+			Essas crianças de Helio são estranhas. A gente se pergunta como as coisas vão mudar agora que elas chegaram.
+	
+	
+=== nomiSecretAdmirer ==============================================
+	~if chara = high_nomi
+	~if mem_quest_secretAdmirer
+	
+	~set bg = quarters
+	~set left = nomi
+	
+	Nomi-Nomi está usando um capacete de realidade virtual e agitando os braços enquanto joga um jogo holográfico que só ela consegue ver. Incapaz de perceber sua aproximação, ela esbarra diretamente em você! PAM!
+	
+	"Ufa!", eles dizem, retirando o capacete da cabeça. "D-desculpe, [Name]! Eu não te vi por aqui!"
+	
+	_Alguém._ Ela te deu uma pulseira de dados. Talvez tenha sido a Nomi...
+	
+	* "Você é meu admirador secreto?"
+		~if mem_quest_secretAdmirer == nomi
+		~set mem_quest_secretAdmirer = false
+		
+		Nomi fica visivelmente nervosa. "Eu... bem... quero dizer... eu _realmente_ te dei aquele disco rígido!"
+		
+		** "Ah, que fofo! Eu também gosto de você!"
+			~set love_nomi++
+			~set mem_flirt_nomi
+			
+			Nomi enruga o nariz. "Sério?", ela ri. "Hum... que legal!"			
+			
+			*** Vá lá e dê um beijo!
+			
+				Nomi habilmente desvia do seu beijo. "Não, não!", eles dizem, balançando o dedo em sua direção. "Você precisa ser pelo menos um amigo de nível dez para desbloquear a opção de beijar!"
+				
+			*** Deixe o momento passar.
+				~set skill_stress - 2
+				
+				"Você quer brincar comigo?", pergunta Nomi, oferecendo o capacete.
+				
+				Sabe, você meio que entende, não é?
+				
+		** "Eu não sinto o mesmo."
+			
+			"Ah... tudo bem", diz Nomi, balançando nos calcanhares. "E-eu não estou... hum... foi só uma coisa entre amigos, tudo bem?"
+			
+	* "Você é meu admirador secreto?"
+		~if mem_quest_secretAdmirer != nomi
+		
+		Os olhos de Nomi se arregalam. "Você tem um admirador secreto?", ela exclama, surpresa. "Que romântico! Será que eu consigo descobrir quem é?"
+		
+		Ou a Nomi é uma mentirosa melhor do que você imagina, ou você está seguindo o caminho errado.
+		
+	* Deixe-os em paz por enquanto.
+		~set charas = none
+		// run again next time you talk to the chara, 'if first' will still be true, won't log story
+		~call keep
+		
+		Você se desculpa. Sempre pode perguntar novamente mais tarde... se tiver coragem.
+		
+	* Isso não tem sentido. Eu não quero saber.
+		// end secret admirer phase
+		~set mem_quest_secretAdmirer = false
+		~set charas = none
+		
+		Você guarda a fita de dados no bolso e decide que tem coisas mais importantes para fazer do que descobrir quem a lhe entregou.
+
+	
+=== nomiConfess ==============================================
+	// no exclamation point even though it is high priority
+	~if chara = _high_nomi
+	~if story_allNomiPicture
+
+	Nomi levanta os olhos da tela holográfica e sorri ao te ver entrar na sala. "Olá, [Name]! Que dia agradável, não é?"
+	
+	* "Então, sobre aquela foto que você postou..."
+	
+		Nomi abaixa a caneta. "Ah, sim, tudo bem! Claro!"
+	
+		** "É uma foto nossa, não é?"
+		
+			Nomi parece estar chocada. Ela aperta os lábios e olha para a tela holográfica, ficando vermelha de vergonha, e não responde.
+			
+			*** "Sinto muito, mas não sinto atração por você dessa forma."
+				= itwasrex
+			
+				Nomi engasga e se levanta rapidamente do sofá. "Meu Deus!!" ela exclama, levando as mãos ao rosto. "Você achou que era uma foto _sua_?!"
+				
+				"Era para ser uma foto do Rex!!!" eles lamentam, passando as mãos no rosto. "Oh, não... e se ele _também_ achasse que era você...! Ele ainda não curtiu a publicação..."
+				
+				> rexcrush
+				
+			*** "Nomi... Eu também gosto de você!"
+				~if mem_asexual // you told nomi you're also demi/ace
+				~if mem_relationship != monogamous // you're not dating anyone
+				
+				"O quê?!" Nomi exclamou, olhando para cima com surpresa. "V-você faz isso?"
+				
+				Eles juntam as mãos sobre o peito. "Eu... oh... tudo bem, _não riam_, mas, aquilo era para ser uma foto do Rex!"
+				
+				-
+				
+				Você não consegue evitar; você... _do_ Ela riu, um pouco, e o rubor no rosto de Nomi se intensificou.
+				
+				"[Name]! Isso não tem graça!", eles repreendem você, com um sorriso. "Nunca imaginei, em um milhão de eras, que você se interessaria _por mim_!"
+
+				"Quando você me disse que também não gostava de pessoas _desse tipo_, eu entendi EXATAMENTE o que você queria dizer! Eu _odeio_ quando as pessoas ficam muito íntimas comigo e eu não sinto o mesmo! É muito desagradável, e eu não queria parecer estranha ou insistente! Mas, hum... nossa?! Você gosta _de mim_? Nossa. Simplesmente, nossa! Mesmo?."
+				
+				**** "De verdade, de verdade!"
+					= kiss
+					~set mem_date_nomi
+					~set hog_love_nomi
+					~set mem_relationship = monogamous
+				
+					A expressão radiante de Nomi é contagiante. Vocês sorriem um para o outro de forma tão bobona que acabam entrando em crises de riso.
+					
+					"Então, hum..." Nomi diz, "se você, hum, quiser me beijar, eu acho que seria... meio legal. Mas só se você estiver interessado! De verdade!"
+					
+					***** "Eu adoraria."
+					
+						Nomi parece estar nervosa e ansiosa, mas também... muito adorável. Você senta-se ao lado dela no sofá e, após alguns segundos de contato visual constrangedo, inclina-se e beija-a muito suavemente nos lábios. A respiração surpresa dela faz cócegas nas suas bochechas.
+						
+						Passam-se apenas alguns segundos até que Nomi se afasta e toca os lábios com a ponta dos dedos, pensativa. "Oh", eles respiram, "isso é... meio... legal?"
+						
+						Desta vez, eles te beijam da mesma forma inocente, envolvendo você com os braços e suspirando de felicidade.
+					
+						-
+						
+						= handhold
+						
+						Você estende a mão para Nomi, e ela a pega, e então volta a dar risadas.
+						
+						Você se acomoda ao lado de Nomi no sofá, e, após alguns minutos de silêncio, admirando um ao outro, eles pegam seus lápis com a outra mão e continuam desenhando, transmitindo uma sensação de contentamento.
+					
+					***** "Não, eu não sou muito de beijar."
+					
+						Nomi acena com a cabeça, muito seriamente, e aceita a situação com naturalidade. "_Totalmente,_ Entendo perfeitamente! Sem problemas! Mas, ei, posso... segurar sua mão? Está tudo bem?"
+						
+						> handhold
+				
+			*** "Nomi... Eu também gosto de você!"
+				~if skill_creativity >= 40
+				~if !mem_asexual
+				~if mem_relationship != monogamous
+			
+				"O quê?!" Nomi exclamou, olhando para cima com surpresa. "V-você faz isso?"
+				
+				Eles juntam as mãos sobre o peito. "Eu... oh... tudo bem, _não riam_, mas, aquilo era para ser uma foto do Rex!"
+				
+				-
+				
+				Você não consegue evitar; você... _do_ Ela riu, um pouco, e o rubor no rosto de Nomi se intensificou.
+				
+				"[Name]! Isso não tem graça!", eles repreendem você, com um sorriso. "Nunca imaginei, em um milhão de eras, que você se interessaria _por mim_!"
+
+				"Quando eu disse que não gosto de pessoas _daquele jeito_, fiquei preocupado... hum, que talvez eu tenha te assustado? Porque eu... ok, olha, [Name], a verdade é que você é _muito_ legal... e eu... bem..."
+				
+				-
+				
+				Nomi junta as pontas dos dedos indicadores e parece preocupada. "Você provavelmente poderia ter qualquer pessoa na colônia que desejasse. Alguém que quer... _fazer coisas_ com você. Eu talvez nunca queira _fazer coisas_. Isso está bem?"
+				
+				**** "Tudo bem!"
+				
+					"Oh!", eles dizem. "Nossa... sabe... estou realmente sem palavras! É _assim_ que isso se sente?!"
+					
+					> kiss
+					
+				**** "Ah, hum... bem..."
+				
+					O rosto de Nomi demonstra decepção com sua hesitação. "N-não, tudo bem!", eles dizem, piscando rapidamente. "Como eu disse! Eu imaginei que isso seria o _fim do jogo_ para você, então eu nunca sequer pensei nisso!"
+					
+					Eles recolhem seus pertences e se levantam. "Então, não se preocupem, tudo bem!", dizem, com um tom amigável. "Na verdade, a foto era para ser do Rex, então nem pensem nisso!"
+					
+					Eles se retiraram rapidamente da sala.
+					
+					-
+					
+					~set left = none
+					~set right = marz
+					~set speaker = marz
+					
+					Você olha ao redor, atônito com a confusão repentina que tomou conta daquela conversa. Marz percebe seu olhar e revira os olhos para você, sorrindo enquanto volta a pintar suas unhas.
+					
+					"Bom trabalho, Romeu. Nem tudo é sobre você, sabe."
+						
+			*** "Nomi... Eu também gosto de você!"
+				~if !mem_asexual && skill_creativity < 40 // shows up only if the other two don't
+				~if mem_relationship != monogamous
+				
+				> itwasrex
+				
+			*** "Sinto muito, estou saindo com outra pessoa."
+				~if mem_relationship = monogamous
+				
+				> itwasrex
+
+		** "É você e o Rex, certo?"
+			
+			O rosto de Nomi fica completamente vermelho, e ela te olha com choque. "C-como- como você soube?!" ela exclama, cobrindo as bochechas com as mãos. "Era, era totalmente... Meu Deus!!"
+			
+			-
+			
+			= rexcrush
+			
+			Nomi se joga contra o encosto do sofá e se encolhe em uma bola, batendo os pés no ar. "Eu não sei o que fazer...", ela lamenta. "Ele é! Tão! Incrível!"
+			
+			"E não é só legal! Ele é tão _simpático_, prestativo e... hum..."
+			
+			Eles desviam o olhar, envergonhados. "Quer dizer...! Eu _tenho olhos_, entende? Mesmo que eu não esteja realmente interessada nesse tipo de coisa, eu _sei_ que ele é um cara incrivelmente atraente! Ele é como um... _onze bilhões e quinhentos trilhões_ em uma escala de dez!"
+			
+			-
+			
+			Nomi pega um travesseiro e o abraça com força. "Ele é meu melhor amigo em todo o universo. Eu... eu o _amo_, certo? E ele diz que me ama. Mas eu não sei o que isso significa!"
+			
+			"E se... e se eu... _saísse_ com o Rex? De verdade, de verdade?"
+			
+			Eles respiram fundo e escondem o rosto no travesseiro. "Mas ele realmente gosta... hum, sabe," Eles murmuram. "..._Conteúdo sexual._."
+			
+			*** "Não havia nada que pudesse dar errado com este plano."
+			
+				"Eu sei! Eu gosto muito dele!", responde Nomi, sem perceber que você está sendo sarcástica. "Ele é tão _bom_ e... ele me faz sentir..."
+				
+				Marz, que estava na sala pintando as unhas, levantou a cabeça e ouviu com curiosidade.
+				
+				Nomi se fecha em si mesma e abaixa a voz. "Às vezes, eu penso em, hum, beijar o Rex", ela confessa, puxando um fio solto no travesseiro. "E isso me faz sentir... meio estranho. Mas... de uma forma boa."
+				
+				> continue2
+			
+			*** "Eu achei que você não se interessava por coisas relacionadas a sexo."
+				
+				> continue
+
+			*** "Não acho que vocês dois sejam... _compatível_."
+				= continue
+			
+				Nomi joga a cabeça para trás, frustrada. "Mas eu gosto muito dele! Ele é tão _bom_ e... ele me faz sentir..."
+				
+				Marz, que estava na sala pintando as unhas, levantou a cabeça e ouviu com curiosidade.
+				
+				Nomi se fecha em si mesma e abaixa a voz. "Às vezes, eu penso em, hum, beijar o Rex", ela confessa, puxando um fio solto no travesseiro. "E isso me faz sentir... meio estranho. Mas... de uma forma boa."
+				
+				-
+				
+				= continue2
+				
+				"Eu só sinto que... se eu fosse ter um relacionamento com alguém, o Rex seria uma boa escolha, certo?" Nomi continua. "O que você acha, [Name]?"
+				
+				**** "O Rex não faria você se sentir desconfortável."
+					~set mem_nomiRexConfess
+					
+					Você lembra para a Nomi que o Rex é um cachorrinho muito bom, e elas riem e cobrem os olhos.
+					
+					"Eu sei. Ele é o... _Melhor._ menino." Eles respondem, então soltam um suspiro profundo e ficam estranhamente quietos por alguns momentos.
+					
+					-
+					
+					"Eu sei que alguns dos adultos na colônia têm relacionamentos abertos", diz Nomi, eventualmente. "Às vezes, Cal fala sobre como um dos namorados da mãe dele não mora com eles, e alguns sim, e é diferente, mas ainda assim está tudo bem, porque as pessoas são felizes. E é isso que importa, certo?"
+					
+					"Não me importo se o Rex, hum, tiver relações sexuais com outras pessoas. Isso o faz feliz. E... eu acho... que tudo o que _eu_ preciso para ser feliz é saber que estaremos sempre presentes um para o outro. Juntos, para sempre."
+					
+					-
+					
+					Nomi cora novamente e olha para o chão. "E, hum... talvez pudéssemos nos beijar às vezes? Acho que eu gostaria disso."
+					
+				**** "Isso grita 'péssima ideia'."
+				
+					Nomi suspira profundamente e permanece em silêncio, de forma incomum, por alguns minutos.
+					
+					"Provavelmente você está certa", murmuram, esfregando os olhos. "Eu realmente não consigo acompanhar alguém como o Rex. Ele... merece alguém que possa fazê-lo feliz, certo?"
+					
+					-
+					
+					Nomi pega sua caneta digital e a gira entre os dedos. "Obrigado por me manter focada, [Name]. Pelo menos eu não me humilhei tentando!"
+					
+	* Não mencione isso.
+	
+		Você dá uma resposta vaga a Nomi, e, após alguns momentos desconfortáveis, Nomi volta a desenhar.
+	
+	
+=== nomiRexCrush ==============================================
+	~if chara = nomi
+	~if mem_nomiRexConfess
+	~if story_nomiConfess >= 1 // at least one week after you counseled Nomi to talk to Rex
+	~if !mem_date_nomi
+	~if !mem_date_rex
+		
+	~set bg = garden
+	~set left = nomi_sad // nervous
+	~set right = rex
+		
+	[if season = pollen]
+		Você está caminhando pelos jardins da colônia quando faz uma curva e quase esbarra em Nomi e Rex, que estão juntos sob um galho magnífico de árvores com flores rosa.
+	[elseif season = wet]
+		Você está caminhando pelos jardins da colônia quando faz uma curva e quase esbarra em Nomi e Rex, que estão juntos, compartilhando um guarda-chuva e tendo uma conversa séria.
+	[else]
+		Você está caminhando pelos jardins da colônia quando faz uma curva e quase esbarra em Nomi e Rex, que estão juntos, tendo uma conversa séria.
+	[end]
+	
+	Nomi parece estar nervosa e apreensiva, enquanto a expressão de Rex é de paciência.
+	
+	* Ouça o que eles estão dizendo.
+		~set speaker = rex
+	
+		Você se esconde atrás de uma treliça no momento exato em que vê Nomi entregar um envelope amassado nas mãos de Rex, fazendo uma leve reverência.
+		
+		Rex sorri gentilmente enquanto abre o envelope e lê a carta. Você observa a expressão dele mudar, passando da paciência para a surpresa, antes de se fixar em um semblante afetuoso.
+
+		"Nomi...", ele diz, com a voz suave. "Isso é muito lindo... Eu não sabia que você sentia isso por mim."
+		
+		-
+		~set speaker = nomi
+		
+		Nomi entrelaça as mãos, demonstrando ansiedade. "É, sabe, não precisa ser uma grande questão, tudo bem? Eu, eh, não sei exatamente _como_ me sinto, apenas..."
+		
+		Eles respiram fundo. "Eu só sei que eu _realmente_ gosto de você. V-você me faz sentir... confusa. E, às vezes, assustada. Mas... de uma forma boa!"
+		
+		-
+		~set right = rex_happy // smooch
+		~set speaker = rex
+		
+		Rex segura o rosto de Nomi em suas mãos. "Nomi... você nunca precisa se forçar a fazer ou sentir nada que a deixe desconfortável. Nem por mim, nem por mais ninguém. Você sabe que nós dois estaremos juntos para sempre, certo?"
+		
+		Ele afaga as bochechas delas com os polegares. "Eu amo vocês exatamente como vocês são. Nada do que vocês fazem, ou deixam de fazer, vai mudar isso."
+		
+		-
+		~set speaker = nomi
+		
+		"Não é bem assim", responde Nomi. "Eu... sinto coisas por você... Eu _penso_ em você de uma forma que nunca pensei em ninguém antes!"
+		
+		-
+		~set right = rex
+		~set speaker = rex
+		
+		"Ah, é?", diz Rex, com um toque do seu habitual humor provocador na voz. "Como o quê, Nomi?"
+		
+		-
+		~set speaker = nomi
+		
+		Nomi fica novamente visivelmente constrangida e desvia o olhar.
+		
+		"Tipo, um..." eles sussurram, "...quer dizer... _beijando_."
+		
+		-
+		~set speaker = rex
+		
+		Rex solta uma risada amigável. "Beijos! Nomi, que coisa! Bom, eu... _Nunca!_" Ele a provoca, e Nomi ri e dá um empurrãozinho nele.
+		
+		"Podemos nos beijar!" Rex continua, segurando as mãos de Nomi e alisando os dedos que tremiam. "Podemos nos beijar sempre que você quiser! Eu adoraria. _amor._ Para te beijar!"
+		
+		-
+		~set left = nomi
+		~set speaker = nomi
+		
+		Nomi parece estar sem saber o que fazer. "Sério? Você quer beijar? _eu?_"
+		
+		-
+		
+		~set speaker = rex
+		
+		"Com certeza!", responde Rex, com naturalidade. "Eu te amo, e nós vamos ficar juntos por muito tempo. Quero fazer coisas com você que nos tragam felicidade. É _tudo_ o que eu quero."
+		
+		Ele sorri de forma torta, expondo um canino. "Se você sentir vontade de beijar às vezes... isso é ótimo!"
+		
+		-
+		~set left = nomi_sad // nervous
+		~set speaker = nomi
+		
+		"Você faz parecer tão fácil", responde Nomi. "Quando você diz coisas assim, isso... isso me faz sentir muito bem. Como se você me entendesse."
+		
+		Nomi morde o lábio. "Eu... eu também quero tentar te entender. Eu sei que você... hum... gosta muito de fazer coisas que eu não gosto. Então, hum, se você quiser continuar fazendo isso com outras pessoas..."
+		
+		Eles fazem uma respiração profunda. "Eu concordaria com isso."
+		
+		-
+		
+		Nomi se levanta um pouco mais e olha diretamente nos olhos de Rex, que não combinam. "E, hum... talvez isso nunca aconteça, mas... quem sabe... se _eu_ quisesse..."
+		
+		A voz deles diminui até se tornar um sussurro: "..._coisas relacionadas a sexo_...?"
+		
+		-
+		~set right = rex_happy // smooch
+		~set speaker = rex
+		
+		Agora é a vez de Rex ficar visivelmente surpreso. "Nomi...", ele diz, com a voz um pouco embargada. "Você é a pessoa mais incrível que eu já conheci."
+		
+		Rex segura o rosto de Nomi novamente, com uma expressão séria e muito carinhosa. "Se você sempre quis fazer algo... _Conteúdo sexual._," Ele disse, sorrindo ao proferir a frase. "Eu consideraria uma honra. De verdade."
+		
+		-
+		
+		Rex e Nomi se olham por um longo tempo, até que Nomi solta um pequeno soluço e seus ombros começam a tremer, enquanto eles choram de puro alívio.
+		
+		"Nomi...", Rex murmura, limpando as lágrimas dela. "Ei, vamos lá. Você achou mesmo que eu diria qualquer outra coisa?"
+		
+		-
+		~set speaker = nomi
+		
+		Nomi engasga. "E- eu não sabia!"
+		
+		- 
+		~set speaker = rex
+		
+		Rex sorri gentilmente. "Bem... agora você sabe."
+		
+		Houve mais um longo momento em que eles simplesmente se encararam, sorrindo como bobos, até que Rex pigarreou para chamar a atenção.
+		
+		"Então...", ele diz. "Você quer que eu te dê seu primeiro beijo agora?"
+		
+		-
+		~set left = nomi_happy
+		~set speaker = nomi
+		~set mem_nomiRexDate
+		~call cheevo(love_connect_rex_nomi)
+		
+		"Sim!!" Nomi exclama, com lágrimas de alegria, e abraça Rex pelos ombros. Rex se inclina para beijar Nomi, um beijo doce e lento.
+		
+		-
+		
+		Você se vira e se afasta discretamente, dando-lhes um pouco de privacidade.
+	
+	* Dê a eles um pouco de privacidade.
+		
+		Você se afasta discretamente, dando-lhes um pouco de privacidade. O que acontecer a partir de agora é uma questão entre Rex e Nomi!
+		
+		-
+		
+		~set mem_nomiRexDate
+		~call cheevo(love_connect_rex_nomi)
+		~set bg = colony
+		~set speaker = nomi
+		~set effect = holopalm
+		
+		Algumas horas depois, você recebe uma notificação no seu dispositivo holográfico: é uma selfie de Rex e Nomi! Nomi parece estar sentada no colo de Rex, com os braços fortes dele envolvendo protetoramente a cintura dela. Nomi está encostando o rosto na bochecha de Rex. Ambos parecem incrivelmente felizes.
+		
+		-
+		
+		"Thank you for the advice!! ^o^"
+		
+		
+/******************************************************************************* }*/
+/** Nomi - Direct Calls ***********************************************************/
+/******************************************************************************* {*/
+
+=== date_nomi ==============================================
+	~if location = none
+	
+	~set bg = colony
+	~set left = nomi
+
+	Nomi sorri para você, um sorriso radiante. "Sim, sim, sim!", ela exclama. "Parece ótimo!"
+			
+	* Você assiste a alguns programas holográficos...
+		~if random
+		~set bg = quarters
+		~set left = nomi
+			
+		Nomi se acomoda no sofá ao lado de vocês e, gentilmente, permite que vocês escolham o que assistir nos seus dispositivos holográficos conectados.
+		
+		Você escolhe algo que ambos já viram centenas de vezes, e Nomi sorri enquanto segura sua mão e apoia a cabeça no seu ombro.
+		
+		-
+		~set skill_stress - 20
+		
+		Você passa uma tarde inteira e boa parte da noite assistindo a série inteira, sem parar. Em determinado momento, a cabeça de Nomi fica pesada e você consegue ouvir seus roncos suaves. É bom poder experimentar um pequeno momento de tranquilidade.
+			
+	* Vocês dançam juntos...
+		~if random
+		~set bg = bedroom
+		~set left = nomi_happy
+		
+		Você e Nomi vão para o seu quarto, onde eles sincronizam seus dispositivos de comunicação e colocam músicas animadas para tocar. Eles pulam na sua cama e apontam o dedo para você de forma desafiadora, declarando: "Batalha de dança!"
+		
+		Bem, você não pode recusar um desafio de dança.
+	
+		-
+		~set left = nomi_wink
+		~set skill_stress - 20
+		
+		Você e Nomi dançam com toda a energia, pulando e se movendo pelo quarto. Superaquecidos, vocês começam a tirar as roupas até ficarem apenas de roupa íntima, rindo e se debatendo fracamente um contra o outro. Aparentemente satisfeita com seus movimentos, Nomi cede e te derruba na superfície plana mais próxima, que acontece de ser a cama.
+		
+		Eles te beijam, timidamente no início, e depois de forma suave e lenta. Eventualmente, Nomi apoia a cabeça no seu peito e suspira feliz. "Obrigado(a), [Name]", eles dizem. "Estou feliz... hum... estou realmente muito à vontade com você."
+	
+	* Você joga alguns jogos...
+		~if random
+		
+		"Quer jogar Laser Fable?" Nomi pergunta, e, bem, claro que você quer. Mesmo que a Nomi sempre vença, todas as vezes. Talvez hoje seja o seu dia!
+		
+		-
+		~set bg = quarters
+		~set left = nomi_happy
+		~set skill_stress - 20
+		
+		...para dizer o mínimo, não é. Em poucas rodadas, você já estará suando muito e começando a se sentir um pouco desanimado. Nomi percebe e desliga o jogo, dando-lhe um grande abraço.
+		
+		"Você está melhorando muito!", eles garantem. "Eu sou só um pouco mais ágil que você, é só isso! Se você é mais lento que seu oponente, você sempre pode..."
+		
+		-
+		
+		A Nomi começa a divagar, explicando algumas estratégias avançadas para o jogo Laser Fable. Ela fica muito entusiasmada! É bom ver alguém tão apaixonada por algo que ama.
+		
+	* Você se torna a musa deles...
+		~if random
+		
+		"Ei, tive uma ideia", diz Nomi. "Que tal desenharmos uns aos outros? Eu poderia praticar anatomia, e... bem, não é como se eu pudesse pedir para mais ninguém na colônia posar de roupa íntima..."
+		
+		-
+		~set bg = otherQuarters
+		~set left = nomi
+		
+		Você _quase_ tem certeza de que Rex faria isso, mas você aceita a premissa frágil sem questionar. Você vai até o quarto de Nomi, onde eles fazem um espaço na cama e desviam o olhar enquanto você se desveste. "Avise-me quando estiver pronta", eles dizem, e se ocupam em organizar seus materiais.
+		
+		Você tira a roupa até a roupa íntima e assume uma pose, com um pé apoiado na cama de Nomi. Eles se viram e soltam uma risadinha, ficando com um tom rosado adorável.
+		
+		-
+		~set left = nomi_wink
+		~set skill_stress - 20
+		
+		Você passa uma hora agradável como musa de Nomi, movendo seu corpo em diversas direções sob a orientação suave de Nomi. Eventualmente, Nomi guarda o carvão, demonstrando um certo senso de conclusão.
+		
+		"Você é realmente [com boa aparência|bonita|bonito], [Name]", eles dizem, timidamente. O rubor volta a aparecer. "Obrigado por posar para mim."
+		
+		O prazer foi meu!
+		
+	
+/******************************************************************************* }*/
+/** Nomi ***********************************************************/
+/******************************************************************************* {*/
+
+=== nomi1Drawing ==============================================
+	~if chara = nomi
+	~if love_nomi >= 10
+	
+	~set mem_turbojetGirlTransform
+	~set bg = quarters
+	~set left = nomi
+	
+	Você encontra Nomi-Nomi na sala de estar, flanqueada por duas telas holográficas, e ela está rabiscando em um caderno de papel de verdade. Uma das telas holográficas está exibindo um programa de animação infantil, enquanto a outra mostra uma parede de texto que parece ser um guia de tradução de algum tipo. 
+	
+	A atenção de Nomi se desloca facilmente entre os três.
+	
+	-
+	
+	Quando eles te veem, eles se assustam, fecham rapidamente suas telas holográficas e se sentam eretos, agarrando seus cadernos de desenho contra o peito.
+	
+	"Ohaiiii, [Name]!", eles exclama, coçando a nuca de forma encantadora. "Como você está?"
+	
+	* "Tudo bem, você pode assistir desenhos aqui."
+		~set left = nomi_sad
+	
+		Nomi relaxa um pouco, soltando um suspiro exagerado de alívio. "Que bom, porque eu adoro desenhos animados!"
+		
+		> continue
+	
+	* "Não estamos um pouco velhos demais para desenhos animados?"
+		~set love_nomi--
+		~set left = nomi_sad
+		
+		Nomi faz beicinho. "Você não é um pouco velho demais para ser tão crítico, [Capitão|Senhorita|Mister], seu metódico!" eles retombaram, franzindo o nariz para você.
+		
+		> continue
+		
+	* "Isso está... em outro idioma?"
+	
+		"Sim, com certeza!", diz Nomi, franzindo o nariz. "É melhor na língua original, mas as legendas também não contam toda a história!"
+		
+		> continue
+		
+	*= continue
+		~set left = nomi
+	
+		Nomi guarda seu caderno de esboços e olha ao redor, como se estivesse compartilhando um segredo. "Eu achei que você ia me repreender por desbloquear meu tablet holográfico", diz ela. "Todos os alunos da Helio têm restrições sobre o que podemos assistir e por quanto tempo, mas vocês têm MUITOS mais desenhos animados do que nós!"
+		
+		Nomi levanta os braços em sinal de desespero. "Como a primeira temporada de Turbogirl Hyperjet Transform!! Que absurdo!!"
+		
+		** "O que é isso?"
+		
+			Nomi engasga. "V-vocês tinham o Turbogirl Hyperjet Transform _todo esse tempo_ e _nunca o viram?!_" ela exclama, batendo as mãos nas bochechas.
+			
+			"É simplesmente o MELHOR programa de todos os tempos! O que mais poderia ter do que estudantes do ensino médio que se parecem com aviões da cintura para baixo, lutando contra alienígenas malignos enquanto lidam com os desafios da vida escolar?"
+			
+			> continue2
+			
+		** "Eu _adoro_ o Turbogirl Hyperjet Transform!"
+			~set var_fan
+			~set left = nomi_happy
+		
+			"O quê?!" Nomi exclama, batendo as mãos nas bochechas. "Sério?!"
+			
+			"É a melhor animação de todos os tempos! O que mais se pode pedir? Meninas estudantes que se parecem com aviões da cintura para baixo, lutando contra alienígenas malignos enquanto lidam com os desafios da vida escolar!"
+			
+			Você tem que concordar: gostamos muito do arco da terceira temporada em que Kamiya e Otoko discordaram sobre se Haruka poderia realmente ser considerada uma “Hyper”._jato_ Se ela fosse parcialmente um helicóptero.
+			
+			> continue2
+			
+		** "Onde você aprendeu a fazer isso?"
+		
+			Nomi encolhe os ombros e move os dedos. "Foi mais ou menos como modificar minhas luvas de jogos", responde. "Claro, um pouco mais complicado porque, nossa, sem querer ofender, mas a sua interface de palmtop está _muito_ desatualizada, mas muitos dos princípios básicos são os mesmos!"
+			
+			Nomi fecha os olhos e inclina a cabeça, sorrindo. "Sabe, você também tem um gênio em relação a esses dispositivos holográficos!", diz ela. "O Dys foi muito útil me ajudando a entender seu sistema antigo!"
+			
+			*** "Espera... você quer dizer, a _nossa_ Dys?"
+			
+				Nomi acena com a cabeça, piscando inocentemente. "Sim!", exclama. "Ele é um amor, não acha?"
+				
+				-
+				
+				"De qualquer forma, o importante é que eu consiga assistir a todos os episódios de “Turbogirl Hyperjet Transform!”." Nomi continua, batendo as mãos nas bochechas.
+				
+				"É a melhor animação de todos os tempos! O que mais se pode pedir? Meninas estudantes que se parecem com aviões da cintura para baixo, lutando contra alienígenas malignos enquanto lidam com os desafios da vida escolar!"
+				
+				> continue2
+			
+		** "Isso soa como uma bobagem completa."
+			~set love_nomi--
+			~set left = nomi_happy
+		
+			"Que coisa! Que coisa!" Nomi exclama, batendo as mãos nas bochechas. "É o melhor desenho animado de todos os tempos! O que mais poderia ter: estudantes do ensino médio que se parecem com aviões da cintura para baixo, lutando contra alienígenas malignos enquanto lidam com os desafios da vida escolar!"
+			
+			> continue2
+			
+	*= continue2
+		~set left = nomi
+		
+		"O arquivo de mídia de Helio só tinha as temporadas de duas a nove, e apenas três dos OVAs," diz Nomi, inflando as bochechas. "Não acredito que, no quarto OVA, a capitã de voo Yumiko seja capturada pelos alienígenas e submetida a lavagem cerebral, fazendo-a acreditar que sempre foi uma agente adormecida alienígena!!"
+		
+		** "Você não assistiu à primeira temporada?!"
+			
+			Nomi encolhe os ombros e cutuca um dedo na bochecha deles. "Crianças de naves espaciais improvisam!"
+			
+			"Não é preciso saber _tudo_ sobre algo que você gosta para se considerar um fã", continua Nomi. "Basta gostar disso de todo o coração, e isso já é suficiente."
+			
+			> continue3
+			
+		** "Isso parece... _exquisitamente_ Ruim."
+			~if !var_fan
+			~set love_nomi--
+			~set left = nomi_sad
+			
+			"Bem, não é para todo mundo!", Nomi ri. "Mas não é preciso ser _grosseiro_ por causa disso!"
+			
+			> continue3
+			
+		** "É isso que você está desenhando?"
+			~set left = nomi_happy
+		
+			"[Name]!" Nomi exclama, pegando o caderno de esboços novamente. "Não olhem!"
+			
+			> continue3
+			
+	*= continue3
+		~set card = nomi1
+		~set left = nomi
+	
+		Nomi ri e vira o caderno de esboços, mostrando alguns dos desenhos. "Eu estava fazendo algumas fanarts da série", dizem. "Bem, é meio que fanart... ok, na verdade é mais como... se _eu_ fosse uma personagem em Hypergirl Turbojet Transform..."
+		
+		** "Está ficando ótimo, continue assim!"
+		
+			"Ah, muito obrigada, [Name]!", diz Nomi, lançando um sorriso encantador. "Com certeza! Farei isso!"
+			
+		** "Que tipo de aeronave você seria?"
+			~ifd skill_empathy > 20
+			~set love_nomi++
+			~set left = nomi_sad
+		
+			Nomi pisca para você, visivelmente surpresa com seu interesse. "O-oh! Hum, sim... bem, tudo bem, mais ou menos... veja, todas as aeronaves mais legais já estão reservadas, e é _indelicado_ ter uma reserva dupla..."
+			
+			Eles juntam as pontas dos dedos indicadores e parecem estar pensativos. "Às vezes, eu desenho a mim mesma – quero dizer, minha personagem – como algo estranho, como, por exemplo, um balão de ar quente? Mas aí eu penso, hum, seria meio interessante se eu fosse a única pessoa “normal” nos Turbogirl Hyperjets..."
+			
+		** "Você será artista quando crescer?"
+		
+			"[Name]," Nomi resmunga, prolongando o som. "Sou um artista. _Agora!_ E não apenas um artista, mas também um escritor. _e_ Sou um artista. Sou completo em todos os aspectos."
+			
+		** "Isso é uma perda de tempo."
+			~set love_nomi--
+			~set left = nomi_sad
+		
+			"Não é, não é!", exclama Nomi, batendo os pés. "Divertir-se não é perda de tempo! Vocês são simplesmente muito chatos!"
+			
+			
+=== nomi2Coauthor ==============================================
+	~if chara = nomi
+	~if love_nomi >= 20
+	// triggers an event in one week's time re: the outcome of your story (allNomiStory)
+	
+	Nomi está instalada na sala de estar, com a tela do seu dispositivo holográfico aberta à sua frente, como se fosse uma mesa de desenho. Em outra tela, há uma coleção de fotos de uma quimera. Nomi alterna o olhar entre as duas telas, com a testa franzida em concentração, enquanto rabisca diretamente na tela usando um stylus.
+	
+	* "O que você está fazendo?"
+	
+		"Bem," responde Nomi, pensativamente. "Eu queria escrever e ilustrar uma história sobre alienígenas, como em Turbogirl Hyperjet Transform, mas usando as criaturas alienígenas que existem aqui em Vertumna, como os mantícoros e os seres sem rosto, e coisas do tipo. Só que, em vez de atacarem a colônia, eles ajudam as pessoas!"
+		
+		** "Isso parece interessante."
+		
+			"Obrigada!" Nomi exclama, rabiscando alegremente em seu desenho. "Tive essa ideia do segundo OVA da série Turbogirl Hyperjet, sabe, aquele em que os Demônios Medusa aparecem e os alienígenas e as Turbogirls precisam se unir para derrotar seu inimigo em comum?"
+			
+			*** "Eu me lembro dessa parte!"
+				~set love_nomi++
+			
+				> continue
+				
+			*** "Não faço ideia do que você está falando."
+			
+				"Tudo bem, de qualquer forma, vai ser diferente", responde Nomi, sem se importar. "E vai ser muito melhor!"
+				
+				> continue
+			
+		** "A organização 'Faceless' nunca ajudaria as pessoas."
+		
+			Nomi para de desenhar e olha para você, batendo a ponta da caneta nos lábios. "Hum, você acha mesmo? Até mesmo em “Turbogirl Hyperjet Transform”, os alienígenas não são... _totalmente._ Ruim. Por exemplo, no segundo OVA, quando os Demônios Medusa aparecem, os alienígenas e as Turbogirls se unem para derrotar seu inimigo em comum!"
+			
+			"Isso faz a gente se perguntar se é realmente possível classificar uma espécie inteira como... _mal_Certo?"
+			
+			*** "O mundo real não é um espetáculo completo."
+			
+				"A arte imita a vida!", exclama Nomi, voltando a rabiscar em seu desenho. "E, às vezes, acontece o contrário também."
+				
+				> continue
+				
+			*** "Você tem um bom argumento..."
+			
+				"Sim, eu também pensava assim", responde Nomi. "Por que a vida não pode imitar a arte?"
+				
+				> continue
+			
+		** "Não é assim que os alienígenas de verdade se parecem."
+			~if mem_work_expeditions >= 5
+			
+			Nomi pisca os olhos e olha para a referência exibida na tela holográfica. "Sério? Mesmo?", ela responde, batendo a caneta nos lábios. "Eu não vi muitos seres alienígenas... apenas aqueles que têm na área de agricultura. Você provavelmente sabe muito mais do que eu!"
+			
+			Eles olham para o desenho que fizeram. "Na verdade, não sou muito bom em aprender na escola", dizem, com um tom leve.
+			
+			> continue
+			
+		**= continue
+		
+			Nomi olha para você, surpresa. "Oh!", ela exclama. "Isso me lembrou... então... estou tentando aprimorar meus conhecimentos sobre anatomia de seres alienígenas, e estou totalmente disposta a escrever, mas..."
+			
+			Eles soltam um suspiro profundo, bagunçando seus cabelos. "Eu meio que não _estive_ aqui tempo suficiente para ter certeza de que está _tudo_ certo, sabe? Para que tudo fique perfeito! E eu quero ter certeza de que estou sendo, sabe, atenciosa em relação a coisas sobre as quais eu não sei muito."
+			
+			"Então, eu estava pensando se você poderia me ajudar com alguns aspectos da criação do mundo da história."
+			
+			*** "Eu adoraria!"
+				~ifd skill_creativity >= 30
+				~set mem_nomiStory = good
+				
+				Você passa uma tarde agradável ajudando Nomi com a história deles. Quando termina, eles te dão um abraço apertado e te agradecem muito pela sua ajuda. Você se sente muito orgulhoso do que você conseguiu.
+				
+			*** "Bem, posso tentar!"
+				~if skill_creativity < 30
+				~set mem_nomiStory = mediocre
+			
+				Você passa uma tarde agradável ajudando Nomi com a história deles. Quando você termina, eles te dão um abraço apertado e te agradecem muito pela sua ajuda.
+				
+			*** "Eu não quero ter nenhuma ligação com isso."
+				~set mem_nomiStory = bad
+				~set love_nomi--
+				
+				"Ah... tudo bem", diz Nomi, com um tom de decepção. "Não tem problema! Eu consigo resolver isso sozinha!"
+				
+	
+=== nomi3ShowSad ==============================================
+	~if chara = nomi
+	~if love_nomi >= 30
+	
+	~set bg = quarters
+	~set left = nomi
+	
+	Nomi está em seu lugar habitual no salão, cercada por sua coleção cada vez maior de travesseiros de corpo e bichos de pelúcia.
+	
+	Eles estão aconchegados, com os braços envolvendo um enorme brinquedo de pelúcia, e parecem estar navegando sem muito interesse pela lista de filmes disponíveis no arquivo de mídia da colônia.
+	
+	* "Encontrou alguma coisa interessante?"
+		~set left = nomi_sad
+	
+		"Nãoooooooooooooooo...!" Nomi suspira, virando de lado. "Faz tanto tempo desde que terminei de ler toda a história de Maid Stalker Aries! Não acredito que terminou com um final inacabado!!"
+		
+		> continue
+		
+	* "Você está bem?"
+		~set left = nomi_sad
+	
+		"Não!" Nomi faz beicinho. "Eu fui traída!! Eu terminei de ler toda a história de Maid Stalker Aries, e ela terminou em um final inacabado!!"
+		
+		Eles tombam de lado, agarrando seu bichinho de pelúcia contra o peito, em agonia.
+		
+		> continue
+		
+	*= continue
+	
+		"Eu não sabia que a série Stratosphere tinha sido encerrada antes mesmo de a exibição terminar!" Nomi reclama. "Você tem todos os episódios, exceto o final da temporada, que foi dividido em duas partes!"
+		
+		Eles enterram o rosto no brinquedo de pelúcia. "Agora eu nunca vou saber como a história termina...", eles soluçam. "É simplesmente... não é _justo_ que nunca mais possamos assistir a nenhum programa novo."
+		
+		** "Isso não tem a ver com o programa, certo?"
+			~ifd skill_empathy > 30
+			~set left = nomi
+			
+			Nomi enxuga os olhos e solta um suspiro profundo. "Sim...", dizem, sem olhar nos seus olhos. "Eu acho... que isso é meio verdade. Isso só me lembra que... hum..."
+			
+			Eles puxam um fio do seu bichinho de pelúcia. "Sabe...", eles continuam em voz baixa. "Que, hum, tudo acaba, e... às vezes, isso acontece muito antes do que você imagina."
+			
+			-
+			
+			"Quando cheguei aqui, lembro de ter visto sua enorme biblioteca de mídia e de ter pensado: _uau, isso é incrível! Nunca vou ficar sem nada para assistir!_ Era como se... o mundo inteiro ainda estivesse à minha frente, pronto para ser descoberto. Um novo planeta, novas pessoas, uma nova vida..."
+			
+			Nomi enterra os dedos no brinquedo de pelúcia. "Agora parece que tudo está _sempre_ em chamas, e todos estão _sempre_ me pressionando para que eu 'cresça'. O que há de errado em ser inocente! Por que tudo precisa ser tão sombrio o tempo todo!"
+			
+			-
+			
+			Eles limpam os olhos novamente, com raiva. "_E._ Não estou recebendo mais episódios dessa série idiota que eu gosto! Isso não é justo!"
+			
+			*** "Às vezes, a verdade é difícil de aceitar."
+				~set love_nomi--
+			
+				"Não preciso que ninguém me diga. _mim._ Isso!" Nomi exclama. "Eu sei que a vida é difícil, mas... ainda é normal ficar chateado com as coisas!"
+				
+			*** "Entendo. É difícil."
+			
+				Nomi acena com a cabeça, o queixo tremendo enquanto tenta se recompor. "Sim...", dizem, inclinando a cabeça para cima e tentando esboçar um sorriso. "Obrigado por entender, [Name]."
+				
+		** "Talvez possamos criar um final diferente?"
+			~ifd skill_creativity > 30
+			~set love_nomi++
+			~set skill_creativity++
+			~set left = nomi
+			
+			Nomi enxuga os olhos e olha para você com esperança. "Mesmo?", ela pergunta. "Você faria isso por mim?"
+			
+			*** "Me conte tudo sobre “Maid Stalker Aries”."
+			
+				A Nomi começa a fazer um resumo completo de “Maid Stalker Aries”, incluindo detalhes como os tipos sanguíneos e os signos astrológicos dos personagens. É muita informação, mas vocês dois conseguem criar um roteiro de fã bem interessante para o episódio que está faltando.
+				
+				-
+				
+				"E então, Áries e Sagitário se abraçam, no momento em que a luz do portal interestelar os envolve... e a câmera se afasta, mostrando uma imagem fantasmagórica do rosto de Gêmeos, sorrindo para eles, vindo do reino espiritual!"
+				
+				Nomi bate palmas, demonstrando entusiasmo. "Está perfeito!" Eles exclamam. "Muito melhor do que simplesmente deixar como está. _direita._ Antes da batalha decisiva contra os Agentes das Estrelas!"
+				
+				-
+				
+				Eles alisaram a pelúcia com um olhar pensativo. "Obrigado, [Name]", disseram. "Estava muito chateado com o final abrupto porque... isso me lembrou que, embora _tudo_ termine... às vezes, isso acontece muito antes do que você consegue suportar."
+				
+				-
+				
+				"Quando cheguei aqui, lembro de ter visto sua enorme biblioteca de conteúdo e de ter pensado: _uau, isso é incrível! Nunca vou ficar sem nada para assistir!_ Era como se... o mundo inteiro estivesse ainda à minha frente, pronto para ser descoberto."
+			
+				Nomi enterra os dedos no brinquedo de pelúcia. "Agora parece que tudo está _sempre_ em chamas, e todos estão _sempre_ me pressionando para que eu 'cresça'. O que há de errado em ser inocente! Por que tudo precisa ser tão sombrio o tempo todo!"
+					
+				**** "Haverá mais experiências positivas."
+					~set skill_rebellion--
+				
+					Nomi acena com a cabeça, o queixo tremendo enquanto tenta se recompor. "Sim...", dizem, inclinando a cabeça para cima e tentando esboçar um sorriso. "É uma boa maneira de ver as coisas, [Name]."
+			
+				**** "Não se prenda às suas expectativas."
+				
+					"Não preciso que ninguém me diga. _mim._ Isso!" Nomi exclama. "Eu sei que a vida é difícil, mas... ainda é normal ficar chateado quando isso acontece!"
+			
+				**** "A vida é difícil, supere isso."
+					~set skill_rebellion++
+				
+					"Pfft!", diz Nomi, com desdém. "Isso não significa que eu _tenha_ que gostar!"
+				
+		** "Parece complicado, cara."
+		
+			"Sim..." Nomi responde, sem sequer olhar para você. Ela aperta o bichinho de pelúcia contra si e continua navegando pelo arquivo de mídia.
+			
+		** "São apenas apresentações holográficas."
+			~set love_nomi--
+			~set left = nomi_sad
+		
+			Nomi franze a testa ao te olhar. "Não tem nada de mais interessante para fazer do que ser uma pessoa malvada? [Name]“Vá e faça o que quiser.” _você_ Gosto de fazer isso, então, por favor, me deixe em paz."
+	
+	
+=== nomi4Sucks ==============================================
+	~if chara = nomi
+	~if love_nomi >= 40
+	
+	~set bg = colony
+	~set charas = none
+	
+	Você está caminhando pela colônia quando percebe um borrão de cores e movimento no canto da sua visão.
+	
+	-
+	
+	~set skill_stress + 5
+	~set left = nomi
+	~set effect = screenShake
+	
+	BOOM!
+	
+	Nomi se choca contra você em um caos de movimentos descontrolados e gritos agudos, fazendo com que ambos caiam no chão.
+	
+	-
+	~set left = nomi_sad
+	
+	"Meu Deus!!" “Que susto!”, exclama Nomi. Eles imediatamente se abaixam e começam a recolher os papéis que haviam voado de suas mãos quando eles caíram. "Eu sou... _Tão, tão, tão, tão._ Desculpe! Às vezes, minha mente está ocupada com outras coisas e eu não presto atenção por onde estou indo!"
+	
+	"Ah!", eles exclama, limpando a torrada e colocando-a de volta na boca. "É preciso comer o café da manhã, mesmo quando se está atrasado!"
+	
+	* "Sua melhoria não é super agilidade, certo?"
+		~set love_nomi--
+	
+		Nomi faz uma pausa em suas tentativas frenéticas de se recuperar.
+		
+		"Oh! Ah...", eles respondem, olhando para você com grandes olhos. "É um assunto complicado..."
+		
+		> continue
+		
+	* "Não se preocupe com isso!"
+	
+		Nomi solta uma risadinha e continua a recolher os papéis que estavam espalhados. O rosto dela está vermelho. "Tudo bem, se é isso que você quer! Obrigada, [Name]!"
+		
+		"Talvez, se eu tivesse um aprimoramento genético como todo mundo, eu conseguiria prestar atenção para onde estou indo!"
+		
+		> continue
+		
+	* "Cuidado para onde você vai!"
+	
+		"Desculpe! Desculpe, desculpe, desculpe", Nomi diz, envergonhada, tentando freneticamente recolher os papéis que estavam espalhados. "Desculpe, por favor, me desculpe", eles dizem, puxando um dos papéis que estava embaixo do seu sapato.
+		
+		Eles aplanam o documento e o adicionam à pilha, depois abraçam os papéis contra o peito. "Vou dar espaço para vocês!"
+		
+	*= continue
+		~call charafact(nomi, enhancement)
+	
+		 Nomi se levanta e oferece a mão para te ajudar a levantar, depois tira a poeira de você. "Na verdade, eu não sei qual é o meu aprimoramento genético, ou, hum... nem mesmo se eu tenho um de verdade!"
+		 
+		 "Meus pais decidiram trancar meus prontuários médicos, desde quando eu era bebê, porque eles tinham essa ideia. _selvagem; indomável; natural._ A ideia era que eles queriam que eu crescesse sem sentir que precisava ser, digamos, perfeita. Eles acham que é inadequado que os pais façam essa escolha pelos seus filhos."
+		 
+		 ** "Eu também não tenho!"
+			~if mem_perk = nothing
+			
+			"Nossa, sério?!" exclama Nomi. "Uau, eu achei que _todos_ os garotos que cresceram nas colônias tinham superpoderes!!"
+			
+			Nomi parece estar particularmente entusiasmada com essa revelação.
+			
+			> continue2
+			
+		** "Não é tão bom quanto parece."
+			~if mem_perk != nothing
+		
+			"É fácil para você dizer, [Capitão|Senhorita|Mister], eu tenho superpoderes incríveis!", exclama Nomi, colocando a mão na cintura e mostrando a língua. "O resto de nós tem que se virar com inteligência e carisma!"
+			
+			Nomi levanta as sobrancelhas. "Talvez eu seja como o Príncipe Cibernético Galáctico Umiyama, e um dia um hopeye falante virá me dizer que preciso derrotar os Mecha Ultra Seres do Submundo!"
+			
+			> continue2
+			
+		** "Ah, que chato!"
+		
+			"Bem... mais ou menos?" Nomi responde, tocando o dedo indicador na bochecha, pensativo. "Mas também, em certa medida, não? Na verdade, tudo bem! Às vezes, não me importo nem um pouco!"
+			
+			Nomi levanta as sobrancelhas. "Talvez eu seja como o Príncipe Cibernético Galáctico Umiyama, e um dia um hopeye falante virá me dizer que preciso derrotar os Mecha Ultra Seres do Submundo!"
+			
+		** "Isso é muito inteligente!"
+			
+			"Sim, eu também acho!", responde Nomi, sorrindo abertamente. "Às vezes eu penso em que tipo de superpoder legal eu gostaria de ter, mas na maioria das vezes, eu simplesmente imagino que meus pais estão apenas evitando me dizer que me deram o superpoder de ser incrivelmente fantástica!"
+			
+			Nomi levanta as sobrancelhas. "Talvez eu seja como o Príncipe Cibernético Galáctico Umiyama, e um dia um hopeye falante virá me dizer que preciso derrotar os Mecha Ultra Seres do Submundo!"
+			
+			> continue2
+			
+	*= continue2
+	
+		Nomi começa a caminhar ao seu lado, falando animadamente e gesticulando com as mãos. "Eu sei que meus pais só queriam que eu soubesse que posso ser o que eu quiser quando crescer, e que não preciso ser super forte ou super inteligente para ser feliz."
+		
+		"Eles sempre me diziam: _nada e ninguém sabe o que é melhor para a Nomi, a não ser a própria Nomi!_ E eu realmente acho que isso é verdade."
+		
+		-
+		
+		Eles param e se viram para você, com uma expressão séria por um momento. "Às vezes, parece... bem..."
+		
+		Nomi estreita os olhos, olhando para o céu. "Às vezes me pergunto se sou boa em alguma coisa apenas porque tenho alguma vantagem secreta da qual não tenho conhecimento... ou, às vezes, penso o contrário, como, se não sou muito boa em algo, fico irritada porque talvez _eu pudesse_ ter sido boa nisso."
+		
+		-
+		
+		"Foi realmente ruim no programa Helio, porque _todo mundo_ é muito bom em _alguma_ coisa. Geralmente, são coisas como marcha e tiro. Pensei que talvez fosse diferente aqui, onde há pessoas com _todos os tipos_ de habilidades, mas..."
+		
+		Eles suspiram. "Não importa o que eu tente, sempre tem alguém que é _muito_ melhor nisso. Então, eu sinto que... eu sou péssimo em tudo."
+		
+		** "Todo mundo é ruim no começo!"
+			~set left = nomi
+			
+			"É o primeiro passo para se tornar bom em alguma coisa!", diz Nomi, com entusiasmo. "Isso é de um programa que eu costumava assistir. E acho que não sou péssima em _tudo_..."
+			
+			Eles fazem uma pose com uma pistola laser imaginária. "Eu sou muito bom em Laser Fable! Pew, pew!"
+			
+		** "É uma merda chupar!!"
+			"Com certeza!" Nomi diz isso, e então faz um barulho engraçado com a boca, como se estivesse imitando um som estranho. Parece que eles não têm certeza se você está brincando com eles ou não.
+	
+		** "Você não é nada _fraca_ quando se trata de parecer incrivelmente atraente."
+			~set mem_flirt_nomi
+			~set love_nomi--
+			
+			Você levanta as sobrancelhas de forma sugestiva.
+		
+			Nomi faz uma careta. "Eca, você está falando como o Rex!", ela ri e te dá um leve empurrão no braço.
+			
+	
+=== nomi5Multiplayer ==============================================
+	~if chara = nomi
+	~if love_nomi >= 50
+	
+	~set bg = colony
+	~set midleft = rex
+	
+	Onde você normalmente veria Rex e Nomi brincando juntos, você encontra apenas Rex. Você pergunta a ele onde está Nomi, e ele encolhe os ombros. "Desculpe, eu não sei! Eles mencionaram que não estavam se sentindo muito bem. Provavelmente estão subindo de nível no personagem deles em 'Legends of Avamar'; você pode tentar enviar uma mensagem para eles pelo 'holopalm'?"
+	
+	Você agradece a Rex e volta para o seu quarto.
+	
+	-
+	
+	~set bg = bedroom
+	
+	Você se acomoda na cama e acessa o servidor privado de “Legends of Avamar” da Nomi. Na Terra, provavelmente haveria milhares de pessoas jogando este jogo, mas agora são apenas alguns nerds corajosos.
+	
+	Assim como o Rex disse, a Nomi acessou uma das contas dela e enviou uma mensagem para você:
+
+	-
+	
+	~set bg = otherQuarters
+	~set left = nomi
+	~set effect = holopalm
+	
+	_hey-heyyyyyy! sorry if you were looking for me, i feel super crummy so i'm gonna spend some time in Avamar ^o^_
+	
+	_Estou subindo de nível um personagem alternativo agora! Se você criar um novo personagem, posso te ajudar com as primeiras missões em grupo!_
+	
+	-
+	~set bg = bedroom
+	~set effect = holopalm
+	
+	Que tipo de personagem você gostaria de interpretar?
+
+	* Guerreiro!
+		~set mem_rp = warrior
+	
+		> continue
+	
+	* Mago!
+		~set mem_rp = wizard
+	
+		> continue
+	
+	* Por conta própria!
+		~set mem_rp = rogue
+	
+		> continue
+	
+	* Eu não tenho tempo para isso.
+		~set mem_NoDateNomi // you need to have this conversation with Nomi for them to feel comfortable with you
+	
+		Você diz a Nomi que não está interessado em participar, e ela te envia um emoji triste.
+	
+	*= continue
+		~set bg = fantasy_forest
+		~set effect = holopalm
+	
+		Você entra no jogo com seu novo personagem, depois de passar alguns minutos tendo uma pequena crise existencial por causa do nome dele. Eventualmente, você desiste e o nomeia com o seu próprio nome.
+		
+		-
+		~set left = nomi
+		
+		A Nomi está esperando por você com seu novo personagem, Mydraeis, uma arqueira élfica de cabelos ruivos longos. Ela pula algumas vezes em sua direção.
+		
+		_ur character is sooooooooooooooooo cute!! hehe <3_
+		
+		** "Ah, obrigado! O seu também!"
+			~set mem_flirt_nomi
+		
+			_Hehe, você acha? Muito obrigado(a) !_
+			
+			> continue2
+		
+		** "Vamos brincar!"
+		
+			_Ok, ok! Vamos lá!_
+		
+			> continue2
+		
+	*= continue2
+		~set bg = pinup_nomi_game
+	
+		Você realiza as primeiras missões com a personagem Nomi. Ela é um pouco mais poderosa do que você, então há bastante tempo para conversar. Nomi mantém uma conversa constante sobre suas aventuras, escrevendo como se estivesse falando pela personagem.
+		
+		-
+		
+		_Tremam diante do meu arco, criaturas intrometidas! A floresta não sentirá falta da vossa presença!_
+		
+		-
+		
+		É difícil não notar como Nomi parece mais séria e articulada quando está escrevendo na persona do personagem, em vez de simplesmente falar! Você nem imaginava que ela tinha essa capacidade.
+		
+		Você participa?
+		
+		** Com certeza, sim!
+			~set love_nomi++
+			~set var_rp
+		
+			Você responde:
+		
+			[if mem_rp = warrior]
+				_Experimente a minha lâmina de vingança, vilão!_
+			[elseif mem_rp = wizard]
+				_Poderes ocultos decidem o seu destino!_
+			[else]
+				_Você não verá a morte se aproximando das sombras!_
+			[end]
+			
+			Nomi te envia uma sequência de corações.
+			
+			> continue3
+			
+		** Por favor, não.
+		
+			Você quer dizer que... tudo bem se a Nomi quiser fazer disso um grande problema, mas você só quer jogar.
+			
+			Parece que eles não se importam e continuam conversando, mantendo a caracterização.
+			
+			> continue3
+
+	*= continue3
+	
+		Você joga por um tempo até ter que parar para vender seus itens ao vendedor, admirando os acessórios que poderá comprar quando tiver mais ouro. Nomi abre uma janela de troca com você e coloca um colar nela – é um dos mais caros, e oferece um enorme aumento nos atributos! Incrível!
+		
+		_((i thought it would look good on you <3 <3 <3))_
+		
+		** Aceite o elogio e retribua com um flerte.
+			~set mem_flirt_nomi
+		
+			[if var_rp]
+				Você responde: _Eu usarei isso na batalha e pensarei em você, minha estrela!_
+			[else]
+				You type back: _yeah it'll match my eyes!! i'll think of you when i wear it. <3_
+			[end]
+			
+			Nomi responde com um emoji de coração.
+			
+			> continue4
+			
+		** Aceite isso sem dizer nada.
+		
+			Você aceita o colar e o coloca no seu personagem. Estatísticas excelentes!
+			
+			> continue4
+			
+		** Feche a janela de negociação em vez disso.
+			
+			> continue4
+			
+	*= continue4
+
+		Você e Nomi lutam para abrir caminho por um acampamento de gnolls e se encontram frente a frente com o grande e perigoso Grazz Magepelt. Nomi prepara seu arco.
+		
+		_Heróis, somos chamados para a batalha!_
+		
+		** Batalha!
+			~call battle(combat)
+
+		**= win
+			~set var_win
+			~set bg = fantasy_forest
+			~set effect = holopalm
+		
+			Você emerge vitorioso contra Grazz Magepelt. Ao fechar a janela de saque, você recebe uma mensagem de Nomi:
+			
+			_Nosso vínculo é mais forte do que qualquer mal que possa afligir esta terra! O poder do verdadeiro amor supera tudo!_
+			
+			> kissreact
+		
+		**= lose 
+			~set var_lose
+			~set bg = fantasy_forest
+			~set effect = holopalm
+			
+			Você se esquece de ficar parado enquanto Grazz lança a habilidade “Círculo de Chamas” e é completamente destruído. Enquanto você faz a triste jornada do cemitério de volta ao seu corpo, Nomi envia uma mensagem:
+			
+			-
+			
+			_Não se preocupe! Um beijo de amor verdadeiro pode ressuscitar os mortos!_
+			
+			-
+			= kissreact
+			
+			Nomi envia um emoji de beijo e, em seguida, uma sequência de pontos de interrogação.
+			
+			*** "Espera, o quê?"
+			
+				((_não seja estranho, meu Deus, hahaha!! É só no jogo-!!_))
+				
+				>>>
+				
+			*** "Sim, é perfeito para os nossos personagens!"
+				~set var_kiss
+				~set mem_flirt_nomi
+				
+				((_yay omg I'm happy you Get It lmao ^o^_))
+				
+				-
+				
+				Aguarde alguns minutos enquanto Nomi redige a mensagem. Finalmente, eles a enviam para você:
+				
+				[if var_win]
+					_Mydraeis Treewhisper se vira e abraça [Name] em seus fortes braços. "Meu amor", dizem, "ao seu lado, eu enfrentaria qualquer inimigo. Nada me assusta mais do que a perspectiva de uma vida sem você."_
+					
+					_A arqueira de cabelos avermelhados se inclina para pressionar seus lábios contra... [Name]E, selando seu amor com um beijo._
+				[else if var_lose]
+					_Mydraeis Treewhisper ajoelha-se ao lado do corpo ferido de seu amado, [Name]. "Maldição, destinos implacáveis!", exclama para o céu indiferente, "Vocês não podem arrancar a flor que floresce do nosso vínculo!"_
+					
+					_A arqueira de cabelos avermelhados se inclina para pressionar seus lábios contra... [Name]“de”, despejando em. [eles|a dela|ele] a energia vital ilimitada do seu amor._
+					
+					Você clica no botão para reviver seu personagem, e Nomi comemora.
+				[end]
+
+				> irl
+				
+			*** "Isso não parece certo..."
+			
+				_((ah, tudo bem, tudo bem, não se preocupe!!! Está tudo bem!!! Me desculpeeeeee))_
+				
+				> irl
+				
+	*= irl
+		~set bg = bedroom
+		~set effect = holopalm
+		// don't show nomi because you're just texting
+
+		Você desloga do jogo e abre uma janela de chat com a Nomi. O que você diz?
+		
+		** "O que era aquilo, afinal?"
+		
+			_Meu Deus, não foi nada, eu só estava me divertindo, prometo!! Eu não gosto disso._ qualquer pessoa. _Tipo isso, hahaha._
+			
+			> demisexual
+			
+		** "Isso foi muito divertido!"
+		
+			_Nossa, sim, muito obrigada! Eu também me diverti muito! Haha, talvez eu use isso como inspiração para o meu mangá. Com certeza, não gosto de ninguém assim, nossa!_
+			
+			> demisexual
+		
+		** "Então... você gostaria de nos encontrarmos pessoalmente para fazer isso?"
+			~set mem_flirt_nomi
+			~set love_nomi--
+			
+			_MEU DEUS, [Name], NÃO! DE JEITO NENHUM! Hahahahaha, não entenda mal, mas eu não gosto de NINGUÉM desse jeito. Meu Deus, hahaha._
+			
+			> demisexual
+	
+	*= demisexual
+		~set mem_nomi_demisexual
+		
+		_Às vezes, parece que todo mundo aqui é só um monte de HORMONIOS! De repente, todo mundo se importa com o que as pessoas estão fazendo de obsceno, e eu fico aqui, sem entender..._
+		
+		-
+		
+		_Ecaaaaaaaaaaaaaaaaa!_
+
+		** "Ah! Eu também me sinto assim."
+			~set mem_asexual
+		
+			_oh worm?????? that's cool!! demi/ace bros hahaha_
+			
+			-
+			
+			_porque é que... bem, talvez eu possa me interessar por isso um dia??? Mas, hmm..._
+			
+			-
+			
+			_Acho que eu realmente precisaria gostar muito de alguém primeiro, sabe?_
+			
+			> flirt
+		
+		** "Acha que talvez possa ter interesse, um dia?"
+		
+			_Ok, ok, às vezes é como... bem, talvez eu possa me interessar por isso um dia??? Mas, hmm..._
+			
+			-
+			
+			_Acho que eu realmente precisaria gostar muito de alguém primeiro, sabe?_
+			
+			-
+			
+			= flirt
+			
+			*** "Como o Rex?"
+			
+				_[Name]!!! Ah, isso é complicado!!!!!_
+				
+				-
+				
+				_Eu gosto muito do Rex, mas ele é tão... (e aqui você pode adicionar uma palavra que expresse o que você acha dele, como “engraçado”, “estranho”, “irritante”, etc., dependendo do contexto)._
+				
+				-
+				
+				_Quer dizer, ele é TÃO “Rex”._
+				
+				-
+				
+				_Não acho que conseguiria. Hum... haha. Continue assim._
+				
+				-
+				
+				_Se você entende o que eu quero dizer!_
+				
+				> continue5
+				
+			*** "Como eu?"
+				~set mem_flirt_nomi
+				
+				_oh_
+				
+				-
+				
+				_AH!_
+				
+				-
+				
+				_Ah, um “hahaha”, talvez?! Não conte com isso, tá bom?_
+				
+				> continue5
+				
+			*** "Sim, quem sabe!"
+			
+				_Sim!! Que legal!! Talvez! Ou talvez não!!!!!!_
+				
+				-
+				
+				_A experiência aqui na Nomi é muito boa!_
+				
+				-
+				
+				_No momento, não estou pensando muito sobre isso._
+				
+				-
+				
+				_Eu simplesmente não consigo imaginar gostar tanto de alguém._
+				
+				-
+				
+				_ou que eles gostem tanto de MIM, hahaha._
+				
+				> continue5
+		
+		** "Talvez você ainda não tenha encontrado a pessoa certa."
+		
+			_Meu Deus, que falta de educação!!!_
+			
+			-
+			
+			_Uau. [Name] Você não pode simplesmente dizer isso para alguém, não é assim que as coisas funcionam._
+			
+			-
+			
+			_Só porque eu _posso_ gostar de alguém no futuro, isso não significa que meus sentimentos _não são válidos_ no momento presente._
+			
+			*** "Desculpe!"
+			
+				_it's oki ^o^_
+				
+				-
+				
+				_Eu simplesmente não consigo imaginar gostar tanto de alguém._
+				
+				-
+				
+				_ou que eles gostem tanto de MIM, hahaha._
+				
+			**** "Por que esperar?"
+			
+				_Porque é muito, muito nojento! HAHAHAHA!!!_
+				
+				> continue5
+			
+	*= continue5
+	
+		~set card = nomi2
+		// They never seem to get things right, but their enthusiasm sees them through.
+		~call charafact(nomi, more)
+	
+		_mas, de qualquer forma, obrigado por jogar comigo!_
+		
+		-
+		
+		_Às vezes, é mais fácil falar sobre essas coisas quando posso fingir ser outra pessoa, sabe?_
+			
+	
+=== nomi6Comics ==============================================
+	~if chara = nomi
+	~if love_nomi >= 60
+	
+	Você está prestes a desafiar Nomi para uma partida de Laser Fable, mas percebe que ela parece um pouco desanimada hoje.
+	
+	Quando você pergunta o que está acontecendo, eles apenas suspiram e arrastam os pés na terra. "[Name]... o que você quer ser quando crescer?"
+	
+	* "Um herói ou um explorador."
+		~set mem_aspiration_hero
+	
+		> continue
+		
+	* "Quero dedicar minha vida ao conhecimento."
+		~set mem_aspiration_scientist
+	
+		> continue
+		
+	* "Eu quero estar no comando."
+		~set mem_aspiration_politician
+
+		> continue
+	
+	* "Eu só quero uma vida tranquila e comum."
+		~set mem_aspiration_domestic
+	
+		> continue
+		
+	* "Não faço ideia."
+		~set var_clueless
+	
+		> continue
+		
+	*= continue
+	
+		[if !var_clueless]
+			"Nossa... é incrível que você já saiba o que quer fazer...", diz Nomi, impressionada. "Como é _isso_?"
+		[end]
+		
+		"Tenho pensado muito no que _eu_ quero fazer com a minha vida, mas simplesmente não sei," diz Nomi, fazendo um biquinho. "Eu pensei que estar aqui significaria que eu poderia encontrar _algo_ em que eu fosse boa, mas tudo o que eu tento... simplesmente não funciona! É chato, e eu não sou _boa_ em nada, exceto em desenhar e escrever!"
+		
+		-
+		
+		"Antes de chegarmos a Vertumna, eu achava que acabaria fazendo exatamente o que me fosse designado", continua Nomi. "Tínhamos um cronograma de tarefas, certo? E eu imaginei que continuaria trabalhando no refeitório, e então poderia passar o _resto_ do tempo jogando jogos de realidade virtual e inventando histórias."
+		
+		Eles fazem uma expressão de descontentamento. "Eu descasquei... _muitas_ batatas."
+		
+		-
+		
+		"Mas desde que chegamos aqui, tenho conversado com a Marz, e ela está realmente convicta de que qualquer colônia que valha a pena viver precisa ter artistas e escritores, como eu." Eles juntam as pontas dos dedos. "Então, estava pensando... e se eu realmente seguisse meus sonhos?"
+		
+		Nomi se anima um pouco só de falar sobre isso. "Eu poderia ser uma artista de quadrinhos! Ou uma designer de jogos holográficos! Ou uma escritora! Ah, eu poderia ser qualquer coisa, desde que possa criar coisas que as pessoas gostem! O que você acha, [Name]?"
+		
+		** "A colônia _precisa_ de pessoas como essas!"
+		
+			"Você realmente pensa isso?!" Nomi exclama, levando as mãos ao rosto e levantando um pé do chão. "Ah, estou tão feliz!"
+			
+			"Vocês sabiam que, na antiguidade, existiam pessoas chamadas bardos, cuja única _função_ era contar histórias?" eles continuam. "Isso parece ser a coisa mais incrível que existe!"
+			
+		** "Precisamos, antes de tudo, focar na sobrevivência."
+		
+			Nomi solta um suspiro de frustração. "É isso que as pessoas sempre _dizem_, mas e depois? As pessoas não precisam de algo _para o qual viver_?"
+			
+			*** "Não há espaço para erros, Nomi."
+				= crushdreams
+				// this sucks for Nomi, but maybe this means they're in the right place at some crucial point to save someone or provide some small bonus to overall preparation. The Devil's Bargain.
+				~set mem_nomi_NoComic
+				~set mem_defense++ 
+				
+				Nomi olha novamente para o chão. "Ah", dizem, em tom baixo. "Eu achei que você seria mais compreensiva, [Name]."
+				
+				Eles forçaram um sorriso. "Por favor... esqueçam o que eu disse, tudo bem? Foi bobagem. Em vez disso, vou encontrar algo para fazer e ajudar a colônia."
+				
+			*** "Eu não tinha pensado nisso dessa maneira."
+				
+				Nomi sorri. "Tudo bem!", dizem, dando um leve tapinha no seu braço. "É tudo por causa desses militares, não é? Eles fazem parecer que tudo é uma questão de vida ou morte. Pessoalmente, acho que é _totalmente_ válido querer apenas espalhar coisas boas no mundo!"
+			
+			*** "Não seja tão infantil."
+				~set love_nomi--
+				~set mem_nomi_NoComic
+		
+				> crushdreams
+	
+	
+=== nomi7Mural ==============================================
+	~if chara = nomi
+	~if love_nomi >= 70
+	
+	~set bg = colony
+	~set left = nomi
+	
+	Você vê Nomi atravessando o pátio, saindo do depósito em direção aos alojamentos, carregando um braço cheio de latas de tinta. "E-ei, [Name]!", ela exclama, quase deixando uma das latas cair. "Ei, você pode me ajudar com isso?"
+	
+	Você pega algumas das latas e Nomi suspira aliviada. "Ufa! Muito obrigada! Esta é minha terceira viagem... Acho que finalmente consegui todas as cores que preciso. Vai ser _incrível_!"
+	
+	Ao ver sua expressão de curiosidade, Nomi solta uma risadinha e começa a caminhar saltitando em direção às áreas de convivência. "Vem! Eu te mostro!"
+	
+	-
+	
+	~set bg = otherQuarters
+	~set left = nomi
+	
+	Você segue Nomi até o conjunto de quartos que ela compartilha com seus pais. Nomi te guia por entre os móveis do quarto e entra no quarto delas, que está vazio. A luz entra por uma claraboia, e Nomi fica embaixo dela, esticando os braços para os lados e girando um pouco. "Eu vou pintar um mural!"
+	
+	"Minha mente está a divagar. _velocidade da luz_ com possibilidades," Nomi declara, puxando os cabelos. "Estou embriagado de poder! Eu poderia fazer qualquer coisa! [Name]Você precisa me ajudar a decidir."
+	
+	-
+	~set left = nomi
+	
+	Nomi pega o caderno de esboços e mostra alguns desenhos conceituais. Temáticos espaciais, de selva, o interior de um navio pirata, arte abstrata... todos os elementos principais estão presentes. Nomi tem estado muito ocupado(a). Eles olham para você, demonstrando grande indecisão.
+	
+	* "Todos eles parecem ótimos."
+	
+		"Você acha?", responde Nomi. "Eu realmente me esforcei muito com eles... mas agora preciso escolher! É terrível! Como posso escolher apenas um?"
+		
+		>>>
+		
+	* "Você deveria escolher um tema espacial!"
+		
+		Nomi enruga o nariz. "Eu também pensei isso, mas então me perguntei: será que é um pouco óbvio demais? Sabe, considerando que a história se passa no espaço? Parece um pouco... _simples_."
+		
+		>>>
+		
+	* "O tema da selva parece ter potencial."
+	
+		"Sim, eu também acho!", diz Nomi. "Mas não é um pouco estranho ter uma floresta tropical verde aqui em Vertumna? Quer dizer... _Eu_ nunca _vi_ uma árvore verde. Então, devo transformá-la em uma floresta de Vertumna, em vez disso? Ah... eu não sei... agora eu acabei de adicionar _mais_ uma opção..."
+		
+		>>>
+		
+	* "Adorando a atmosfera dessa peça abstrata."
+	
+		"É tão limpo e moderno, não é?", responde Nomi, segurando o caderno de esboços de um lado, depois do outro. "Parece um vídeo promocional sobre como o futuro deveria ser. Tudo em cores vibrantes e formas geométricas marcantes. Eu meio que gosto, mas, o que isso realmente significa, sabe? Será que este é um lugar onde eu me sentirei confortável para viver, quando o _verdadeiro_ futuro for tão exuberante e selvagem?"
+		
+		>>>
+		
+	* "Quem não gostaria de morar em um navio pirata?"
+	
+		"Eu sei!", exclama Nomi. "Seria como viver em um jogo de realidade virtual! Como se fosse um jogo de interpretação!"
+		
+		Eles apoiam o pé em uma lata e adotam uma pose elegante. "Nomeação, governante dos mares! Flagelo dos sete ventos! Saqueador de tesouros!"
+		
+		Nomi faz uma pausa e faz uma expressão. "Hum... talvez eu deva deixar de lado essa última parte."
+		
+		>>>
+		
+	* "Por que não colocar algo diferente em cada parede?"
+		~set left = nomi_happy
+	
+		Nomi olha para você. "Hum... oh, _estrelas_, [Name], isso é perfeito! Por que eu não pensei nisso antes!"
+		
+		Eles começam a rasgar páginas do seu caderno de esboços e a colá-las nas paredes. "Esta aqui... não, aqui... as cores vão se complementar... e, oh, não, esta parede recebe mais luz durante a maior parte do ano, então..."
+		
+		-
+		
+		Após alguns minutos de planejamento frenético, Nomi te segura pelos ombros. "Isso! Vai! Ser! Incrível!", exclama. "Obrigado! Você é um gênio!"
+		
+		Eles observam as paredes com uma excitação quase incontrolável. "O que você acha, [Name]? Você quer ajudar a transformar essa visão em realidade?"
+		
+		** "Com certeza, eu sei o que fazer."
+			~ifd skill_creativity > 40
+			~set love_nomi++
+			~set skill_creativity++
+			~set var_help
+			~set left = nomi
+			
+			Você também é uma pessoa criativa, afinal! Você e Nomi começam a transferir seus esboços para a parede. Depois de alguns minutos supervisionando você, Nomi se afasta e permite que você use sua imaginação para finalizar o trabalho.
+				
+			"Você é muito bom nisso!", eles afirmam. "Você já pensou em se tornar um artista também?"
+			
+			-
+		
+			Durante a maior parte do dia, o ambiente é um caos total. Nomi insiste repetidamente que isso faz parte da experiência. Quando o segundo sol começa a se pôr, você se afasta e observa o que conseguiu realizar.
+			
+			-
+			
+			É... realmente lindo! Apenas vocês duas, você e Nomi, poderiam ter transformado uma composição tão dissonante em algo harmonioso, e o resultado é um quarto que não é apenas único e inspirador, mas que transborda o amor que vocês duas compartilham, tanto uma pela outra quanto pela arte.
+			
+			> continue
+		
+		** "Com certeza, farei o meu melhor."
+			~set love_nomi++
+			~set skill_creativity++
+			~set var_help
+			~set left = nomi
+	
+			Você não é um grande artista, mas isso parece não incomodar Nomi nem um pouco. Eles te entregam um lápis para que você possa transferir seus esboços para a parede, e você começa a trabalhar. Nomi precisa interromper o que está fazendo para te corrigir às vezes... bem, na verdade, _muitas_ vezes... mas eles parecem bem tranquilos em relação às suas adições, digamos, “não convencionais”, aos seus projetos.
+			
+			"Tudo faz parte do processo", afirma Nomi. "Descobrimos coisas enquanto criamos!"
+			
+			-
+		
+			Durante a maior parte do dia, o ambiente é um caos total. Nomi insiste repetidamente que isso faz parte da experiência. Quando o segundo sol começa a se pôr, você se afasta e observa o que conseguiu realizar.
+			
+			-
+			
+			Bem... não é ruim! Sim, Nomi. _fez._ Acabei fazendo a maior parte do trabalho detalhado, mas suas contribuições são muito valiosas. O resultado final é uma composição encantadora, embora um pouco dissonante – assim como Nomi.
+			
+			> continue
+			
+		** "Eu só vou assistir."
+			~set left = nomi
+			~set skill_empathy++
+			
+			"Faça como quiser!" Nomi exclama. "Você pode ficar aqui comigo enquanto eu trabalho!"
+			
+			Você se acomoda e coloca algumas músicas no seu dispositivo holográfico, enquanto Nomi começa a transferir seus desenhos para a parede. Sem surpresa, Nomi adora conversar enquanto trabalha, e vocês passam um dia inteiro conversando, fazendo piadas, tendo pausas para dançar e inventando histórias para os diversos personagens que Nomi usa em jogos de interpretação.
+			
+			-
+			
+			Para você, o quarto parece um caos a maior parte do tempo. Nomi garante que isso faz parte do processo, e que tudo se encaixará no final.
+			
+			À medida que o segundo sol começa a se pôr, Nomi se afasta do trabalho e esfrega o rosto, deixando uma mancha de tinta rosa vibrante no nariz. "Estamos prestes a perder a luz em breve", dizem. "Provavelmente é melhor guardar tudo por hoje e fazer uma pausa! Uau! Olhem isso! Vai ficar muito legal!"
+			
+			Mesmo inacabado e com elementos destoantes, o mural é encantador... assim como a Nomi. Eles parecem orgulhosos.
+			
+			> continue
+			
+	*= continue
+	
+		[if var_help]
+			Nomi começa a colocar as tampas de volta nas latas de tinta, enquanto você recolhe os pincéis para lavar. "Obrigado pela sua ajuda", ela diz. "Eu definitivamente não teria conseguido terminar isso sem vocês."
+		[else]
+			Nomi começa a colocar as tampas de volta nas latas de tinta, enquanto você recolhe os pincéis para lavar. "Obrigada por fazer companhia", ela diz. "Você fez o tempo passar muito rápido!"
+		[end]
+		
+		-
+		
+		O estômago de Nomi ronca e seus olhos se arregalam. "Eu sou... _Morrendo de fome!_" Eles exclamam. "Nós trabalhamos durante o jantar?"
+		
+		Você não precisa verificar a hora no seu dispositivo holográfico para saber que Nomi está certa – seu estômago ronca em solidariedade, e Nomi ri. "Certo! Vamos comer alguma coisa, amigo!"
+			
+	
+=== nomi8Crush ==============================================
+	~if chara = nomi
+	~if love_nomi >= 80
+	~if story_nomi6Comics
+	~if !mem_date_rex // if you're dating Rex, Nomi doesn't make their move
+	
+	~set bg = quarters
+	~set left = nomi
+	
+	Você encontra Nomi no salão, desenhando em um pedaço de papel de verdade.
+	
+	Eles parecem extremamente concentrados e não notam quando você entra. Ao se aproximar, você percebe que essa é uma peça em que eles estão dedicando muita atenção. _lote_ de trabalho em.
+	
+	* "Uau, que desenho elaborado!"
+	
+		> continue
+		
+	* "E aí, nerd?"
+	
+		> continue
+	
+	*= continue
+		~set left = nomi_sad // worried
+		
+		A cabeça de Nomi se levanta rapidamente, e você quase pode _ver_ o rubor se espalhando por suas bochechas e descendo pelo pescoço em tempo real. "O-oh, [Name]!", ela exclama, cobrindo a imagem com as mãos e olhando para você com olhos arregalados e assustados. "Eu n-não te vi por aqui, _desculpe!_"
+		
+		** "Qual é o grande segredo?"
+		
+			"Eu... é, nunaya!"
+			
+			*** "O quê?"
+			
+				Nomi pega o desenho e o segura com cuidado, aproximando-o do peito. "Nunaya. _negócios_, [Name]!"
+				
+		** "Eu adoro sua arte! Deixe-me vê-la!"
+		
+			Os ombros de Nomi relaxam, abandonando a tensão. "S-sério? É mesmo verdade? Você fez isso?"
+			
+			Eles olham para o desenho, depois ficam tensos novamente e o pegam rapidamente, segurando-o com cuidado contra o peito. "Esperem!! Não! Vocês não podem ver até que esteja pronto!"
+			
+		** "Hum, você não deve estar muito orgulhoso disso..."
+			~set mem_NoDateNomi
+		
+			O rosto de Nomi se contorce. "Eu... isso é..."
+			
+			Eles olham para o desenho, então o pegam e o seguram com cuidado contra o peito. "Isso não é justo, [Name]! Eu estou muito orgulhoso disso, mas ainda não está pronto!"
+			
+	*= end
+	
+		Nomi se levanta de repente, espalhando seus materiais de arte por todo o lugar. "Eu... eu preciso ir para outro lugar agora! Tchau!"
+		
+		Elas saem correndo da sala, gritando suavemente “_kyaaaaaaaaaaaaaaaa!_”
+		
+		-
+		
+		Bem, isso foi ainda mais estranho do que o normal.
+	
+	
+=== nomi9ComicsWrite ==============================================
+	~if chara = nomi
+	~if love_nomi >= 90
+	~if story_nomi6Comics
+	~if !mem_nomi_NoComic
+	
+	~set bg = quarters
+	~set charas = none
+	
+	Você entra na sala e encontra Nomi encolhido em uma das poltronas maiores, profundamente adormecido. O dispositivo holográfico ainda está ligado.
+	
+	* Deixem que eles durmam.
+	
+		Você imagina que, de todas as pessoas, se a _Nomi_ está tão cansada a ponto de adormecer no meio do dia, provavelmente ela precisa mesmo de descanso.
+		
+		Você toca na tela holográfica, e percebe, momentos antes de ela se desligar, que exibe longas linhas de texto, que provavelmente fazem parte do romance holográfico de Nomi. Eles devem estar trabalhando incansavelmente para finalizá-lo.
+		
+		-
+		
+		Nomi murmura e se encolhe ainda mais, e você se afasta discretamente antes que eles percebam que você está ali.
+		
+	* Acorde-os com cuidado.
+		~set left = nomi
+	
+		Você toca no ombro de Nomi, e ele abre os olhos, franzindo a testa enquanto esfrega o excesso de saliva do sono de sua bochecha. "Hummm... o quê?", ele murmura. "O que está acontecendo?"
+		
+		"Ah, olá", eles dizem, esticando os braços e as pernas e se acomodando em uma posição mais confortável. "Acho que adormeci enquanto trabalhava no meu romance holográfico."
+		
+		-
+		
+		Eles franzem a testa novamente e tocam sem entusiasmo na tela holográfica. "Eu só fechei os olhos por uma fração de segundo... acho que estava mais distraído do que pensei! Ainda há _tanta_ coisa para escrever... parece que isso _nunca_ vai terminar."
+	
+		** "Pergunte ao Tang se ele tem alguma dica para ficar acordado."
+			~if story_engineeringTangNap
+		
+			Nomi enruga o nariz. "Ah, não nessa realidade, amigo!", ela ri. "A Tangalang não tem tempo para _esse_ garoto, para te dizer a verdade nua e crua."
+			
+			>>>
+			
+		** "O trabalho não vai se fazer sozinho."
+		
+			"Sim, sim..." Nomi murmura, fazendo beicinho enquanto percorre as linhas de texto que aparecem na tela. "Mas... me escutem... que tal jogarmos algo? Só um joguinho rápido, para “resetar” meu cérebro."
+		
+			*** "Não. Volte ao trabalho."
+				~set love_nomi--
+				
+				Nomi resmunga e cruza os braços. "_Tudo bem._," Eles dizem, pegando suas canetas. "Eu simplesmente acho que mereço um descanso. Não vale a pena criar algo se você se machuca durante o processo."
+				
+			*** "Ok... só uma breve mensagem."
+				> hologame
+
+		** "Existe algo em que eu possa ajudar?"
+			~ifd skill_empathy > 20
+			~set love_nomi++
+			
+			"Bem..." Nomi começa, arrastando o dedo para percorrer as linhas de texto que aparecem na tela holográfica. "O problema é que estou muito cansado para realizar um bom trabalho, mas... se eu não estiver trabalhando, sinto-me culpado. Então, não me permito fazer nada. _na verdade; atualmente; de fato._ divertido, porque eu... _deveria_ estou escrevendo."
+			
+			Eles deslizam o dedo para que o texto avance mais rapidamente e, em seguida, apoiam o queixo nas mãos. "No fim, acabo apenas olhando para o meu dispositivo de comunicação e conversando com pessoas, porque é tudo o que tenho energia para fazer, o que não me faz sentir melhor, e então me sinto ainda MAIS culpada por ter desperdiçado todo aquele tempo!"
+			
+			*** "Você precisa de um descanso. Vamos dar uma caminhada."
+				> walk
+				
+			*** "Que tal jogarmos algo?"
+				> game
+				
+			*** "Você quer um abraço?"
+				~ifd skill_empathy > 30
+				~if story_rex3Nomi
+				~set mem_flirt_nomi
+				
+				> cuddle
+				
+			*** "Imagine isso. Criar um jogo é um trabalho árduo."
+				~set love_nomi--
+				> sucks
+				
+		** "Tenho certeza de que você vai terminar isso, eventualmente..."
+				= sucks
+		
+				"UUuuuuuuuuuUUUUUUuuuugh", Nomi resmunga, arrastando os dedos pelas bochechas. "Is_s_o é terrível!! Eu só quero que isso acabe!"
+				
+				
+	*= walk
+
+		Nomi se anima. "Meu Deus! Sim, sim. Por que eu não pensei nisso antes? Vamos!"
+		
+		-
+		
+		~set bg = garden
+		~set left = nomi
+		
+		[if season = wet]
+			Vocês pegam seus guarda-chuvas e botas e saem para os jardins, que se transformaram em um lugar exuberante, com tons de rosa e roxo, graças à chuva.
+		[elseif season = dust]
+			Pegue seus chapéus de sol e vá para os jardins, onde plantas resistentes e que exigem pouca umidade estão prosperando.
+		[elseif season = pollen]
+			Você pega alguns filtros de pólen e vai até os jardins, onde pequenas nuvens de pólen rosado flutuam lentamente sob os raios de sol.
+		[elseif season = quiet]
+			Você sai para os jardins, onde a camada de “neve de faíscas” abafa o ruído constante da colônia e lhe proporciona uma sensação estranha de paz.
+		[end]
+		
+		Nomi se anima quase imediatamente com o ar fresco, caminhando alegremente pelo caminho e parando para gritar para você, pedindo que acompanhasse o ritmo. "Quem chegar por último ao gazebo terá que comer um ovo estragado!"
+		
+		-
+		
+		~set right = cal
+		
+		Vocês correm um atrás do outro até o gazebo, onde Cal está trabalhando no reparo dos degraus. "Ah, olá, vocês dois!", ele cumprimenta, levantando-se e colocando o martelo de volta na bainha. "Que bom vê-los por aqui! Estão dando uma pausa daquela velha história, Nomi?"
+		
+		Nomi solta uma risadinha e acena com a cabeça, e Cal sorri gentilmente. "Mal posso esperar para ler. De verdade, de verdade."
+		
+		-
+		
+		~set speaker = nomi
+		
+		Nomi engasga e cobre a boca com as mãos. "S-será mesmo? Você não está apenas dizendo isso?"
+		
+		-
+		
+		~set speaker = cal
+		
+		"Claro que não!", exclama Cal. "Estou esperando por isso desde a sua primeira história, sobre os alienígenas falantes que ajudam os humanos. Acho que você está realmente em algo muito interessante com isso."
+		
+		Nomi parece estar, de forma incomum, sem palavras.
+		
+		"Divirtam-se no jardim, tudo bem?", diz Cal, voltando ao seu trabalho de reparo. "Eu vejo vocês na hora do jantar."
+		
+		-
+		
+		~set speaker = nomi
+		
+		Você e Nomi voltam a entrar no jardim, e depois de alguns passos, Nomi começa a dar risadas. Eles pegam suas mãos e pulam ao seu redor em círculos. "Heeeh-, você acredita??" eles exclama. "Eu não sabia que alguém estava realmente _ansioso_ para ler meu romance holográfico!"
+		
+		Eles soltam as mãos e começam a girar em círculos, rindo tão alto que o som ecoa nas cúpulas geodésicas próximas. "Waaaaaaaaaaaaah!! Estou tão feliz! Sinto que poderia socar o sol!"
+		
+		-
+		
+		~set bg = colony
+		~set left = nomi
+		~set skill_stress - 25
+		
+		Você termina sua caminhada com a Nomi, que está visivelmente muito melhor. Ao se aproximar da sala de estar novamente, Nomi se vira para você e te abraça fortemente. "Muito obrigada, [Name]. Isso é exatamente o que eu precisava. Agora eu sei que tenho a força para continuar!"
+		
+		** "Faça o seu melhor!"
+		
+			Nomi ri e faz um gesto de “positivo” com as duas mãos, como um cumprimento. "Obrigado, farei isso!"
+					
+	*= game
+	
+		"Ah, sim, tudo bem!", diz Nomi, e desliza o dedo na tela holográfica até exibir a lista de jogos. "Isso vai me ajudar a relaxar e pensar melhor!"
+		
+		** "Espere, eu tenho uma ideia melhor..."
+			~ifd skill_perception > 30
+			
+			Você olha por cima do ombro de Nomi e vê a pilha empoeirada de jogos de tabuleiro. Você se levanta e pega um deles – nossa, você se lembra de ter jogado este aqui na creche!
+			
+			Quando você traz o objeto de volta, Nomi parece desconfiada, mas você percebe que Marz está observando com curiosidade.
+			
+			-
+			
+			~set right = marz
+			~set speaker = marz
+			
+			"É o jogo _Twister_?", Marz pergunta, agarrando-o das suas mãos. "Não! De jeito nenhum! Este era o meu _favorito_! Eu _nem sabia_ que ainda tínhamos ele, meu Deus. Vamos jogar _agora mesmo_, sem discussões."
+			
+			-
+			
+			Vocês se revezam para ser o “diretor”, instruindo os outros dois a contorcer seus corpos em posições estranhas. Marz é uma competidora _implacável_, forçando você e Nomi a se dobrarem de maneiras que beiram o obsceno, enquanto ela ri.
+			
+			Quando você está na sua vez de jogar, você vê os braços de Nomi começarem a tremer, e um sorriso travesso começa a se espalhar em seu rosto. No próximo movimento, eles planejam cuidadosamente estar na posição certa, de forma que, quando eles caírem, arrastem Marz junto.
+			
+			-
+			
+			~set effect = screenShake
+			
+			"Ufa!" Marz exclama, rindo enquanto se liberta da confusão de braços e pernas. "Muito bem, Nomi! Acho que podemos considerar essa uma disputa empatada."
+			
+			Ela se inclina e belisca a bochecha de Nomi. "Oh, você é tão adorável", ela diz com carinho. "Mal posso esperar para ver o que você vai fazer com aquele seu romance holográfico. Precisamos muito do seu talento único nesta colônia, que parece um verdadeiro lixão."
+			
+			-
+			
+			~set speaker = nomi
+			
+			Nomi toca sua bochecha e olha para Marz com grandes olhos. "S-será mesmo? Você não está apenas dizendo isso?"
+			
+			-
+			
+			~set speaker = marz
+			
+			"Claro que não, querida," diz Marz, levantando-se. "Eu pareço alguém que fala coisas desnecessárias? Tenha um pouco mais de confiança em mim, se não em você mesma."
+			
+			-
+			
+			~set speaker = nomi
+			
+			Você e Nomi observam Marz se afastar, e Nomi olha para você com admiração. "Você consegue acreditar?", ela exclama, ainda esfregando a bochecha. "Sinto como se tivesse acabado de receber uma visita da realeza!"
+			
+			Nomi levanta-se de repente e gira, com os braços estendidos. "Uau! Estou me sentindo tão revigorada por me movimentar e estar com amigos; sinto que poderia socar o sol! Vou voltar imediatamente a trabalhar no meu romance holográfico! Marz está esperando por ele!"
+			
+			*** "Faça o seu melhor!"
+			
+				Nomi ri e faz um gesto de “positivo” com as duas mãos, como um cumprimento. "Obrigado, farei isso!"
+			
+		** "Vamos brincar!"
+			= hologame
+		
+			Nomi inicia um jogo chamado “Dodecahedron Attack” e você o sincroniza com o seu próprio dispositivo holográfico. Assim que os blocos começam a cair na parte superior da tela, Nomi lhe dedica um sorriso rápido.
+			
+			~call battle(organization)
+			
+			***= win
+			
+				"Ah, _cara!_" Nomi exclama. "Eu tinha... _pior_ blocos. Isso é muito ruim."
+				
+				> afterbattle
+				
+			***= lose
+			
+				"Haha, eu consegui!!" exclama Nomi. "Eu venci, eu venci! Quem é a melhor? É a N-O-M-I!"
+			
+				-
+				= afterbattle
+				
+				Nomi ignora o jogo de hologramas e volta a consultar o roteiro, franzindo a testa diante da densa quantidade de texto. "Ah, certo!", diz ela, estalando os dedos. "Voltando ao trabalho, então! Essa história não vai se escrever sozinha!"
+				
+	*= cuddle
+		
+		Nomi se senta ereta e pisca para você. "Oh! Nossa! Sim, isso parece muito bom!"
+		
+		Eles se ajeitam na cadeira, e você se acomoda no espaço, pegando Nomi nos braços. Eles soltam um suspiro de felicidade.
+		
+		-
+		
+		~set right = rex
+		~set speaker = rex
+		
+		"Espere um pouco! É...? _Hora de aconchego?_"
+		
+		De alguma forma, não é surpresa que o Rex tenha a capacidade natural de sentir quando alguém quer um abraço. Ele desvia do caminho habitual e se junta a você, envolvendo seus braços ao redor do corpo delicado da Nomi. A cabeça dele encosta na axila dela, e ambos riem.
+		
+		"Eu nunca perco a oportunidade de um bom abraço!"
+		
+		-
+		
+		~set skill_stress - 30
+		
+		Você, Rex e Nomi ficaram abraçados por um bom tempo, e você pode sentir até mesmo o seu próprio estresse se dissipando lentamente.
+		
+		[if mem_nomiRexDate]
+			Rex se inclina e beija suavemente a bochecha de Nomi, e ambos sorriem, demonstrando pura satisfação.
+		[elseif mem_date_rex]
+			Rex se aproxima e deposita um beijo em sua bochecha, e Nomi faz um... _Ufa._ o barulho que eles fazem ao serem esmagados entre vocês.
+		[end]
+		
+		"Como está indo o jogo, Nomestar Runner?", pergunta Rex.
+		
+		-
+		
+		~set speaker = nomi
+		
+		"Hum, está progredindo", responde Nomi. "Ainda há muito a ser feito. Às vezes me pergunto se talvez eu tenha sido ambiciosa demais, como geralmente sou."
+		
+		-
+		
+		~set speaker = rex
+		
+		Rex esfrega o rosto na barriga de Nomi. "Isso é o que eu mais amo em você!", ele diz. "Você vai conseguir. Será finalizado quando você terminar, e ninguém espera que seja feito um segundo antes."
+		
+		-
+		
+		~set speaker = nomi
+		
+		"Obrigada, amiga", diz Nomi. "Você tem razão. Não adianta me forçar a cumprir um prazo artificial... Devo me concentrar em criar o melhor jogo possível e não me preocupar tanto com isso."
+		
+		Eles suspiram novamente e se aconchegam em seus braços. "Obrigada, vocês dois. Às vezes, fico muito presa em meus próprios pensamentos, ansiosa para saber se as pessoas gostam do que eu faço. Ser abraçada pelas minhas duas melhores amigas do universo me lembra do que é realmente importante."
+		
+		-
+		
+		Nomi se levanta, sentando-se novamente, e coloca as pernas sobre as coxas de Rex. "Ok", exclama, abrindo a tela holográfica, "acho que estou pronta para voltar ao trabalho!"
+		
+		** "Faça o seu melhor!"
+		
+			Nomi ri e faz um gesto de “positivo” com as duas mãos, como um cumprimento. "Obrigado, farei isso!"
+			
+	
+=== nomi10Ultimate ==============================================
+	~if chara = nomi
+	~if love_nomi >= 100
+	~if story_nomi6Comics
+	~if !mem_nomi_NoComic
+	
+	~set bg = quarters
+	~set left = nomi
+	
+	"[Name]!" Nomi exclama quando você entra na sala de estar. "Aqui você está! Eu estive te procurando por toda parte!"
+	
+	Nomi está cercada por pessoas que estão olhando para suas telas holográficas. O ambiente é festivo, com pessoas compartilhando as telas e rindo. Há grandes recipientes cheios de petiscos.
+	
+	"É o dia do lançamento!" Nomi exclama, conectando seu dispositivo holográfico ao seu. Você sente uma vibração suave na palma da sua mão enquanto o arquivo do jogo é aceito. "Vamos, experimente!"
+	
+	* Vamos!
+		= startGame
+		~set bg = pinup_nomi
+	
+		Você acorda no seu quarto e olha para o relógio. Oh, não! Você está atrasado para a escola!!
+		
+		Você se veste rapidamente com o uniforme escolar, pega uma fatia de pão torrado e começa a correr.
+		
+		-
+		
+		Enquanto você corre sob os galhos das cerejeiras, você literalmente esbarra em uma criatura estranha, semelhante a um gato. Ela pisca para você com seus olhos secundários, curiosos e de aparência anfíbia, e emite um som agudo, pulando para frente e para trás em sua única perna.
+		
+		Parece estar agitado. O que você faz?
+		
+		** Eu acompanho!
+		
+			Você segue a criatura, estranhamente adorável, por um beco até um canteiro de obras. Lá, no meio do terreno, encontra-se outra criatura. Essa é maior e tem uma forma muito mais humana, embora ainda seja claramente alienígena. Ela se vira para você, e você sente em seu coração que vê a morte em seus quatro olhos fendidos.
+			
+			"Um humano...", diz, com uma voz fraca. "Por favor, aproxime-se... não tenha medo de mim..."
+			
+			Você se aproxima do alienígena que está morrendo?
+			
+			*** Sim, eu faço!
+			
+				"Um destino terrível está prestes a acontecer com o seu planeta...", tosse o alienígena. "Meu nome é Ghislar, e eu vim aqui para alertar a humanidade de que meu povo está a caminho para destruí-los."
+				
+				"Minha nave foi abatida pela frota de frente, e eu acabei aqui. Não sobreviverei aos meus ferimentos, mas..."
+				
+				-
+				
+				Ele estende a mão, com seus três dedos, em sua direção, e você a pega. Ele sente frio, e então... calor, por todo o corpo, enquanto uma energia misteriosa preenche seu corpo. Você mal consegue se manter em pé, sentindo como se a “bolha” da sua realidade se expandisse para conter esse novo e imenso poder.
+				
+				Ghislar tosse, espalhando sangue azul-esverdeado no chão. "Eu concedi a vocês o poder da realeza", ele diz. "Todos os membros da minha linhagem conseguem aproveitar as vibrações do cosmos e se transformar em seres de poder inimaginável."
+				
+				-
+				
+				"Por favor... use isso para repreender meu povo. Salve... o seu planeta..."
+			
+				**** "Como é que eu posso, sequer, derrotar os alienígenas?"
+				
+					"Não é necessário derrotá-los completamente... basta convencê-los a deixá-los em paz."
+					
+					***** "Como faço isso?"
+						= progeny
+						~set var_story
+					
+						Sua mente está repleta de imagens: uma versão mais jovem de Ghislar, em tempos mais felizes, segurando um bebê. Muitos anos depois, ensinando aquela criança a usar uma arma de raio. Um rosto curioso, inocente na juventude, que com o tempo se transforma em algo duro e agressivo, assim como o pai se envolveu cada vez mais na política intergaláctica.	
+						
+						"Minha maior alegria... e minha maior tristeza", suspira Ghislar. "Minha filha, Mjolna. Ela lidera a força invasora. Se você conseguir falar com ela... poderá convencê-la a interromper o ataque."
+							
+						> continue
+						
+				**** "Como posso ter certeza de que você está falando a verdade?"
+				
+					"Por favor, eu não tenho muito tempo... vocês precisam encontrar minha filha e convencê-la..."
+					
+					> progeny
+					
+				**** "Eu não acho que consigo fazer isso!"
+				
+					"Por favor, você precisa! Pelo seu bem... e pelo nosso..."
+					
+					> continue
+						
+			*** De jeito nenhum! Que coisa estranha!
+			
+				Você ignora seu destino, que era incrivelmente claro e que alguém dedicou muito tempo para moldar para você. A nave espacial alienígena, danificada, tomba e explode, e você morre.
+				
+				> storyend
+					
+		** De jeito nenhum.
+		
+			Você vira as costas para a criatura e começa a se afastar.
+			
+			A cada passo, você sente uma estranha compulsão que o puxa para trás. Essa força é quase avassaladora, a ponto de provocar lágrimas em seus olhos.
+			
+			Você se submete ao seu destino?
+			
+			*** Tudo bem, sem problemas.
+			
+				Você segue a criatura, estranhamente adorável, por um beco até um canteiro de obras. Lá, no meio do terreno, encontra-se outra criatura. Essa é maior e tem uma forma muito mais humana, embora ainda seja claramente alienígena. Ela se vira para você, e você sente em seu coração que vê a morte em seus quatro olhos fendidos.
+				
+				Ele estende a mão, com seus três dedos, em sua direção, e você a pega. Ele sente frio, e então... calor, por todo o corpo, enquanto uma energia misteriosa preenche seu corpo. Você mal consegue se manter em pé, sentindo como se a “bolha” da sua realidade se expandisse para conter esse novo e imenso poder.
+				
+				> continue
+				
+			*** Não.
+		
+				A compulsão aumenta até se tornar um peso terrível no peito. Você desaba no chão, sentindo suas forças se esvaírem enquanto a escuridão começa a tomar conta da sua visão.
+				
+				Antes que sua vida se esvaia, você vê enormes labaredas de fogo cortando o céu. Algo terrível está prestes a acontecer, mas você nunca saberá o que é.
+				
+				> storyend
+		
+	*= continue
+			
+		"Por favor... absorva o poder do cosmos... transforme-se... salve... o seu planeta..."
+				
+		A criatura alienígena estremece e exala seu último suspiro, tendo usado toda a sua energia para transmitir essa terrível responsabilidade. Ele desaba e fica imóvel.
+		
+		-
+		
+		A criatura que o(a) trouxe até aqui emite um som triste e esfrega o focinho na sua mão.
+		
+		O que você faz agora?
+		
+		** Eu vou para a escola.
+		
+			Você decide manter a calma e seguir com o seu dia. Você se senta em sua mesa e abre seu livro didático, mas, quando a professora se posiciona na frente da sala, ela de repente se curva de dor!
+			
+			Todos os seus colegas seguram a cabeça, alguns gritando e caindo das cadeiras para se contorcerem no chão. Você parece ser a única pessoa que não foi afetada.
+			
+			*** Eu corro para fora.
+			
+				> firstcontact
+		
+			*** Eu me escondo debaixo da minha mesa.
+			
+				Aterrorizado, você se esconde debaixo da sua mesa. Um dos seus colegas de escola agarra sua mão, cravando as unhas na sua pele.
+				
+				É a última coisa que você sente antes de um clarão intenso vindo de fora obscurecer completamente sua visão, seguido por uma grande explosão, e então... nenhuma dor.
+				
+				> storyend
+				
+		** Vou denunciar às autoridades!
+		
+			Você vai à delegacia e conta aos policiais que recebeu poderes de transformação mágica de um alienígena moribundo, e que mais alienígenas estão vindo para destruir o planeta.
+			
+			O policial de plantão olha para você como se você tivesse crescido uma segunda cabeça, e então o manda ir para a escola.
+			
+			*** Eu insisto que isso é a verdade!
+			
+				O policial diz para você esperar na sala seguinte enquanto ele vai buscar seu superior. Ao se sentar, você ouve a porta. _estalido; barulho metálico; ruído abafado._ Atrás de você – eles te trancaram!
+				
+				Você bate na porta e grita para que o deixem sair, mas o policial apenas o olha com pena enquanto pega o telefone para ligar para seus pais.
+				
+				Um clarão intenso incendeia o céu do lado de fora da sua janela. Segundos depois, o cômodo é tomado pelas chamas. Parece que, desta vez, a honestidade não foi a melhor opção.
+				
+				> storyend
+				
+			*** Tudo bem, sem problemas.
+			
+				O policial parece frustrado por você ter desperdiçado o tempo dele, e o deixa ir.
+				
+				Você está no trem a caminho da escola quando, de repente, todos ao seu redor agarram a cabeça, alguns caem de joelhos e gritam de dor! Você parece ser a única pessoa que não foi afetada.
+				
+				-
+				
+				O trem continua até a próxima estação, e você sai correndo para fora.
+				
+				> firstcontact
+			
+		** Eu vou fazer um vídeo holográfico sobre isso!
+		
+			Você se dirige a um parque próximo e abre seu dispositivo holográfico para começar a gravar.
+			
+			"Pessoal, eu só queria dizer que a coisa _mais estranha_ aconteceu comigo hoje-"
+			
+			-
+			
+			Seu vídeo é interrompido por um clarão repentino e muito intenso, seguido pelo som de gritos. Um corredor que passava por perto cai de joelhos, segurando a cabeça e gemendo de dor. Ao olhar ao redor, você vê que todos os outros frequentadores do parque estão em um estado semelhante. Você parece ser a única pessoa ilesa.
+			
+			*** Pare a gravação e investigue.
+			
+				> firstcontact
+				
+			*** Continue gravando.
+				
+				"-Vocês não vão acreditar no que acabou de acontecer", você continua, falando para a câmera. Alguém precisa registrar esses momentos históricos, certo?
+				
+				Você está tão concentrado em gravar que mal nota os alienígenas até que seja tarde demais. Eles te atingem com suas armas de raio. Se alguém sobreviver para assistir à sua gravação, ficará muito impressionado com a forma como você conseguiu criar o efeito de estar sendo desintegrado ao vivo, em frente às câmeras.
+				
+				> storyend
+				
+	*=firstcontact
+	
+		Você levanta os olhos para o céu e o vê repentinamente repleto de naves espaciais alienígenas. Robôs gigantes avançam pela rua, disparando lasers de seus olhos e transformando edifícios em pó. Em todos os lugares que você olha, humanos se contorcem de dor no chão, completamente impotentes para se defender.
+		
+		Apenas você permanece de pé.
+		
+		-
+		
+		Uma nave espacial aterrissa na sua frente, e as portas se abrem com um _som_ sinistro. Um ser humanoide alto e musculoso, com um rosto elegante e quatro olhos amendoados de cores diferentes, desce a rampa em sua direção, com sua longa cabeleira prateada balançando na corrente de ar.
+		
+		"Qual o significado disso?!" exclamou o alienígena. "Nossos raios de dor não têm efeito sobre você...?"
+		
+		** "Outro alienígena me concedeu poderes estranhos."
+		
+			"O quê?", o alienígena ruge. "Isso não pode ser! Nenhum ser humano é forte o suficiente para conter o poder do cosmos!"
+			
+			>>>
+			
+		** "Acredite!"
+		
+			Você assume uma postura e sente a energia de Ghislar fluindo através de você. É quase como se você se desligasse da realidade por um momento, sendo transformada pelo poder do cosmos em algo... maior.
+			
+			Quando sua visão se torna mais nítida, você se sente muito mais alto e forte, e sua roupa escolar parece muito mais curta. Duas asas brancas e brilhantes brotam de suas omoplatas.
+			
+			O comandante alienígena fica boquiaberto, em choque. "Como isso é possível...", ela murmura. "Só meu pai poderia ter feito isso... que tolo! Não importa, eu vou derrotá-lo, e então o seu planeta será meu!"
+			
+			*** Lute!
+			
+				O comandante alienígena também se transforma, e você sente o poder sombrio de sua aura envolvendo você como uma névoa de morte. Ela sorri para você, e sua boca está repleta de centenas de dentes aterrorizantes.
+				
+				-
+				
+				É uma batalha terrível. Você e o alienígena se enfrentam, duas criaturas gigantes de força inimaginável, utilizando um poder que não deveria estar contido em um corpo mortal comum. Você continua lutando, sem ser impedido pela destruição causada pelas forças alienígenas ao seu redor.
+				
+				"Desista", gargalha o comandante alienígena. "Você é apenas um filhote! Não tem nenhuma chance de me derrotar e sobreviver!"
+				
+				**** "Essa nunca foi minha intenção."
+					~set var_sacrifice
+				
+					"O-o quê?", a criatura alienígena exclamou, ofegante. "V-você não pode! Você vai..."
+					
+					-
+					
+					~set effect = screenShake
+					
+					Você concentra toda a sua força no seu último golpe:
+					
+					"COSMIC! ANJO! _SACRIFÍCIO!_"
+					
+					A criatura alienígena grita enquanto é aniquilada por uma luz intensa, desintegrando-se no local. Uma luz que emana de você faz com que todas as naves espaciais alienígenas comecem a explodir.
+					
+					-
+					
+					~set bg = darkness
+					
+					Você cai no chão, sentindo o poder emprestado esvair-se de você. Fechar os olhos parece tão natural que você não sente nenhuma tristeza ao abraçar seu heroico fim, sabendo que você salvou o planeta.
+					
+					***** Jogar novamente?
+						~set !var_story
+						~set !var_sacrifice
+					
+						> startGame
+					
+					***** Termine de jogar.
+					
+						> epilogue
+			
+		** "Eu sei quem você é, Mjolnir."
+			~if var_story
+			
+			Você assume uma postura e sente a energia de Ghislar fluindo através de você. É quase como se você se desligasse da realidade por um momento, sendo transformada pelo poder do cosmos em algo... maior.
+			
+			Quando sua visão se torna mais nítida, você se sente muito mais alto e forte, e sua roupa escolar parece muito mais curta. Duas asas brancas e brilhantes brotam de suas omoplatas.
+			
+			-
+		
+			Mjolna recua, confusa. "Então, meu pai conseguiu entrar em contato com os humanos", ela rosna, seus dentes afiados brilhando. "O poder dele flui através de você. Eu reconheceria em qualquer lugar."
+			
+			*** "Seu último desejo foi que a invasão fosse interrompida."
+				
+				O olhar de Mjolna se endurece. "Então, o velho idiota morreu, é?"
+				
+				"Meu pai era um traidor", ela dispara. "A paz entre nossos povos nunca foi uma possibilidade."
+					
+				**** "Por que você está fazendo isso?"
+					
+					> alienTruth
+					
+				**** "Sim, ele está morto... e você é o próximo!"
+				
+					> fight
+				
+			*** "Por favor, pare com isso! Não precisamos lutar!"
+				= alienTruth
+				~set var_alienReconcile
+			
+				"A humanidade é a responsável por isso!" Mjolna exclama, apontando o dedo para você. "Os humanos e sua imprudência ao invadir as linhas energéticas interestelares perturbaram séculos de paz entre o meu povo! Como crianças desinformadas, vocês se movem cegamente, interferindo nos grandes projetos de seres superiores."
+				
+				"Algumas pessoas, como meu pai, acreditam que você precisa de alguém para guiá-lo e ajudá-lo a superar suas fraquezas humanas." Mjolna diz, com a voz embargada. "Outros acreditam que você já está além de qualquer esperança."
+				
+				-
+				
+				Mjolna emite um som de frustração. "Vocês destruíram a paz que tanto cultivamos e a transformaram em caos. Não me importo com o destino final da humanidade."
+				
+				"Se você não permanecer em sua porção de terra, eu o enterrarei ali mesmo, e meu povo terá terminado com você."
+				
+				**** "Deve existir outra maneira de alcançar a paz."
+				
+					Mjolna zomba. "Paz", ela cospe, como se a palavra a repugnasse. "Haverá paz quando a humanidade desaparecer."
+					
+					Ela aponta sua arma de raios para você e te mira, seus olhos frios faiscando com raiva e, por baixo disso... dor.
+					
+					-
+					
+					A mão dela começa a tremer.
+					
+					-
+					
+					"_T'chak._," Ela amaldiçoa, abaixando a arma. "Eu não conseguiria te matar, assim como não conseguiria matar meu pai – e eu tentei."
+					
+					Ela estende a mão para você, com a palma aberta. "Você virá comigo. O poder de reis e rainhas corre em suas veias, assim como corre nas minhas. No meu planeta, você será considerada a rainha dos humanos, e com você ao meu lado, poderemos acabar com qualquer conflito interno entre o meu povo."
+					
+					***** "Como... um casamento?"
+					
+						Mjolna pondera cuidadosamente. "Sim, é muito parecido com um casamento humano. Meu povo também tem essa tradição."
+						
+						****** "Se isso for salvar a humanidade, então sim!"
+							~set var_marriage
+						
+							Mjolna acena com a cabeça e pega sua mão com a dela, que é muito maior. "Será feito."
+							
+							Ela faz um gesto, e você vê as forças alienígenas pararem imediatamente sua investida. As pessoas começam a se levantar do chão, olhando ao redor com espanto e horror.
+							
+							Mjolna olha para você, um pequeno sorriso curvando o canto de seus lábios. "Eu não esperava encontrar tanta força e coragem em uma humana. A vida ao seu lado será interessante, minha rainha."
+						
+							> epilogue
+						
+						****** "O quê... não! Jamais!"
+						
+							Mjolna aceita isso com uma dignidade triste. "Então, não temos escolha a não ser lutar."
+							
+							> fight
+						
+				**** "Você terá que passar por mim primeiro."
+				
+					> fight
+				
+			*** "Em nome da humanidade, vou te dar uma lição!"
+			
+				"Não importa", Mjolna cospe. "Embora eu não tenha conseguido derrotar meu pai, você é apenas um bebê em comparação. Prepare-se para morrer, assim como o resto da sua tola espécie!"
+				
+				-
+				= fight
+			
+				Mjolna também se transforma, e você sente o poder sombrio de sua aura envolvendo você como uma névoa de morte. Ela sorri para você, e seus lábios revelam centenas de dentes aterrorizantes.
+				
+				-
+				
+				É uma batalha terrível. Você e Mjolna se enfrentam, duas entidades gigantescas de força inimaginável, utilizando um poder que não deveria estar contido em corpos mortais. Você continua lutando, sem se deixar abalar pela destruição causada pelas forças alienígenas ao seu redor.
+				
+				Eventualmente, você encontra uma pequena vantagem e concentra toda a sua energia para um golpe final:
+				
+				-
+				
+				~set effect = screenShake
+				
+				"COSMIC! ANJO! ANNIHILAÇÃO!"
+				
+				-
+				
+				Mjolnir atinge o chão e fica imóvel.
+				
+				"Você me derrotou, humana", ela ofega, enquanto o mesmo sangue azul-esverdeado de seu pai escorre para a terra, indiferente.
+				
+				O que você faz com a sua vitória?
+				
+				**** Derrote os alienígenas de uma vez por todas.
+					~set var_bloodthirsty
+				
+					Você permite que a energia do cosmos flua através de você, incinerando a área ao seu redor em uma luz ofuscante. Quando você pisca para se livrar das manchas solares que preenchem sua visão, Mjolnir desaparece – assim como todos os alienígenas, seus robôs e suas naves espaciais.
+					
+					As pessoas começam a se levantar do chão, olhando ao redor com espanto e horror. Você está acima delas, como um deus.
+					
+					> success
+					
+				**** Poupe-lhe a vida.
+					~set var_spareMjolna
+				
+					[if var_alienReconcile]
+						Você estende a mão para Mjolna, e ela a observa por um longo tempo antes de pegá-la e se levantar.
+						
+						"Você demonstra uma compaixão incomum para com o meu povo...", ela diz, com cautela. "Talvez essa seja a força criada pela união dos nossos povos."
+						
+						Ela faz um gesto, e você vê as forças alienígenas pararem imediatamente sua investida. As pessoas começam a se levantar do chão, olhando ao redor com espanto e horror.
+							
+						Mjolna olha para você, um pequeno sorriso curvando a ponta de seus lábios. "Eu não esperava encontrar tanta força e coragem em um ser humano. Talvez eu leve essa informação de volta ao meu povo, e o seu planeta será poupado."
+					[else]
+						Mjolna se levanta com dificuldade. "Patético... humano!", ela ofega. "Você viverá... para se arrepender disso!"
+						
+						Ela faz um gesto, e você vê as forças alienígenas pararem imediatamente sua investida. As pessoas começam a se levantar do chão, olhando ao redor com espanto e horror.
+						
+						Mjolna cambaleia pela rampa de sua nave espacial. "A humanidade ainda não me viu pela última vez...", ela rosna, antes que as portas se fechem atrás dela e os alienígenas desapareçam em alta velocidade.
+					[end]
+					
+					> success
+	
+	*= storyend
+	
+		Parece que sua história chegou ao fim!
+		
+		** Recomece do início.
+			~set !var_alienReconcile
+			~set !var_bloodthirsty
+			~set !var_marriage
+			~set !var_spareMjolna
+			~set !var_story
+			~set !var_sacrifice
+		
+			> startGame
+			
+		** Desista.
+			~set var_giveup
+			
+			> epilogue
+			
+	*= success
+	
+		You are hailed as a hero. They erect a statue of you at Nomination Station (a/n: lmao!! ^o^) memorializing the attack, and the brave angelic schoolgirl who saved humanity.
+		
+		[if var_spareMjolna && var_alienReconcile] // you didn't kill the prince and you did ANYTHING to be sympathetic
+			Quanto a você, volte a ser uma aluna comum. Muitos meses depois, deitada na cama, prestes a se formar no ensino médio, você sente seus sentidos cósmicos formigarem logo antes de um clarão iluminar o céu noturno.
+			
+			Você olha para fora e vê uma única nave espacial, e uma única figura envolta em um manto. A figura levanta o rosto em sua direção, e você percebe o brilho de um sorriso com presas, enquanto Mjolna levanta a mão em um gesto de saudação.
+		[elseif var_spareMjolna]
+			Quanto a você, é impossível evitar a sensação de que você fez um inimigo poderoso. Com o coração pesado, você aguarda o dia em que o Mjolnir vier cobrar a promessa dela de destruí-lo.
+		[else] // you murked the prince
+			Quanto a você, volte a ser uma aluna comum. Às vezes, no entanto, você olha para as estrelas e pensa no fardo terrível do poder que lhe foi concedido.
+		[end]
+		
+		** Jogar novamente?
+			~set !var_alienReconcile
+			~set !var_bloodthirsty
+			~set !var_marriage
+			~set !var_spareMjolna
+			~set !var_story
+			~set !var_sacrifice
+		
+			> startGame
+		
+		** Termine de jogar.
+		
+			> epilogue
+			
+	*= epilogue
+	
+		~set bg = quarters
+		~set left = nomi
+	
+		Você fecha o jogo e olha ao redor da sala. Muitas mais pessoas entraram durante o tempo que passou, e estão jogando animadamente em suas próprias telas holográficas.
+		
+		Nomi se aproxima de você imediatamente.
+		
+		[if var_bloodthirsty]
+			"Matar o Mjolnir, hein?", eles dizem. "Eu não tinha certeza se devíamos manter essa opção. Parece meio cruel!"
+		[elseif var_marriage]
+			"Casando com a Mjolna, hein?", eles dizem, franzindo o nariz. "Eu coloquei essa personagem lá para o Rex. Ele realmente queria ter a oportunidade de... digamos, se envolver com sua versão alienígena."
+		[elseif var_spareMjolna && var_alienReconcile]
+			"Fico feliz que você tenha escolhido poupar Mjolnir", diz Nomi. "Acho que essa é a opção que leva ao _final bom_."
+		[elseif var_spareMjolna]
+			"Oh, não...", Nomi brinca com você, "Você poupou a Mjolna sem sequer tentar encontrar um ponto em comum, primeiro?! Vamos lá, [Name], eu achava que você era melhor em fazer amigos, haha!"
+		[elseif var_sacrifice]
+			"Ah, o final do mártir!", exclama Nomi. "Tudo bem, se você não quiser dedicar o tempo necessário para fazer da maneira correta."
+			
+			Eles cobriram a boca com a mão. "Oh, desculpe! Eu deveria guardar minhas opiniões para mim, haha!"
+		[else]
+			"O quê?!" Nomi exclama, verificando suas estatísticas. "Você nem terminou? Que absurdo, [Name]! Eu me esforcei muito nisso!"
+		[end]
+		
+		[if var_giveup]
+			"Bem..." Nomi faz beicinho e pergunta: "O que você achou da parte que você _realmente_ interpretou?"
+		[else]
+			Nomi bate as pontas dos dedos uma na outra. "Então... o que você achou?!"
+		[end]
+		
+		** "Foi fantástico!"
+		
+			Nomi engasga. "Você realmente pensa isso?!"
+			
+			Eles te abraçam com tanta força que você sente que vai ser esmagado. "Aaaaaah! Estou tão feliz! Eu realmente queria que você gostasse!"
+			
+		** "Eu consigo ver o quanto você se dedicou a isso!"
+		
+			Nomi pressiona as mãos nas bochechas. "Uau, muito obrigado!", exclama. "Eu _realmente_ trabalhei muito nisso!"
+			
+		** "Como alguém poderia gostar de alienígenas?"
+		
+			Nomi pisca os olhos. "Bem," eles dizem, "vocês... não _precisam_ sentir empatia pelos alienígenas... mas eu pensei que talvez... isso pudesse fazer com que as pessoas reconsiderassem como se sentem em relação aos alienígenas em Vertumna?"
+			
+			Eles olham para baixo e balançam nos calcanhares. "Talvez seja algo muito político... hum..."
+			
+	*= end
+		~set bg = quarters
+		~set left = nomi
+	
+		~set card = nomi3
+	
+		Um grupo de colonos se aproxima e parabeniza Nomi pela história, distraindo-a momentaneamente da conversa com você. Você observa Nomi receber os elogios que ela tanto merece e pensa em como foi incrível ver Nomi florescer durante o curto período em que esteve na colônia... como uma bela árvore de cerejeira.
+		
+		-
+		
+		Nomi finaliza com seus votos de boa sorte e se volta para você, com aquele brilho característico nos olhos. Ela segura suas mãos e olha para você, com sinceridade. "Muito obrigada, [Name]. Você é a razão pela qual eu consegui chegar até o final!"
+		
+		Eles lhe dirigem um sorriso radiante. "Eu não teria conseguido fazer isso sem você."
+	
+	
+/******************************************************************************* }*/
+/** Nomi - Low Priority *************************************************************/
+/******************************************************************************* {*/
+
+=== nomiRepeat ==============================================
+	~if chara = low_nomi
+	~if repeat
+	
+	// not present in glow
+	
+	[if age == 15]
+	
+		[if random!]
+			Nomi está deitado de costas, olhando para o céu. "Isso não tem fim!", exclama, agitando os braços. "Não tem teto nenhum! Sinto como se fosse flutuar e sair da superfície do planeta!"
+		
+		[else]
+			A Nomi está correndo e fazendo barulhos de “pew-pew” como se estivesse disparando lasers imaginários em tudo. O que é bastante apropriado, porque é exatamente isso que ela está fazendo. "Wa-heyyyy! [Name]!" Eles dizem isso, quando percebem que você está os observando. "Você quer jogar Laser Fable? É divertido, mas não é das melhores opções!"
+			
+		[else]
+			"É _legal_ que vocês tenham pessoas que não são meninos _nem_ meninas", diz Nomi, enrolando um fio comprido do cabelo em um dedo. "Minha mãe e meu pai me disseram que, às vezes, as pessoas na Terra antiga não entendiam essas coisas, e sua nave deixou a Terra antes da nossa, então talvez fosse ainda pior naquela época..."
+			
+			Eles lhe oferecem um sorriso caloroso. "Mas vocês estavam preocupados à toa! Todo mundo é muito simpático aqui!"
+			
+		[else if season == pollen]
+			"Oi, então, eu ouvi dizer que vocês vão ter uma festa na próxima temporada?", Nomi diz, inclinando a cabeça para o lado. "E vai ter competições? Que tipo de competições? Porque, sabe, todo mundo na Helio aprende a fazer coisas típicas de soldados, mas, além disso, eu não sou muito boa em nada? Bem, a não ser em videogames!"
+			
+			Nomi sorri, orgulhosa. "Ok, mas, eu sou _muito_ boa em videogames", ela diz. "Ah, e também em desenho! Acho que investi todos os meus pontos de habilidade em destreza! Espera, vocês entenderam essa piada? Vocês têm jogos de interpretação de papéis por aqui? Vocês acham que poderíamos fazer um concurso de arte no seu festival?"
+			
+		[else if season == wet]
+			Nomi está olhando fixamente para a chuva que cai torrencialmente. "Eu... uau!" Eles exclamam. "Eu sou. _não._ É inacreditável, a água simplesmente cai do céu aqui?! O que será que vem a seguir? Todos os dias é como se estivéssemos em um planeta completamente diferente! Vocês já passaram por isso? _clima_ Tudo esse tempo? Que legal!"
+			
+			Eles riem e chutam os pés, espalhando grandes gotas de água para todos os lados.
+			
+		[end]
+		
+	[elseif age == 16]
+	
+		[if random!]
+			Nomi está rabiscando em seu caderno de desenhos, mas levanta a cabeça com um grande sorriso ao me ver. Desliga o dispositivo de comunicação. "Oi, [Name]! O que você está fazendo? Eu estou apenas praticando para desenhar mãos. É muito difícil! Todos os tutoriais dizem que tudo é feito de formas, mas eu não entendo."
+			
+			Eles estendem a mão para você, com os dedos abertos. "Como é que _isto_ é composto por um prisma e cinco cilindros? Ele se curva!"
+		
+		[else]
+			Nomi está se movendo no ritmo da música que só ela consegue ouvir através de seu sistema de comunicação auditiva. Ela esbarra em você e fica surpresa, gesticulando para desligar seu sistema. "Nossa, não te vi! Desculpe!"
+			
+			Eles te limpam desnecessariamente. "Como novo!", eles exclamam. "O que está acontecendo, [Name]?"
+			
+		[else]
+			Nomi está sentada sozinha, mesmo estando perto de outros pequenos grupos de adolescentes que também estão presentes no local. Quando você se senta ao lado dela, ela levanta os olhos do seu dispositivo holográfico, com uma expressão de surpresa. "Ah, oi, [Name]!", ela exclama, sorrindo abertamente. "Oi, oi, deixa-me fazer um espaço para você!"
+			
+		[else]
+			Nomi empurra seus cadernos de desenho e outros objetos para o lado e faz um gesto para que você se sente. "Estou tão acostumada com as pessoas não se sentarem perto de mim porque eu falo... muito, muito, muito!", ela diz, sem demonstrar nenhum constrangimento. "Eu entendo! Eu sou só uma pessoa com muita energia! Sempre fui assim, desde que era criança! Se eu te incomodo, é só me dizer para ficar quieta! Não me importo!"
+			
+		[else]
+			Rex e Nomi estão juntos, aconchegados, com a cabeça de Rex no colo dela enquanto eles assistem a algo no dispositivo holográfico de Nomi. Nomi pausa o programa e Rex resmunga sonolento – ele quase adormeceu.
+			
+			"Olá!" Nomi disse, coçando atrás das orelhas de Rex. "Querem assistir à transformação da Turbogirl Hyperjet conosco? Estamos quase prontos para começar os episódios especiais."
+			
+		[else]
+			"Vocês não precisam se preocupar enquanto nós estivermos por perto!", diz Nomi, com orgulho. "É ótimo que nós chegamos quando chegamos, não é? Agora a colônia pode se proteger, e as pessoas da nave Helio que _não_ queriam ser soldados..."
+			
+			Nomi gesticula para si mesma, "...bem, não precisamos ser assim!"
+			
+		[else]
+			Nomi tem três telas holográficas à sua frente, todas exibindo diferentes tarefas de casa. "Tenho tanta coisa para fazer...!" ela reclama, apertando as bochechas em desespero. "Isso seria muito mais rápido se eu fosse inteligente, como a Tangent!"
+			
+			"Talvez seja bom fazer uma pausa... só uma pequena pausa..."
+			
+		[else if season == pollen]
+			É possível perceber que Nomi está sorrindo, mesmo atrás da máscara com filtro de pólen. Eles desenharam bigodes de gato e corações na máscara, então não há como confundir com outra pessoa. "Oi, oi!" eles exclama, acenando de forma adorável.
+			
+		[else if mem_date_rex]
+			"Acho muito legal que você e o Rex estejam namorando agora", diz Nomi. "Ele é realmente especial, sabe? Ele é meu melhor amigo. Se ele está feliz, eu também estou!"
+			
+			Eles riem e puxam o cabelo. "É só uma surpresa! Quer dizer, ele é o _Rex!_"
+		
+		[end]
+		
+	[elseif age == 17]
+	
+		[if random!]
+			Nomi está jogando um jogo no seu dispositivo holográfico, mas levanta a cabeça e lhe dá um grande sorriso. "Olá! O que está acontecendo, [Name]? Estou apenas passando o tempo. Nunca me canso de Dig Dig Diggerdog!"
+			
+		[else]
+			Nomi e Rex estão conversando no sofá, com as pernas entrelaçadas. Rex te vê primeiro e acena alegremente, e Nomi segue o olhar dele com um grande sorriso.
+			
+			"Olá, [Name]!" Nomi diz, e se move para o lado para que você possa se sentar no sofá. Rex bate no encosto do sofá, convidando você a se aproximar. "Estávamos conversando sobre qual animal de estimação preferiríamos: um “hopeye” do tamanho de um “unisaur”, ou um “unisaur” do tamanho de um “hopeye”. O que você acha?"
+			
+		[else]
+			Você olha por cima do ombro de Nomi e vê que ela está desenhando uma página inteira dedicada às plantas nativas de Vertumna. Ela levanta os olhos e encosta a ponta do lápis na bochecha. "Eu sei que deveríamos acreditar no Governador Lum", ela confessa, "mas, e se, sem querer, nós prejudicarmos o planeta? E se algumas das plantas e animais incríveis desaparecerem?"
+			
+			Eles olham para a página. "Eu acho que seria muito triste se isso acontecesse!"
+			
+		[else]
+			Você e Nomi estão conversando quando, de repente, eles ficam em silêncio e olham para o chão. Poucos segundos depois, um grupo de soldados de Helio passa por você, ignorando completamente você e Nomi.
+			
+			Nomi mexe na barra do suéter. "Desculpe", murmuram, "às vezes é mais fácil se todos fingirem que não me notam..."
+		
+		[else if !mem_nomi_NoComic]
+			"Todo mundo está tão _sério_ o tempo todo", diz Nomi, tocando o queixo deles com a ponta do dedo. "Estou me esforçando ao máximo para ajudar! Mesmo que eu não seja boa em coisas de soldado, pelo menos posso criar coisas que fazem as pessoas sorrirem! Isso também é importante, certo?"
+			
+		[else if mem_nomi_NoComic]
+			Nomi está segurando uma compressa fria no ombro. "Ah, eu tinha esquecido o quão difícil é acompanhar os soldados", ela reclama. "Todo mundo é muito mais rápido e forte do que eu! Não é justo!"
+			
+			Nomi arrasta o pé no chão. "Quer dizer, eu acho que é justo. Eu fiquei afastada por cerca de dois anos... mas vou continuar me esforçando, prometo. Eu nunca serei uma soldado, mas ainda posso ser útil, certo?"
+			
+		[else if !mem_date_nomi]
+			"Meus pais me perguntaram se eu estava _namorando_ alguém", diz Nomi, franzindo o nariz. "Que coisa nojenta, não é?"
+		
+		[else if mem_tammyPregnant]
+			"A Tammy é tão bonita, você não acha?", diz Nomi. "Eu não a conheço há tanto tempo quanto você, mas ela é tão gentil e tão generosa. Ela é sempre tão boa comigo. Parece que ela é boa com todo mundo! Tenho certeza de que ela será uma ótima mãe."
+			
+			Os olhos de Nomi se arregalam. "Nossa, será que modificação genética que ela vai escolher para o bebê?!"
+		
+		[else if mem_date_rex]
+			"Acho muito legal que você e o Rex estejam namorando", diz Nomi. "Ele é realmente especial, sabe? Ele é meu melhor amigo. Se ele está feliz, eu também estou!"
+			
+			Eles riem e puxam o cabelo. "É só uma surpresa! Quer dizer, ele é o _Rex!_"
+		
+		[end]
+		
+	[elseif age == 18]
+	
+		[if random!]
+			"Utopia é muito legal." Nomi disse, girando o lápis entre os dedos. "Ela é apenas... _Fora._ Lá, no meio do nada, fazendo coisas incríveis de explorador! Quase me faz desejar... _Eu._ Eu era bom em explorar... mas eu fico super assustado e paraliso! E aí, acabo cometendo erros bobos! Todo mundo diz isso! “Nomination, pare de cometer erros bobos!”"
+			
+		[else]
+			Nomi está pintando as unhas, e cada unha tem uma cor vibrante diferente. Ela as mostra para você, com orgulho. "A Marzipan me emprestou alguns esmaltes," ela diz. "Ela é tão glamourosa. E ela disse que, se eu gostasse de alguma das cores, eu poderia ficar com elas, porque ela tem tantas!"
+			
+		[else]
+			Nomi está deitada de forma estranha em um banco, com as pernas para cima e a cabeça quase tocando o chão. Eles acenam quando te veem e fazem um gesto para desligar o que parece ser um dispositivo de comunicação. "Olá, [Name]Não acredito que estou... _ainda_ Encontrar novas músicas na biblioteca de mídia. Vocês realmente têm de tudo!"
+			
+		[else]
+			Nomi está sentada em frente a uma série de telas holográficas, todas exibindo tutoriais diferentes sobre diversos artesanatos e hobbies. "Estava pensando em aprender algo novo", diz Nomi, cutucando o dedo na bochecha. "Não é suficiente que eu já saiba desenhar, escrever e jogar videogames... Eu poderia aprender a tricotar! Ou a esculpir? Ou a fazer bijuterias?"
+			
+			Eles pensam sobre isso por um momento. "Eu sei que podemos simplesmente usar a nanotecnologia para fabricar coisas assim, mas é bom criar algo com as próprias mãos, não é?"
+		
+		[else if mem_tammyBaby]
+			Parece que a Nomi tem o dom de cuidar de crianças. Elas estão brincando no chão com a Echinacea, incentivando-a a colocar os bracinhos gordos por baixo do corpo. "Vamos lá, querida", diz a Nomi, "sua mamãe disse que você precisa fazer um tempo de bruços! Você precisa crescer forte!"
+			
+			Eles olham para você e se deitam de costas, sorrindo. "Olá, [Name]! Só relaxando com alguém que realmente... _recebe; obtém; consegue; alcança._ Eu."
+			
+		[else if !mem_nomi_NoComic and !story_nomi10Ultimate]
+			Nomi está digitando freneticamente em seu dispositivo holográfico, com a língua ligeiramente para fora. "Desculpe, preciso escrever mais uma linha de código...", murmuram.
+			
+			Após alguns segundos, eles fecham seus dispositivos holográficos e lhe oferecem um sorriso cansado. "Quem diria que eu teria que aprender a programar para escrever um romance holográfico, não é? Não importa o quão finalizado eu ache que está, sempre há algo mais que posso ajustar!"
+			
+		[else if mem_nomi_NoComic]
+			"[Name], olha!", diz Nomi, exibindo seu pequeno bíceps. "Quase consegui desenvolver um músculo inteiro! O treinamento está começando a dar resultados!"
+			
+			Eles balançam os braços. "Não é como em 'Laser Fable'", continuam eles. "Acontece que eu não sou nada boa com coisas de soldado na vida real. Mas, pelo menos, estou aprendendo algo útil, certo? Nossa, espero nunca ter que machucar um alienígena de verdade!"
+			
+		[else if mem_nomiRexDate]
+			Nomi e Rex estão juntos, como de costume. Enquanto você observa, Rex ajeita um fio de cabelo atrás da orelha de Nomi, e então inclina a cabeça dela para lhe dar um beijo suave. Nomi ri e cobre o rosto com a manga do seu suéter grande.
+			
+			Ambos notam você ao mesmo tempo. Nomi solta a mão de Rex, mas ele, com paciência, a pega novamente e lhe oferece um sorriso tranquilizador. Nomi cora. "Oh, o-olá, [Name]", ela gagueja. "O que está acontecendo? Você precisa de mim? Ou... de nós?"
+			
+		[else if mem_date_rex]
+			"Ah, olá, [Name]!", exclama Nomi. "Hum, você está procurando pelo Rex? Ele acabou de sair... talvez você deva verificar o quarto dele? Ou, quem sabe, o canteiro de obras..."
+			
+			Nomi para. "Espere, você está me procurando? Ah!" Eles riem e bagunçam o cabelo. "Mas por quê?"
+			
+		[else if mem_date_rex && !mem_rex_monogamy]
+			Nomi está rabiscando em seu caderno de desenhos, mas levanta a cabeça ao te ver se aproximando e sorri. "Olá, [Name]", diz ela. "Você está procurando pelo Rex? Ele disse que você talvez aparecesse mais tarde hoje."
+			
+			O sorriso deles se curva um pouco e eles olham novamente para o desenho. "Ele realmente gosta de você", eles confessam. "É muito bom que vocês conseguiram encontrar uma solução para que ele ainda possa..." Nomi hesita em encontrar a palavra. "Hum, sabe... ser como ele... é?"
+			
+		[else if mem_date_rex && mem_rex_monogamy]
+			Nomi está rabiscando em seu caderno de desenhos, mas levanta a cabeça ao te ver se aproximando e sorri. "Olá, [Name]", diz ela. "Você está procurando pelo Rex? Ele mencionou que vocês poderiam se encontrar mais tarde hoje."
+			
+			Eles batem a ponta do lápis nos lábios, pensativos. "Não acredito que ele realmente... sabe, tipo... _namoro; datação; encontro._-Namoro? Ele sempre foi tão..." Nomi tem dificuldade para encontrar a palavra certa. "Bem, então. Ele realmente não se dedicou apenas a... _um_ Conheço essa pessoa há muito tempo!"
+		
+		[end]
+		
+	[elseif age == 19]
+	
+		[if random!]
+			Nomi está empoleirado em uma cerca, balançando as pernas enquanto observa a vida da colônia. "Olá, [Name]", ele diz, acenando com a mão. "Às vezes, é bom apenas sentar e relaxar."
+			
+			Eles tocam a cerca ao lado deles, e você se esforça para subir. "Como você está?", pergunta Nomi. "Eu estou bem. Acho que outras pessoas estão passando por situações muito piores! Então, eu tento manter o bom humor."
+		
+		[else]
+			Nomi olha para o céu com um leve sorriso. "Já se passaram quatro anos, e ainda é incrível...", ela comenta. "Eu passei a vida toda em uma nave espacial antes disso... estar ao ar livre ainda parece estar no paraíso. Mesmo... com tudo o que está acontecendo."
+			
+		[else]
+			Nomi tira o capacete de realidade virtual e sorri para você. "Olá, [Name]!" ela exclama. "Quer jogar Laser Fable? Precisamos ter cuidado, porque as pessoas ficam estranhas quando eu estou correndo e atirando em coisas, mesmo que seja imaginário... mas se formos por trás da área de agricultura vertical, geralmente está tudo bem!"
+			
+		[else]
+			Nomi enrola uma mecha de cabelo no dedo e puxa. "Eu nunca me senti realmente parte de lugar nenhum antes...", dizem, em voz baixa. "Mas aqui, às vezes eu penso... que talvez eu possa. Eu só quero ter a oportunidade, sabe?"
+			
+		[else if !mem_nomi_NoComic]
+			Nomi observa uma patrulha de soldados passando e faz uma careta para você. "Não seria eu!", ela exclama. "Vou continuar fazendo arte e esperando que isso faça alguém sorrir! É isso que eu faço de bom."
+		
+		[else if !mem_nomi_NoComic]
+			"Eu já estou pensando no meu _próximo_ jogo", diz Nomi, girando o lápis em um fio de cabelo rosa. "Devo fazer uma sequência do primeiro, ou algo diferente? Hum, talvez eu escreva um jogo de romance!"
+			
+			Eles param e riem. "[Name], não me olhe com essa cara! Só porque eu não entendo de coisas de sexo, não significa que eu não possa escrever um bom romance! Algumas coisas são universais!"
+			
+		[else if mem_nomi_NoComic]
+			"As coisas estão ficando, tipo, um pouco... assustadoras", confessa Nomi. "Todo mundo está sempre falando sobre como precisamos 'estar preparados' para outro grande ataque, e tudo isso sobre, sabe, estar pronto para morrer pela colônia."
+			
+			Nomi aperta as mãos. "[Name]! Eu não quero morrer!-" ela exclama. "Eu nem quero machucar nada! Eu deveria ter ficado apenas fazendo histórias em quadrinhos!"
+		
+		[else if mem_nomiRexDate]
+			Rex e Nomi estão aconchegados um ao outro no sofá da sala, o braço grande de Rex envolvendo o corpo menor de Nomi, e o rosto dele enterrado na nuca dela. Nomi pisca, sonolenta, e olha para você. "Hmm... o que? Nós dormimos?"
+			
+			Eles cutucam Rex, que acorda resmungando e beija Nomi na bochecha. Nomi cora e ri. "D-desculpe, [Name], hum, você precisava de alguma coisa?"
+			
+		[else if mem_date_rex && !mem_rex_monogamy]
+			Nomi está rabiscando em seu caderno de desenhos, mas levanta a cabeça ao te ver se aproximando e sorri. "Olá, [Name]", diz ela. "Você está procurando pelo Rex? Ele disse que você talvez aparecesse mais tarde hoje."
+			
+			O sorriso deles se curva um pouco e eles olham novamente para o desenho. "Ele realmente gosta de você", eles confessam. "É muito bom que vocês conseguiram encontrar uma solução para que ele ainda possa..." Nomi hesita em encontrar a palavra. "Hum, sabe... ser como ele... é?"
+			
+		[else if mem_date_rex && mem_rex_monogamy]
+			Nomi está rabiscando em seu caderno de desenhos, mas levanta a cabeça ao te ver se aproximando e sorri. "Olá, [Name]", diz ela. "Você está procurando pelo Rex? Ele mencionou que vocês poderiam se encontrar mais tarde hoje."
+			
+			Eles batem a ponta do lápis nos lábios, pensativos. "Não acredito que ele realmente... sabe, tipo... _namoro; datação; encontro._-Namoro? Ele sempre foi tão..." Nomi tem dificuldade para encontrar a palavra certa. "Bem, então. Ele realmente não se dedicou apenas a... _um_ Conheço essa pessoa há muito tempo!"
+		
+		[end]
+		
+	[else]
+	
+		"Ei, [Name]!" Nomi exclama. "Tudo bem?"
+		
+	[end]
+	
+	* "Eu tenho um presente para você!"
+		~if mem_foundCollectible
+		~ifd call_canGift(nomi)
+		~call preventSeenSkip
+		~call chooseGift(nomi)
+		
+		**= card_whiteFlower
+			"Que lindo!" Nomi observa a flor. "Isso é da Terra? Nunca vi nada parecido antes. Muito obrigada!"
+		
+		**= card_device
+			[if call_charaBirthday(nomi)]
+				"Oh!" Nomi exclama, estendendo as mãos em direção ao estranho aparelho. "Feliz aniversário para _mim_! Não acredito que vocês se lembraram! Muito obrigada!"
+			[else]
+				Nomi engasga e pega o dispositivo estranho, examinando-o com as mãos. "Para mim? Mesmo?? Mal posso esperar para abri-lo e descobrir como funciona!"
+			[end]
+				
+		**= card_crystal
+			[if call_charaBirthday(nomi)]
+				"Oh!" Nomi exclama, estendendo as mãos em direção ao lindo cristal. "Feliz aniversário para _mim_! Não acredito que vocês se lembraram! Muito obrigada!"
+			[else]
+				Nomi emite um som de satisfação e levanta o cristal para a luz. "Uau?! Ele cria arco-íris?! É perfeito! Muito obrigada!"
+			[end]
+				
+		**= card_roots
+			[if !mem_dysLeft]
+				Nomi retira as raízes de você com grande relutância. "Hum... não tenho certeza do que farei com isso...", ela diz, com uma expressão de dúvida. "Não deveriam estar, hum... _lá fora_? Elas são seguras? Talvez você devesse perguntar ao Dys sobre elas."
+			[else]
+				Nomi retira as raízes de você com grande relutância. "Hum... não tenho certeza do que farei com isso...", ela diz, com uma expressão de dúvida. "Não deveriam estar, hum... _lá fora_? Elas estão seguras?"
+			[end]
+
+		**= card_cake
+			[if call_charaBirthday(nomi)]
+				"Bolo?!" Nomi exclama, levando as mãos ao rosto. "No meu aniversário?! [Name]! Vocês são os melhores, _por anos-luz!_"
+			[else]
+				"Oh, que delícia! Parece muito gostoso!" exclama Nomi. "Eu como bolo em qualquer dia da semana!"
+			[end]
+			
+		**= card_default
+			[if call_charaBirthday(nomi)]
+				"Uau, um presente de aniversário?", exclama Nomi. "Muito obrigada, [Name]!"
+			[else]
+				Nomi parece um pouco surpresa. "Você me trouxe um presente?", ela exclama. "Só assim, de repente? Meu Deus, [Name]! Muito obrigada!"
+			[end]
+			
+	// tailies don't get twenties
+		
+	* "Quer fazer alguma coisa?"
+		~ifd skill_creativity >= 40
+		~if mem_nomiUnlock == 0
+		~set mem_nomiUnlock = 1
+		~set card = stayingCool // Staying Cool
+		
+		Nomi agita a mão na frente do rosto. "Sim, mas está _tão_ quente neste planeta, não acha?"
+		
+		Você encolhe os ombros. É verdade, não é a mesma coisa que morar em uma nave espacial com controle de temperatura, mas você já está um pouco acostumado com isso. Nomi bate os dedos. "Espera, nós deveríamos fazer algo para nos mantermos frescos!"
+		
+		-
+		~set left = nomi_happy
+		~set love_nomi++
+		~set skill_creativity++
+		
+		Você e a Nomi pensam em todas as maneiras mais estranhas e criativas para se manterem frescos: chapéus com guarda-chuvas, óculos de sol com formatos engraçados, grandes recipientes com uma substância refrescante... mas tudo parece muito complicado.
+		
+		Eventualmente, você acaba rabiscando em alguns dos papéis da Nomi e dobrando-os para fazer leques de papel. "Às vezes, as soluções mais simples são as melhores", eles sorriem, abanando-se com seu novo leque Turbogirl Hyperjet Transform.
+		
+	* "Quer fazer alguma coisa?"
+		~ifd skill_creativity >= 80
+		~if mem_nomiUnlock == 1
+		~set mem_nomiUnlock = 2
+		~set card = enormous // That's One Big... Something
+		
+		"Você sabe que sim!" exclama Nomi. "Eu tenho essa ideia incrível na minha cabeça há _meses..._ Quero construir algo ENORME, e preciso da sua ajuda!"
+		
+		-
+		~set left = nomi_happy
+		~set love_nomi++
+		~set skill_creativity++
+		
+		A Nomi apresenta o plano para criar a maior criação até então: um enorme boneco em forma de “dillypillar” que pode ser carregado nos ombros. Utilizando galhos de “mushwood”, é possível manipulá-lo e fazê-lo parecer que está dançando. É um sucesso, especialmente entre as crianças mais novas.
+		
+		Você se exercita _e_ ainda tem a oportunidade de criar algo bonito.
+		
+	* "Vamos nos encontrar!“ ou ”Vamos sair!“ ou ”Vamos nos divertir juntos!"
+		~if mem_date_nomi
+		~if !story_date_nomi || story_date_nomi > 6
+		~if season != glow	
+		~set mem_flirt_nomi // for the icon
+		~call preventSeenSkip
+		~call story(date_nomi)
+		
+	* "Eu quero terminar com você."
+		~if mem_date_nomi
+	
+		Nomi morde os lábios, o queixo tremendo. "Q-que... sério?" ela suspira, "o-oh... desculpe, [Name], foi algo que eu disse?"
+		
+		** "Não, estava só brincando!!"
+		
+			Nomi parece estar chateada. "Não faça piadas sobre essas coisas, [Name]!"
+			
+		** "Desculpe, simplesmente não estou me sentindo à vontade com isso."
+			~set !mem_date_nomi
+			~set mem_relationship = single
+		
+			"Ah", responde Nomi. "Eu... tudo bem. Se você acha que é o melhor. Sinto muito..."
+	
+	* Concluído.
+	
+		

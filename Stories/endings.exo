@@ -1,0 +1,3145 @@
+
+/******************************************************************************* }*/
+/** Endings - Special *******************************************************/
+/******************************************************************************* {*/
+
+
+=== ending_special_shipDestroyed ==============================================
+	~if location == none
+	
+	// preamble (center of screen over starfield): The wormhole is closed. Forever.
+	// title (top left of bg reveal and in gallery): Stratospheric Destroyed
+	// break from format to encourage players to play again and see what changed
+	
+	Algo está... diferente.
+	
+	-
+	
+	Você já morreu antes. Inúmeras vezes.
+	
+	-
+	
+	Mas isso parece... errado. Onde está o seu antigo eu? Onde está...?
+	
+	// NOT followed by ending_oldsol
+	// credits roll after this, then when you start the game again you're on earth (ending_special_earth)
+	
+	
+=== ending_special_earth ==============================================
+	~if location == none
+	
+	// preamble: This doesn't feel right...
+	// title: Life on Earth
+	
+	A vida no complexo Vertumna nunca seria fácil, mas seus pais se esforçaram ao máximo para te proteger.
+	
+	-
+	
+	[if hog_acceptedEarth]
+		Apesar das suas circunstâncias difíceis, você sente uma sensação de satisfação.
+		
+		A Terra não é perfeita, mas é o único planeta que temos. Você, junto com o restante do Grupo Vertumna, dedica sua vida a curar nosso planeta e a ensinar outras pessoas a fazer o mesmo.
+		
+		Quando você morrer – naturalmente, de causas naturais, em idade avançada, cercado por seus entes queridos – você saberá que fez a diferença.
+		
+	[else]
+		Eventualmente, o complexo é invadido por refugiados desesperados, que não são muito diferentes de vocês.
+		
+		Você morre defendendo o único lar que você já conheceu, aqui na Terra.
+	[end]
+	
+	// NOT followed by ending_oldsol
+	// credits roll after this, then when you start the game again you're on earth again
+	// and can choose to die and come here in a loop infinitely
+	// or let old sol save you and break the cycle (in the intro)
+	
+
+=== ending_special_timeLord ==============================================
+	~if location == none
+	
+	// preamble (center of screen over starfield): So this is how it all began...
+	// title (top left of bg reveal and in gallery): Transcended Time
+	
+	// text lifted from gameStartIntro
+	
+	Quando você era muito jovem, você tinha sonhos vívidos de coisas que nunca havia experimentado: terra sob seus pés, céus acima, florestas infinitas e animais estranhos.
+	
+	Agora você entende o porquê.
+	
+	-
+	
+	Este momento – você, no planalto, absorvendo os esporos que alteram a mente dos seres selvagens e sem rosto, e o buraco de minhoca pulsante acima – este momento se propaga para trás e para frente através de todo o tempo e espaço, através de todas as suas vidas.
+	
+	-
+	
+	É o que te conecta a essas outras vidas e te oferece vislumbres delas em seus sonhos.
+	
+	Este momento...
+	
+	-
+	
+	É infinito.
+	
+	-
+	
+	Você está, neste momento, conectado a todos os seus outros momentos: _aquilo_ que foi e _aquilo_ que será, _aquilo_ que poderia ser ou que nunca será. Alguns fragmentos escapam dessa teia e tocam todos os outros “eus” que existem.
+	
+	Você – todo o _você_ que já foi ou poderia ser – está para sempre transformado.
+	
+	-
+	
+	Para seus amigos na colônia, pode parecer que você caiu em um coma do qual nunca despertará. Mas sua consciência está livre, naquele momento infinito, para visitar todas as vidas e possibilidades simultaneamente.
+	
+	Você transcendeu.
+	
+	// skips charas and ending_end straight to ending_oldsol
+	
+
+=== ending_special_bomb ==============================================
+	~if location == none
+	
+	// preamble: You never returned...
+	// title: Ran Away
+	
+	Você acredita que a colônia foi destruída naquela noite, mas você nunca volta para confirmar.
+	
+	-
+	
+	Por mais terrível que tenha sido o ato, você se convence de que estava apenas acelerando o inevitável: os seres humanos não deveriam estar neste planeta, e mais cedo ou mais tarde, o próprio planeta corrigiria essa situação.
+	
+	-
+	
+	Você e Dys estão juntos, e vocês são _livres_. É isso que importa.
+	
+	-
+	
+	[if mem_met_sym]
+		Como prometido, os Jardineiros têm um procedimento para... absorver você, o qual você e Dys realizam juntos.
+	[else]
+		Como prometido, os amigos de Dys têm um procedimento para... absorver você, e você e Dys o realizam juntos.
+	[end]
+	
+	Não é o que você esperava – você não consegue realmente _permanecer_ como _você_. Em vez disso, é o começo de uma nova vida, como guardiões do próprio planeta.
+	
+	-
+	
+	Com o tempo, você acaba esquecendo que um dia foi humano.
+	
+	// skips charas and ending_end straight to ending_oldsol
+	
+
+=== ending_special_joinGardeners ==============================================
+	~if location == none
+	
+	// preamble: When you return to yourself, you are different.
+	// title: Joined the Gardeners
+	
+	Você... não é mais você mesmo, mas a perspectiva não é assustadora. Você nem consegue se lembrar por que iria querer _ser_ humano.
+	
+	Em vez de ter _um_ corpo, você poderia ser uma quimera um dia e uma muda no outro – embora você seja verdadeiramente _você_ apenas na forma de dados puros, existindo no Array sem massa ou necessidades físicas. No Array, você existe na velocidade do pensamento.
+	
+	É uma liberdade que você, como ser mortal, jamais poderia ter compreendido.
+	
+	-
+	
+	[if mem_date_sym]
+		Você experimenta a fusão da sua consciência com Sym, uma experiência tão íntima que você jamais poderia ter imaginado. Você explora cada _segundo_ dos seus vinte mil anos de existência, apreciando suas memórias como se fossem suas. Ele faz o mesmo com você, apreciando a singularidade da sua humanidade.
+		
+	[else if mem_date_dys]
+		Você e Dys passam seus primeiros anos juntos como um casal de _unissauros_ com olhos estranhamente humanos. Você o conhece de uma forma mais íntima do que teria sido capaz de conhecer _qualquer um_ – conhecendo-o não como seu parceiro, mas como uma extensão confortável de si mesmo.
+		
+		Quando você decide seguir caminhos separados após sua (segunda) vida juntos, você não sente nenhuma pontada de perda. Dys sempre fará parte de você, literalmente. Basta pensar nele, e ele estará com você.
+		
+	[else]
+		Os outros Jardineiros se deleitam com o sabor único de suas memórias humanas, explorando sua consciência como se estivessem saboreando um banquete. Em troca, você tem a oportunidade de vivenciar vinte mil anos de experiências coletivas dos Jardineiros.
+		
+		É um nível de intimidade que você jamais poderia sentir com outra pessoa. Você sente... não, não está _conectado_ a ela. Essa não é a palavra certa.
+		
+		É como se não houvesse absolutamente nenhuma separação entre você e todas as criaturas vivas em Vertumna.
+		
+	[end]
+	
+	-
+
+	Sem querer, você logo se distancia da colônia e esquece sua própria humanidade.
+	
+	Algo na forma como o tempo passa tão _rapidamente_ para os seres humanos faz com que suas vidas pareçam menos importantes. A Sym traz notícias de nascimentos e mortes, mas... no grande esquema do ecossistema, qual a importância de uma única vida?
+	
+	-
+	
+	Eventualmente, você se sente atraído pelas terras áridas do norte, muito além das Planícies Monótonas, onde decide, como um projeto pessoal, trabalhar na reintrodução de várias espécies de besouros que estavam extintas há muito tempo. Você dedica quase cinquenta anos a cuidar deles, até que se lembra de verificar a colônia.
+	
+	-
+	
+	// don't need to mention the earth fleet, can assume nocti used knowledge gained from you to discover and put a stop to it as in the ending_end peace path
+	
+	Naquela época, a população humana havia diminuído drasticamente, restando apenas alguns indivíduos, mantidos vivos intencionalmente como uma curiosidade. Você estabelece uma conexão com o Jardineiro responsável por cuidar deles e, em uma fração de segundo, compreende tudo o que você poderia desejar saber sobre eles.
+	
+	A Noctilucent e os outros exterminadores cumpriram bem o seu trabalho, graças ao conhecimento que você e Dys forneceram durante a sua transformação. Quaisquer planos que eles tivessem para combater os Jardineiros foram rapidamente frustrados.
+	
+	-
+	
+	Algo _estrangeiro_ te incomoda por dentro. Algo que você não sente há muito tempo. Você sente um desejo _vago_ de _estar_ novamente com essas pessoas; um anseio de experimentar mesmo uma _pequena parte_ da urgência que elas sentem em suas vidas curtas e agitadas.
+	
+	Mas você tem um trabalho importante a realizar com os besouros.
+	
+
+=== ending_special_destroyGardeners ==============================================
+	~if location == none
+	
+	// preamble: Vertumna's protectors are gone...
+	// title: Disabled the Array
+	
+	Uma vez que o sistema de defesa ecológica do planeta tenha sido desativado de forma definitiva, muitas coisas mudam.
+	
+	[if mem_date_dys && !mem_dead_dys]
+		Alguns são mais evidentes do que outros. Dys desaparece antes mesmo de você retornar à colônia para receber a homenagem de um herói.
+	[end]
+	
+	-
+	
+	Os ataques anuais em Glow cessam. A estação de Glow se torna um período de paz, quando muitas criaturas entram em estado de dormência.
+	
+	Você provavelmente já suspeitava, mas a empresa Noctilucent e outros agentes de extermínio incitaram artificialmente os seres alienígenas a atacar. Sem seus dispositivos de emissão de som e seus feromônios de agressão, os animais tendem a evitar sua colônia em vez de atacá-la.
+	
+	-
+	
+	Você também percebe que as nuvens de pólen brilhante que aparecem anualmente estão muito menos densas, e até mesmo suas plantações parecem estar crescendo melhor. Até mesmo pragas como as mariposas “dorbs” não se incomodam em se abrigar em seus galpões. Você se surpreende com todas as maneiras sutis pelas quais o sistema de defesa do planeta estava tentando eliminá-lo.
+	
+	-
+	
+	[if mem_met_sym && !mem_dead_sym]
+		Sem sua conexão com a Rede, Sym nunca poderá mudar de forma ou conectar sua consciência aos outros Jardineiros. Ele está sozinho e preso em seu corpo, até que este eventualmente morra.
+		
+		Suas cicatrizes não cicatrizam mais de forma milagrosa. Ele começa a _envelhecer_.
+		
+	[else]
+		Às vezes, você pode ter a impressão de ver um agente da Symbiosis ou de outra empresa de jardinagem na natureza. Os caçadores da guarnição tentam acertá-los, mas eles parecem determinados a não representar uma ameaça. Parece que, uma vez que a conexão deles foi interrompida, eles perderam o interesse na sua colônia.
+		
+		Eles vagam pelo ermo como fantasmas confusos, envelhecendo e enfraquecendo lentamente.
+		
+		[if !mem_date_dys]
+			Dys também deixa a colônia e nunca mais retorna. Ele sente empatia pelos Jardineiros e não consegue suportar a ideia de viver entre humanos, sabendo o que você fez.
+		[end]
+	
+	[end]
+	
+	-
+	
+	Vocês dois são considerados heróis.
+	
+	[if mem_date_vace]
+		Após a experiência quase fatal que teve nas cavernas de Gardener, a visão de Vace sobre a vida muda completamente. Ele não busca mais a adoração de um herói, tendo experimentado, em primeira mão, o terror de _ser_ um herói. Isso suaviza algumas de suas características mais marcantes, e, à medida que vocês dois envelhecem, vocês descobrem que o amam ainda mais.
+	[elseif love_vace < 50]
+		Após a experiência quase fatal que teve nas cavernas de Gardener, a perspectiva de vida de Vace muda completamente. Ele deixa de buscar a adoração de um “herói” falso, tendo experimentado, em primeira mão, o terror de _ser_ um herói. Isso ajuda a suavizar algumas de suas características mais ásperas, e, à medida que vocês dois envelhecem, vocês descobrem que se tornam bons amigos.
+	[else]
+		Após a experiência quase fatal que teve nas cavernas de Gardener, a perspectiva de vida de Vace muda completamente. Ele não busca mais a adoração de um “herói” falso, tendo experimentado, em primeira mão, o terror de _ser_ um herói. Isso ajuda a suavizar algumas de suas características mais marcantes, e, à medida que vocês dois envelhecem, vocês se surpreendem ao perceber que se tornaram grandes amigos.
+	[end]
+	
+	[if mem_date_anemone]
+		Você e [=mem_anemoneNick] namoram por um tempo depois disso, mas isso causa um grande estresse para ela, especialmente porque tanto sua irmã, [parceiro|namorada|namorado], quanto seu ex-namorado abusivo são considerados heróis da colônia, e a época de paz geralmente incentiva fofocas. Eventualmente, vocês terminam o relacionamento, de forma relativamente amigável, no início dos seus vinte anos.
+		
+	[elseif mem_date_cal]
+		Cal tem dificuldades em conciliar a pessoa que ele ama com o que você fez. Vocês discutem acaloradamente sobre isso, e as discussões ficam ainda mais intensas por causa do amor que ele ainda sente por você. Eventualmente, as constantes brigas se tornam insuportáveis para ele. O término de vocês se torna assunto de fofoca na colônia por meses.
+		
+		[if !mem_dead_tammy]
+			Eventualmente, ele se reconecta com Tammy e a ajuda a cultivar equinácea. É impossível não pensar que ele é mais feliz com ela do que jamais seria com você.
+		[end]
+	
+	[elseif mem_date_marz]
+		Você e Marz continuam se vendo por um _longo_ período, embora você saiba que ela está, em grande parte, interessada no prestígio de ter o herói da colônia ao seu lado. Com o tempo, à medida que a vida volta ao normal e sua fama diminui, o interesse de Marz por você também desaparece.
+	
+	[elseif mem_date_nomi]
+		Os Nomi-Nomi também são ótimos companheiros. Eles te amam profundamente e confiam em você mais do que em qualquer outra pessoa, até mesmo no Rex! Seu relacionamento passa por várias fases à medida que vocês envelhecem juntos, mas, aconteça o que acontecer, eles estarão sempre ao seu lado como seus amigos mais leais.
+	
+	[elseif mem_date_rex]
+		[if mem_rex_monogamy]
+			Você continua vendo Rex por alguns anos, mas eventualmente percebe que o coração inquieto dele tem outros planos. As coisas ficam tensas entre vocês por um tempo, enquanto você lida com o fim do relacionamento, mas é difícil odiar o Rex por muito tempo.
+		[else]
+			Você continua vendo Rex de vez em quando... na verdade, durante toda a sua vida. Você nunca esperou que ele fosse monogâmico, e ele também não espera isso de você. Rex é uma presença constante e querida em sua vida enquanto ambos apreciarem a companhia um do outro.
+		[end]
+	
+	[elseif mem_date_tang]
+		Tangent se dedica a pesquisar tudo o que você aprendeu sobre o Array e como sua destruição afetará Vertumna. Ela frequentemente esquece de entrar em contato com você por dias a fio, o que é encantador no início, mas eventualmente se torna cansativo. O relacionamento esfria até que vocês dois percebam que nem sequer _se beijaram_ nos últimos meses, e vocês terminam o relacionamento de comum acordo.
+	
+	[elseif mem_date_tammy]
+		Tammy e Echinacea são um lembrete constante do porquê de você ter se dedicado tanto para preservar o futuro da humanidade. Quando você segura Echinacea em seus braços, você sabe que todo o esforço valeu a pena. Juntos, vocês criam uma grande família de crianças com cabelos rosa, azuis e lilás – os filhos de Vertumna.
+
+	[end]
+	
+	// will not be followed by a regular default ending, or character events, or ending_end. will only be followed directly by ending_oldsol.
+	
+
+=== ending_special_virus ==============================================
+	~if location == none
+	
+	// preamble: The Xenos are no more...
+	// title: Tangent's Cure
+	
+	Como o Governador Lum previu, qualquer organismo maior que uma formiga morre em poucas estações. A “cura” se espalha como um vírus por toda a fauna nativa, e também por muitas árvores e outras espécies vegetais, já que a linha entre criatura e planta é tênue em Vertumna.
+	
+	A mortalidade é em massa. Matéria orgânica em decomposição e proliferação de fungos sufocam o planeta.
+	
+	-
+	
+	Você e os outros humanos se refugiam dentro da heliopausa, contando mais uma vez com a hidroponia e os sistemas de suporte à vida. O poder de Lum cresce à medida que um ano se passa, depois cinco, e então dez, enquanto, do lado de fora, o planeta luta para encontrar um novo equilíbrio. Vertumna esfria em vários graus, o que é suficiente para eliminar até mesmo aquelas espécies que sobreviveram ao vírus.
+	
+	[if !mem_date_cal && !mem_date_dys]
+		Alguns dos colonos sucumbem a uma espécie de... teoria da conspiração baseada em desejos, na qual Lum estaria apenas _mentindo_ sobre o vírus para forçar todos a permanecerem dentro da colônia, a fim de que ele pudesse controlar a colônia sob um regime policial fascista. Essa ideia se espalha pela colônia, desencadeando motins policiais e tentativas de tomada de poder que não têm sucesso.
+	[end]
+	
+	-
+	
+	Mais de uma década depois, você emerge em um planeta que mal reconhece. Enxames de insetos percorrem uma paisagem devastada, desprovida da biodiversidade nativa de Vertumna. O ecossistema do planeta está fragilizado, mas está à sua disposição.
+
+	-
+	
+	Os robôs colonizam o planeta primeiro, semeando o solo fértil e recém-enriquecido com nitrogênio com plantas terrestres. Em alguns anos, será seguro para os humanos deixarem a heliopausa.
+	
+	Você sente a brisa no rosto pela primeira vez em mais de uma década. O planeta tem um cheiro diferente, e está fresco e seco de uma maneira que Vertumna nunca havia sentido antes. Será que... era assim que a Terra era, antes que os humanos a destruíssem? É irônico que tenha sido preciso outro apocalipse para que os humanos tivessem uma nova chance de sobrevivência.
+
+	-
+	
+	Os colonos também mudaram. Muitos filhos nascem a bordo da Heliopause, crianças que nunca conheceram Vertumna como um planeta exuberante, de tons rosa e roxo. Além disso, há mortes. Notavelmente, Instance tira a própria vida alguns meses após o início do período de quarentena.
+	
+	-
+	
+	[if mem_date_anemone]
+		À medida que os militares ganham mais poder sob o governo de Lum, [=mem_anemoneNick] sente-se dividida em relação ao papel cada vez maior que ela é forçada a desempenhar na resolução de disputas inúteis entre colonos que estão presos indefinidamente em um espaço confinado – mais como uma policial do que como uma defensora orgulhosa. Essa ambivalência se transforma em amargura e ressentimento. Seu relacionamento com ela, embora duradouro, é desprovido de alegria e marcado por pequenas mesquinhez até o seu término, que chega como um alívio.
+		
+	[elseif mem_date_dys && !mem_dead_dys]
+		Dys sente profunda tristeza por Vertumna durante anos, o que o leva a um estado de depressão e niilismo. Ele e alguns outros colonos sucumbem a uma espécie de... teoria da conspiração baseada em desejos, na qual Lum estaria apenas _mentindo_ sobre o vírus para forçar todos a permanecerem dentro da colônia, a fim de que ele pudesse controlar a colônia sob um regime policial fascista. Nada que você diga conseguirá tirá-lo dessa fantasia, e isso acaba prejudicando o relacionamento de vocês.
+	
+	[elseif mem_date_marz]
+		Sua companheira, Marz, continua a se opor a Lum, mas, à medida que a colônia passa a depender cada vez mais dos militares para manter a ordem em um espaço cada vez mais limitado, Lum continua a consolidar seu poder. Um dia, Marz simplesmente... desaparece. Você nunca descobre o que aconteceu com ela, e é provável que você tenha escapado por pouco do mesmo destino.
+	
+	[elseif mem_date_nomi]
+		A Nomi-Nomi não é estranha a viver sob regimes autoritários. Durante a longa década que vocês passam juntos, você encontra conforto no otimismo e na alegria dela. Ela te ama profundamente e confia em você mais do que em qualquer outra pessoa, até mesmo no Rex! O relacionamento de vocês passa por várias fases à medida que vocês crescem juntos, mas, aconteça o que acontecer, ela permanece ao seu lado como sua amiga mais leal.
+	
+	[elseif mem_date_rex]
+		[if mem_rex_monogamy]
+			Rex não é estranho a viver sob regimes autoritários. Durante a longa década em que vocês estiveram juntos, você encontra conforto em seu otimismo e alegria. Você continua vendo-o por alguns anos, mas eventualmente percebe que seu espírito inquieto tem outros planos. As coisas ficam tensas entre vocês por um tempo, enquanto você lida com o fim do relacionamento, mas é difícil odiar o Rex por muito tempo.
+		[else]
+			Rex não é estranho a viver sob regimes autoritários. Durante a longa década em que vocês estiveram juntos, você encontra conforto no otimismo e na alegria dele. Você continua a vê-lo com frequência ao longo de... bem, de toda a sua vida, na verdade. Você nunca esperou que ele fosse monogâmico, e ele também não espera isso de você. Rex é uma figura querida em sua vida enquanto ambos apreciarem a companhia um do outro.
+		[end]
+	
+	[elseif mem_date_tammy]
+		Tammy e Echinacea são um lembrete constante do porquê da humanidade se esforçar tanto para preservar seu futuro. Ao segurar Echinacea em seus braços, é impossível não pensar que todo esse esforço valeu a pena. Juntos, vocês criam uma grande família de crianças com cabelos rosa, azuis e lilás – os filhos dessa nova e verde Vertumna.
+	
+	[elseif mem_date_vace]
+		À medida que os militares ganham mais poder sob o governo de Lum, Vace sente-se dividido em relação ao papel cada vez maior que é forçado a desempenhar na resolução de disputas inúteis entre colonos que estão presos indefinidamente em um ambiente precário – mais como um policial do que como um defensor orgulhoso. Essa ambivalência se transforma em amargura e ressentimento. Ele regride ainda mais durante o seu relacionamento, chegando eventualmente a comportamentos violentos. O relacionamento de vocês termina em uma separação longa, complicada e manipuladora, que alimenta os boatos por semanas.
+	[end]
+	
+	Eventualmente, Tangent ascende ao cargo de Engenheira-Chefe, como sempre sonhou, mas, sendo uma das arquitetas do genocídio, ela sente culpa por isso – e por tudo o mais – pelo resto de sua vida. 
+	
+	[if mem_date_tang]
+		Você tenta apoiá-la da melhor maneira possível, mas a dor e a responsabilidade a tornam distante. O relacionamento termina de forma abrupta.
+	[end]
+	
+	-
+	
+	[if mem_met_sym]
+		Você nunca mais vê nenhum sinal dos Jardineiros.
+	[end]
+	
+	Você e os outros humanos dedicam suas vidas a recriar o _jardim da humanidade_, aqui em Vertumna.
+	
+	Ainda existem preocupações ambientais a serem consideradas: os insetos que sobreviveram podem trazer doenças e pragas, e o clima é imprevisível, mas os seres humanos são criaturas engenhosas. Não tenho dúvidas de que vocês serão capazes de superar esses desafios sem enfrentar a ameaça de extinção a cada ano.
+	
+	// skip from here straight to ending_oldsol
+	
+
+=== ending_special_colonyDestroyed ==============================================
+	~if location == none
+	
+	// preamble: You fought, but it was not enough...
+	// title: Colony Destroyed
+	
+	Os últimos sobreviventes são rapidamente eliminados por Noctilucent e pelos outros exterminadores, e toda a experiência humana no planeta Vertumna chega ao fim.
+	
+	-
+	
+	Você só tem tempo para se perguntar o que deu errado – você poderia ter se esforçado mais para defender a colônia? Você poderia ter impedido os ataques antes que a situação chegasse a este ponto?
+	
+	Ou será que, ao tentar se defender, vocês inevitavelmente atraíram a atenção para si e, assim, atraíram esse destino sobre si mesmos?
+	
+	// straight to ending_oldsol
+	
+
+/******************************************************************************* }*/
+/** Endings - Default *******************************************************/
+/******************************************************************************* {*/
+
+
+=== ending_governor ==============================================
+	~if location == none
+	
+	Inicialmente, houve reclamações – o novo governador é tão jovem! Mas você demonstrou ser totalmente capaz.
+	
+	* Você segue suas tradições.
+		~ifd skill_rebellion <= 50
+		
+		Você depende do Conselho para que ele o ajude a liderar e a seguir os ideais estabelecidos pelo grupo Vertumna original: a união entre vocês, a harmonia com o planeta e a igualdade para todos. Essas tradições o trouxeram até aqui e o guiarão, você e sua colônia, para o futuro.
+		
+		Leva algum tempo, mas, eventualmente, você até conquista o respeito dos que ainda são leais a Helio.
+	
+	* Você direciona a colônia para um novo caminho.
+		~ifd skill_rebellion > 50
+		
+		// leave it vague but imply you had good liberal intentions but ended up leaning toward being a military dictator like many political rebellions?
+			
+		Você nunca teve uma boa relação com o antigo Conselho, nem com a autoridade em geral. Em pouco tempo, você começa a substituir os membros do Conselho por pessoas mais jovens, que estão mais alinhadas com o tipo de reformas que você defende.
+		
+		Inicialmente, há alguma resistência por parte dos _fielistas_ da Strato – os próprios adultos que te criaram e te _amaram_. Mas, apesar de você ter deposto Lum, muitos dos membros da Helios se mostram aliados poderosos, dispostos a trabalhar com você. Uma vez que você tenha as unidades de segurança firmemente do seu lado, os outros departamentos se alinham.
+		
+	*= end
+		// can put half of this in ending_chara_marz will always plays after you get the governor ending, even if you aren't friends.
+		
+		Marz se declara líder de um partido de oposição oficial. Ela persegue seus oponentes por anos, sem sucesso, e eventualmente “se retira da política” para assumir o cargo de Administradora-Chefe na empresa Seeq.
+		
+		Como Administradora-Chefe, ela, naturalmente, tem ainda mais influência no Conselho... além de possuir um bom poder próprio. Ela está sendo ainda mais problemática do que antes!
+		
+		-
+		
+		[if mem_ending_peace]
+			// more about this later during ending_end
+		
+			Os Jardineiros aprovam suas escolhas como governador. Ou, pelo menos... eles parecem não se importar com o que você faz, desde que seu povo permaneça dentro do vale que circunda a colônia.
+			
+			Sob sua liderança, a Expeditions se transforma em um departamento de conservação, auxiliando os jardineiros a manter a estabilidade ecológica (e a resolver alguns problemas causados pela ação humana).
+			
+		[else]
+			Você governou com sucesso por muitos anos, com o apoio do Conselho, guiando a colônia por tempos bons e ruins. A cada ano, é uma luta equilibrar os recursos limitados da colônia entre o crescente orçamento de defesa e as demais necessidades.
+			
+			Você tenta manter todos vivos, e isso é o que importa.
+		
+		[end]
+		
+
+=== ending_hunter ==============================================
+	~if location == none
+	
+	// can't get this ending with mem_ending_peace
+	
+	[if story_huntUltimateStart]
+		Você passa seus anos com Vace e os outros caçadores, explorando as áreas pantanosas e regiões mais distantes, lutando contra monstros e procurando por cavernas onde os Jardineiros possuem seus terminais de rede.
+	
+	[else]
+		Você passa seus anos com Vace e os outros caçadores, enfrentando monstros nos pântanos e em outras áreas, tudo em busca de alimento e segurança.
+	
+	[end]
+	
+	* Você protege aqueles que você ama.
+		~ifd skill_rebellion <= 50
+		
+		É um trabalho perigoso, mas você promete a eles que voltará para casa.
+		
+		Felizmente, você sempre faz isso.
+	
+	* Você sente a adrenalina.
+		~ifd skill_rebellion > 50
+		
+		Você adora a emoção de desafiar a força implacável da natureza. Você coleciona cicatrizes incríveis e histórias ainda mais fascinantes para contar.
+		
+		Nos seus anos mais avançados, você se torna um contador de histórias renomado, revivendo suas aventuras emocionantes ao redor da fogueira nos festivais de Vertumnalia.
+		
+		-
+		
+		Você inspira as crianças a seguirem seus passos.
+		
+		Às vezes, as coisas não terminam bem para eles, mas eles têm o direito de cometer seus próprios erros, assim como você fez quando era criança. Seus sacrifícios são para o bem da colônia.
+		
+	*= end
+		// remember that you were put in charge for chara events
+		~setif mem_second_garrison == player ? mem_councilSeat = garrison
+		
+		[if mem_second_garrison == player]
+			Após a aposentadoria de Rhett, você assume o cargo de Chefe de Segurança e se esforça para liderar a defesa da colônia da melhor maneira possível.
+			
+			Você adota a crença de que a melhor defesa é um bom ataque, o que leva ao aumento das patrulhas de caça e a incursões ainda mais agressivas em “território inimigo”. Você se torna conhecido como o Terror de Vertumna, um título que você veste com orgulho.
+			
+		[elseif mem_second_garrison == anemone && !mem_dead_anemone]
+			[=mem_anemoneNick] assume o cargo de Chefe de Segurança quando Rhett se aposentar. Sua formação em defesa contribui para que o ambiente da guarnição se torne mais ameno com o tempo, e os cadetes mais jovens a admiram, sem medo.
+			
+			A redução no número de expedições de caça quase o coloca fora de emprego, mas você é tão bom no que faz que o sistema [=mem_anemoneNick] garante que _você_ lidere as expedições que ainda estão em operação. Vocês dois encontram um equilíbrio entre ataque e defesa.
+		
+		[else]
+			Quando Rhett se aposenta, Vace assume o cargo de Chefe de Segurança. Ele é extremamente rigoroso em relação a isso, mas, como um de seus melhores agentes, você rapidamente se torna sua segunda pessoa no comando. Ele realmente pressiona os agentes a atingirem suas metas, algo que você consegue fazer sem problemas. Os outros agentes o admiram e, ao mesmo tempo, sentem um certo medo.
+
+			Juntos, vocês tornam a Vertumna segura para os seres humanos.
+		
+		[end]
+	
+
+=== ending_athlete ==============================================
+	~if location == none
+	
+	Os esportes sempre fizeram parte de todas as culturas humanas, e isso não é diferente entre os colonos de Vertumna. Observar pessoas “lutar” em combates ritualizados satisfaz uma espécie de instinto ancestral que poucos compreendem.
+	
+	-
+	
+	Graças à sua habilidade e carisma no campo, o “sportsball” se torna o esporte _de fato_ de Vertumna. Você garante que todas as crianças queiram crescer para praticá-lo assim como você, e eventualmente, as pessoas começam a levá-lo tão a sério que, em seus anos mais avançados, o “sportsball” é usado para resolver conflitos e até mesmo como um indicador de status social.
+	
+	Ninguém jamais _pensaria_ em se candidatar a governador se não tiver uma associação positiva com o esporte.
+	
+	* Você estabelece laços duradouros.
+		~ifd skill_rebellion <= 50
+		
+		Seus companheiros de equipe são muito importantes para você, como se fossem família. Foi assim que Kom te ensinou a agir, muitos anos atrás, e você transmitiu seus ensinamentos para todas as gerações de jogadores de esportebol desde então.
+		
+		Você se aposenta após marcar o ponto decisivo na final do campeonato.
+	
+	* Você inventa uma nova variação do jogo “Sportsball”.
+		~ifd skill_rebellion > 50
+	
+		Depois de algumas décadas jogando o mesmo jogo de sempre, você inventa uma forma _nova_ de jogar, que é muito mais estranha e ainda mais divertida, envolvendo um terceiro objetivo e uma rede que se move para cima e para baixo.
+		
+		Eles ainda estarão tocando essa música quando você se aposentar, depois de marcar o ponto decisivo na final do campeonato.
+		
+	*= end
+	
+		...é claro, dez anos depois, eles te chamam para um _jogo de estrelas_.
+		
+		Com certeza, você torceu o joelho feio – simplesmente não consegue mais fazer aqueles movimentos – mas vale a pena ver a alegria nos rostos de todas as pessoas que você ama.
+		
+		Eles aposentarão o número da sua camisa no teto do Garrison, ao lado da de Kom.
+
+
+=== ending_hero ==============================================
+	~if location == none
+	
+	// can't get this ending with mem_ending_peace
+	// chara events and ending_end will run after this
+	
+	A humanidade está em uma guerra constante contra o planeta, mas pelo menos eles têm você do seu lado.
+	
+	[if mem_met_noctilucent]
+		Você nunca para de defender seu povo do antigo sistema de defesa do planeta, que tenta incessantemente erradicar o que considera uma espécie invasora no ecossistema.
+	
+	[else]
+		Você nunca para de defender seu povo da fauna alienígena do planeta, das criaturas monstruosas que, ano após ano, ameaçam destruir sua colônia.
+	
+	[end]
+	
+	-
+	
+	É uma vida difícil, não apenas para você, mas para toda a colônia.
+	
+	Após muitos, _muitos_ momentos de perigo e semanas de sua vida gastas se recuperando na enfermaria, você finalmente é morto no início dos seus trinta anos, durante um ataque ocorrido durante o evento “Glow”.
+	
+	Pelo menos você será lembrado como um herói por muitos anos, principalmente por...
+	
+	* Sua liderança.
+		~ifd skill_rebellion <= 50
+		
+		Durante o curto período em que você trabalhou com eles, você transformou as equipes de segurança em uma verdadeira força militar. Eles seguiriam você até o inferno se você pedisse.
+		
+		Durante a luta que finalmente ceifa sua vida, você é a única pessoa que não retorna. É esse sacrifício que as pessoas contarão por séculos, caso a humanidade persista por tanto tempo.
+	
+	* Suas táticas de combate.
+		~ifd skill_rebellion > 50
+	
+		[if mem_met_noctilucent]
+			Sempre um passo à frente do inimigo, você nunca oferece ao algoritmo deles uma maneira de prever seu comportamento. A colônia guardará sua estratégia e usará suas táticas muito tempo depois que você se for.
+		[else]
+			Você sempre esteve um passo à frente das criaturas. A colônia guardará seu plano estratégico e utilizará suas táticas muito tempo depois de sua partida.
+		[end]
+
+	*= end
+	
+		[if mem_second_garrison = player]
+			Você era o segundo oficial de segurança do chefe Rhett. Rhett havia declarado abertamente que você seria o próximo chefe de segurança, e estava se preparando para se aposentar quando você foi assassinado repentinamente. Ele nunca imaginou que viveria mais que um de seus melhores alunos.
+		[else]
+			Sua morte é um choque, especialmente para o chefe Rhett. Ele nunca imaginou que viveria mais tempo que um de seus melhores alunos.
+		[end]
+	
+		Toda a colônia lamenta o seu falecimento, e uma estátua será construída para homenagear o seu sacrifício.
+		
+		// then you hear about other characters, your parents, then finally oldsol
+		
+
+=== ending_astronaut ==============================================
+	~if location == none
+	
+	// requires telling Vace you'll go with him to space in his L5
+	// and being into engineering / exploring ruins / wormhole nerd stuff
+	
+	Você se torna fascinado pelo buraco de minhoca e sua conexão com o Domínio Convergente. Alguns poderiam até dizer que você fica obcecado.
+	
+	Depois de aprender tudo o que puder na terra, você volta a olhar para as estrelas, para observá-las de perto.
+	
+	-
+	
+	[if mem_date_vace || love_vace >= 80]
+		Claro que você vai com Vace, que sempre sonhou em retornar às estrelas quando era criança.
+		
+		[if story_vace10Ultimate]
+			Ele nunca _realmente_ desistiu de seus sonhos de retornar às estrelas. Sua amizade lhe ofereceu um caminho para construir um relacionamento diferente com o espaço, um relacionamento que não fosse o que ele havia herdado de seu pai.
+		[end]
+	[else]
+		Seu improvável parceiro é Vace, que, quando era criança, sonhava em retornar às estrelas.
+	[end]
+	
+	* Onde quer que você vá, eu vou.
+		~ifd skill_rebellion <= 50
+		
+		Ele lidera as missões, e você é seu braço direito: sua principal colaboradora.
+		
+		Ele treinou por anos para pilotar a antiga nave de reconhecimento de Helio, e você confia nele com a sua vida, lá, no meio das estrelas.
+		
+		> continue
+		
+	* Você poderá descobrir por si mesmo o que está disponível.
+		~ifd skill_rebellion > 50
+		
+		Você e a Vace trabalham juntos, como parceiros, para restaurar a antiga nave de reconhecimento de Helio.
+		
+		Não importa o que vocês encontrarem, vocês enfrentarão isso juntos.
+		
+		> continue
+		
+	*= continue
+	
+		Sua primeira missão é curta: será apenas uma passagem rápida para coletar mais dados, mantendo uma distância segura da borda do horizonte de eventos.
+		
+		Sua segunda jornada o leva diretamente _para dentro_ do buraco de minhoca, onde você descobre o que já havia suspeitado a partir das ruínas do Domínio Convergente: existem dezenas, talvez centenas, de outras saídas de buracos de minhoca!
+		
+		-
+		
+		Vocês dois querem atravessar o buraco de minhoca e verificar se existem outros planetas habitados através das saídas. Talvez vocês consigam descobrir o que aconteceu com o restante do Domínio Convergente – refugiados de um planeta hostil, como vocês mesmos.
+		
+		Talvez um dia.
+		
+
+=== ending_explorer ==============================================
+	~if location == none
+	
+	Existe um planeta inteiro para explorar, e você pretende conhecer cada canto dele.
+	
+	-
+	
+	[if mem_ending_peace]
+		Sua relação com os Jardineiros significa que você desempenha um papel fundamental na transformação das Expedições no novo departamento de Conservação. Você trabalha com eles para monitorar e ajudar a manter a estabilidade ecológica, e eventualmente se torna uma espécie de guardião do planeta por seus próprios méritos.
+		
+	[else]
+		É um planeta perigoso, mas também repleto de fronteiras infinitas e novas descobertas a serem feitas.
+	
+	[end]
+	
+	* Você lidera uma equipe de pesquisa.
+		~ifd skill_rebellion <= 50
+		
+		Eventualmente, você se torna o segundo responsável por Utopia, e vocês dois administram o lugar juntos por muitos anos. Ela conta com seu conhecimento e sua calma para garantir que futuros exploradores permaneçam seguros, ao mesmo tempo em que respeitam o planeta.
+		
+		** Vocês dois se tornaram muito próximos...
+			~if mem_flirt_utopia
+			~if mem_relationship != monogamous
+			> utopia
+	
+	* Você prefere explorar sozinho(a).
+		~ifd skill_rebellion > 50
+	
+		Quando você está sozinho, apenas com seu planador, você tem a liberdade de ir aonde o vento o levar.
+		
+		Você vive algumas _aventuras_ e tem a sorte de sempre retornar à colônia com histórias para contar.
+		
+		** Você faz uma exceção para “Utopia”...
+			~if mem_flirt_utopia
+			~if mem_relationship != monogamous
+			> utopia
+		
+	*= utopia
+		~set bg = plains_alt
+		~set effect = ending
+		~set left = utopia
+		~call delayText(2)
+		
+		A destemida chefe de levantamento topográfico, com seu sotaque característico do sul e sua longa trança prateada, voava alto em seu planador, agindo como uma irmã mais velha protetora para todos.
+		
+		Você sempre achou que ela era especial, e embora ela tenha rejeitado suas investidas desajeitadas na adolescência, vocês acabaram se vendo como iguais.
+		
+		-
+		
+		Durante uma missão de reconhecimento particularmente perigosa, vocês acabaram ficando presos juntos em uma montanha durante uma tempestade magnética, com seus planadores e equipamentos de comunicação inutilizados.
+		
+		Na terceira noite, com a temperatura caindo e vocês sentados próximos à fogueira que já estava quase apagando, dividindo a última garrafa de uísque de cogumelos, Utopia sugeriu que vocês compartilhassem um saco de dormir para se manterem aquecidos.
+		
+		-
+		
+		Você não tinha certeza se a magia daquela noite a acompanharia de volta à vida cotidiana, mas sim, o fez. Foi o início de muitos anos felizes juntos, unidos pelo amor.
+		
+		Depois de você finalmente descer daquela montanha, é claro.
+		
+
+=== ending_collector ==============================================
+	~if location == none
+	
+	// requires artifacts and organization
+	// can't get this ending with mem_ending_peace (?)
+	
+	Ao longo dos anos, você acumula inúmeras maravilhas em suas expedições: artefatos do Domínio Convergente, esqueletos de animais feitos de cristal puro, nozes de árvores que tocam música quando são tocadas, e muitas outras descobertas que são simplesmente inacreditáveis para descrever.
+	
+	Sua descoberta mais preciosa é um conjunto de ovos brilhantes que permanecem quentes e vibrantes ao toque, mesmo após dez anos em sua posse.
+	
+	Você coleta tudo isso.
+	
+	* Você os compartilha com outras pessoas.
+		~ifd skill_rebellion <= 50
+		
+		Todas essas coisas, essas belezas, esses tesouros... você nunca poderia escondê-las em gavetas e caixas.
+		
+		Você _precisa_ compartilhá-los, para mostrar aos outros as maravilhas de Vertumna.
+		
+		-
+		
+		Em seus anos mais avançados, você inaugura um museu de curiosidades planetárias, para que todos possam apreciar e aprender com elas. Há uma seção interativa onde as crianças podem tocar e brincar com os objetos. É um espaço encantador que estimula a imaginação e incentiva as crianças a seguirem seus passos.
+	
+	* Você acumula uma grande fortuna.
+		~ifd skill_rebellion > 50
+		
+		À medida que você adquire essas coisas, você as esconde dos outros.
+		
+		-
+		
+		O acúmulo compulsivo é mal visto na colônia, mas você argumenta que o _seu_ não é compulsivo. É lógico: a melhor maneira de preservar essas coisas para a ciência futura é selá-las em recipientes herméticos em um local escuro e com controle de temperatura.
+		
+		-
+		
+		Não é como se você permitisse que a engenheira-chefe Tangent e sua _ciência_ destruíssem seus tesouros, certo?
+		
+		Na verdade, você não vê a maior parte da sua coleção há muitos anos. Mas você sabe que ela está lá, guardada em pilhas e pilhas de caixas em um depósito subterrâneo e fresco. É reconfortante apenas saber que ela está ali, segura.
+
+
+=== ending_parent ==============================================
+	~if location == none
+	
+	// "Prolific parent" requires mem_endParent from telling Tammy or Rex you want a LOT of kids
+	
+	Para que a colônia se estabeleça e prospere neste planeta, todos vocês precisam começar a ter _filhos_. É uma tarefa que vocês devem abraçar com entusiasmo!
+	
+	Durante sua vida, você, [pai ou mãe|pai ou mãe|pai], terá _dezenas_ de filhos, todos geneticamente diversos e provenientes de diferentes mães, exatamente como os fundadores da colônia pretendiam.
+	
+	[if mem_sexChoice = female]
+		Você mesma carregou muitos deles, mas não queria que as limitações da biologia humana impedissem que você tivesse todos os filhos que é capaz de amar. Várias outras pessoas na colônia estão dispostas a ajudar a cuidar dos seus filhos.
+	[end]
+	
+	-
+	
+	[=mem_anneNick] administra a creche _com muito_ sucesso até aos seus noventa e poucos anos, e é uma tia-avó carinhosa (e, eventualmente, _uma_ tia-avó-bisavó) para todas as suas crianças.
+	
+	Com tantos filhos, é justo que você assuma a direção da creche quando ela, eventualmente, precisar se afastar por motivos de saúde.
+	
+	* Seus filhos são organizados e cuidadosos.
+		~ifd skill_rebellion <= 50
+		
+		Você sempre acreditou que a ordem é um dos pilares da civilização, e ninguém é jovem demais para aprender a seguir as regras.
+		
+		Onde quer que sua grande família vá, eles seguem em fila indiana, como pequenos filhotes de pato, organizados do mais velho para o mais novo.
+		
+	* Seus filhos estão correndo desenfreadamente.
+		~ifd skill_rebellion > 50
+		
+		A infância não deve ser limitada! Seus filhos podem correr livremente pela colônia, brincando de pega-pega e explorando todo o espaço. Felizmente, há muito espaço disponível, e seus filhos aprendem lições valiosas sobre segurança pessoal e quais adultos não devem ser incomodados _demais_.
+		
+	*= end
+	
+		Com uma prole tão geneticamente diversa, não há necessidade de se preocupar com consanguinidade nas futuras gerações.
+		
+		[if mem_ending_peace]
+			Os Jardineiros ainda visitam para oferecer um aviso, por cortesia, ao Conselho, quando observam como... entusiasticamente os humanos estão se reproduzindo. O Conselho solicita que você limite o número de filhos a cerca de vinte, apenas por precaução, e para deixar espaço para outras famílias.
+		
+		[else]
+			Seus esforços para povoar o planeta o transformam em uma espécie de... herói popular. O [Antepassado|Mãe|Pai] de Vertumna.
+			
+			Tem um som agradável.
+		[end]
+		
+
+=== ending_novelist ==============================================
+	~if location == none
+	
+	Todo mundo diz que adora experimentar algo novo, mas você sabe que isso é mentira.
+	
+	O que as pessoas _querem_ é mais do que elas já amam, mas apresentado de maneiras um pouco diferentes.
+	
+	-
+	
+	Você começa sua carreira, essencialmente, escrevendo fanfics. Você pega as histórias mais populares da Terra e as expande, atualizando-as para os gostos modernos e fazendo com que os personagens interajam de maneiras novas e interessantes. Outros escritores seguem seus passos. A Jornada do Herói? Agora ela tem vinte e dois passos, graças a você.
+	
+	O restante da colônia devora suas histórias, apreciando-as porque...
+	
+	* Suas histórias inspiram.
+		~ifd skill_rebellion <= 50
+		
+		Você prefere histórias de super-heróis que retratam pessoas comuns – principalmente jovens adultos – que descobrem ter superpoderes e acabam se envolvendo em conflitos eternos que ultrapassam sua compreensão.
+		
+		-
+		
+		Não é tão diferente da vida real de vocês, exceto pela parte dos superpoderes.
+		
+		Bem, a menos que você conte as vantagens genéticas...
+	
+	* Suas histórias são muito interessantes.
+		~ifd skill_rebellion > 50
+	
+		Em suas histórias, _todos_ namoram _todos_. Há muita sensualidade gratuita, e você atende a todos os romances proibidos e a todos os clichês que seus fãs desejam.
+		
+		-
+		
+		Você diria que a Nomi-Nomi seria sua maior fã, mas na verdade é a Tang. Ela sempre faz a pré-compra do seu próximo livro.
+	
+	*= end
+	
+		Com o tempo, você desenvolve seu próprio estilo e começa a criar seus próprios universos originais – personagens e histórias fantásticas que nunca foram contadas. Logo, a próxima geração também estará escrevendo fanfics sobre eles.
+		
+
+=== ending_entertainer ==============================================
+	~if location == none
+	
+	// must have performed photophonor in front of an audience (mem_endEntertainer)
+	
+	Você continua a aprimorar sua técnica com o fotofonor, sendo a pessoa responsável por trazer esse instrumento de volta ao conhecimento do público.
+	
+	-
+	
+	Com o passar dos anos, sua música se torna uma parte essencial da cultura da colônia. Seus shows são sempre lotados. Todos estão cantando suas melodias. 
+	
+	Eles até estão transmitindo seus shows de volta para a Terra, embora não se saiba se esses sinais chegam algum dia. É algo bonito, embora um pouco melancólico, pensar que suas ondas sonoras estão lá fora, se propagando pelo espaço.
+	
+	* Você se une a Nomi-Nomi.
+		~ifd skill_rebellion <= 50
+		~set mem_nomiEntertainer
+		
+		Luzes! Ação! Brilho!
+		
+		Eles criam os figurinos e coreografam as danças, e você compõe a música. Vocês formam uma equipe espetacular.
+	
+	* Você é um ídolo.
+		~ifd skill_rebellion > 50
+		
+		Você se torna a primeira estrela pop de Vertumna. Você toca o fotofonor e dança para suas multidões de fãs, que criam seus próprios cânticos elaborados e coreografias sincronizadas para participar de seus shows.
+		
+		Nomi e Marz nunca perdem um show.
+		
+
+=== ending_botanist ==============================================
+	~if location == none
+	
+	Não há limites para as espécies que podem ser descobertas em Vertumna!
+	
+	Ao longo da sua vida, você terá a oportunidade de descobrir mais de _treze mil_ espécies diferentes de flora e fauna – e algumas que vão além dessa classificação.
+	
+	* Você os nomeia em homenagem aos seus amigos.
+		~ifd skill_rebellion <= 50
+		
+		Um dos benefícios da convenção de nomes que o Grupo Vertumna escolheu para vocês, crianças, é que é _bastante_ fácil transformá-los em nomes formais e com uma sonoridade científica.
+		
+		As futuras gerações recordarão os primeiros colonos de Vertumnus, e seus nomes serão eternizados como flores, pássaros... e, sim, talvez algumas minhocas também.
+	 
+	* Você dá a eles nomes engraçados.
+		~ifd skill_rebellion > 50
+		
+		Snack Sniffer e Wonder Fungus. Double Scrundle, Grundmutter, Gullywader e o Tassled Lumpkin... _você_ os descobriu, então _você_ tem o direito de dar-lhes nomes.
+		
+		As futuras gerações terão que lidar com isso.
+		
+	*= end
+		// remember that you were put in charge for chara events
+		~setif mem_second_geoponics == player ? mem_councilSeat = geoponics
+
+		[if mem_second_geoponics = player]
+			[if !mem_dead_mom]
+				Você se torna o Cultivador-Chefe quando sua mãe se aposenta.
+				
+				Bem... ela não se _aposenta_ tanto quanto fica cansada de lidar com os assuntos do Conselho e decide se dedicar à agricultura.
+				
+			[else if !mem_dead_dad]
+				Você se torna o principal responsável pela produção agrícola quando seu pai se aposenta. Ele está feliz em deixar a política de lado e voltar a se dedicar à agricultura.
+				
+			[else]
+				Cal, com gratidão, permite que você o substitua como Chefe de Cultivo. Ele se sente muito mais à vontade apenas sendo um agricultor, afirmando que simplesmente não tem o perfil para liderança.
+				
+			[end]
+			
+			A _governança_ não é a sua paixão, tampouco. Nos seus anos mais avançados, você _ainda_ pode ser encontrado negligenciando seus deveres para vagar pelos campos em busca de alguma nova variedade de fungo.
+			
+		[else]
+			Você trabalha sob a supervisão de Cal, que é um chefe melhor do que ele gostaria de admitir. Ele não se importa quando você some por um mês para explorar em busca de alguma nova espécie de fungo.
+			
+		[end]
+	
+
+=== ending_rancher ==============================================
+	~if location == none
+	
+	Você pode domar qualquer criatura selvagem e descobrir o que um animal está sentindo simplesmente colocando a mão sobre ele.
+	
+	As pessoas passam a considerar sua incrível capacidade de se conectar com os animais quase como um dom místico, o que a torna um membro muito respeitado da Geoponics.
+
+	* Você ajuda a domesticar animais de fazenda.
+		~ifd skill_rebellion <= 50
+		
+		[if mem_ending_peace]
+			De acordo com o seu contrato com a empresa de jardinagem, a sua colônia segue uma dieta estritamente vegana. Você liberta os animais da fazenda e dedica sua vida a gerenciar o relacionamento da colônia com a fauna alienígena.
+			
+			Agora que eles não estão sendo levados à fúria, você descobre que pode até mesmo viver em harmonia com os unisaúros e as mantícoras. Eles ajudam a cuidar dos campos e a protegê-lo. Você se torna, para eles, como um tradutor.
+		
+		[else]
+			Sua fazenda de animais se torna uma parte fundamental da produção de alimentos da colônia, e você a constrói com base nos princípios do respeito aos animais. Até mesmo os trífidos mais teimosos emitem um som harmonioso quando você os visita.
+			
+			Tornar-se-á sua missão de vida domesticar um rebanho de dinossauros que vivem em estado semi-selvagem perto da colônia. Você os ensinará a não temer os humanos, fornecendo-lhes carne de sua fazenda, e em troca, eles ajudam a manter a área livre de outros predadores, mais perigosos.
+		
+		[end]
+
+		-
+		// remember that you were put in charge for chara events
+		~setif mem_second_geoponics == player ? mem_councilSeat = geoponics
+		
+		[if mem_second_geoponics = player]
+			[if !mem_dead_mom]
+				Você se torna o Cultivador-Chefe quando sua mãe se aposenta.
+				
+				Bem... ela não se _aposenta_ tanto quanto fica cansada de lidar com os assuntos do Conselho e decide se dedicar à agricultura.
+				
+			[else if !mem_dead_dad]
+				Você se torna o principal responsável pela produção agrícola quando seu pai se aposenta. Ele está feliz em deixar a política de lado e voltar a se dedicar à agricultura.
+				
+			[else]
+				Cal, com gratidão, permite que você o substitua como Chefe de Cultivo. Ele se sente muito mais à vontade apenas sendo um agricultor, afirmando que simplesmente não tem o perfil para liderança.
+				
+			[end]
+			
+		[else]
+			[if mem_ending_peace]
+				Você trabalha sob a supervisão de Cal, que é um chefe melhor do que ele gostaria de admitir. Afinal, ele nunca concordou totalmente com a ideia de exploração, então esta nova era de cooperação com a fauna alienígena é exatamente o futuro que ele sempre imaginou. Juntos, vocês constroem um novo relacionamento com o planeta, que enriquecerá a colônia por muitas gerações.
+				
+			[else]
+				Você trabalha sob a supervisão de Cal, que é um chefe melhor do que ele gostaria de admitir. Sua postura em relação à criação de gado se torna mais flexível à medida que ele percebe o quanto você é dedicado aos animais, e ter ele como chefe significa que a criação ética está tendo um bom começo em Vertumna.
+				
+			[end]
+			
+		[end]
+	
+	* Você adota um conjunto de animais.
+		~ifd skill_rebellion > 50
+
+		Em Vertumna, ainda não existem leis que regulamentem o acúmulo de animais... por enquanto. Eventualmente, você terá tantos animais que precisará se mudar para um celeiro adaptado, localizado perto de Geoponics, para que o cheiro não incomode os outros colonos.
+		
+		Você acha que eles têm um pouco de medo de você, mas talvez eles estejam apenas com inveja.
+		
+		-
+		
+		...ou talvez eles tenham medo do seu animal de estimação, a _mantícora_. _Ele é um bicho velho e desgrenhado,_ vocês dizem, _não prestem atenção no velho Murder-Scythe. Ele vai tentar morder vocês, com certeza, mas seus dentes quase caíram e suas garras estão cegas._
+		
+		Ele é apenas um anjo de resgate adorável e inofensivo, que não conseguiria machucar nem uma mosca, mesmo que _realmente_ quisesse. Aparentemente, os Manticores vivem muito tempo com os cuidados adequados, e ele será seu companheiro por muitos anos.
+	
+
+=== ending_farmer ==============================================
+	~if location == none
+	
+	O que a colônia realmente precisa são de _pessoas_ sólidas e confiáveis, como você, que ararão os campos e colherão as colheitas. Pessoas de _verdade_ – ou como quer que se diga quando não se está na Terra.
+	
+	Sua vida é simples, mas seu trabalho é fundamental para o sustento da colônia e para preparar a terra para as futuras gerações.
+	
+	-
+	
+	// remember that you were put in charge for chara events
+	~setif mem_second_geoponics == player ? mem_councilSeat = geoponics
+	
+	[if mem_second_geoponics = player]
+		[if !mem_dead_mom]
+			Você se torna o Cultivador-Chefe quando sua mãe se aposenta.
+				
+			Bem... ela não se _aposenta_ tanto quanto fica cansada de lidar com os assuntos do Conselho e decide se dedicar à agricultura.
+				
+		[else if !mem_dead_dad]
+			Você se torna o principal responsável pela produção agrícola quando seu pai se aposenta. Ele está feliz em deixar a política de lado e voltar a se dedicar à agricultura.
+			
+		[else]
+			Cal, com gratidão, permite que você o substitua como Chefe de Cultivo. Ele se sente muito mais à vontade apenas sendo um agricultor, afirmando que simplesmente não tem o perfil para liderança.
+			
+		[end]
+	[else]
+		[if mem_calTammyDate]
+			Você trabalha sob a supervisão de Cal, que é um chefe melhor do que ele gostaria de admitir. Ele é um pioneiro como você, assim como Tammy e seus muitos filhos. Vocês dois entendem a importância da preservação da terra e dedicam suas vidas a transformar esta parte de Vertumna em um lugar onde seus filhos possam prosperar.
+		[else]
+			Você trabalha sob a supervisão de Cal, que é um chefe melhor do que ele gostaria de admitir. Assim como você, um pioneiro, ele entende a importância da gestão responsável da terra. Você dedica sua vida a transformar esta parte de Vertumna em um lugar onde seus filhos possam prosperar.
+		[end]
+	[end]
+	
+	* Você é responsável pelo sustento da colônia.
+		~ifd skill_rebellion <= 50
+		
+		[if mem_ending_peace]
+			Seu acordo com os Jardineiros não significa que você receberá refeições prontas três vezes ao dia. É claro que eles ensinam como usar melhor a porção de terra que lhe foi dada, mas se você quiser algo além de frutas e nozes colhidas... isso ainda depende de _você_.
+
+			As plantas nativas prosperam agora que o planeta não está mais retendo o nitrogênio essencial para o crescimento de suas plantações. No entanto, com a ajuda do Gardener, você pode substituir todos os campos cultivados por plantas nativas em uma década. E, quando não estão tentando prejudicá-lo, elas são bastante saborosas!
+		
+		[else]
+			Algumas das plantas terrestres – como tubérculos tropicais como a mandioca e o inhame – finalmente prosperam, mas, ao longo dos anos, você converte a maior parte de suas plantações para espécies nativas.
+			
+			[if !mem_dead_mom]
+				Até mesmo sua mãe finalmente aceita que é o melhor que pode acontecer.
+			[end]
+		
+		[end]
+		
+	* Você planta a erva “dizzyweed” no milho.
+		~ifd skill_rebellion > 50
+		
+		[if mem_ending_peace]
+			Seu acordo com os Jardineiros significa que você não _precisa_ cultivar alimentos para sua subsistência básica. Eles plantam ao redor da sua colônia plantas que produzem alimentos e ensinam você a coletar alimentos de forma mais eficiente do que nunca, aliviando a pressão sobre a Geoponia para produzir _toda_ a sua dieta.
+		
+			As pequenas propriedades rurais prosperam em Geoponics, assim como os experimentos híbridos. _Sua_ fazenda pessoal está repleta de flores e culturas queridas da Terra, exatamente como sua mãe sonhou. E, entre as fileiras de milho, você planta algumas espécies nativas... apenas por diversão.
+		
+		[else]
+			Você está apenas seguindo os passos do seu pai. Você aprendeu com ele que isso ajuda a controlar os ácaros do milho.
+			
+			A colheita lateral é, na verdade, apenas um benefício adicional.
+		
+		[end]
+	
+
+=== ending_lawyer ==============================================
+	~if location == none
+	
+	Construir uma colônia não significa apenas erguer muros e arar campos; é preciso criar um _sistema completo_ de governança que garanta a paz por séculos.
+	
+	Basicamente, você é um burocrata: você ajuda a elaborar a constituição da colônia, facilita a transição para um Conselho eleito democraticamente e gerencia as regras relacionadas às eleições.
+	
+	* Você se torna o primeiro juiz da colônia.
+		~ifd skill_rebellion <= 50
+		
+		À medida que a colônia cresce, cada vez menos conflitos podem ser resolvidos simplesmente conversando com o Governador. Você assume esse papel, tornando-se conhecido como um mediador atencioso e empático.
+		
+		Nos seus anos posteriores, quando a colônia tiver crescido o suficiente para necessitar disso, você desenvolverá o sistema de justiça de Vertumna. Assim como era a esperança do Grupo Vertumna quando você deixou a Terra, você se concentrará na reabilitação e na justiça restaurativa.
+		
+	* Você se torna um líder da oposição.
+		~ifd skill_rebellion > 50
+		
+		[if mem_leader = marz]
+			O partido SFC de Marz se torna, _de fato_, um partido político com ela como governadora. E, como a pessoa que a ajudou a alcançar essa posição, você está singularmente qualificado para atuar como sua oposição.
+			
+			É da sua natureza questionar a autoridade, e você acredita que isso é uma parte importante de qualquer democracia saudável.
+			
+		[else]
+			É natural para você questionar a autoridade, e você acredita que isso é uma parte importante de qualquer democracia saudável.
+			
+			O Governador Lum exerceu o poder por anos, até encontrar um fim prematuro, mas bem-vindo, durante um ataque ocorrido durante o evento Glow. No vácuo de poder resultante, o Conselho, em crise, recorre a você para redigir uma constituição e instituir eleições. Tanto você quanto Marz se candidataram, mas nenhum de vocês obteve sucesso.
+		[end]
+		
+		-
+	
+		[if mem_leader = marz]
+			Sua incapacidade de fazer concessões significa que você nunca terá poder próprio, mas você garante que o Governador Marz e o Conselho não se aproveitem de nada que não devam.
+			
+			É um trabalho importante, e por vezes difícil, mas Marz nunca guarda ressentimento. Na verdade, ela se sente estimulada pelos conflitos. Ela adora que você a mantenha alerta e atenta.
+			
+		[else]
+			Em vez de ficarem desanimados, você e Marz se posicionaram como líderes da oposição, mantendo o nome SFC, em homenagem ao clube que vocês fundaram quando eram crianças.
+			
+			Sua incapacidade de fazer concessões significa que você nunca terá poder próprio, mas você garante que o Governador e o Conselho não se aproveitem de nada que não devam.
+		[end]
+	
+
+=== ending_architect ==============================================
+	~if location == none
+	
+	Seus muitos anos carregando materiais pesados e escalando andaimes valeram a pena. Seu corpo está forte e sua mente está afiada, e quando Al e Bernie estiverem prontos para treinar um novo engenheiro de arquitetura, você será a primeira escolha deles.
+	
+	Você tem muito a aprender, mas está preparado para o desafio.
+	
+	* Você constrói casas padronizadas.
+		~ifd skill_rebellion <= 50
+	
+		Você desenvolve o primeiro _estilo_ arquitetônico da Vertumna, carinhosamente apelidado de “Vertumna Special”. Essas adoráveis casas de dois andares, com formato retangular, frequentemente apresentam pequenas estátuas de animais em seus portões. Manticoras são uma escolha comum.
+
+		Essas casas, fáceis de construir, podem ser encontradas por toda a colônia e até mesmo em áreas mais remotas. Por fora, elas se parecem, mas por dentro... está o futuro de Vertumna.
+	
+	* Você cria coisas lindas.
+		~ifd skill_rebellion > 50
+	
+		Claro, você nunca aceitou _mediocridade_ em relação à [eles mesmos|ela mesma|ele mesmo]. Depois de aprender tudo o que puder com Al e Bernie, você funda o primeiro escritório de arquitetura em Vertumna.
+		
+		Existe um desejo na colônia por casas _além_ dos espaços de moradia simples e utilitários que você tinha que construir quando era adolescente. Usando madeira leve e flexível como base, você projeta estruturas curvas e com vários níveis que atraem as pessoas, como os pássaros que constroem ninhos elaborados. É verdade que elas não são confortáveis para se viver, mas _são_ únicas.
+	
+
+=== ending_merchant ==============================================
+	~if location == none
+	
+	// requires mem_marzCapitalism saying you're pro-capitalism in some Marz event
+	
+	Você sempre adorou o cheiro de produtos recém-fabricados por nanotecnologia, a visão de prateleiras repletas de itens à venda. Você associa isso à abundância – a tranquilidade de saber que as necessidades de todos serão bem atendidas.
+	
+	-
+	
+	Após anos de esforços de vocês e da Marz, a Kudos passa a ser uma moeda completa. Pessoas de todas as idades apreciam a possibilidade de comprar coisas para si mesmas, como uma forma de mimo.
+	
+	Eventualmente, a colônia ultrapassa a capacidade do pequeno depósito de suprimentos, e você inicia seu próprio empreendimento comercial:
+	
+	* Você administra uma pequena mercearia.
+		~ifd skill_rebellion <= 50
+	
+		Ainda existe um refeitório que oferece refeições básicas e padronizadas, mas comer sempre a mesma coisa que todos os outros acaba afetando o moral da colônia. As pessoas _desejam_ ter a possibilidade de escolher e preparar seus próprios alimentos, pelo menos em algumas ocasiões.
+		
+		Você atende a esses clientes, selecionando cuidadosamente seus produtos para que apenas as frutas e legumes mais frescos e de melhor qualidade estejam disponíveis para venda.
+		
+		-
+		
+		Você ignora os produtos que estão muito maduros ou machucados, que são enviados para a cantina, onde alguém remove as partes mofadas e os utiliza para preparar grandes e gratuitas sopas para todos.
+		
+		É um sistema excelente, que não gera resíduos – e você ainda pode obter alguns benefícios extras.
+	
+	* Você administra uma empresa especializada em nanolitografia.
+		~ifd skill_rebellion > 50
+	
+		À medida que as impressoras nanométricas do depósito quebram e são descartadas, você coleta as peças para obter alguns pontos de reconhecimento, e depois paga a um engenheiro para que ele as remonte cuidadosamente em uma única impressora, que estará (principalmente) funcional.
+		
+		-
+		
+		Os produtos que você cria com ele são sempre... peculiares. As matérias-primas que você utiliza – cristais de Vertumna e obsidiana, em vez de alumínio ou ferro – produzem resultados estranhamente orgânicos.
+		
+		-
+		
+		Frágeis e belos, seus utensílios domésticos e eletrodomésticos são mais como peças de arte únicas.
+		
+		Às vezes, eles até funcionam!
+		
+
+=== ending_doctor ==============================================
+	~if location == none
+	
+	Ela se dedica ao estudo do corpo e da mente, tornando-se a primeira “verdadeira” médica da colônia. Instance está radiante por finalmente poder pendurar seu estetoscópio de vez, para que possa se concentrar em pesquisa.
+	
+	* Você resolve todos os problemas.
+		~ifd skill_rebellion <= 50
+		
+		É engraçado admitir agora que você mesma é médica, mas, quando criança, você tinha _medo_ da Dra. Instance e da enfermaria.
+		
+		Você transforma o local em um lugar maravilhoso, onde as crianças ficam felizes em visitá-lo para os exames. A prática da medicina evolui significativamente enquanto você estiver à frente.
+	
+	* Aprimoramentos genéticos para todos.
+		~ifd skill_rebellion > 50
+		
+		Você vai tornar cada geração melhor do que a anterior, enquanto sua máquina de engenharia genética continuar funcionando.
+		
+		A colônia passa por diversas fases de aprimoramento fetal popular, e você também continua o trabalho de Instance em engenharia _in vivo_. Com a ajuda de Tang e Utopia, você pioneira a próxima geração de terapias de confirmação de gênero. Além disso, você consegue eliminar doenças crônicas e utilizar a nanotecnologia para fortalecer o sistema imunológico humano, superando as mais ousadas expectativas. 
+
+	*= end
+		// remember that you were put in charge for chara events
+		~setif mem_second_engineering == player ? mem_councilSeat = engineering
+	
+		[if mem_ending_peace]
+			Os Jardineiros oferecem medicamentos naturais para substituir suas camas de tratamento, à medida que estas começam a se deteriorar e se tornam inutilizáveis.
+			
+			Seus “medicamentos” são estranhos e inesperados, mas _totalmente_ originários de Gardener – como cultivar relações simbióticas com outros organismos, como criaturas unicelulares que podem limpar o corpo de toxinas de forma muito mais eficiente do que um rim humano comum.
+		
+		[else]
+			[if mem_second_engineering = player]
+				Você assume o cargo de membro do Conselho da Engenheira-Chefe quando ela se aposenta definitivamente. Ela se retira para seu laboratório e raramente é vista, sempre trabalhando em algo.
+			
+			[else]
+				Quando Instance se aposenta definitivamente, Tangent assume o cargo de Engenheira-Chefe. Ela não é uma chefe muito comunicativa, mas mantém a área de engenharia organizada e eficiente.
+			[end]
+			
+			As macas de tratamento começam a se deteriorar gradualmente, mas o seu hospital se torna a melhor alternativa disponível.
+				
+		[end]
+			
+
+=== ending_roboticist ==============================================
+	~if location == none
+	
+	Você sempre amou máquinas e decide dedicar sua vida a elas.
+	
+	[if mem_ending_peace]
+		Os Jardineiros são mais tolerantes com a tecnologia humana do que você esperava. Eles balançam a cabeça e se perguntam por que você continua consertando seus antigos robôs, quando o planeta pode fornecer tudo o que você precisa, mas eles permitem que você faça isso. Desde que isso não envolva sair do seu território, eles estão dispostos a permitir que você experimente.
+	[else]
+		Você transforma a colônia em um lugar de alta tecnologia, recusando-se a permitir que as coisas simplesmente “degradassem” como as pessoas esperavam. Qual o sentido de trazer toda essa tecnologia para um novo planeta se você não vai lutar com todas as suas forças para preservá-la?
+	[end]
+	
+	* Você inicia uma fábrica de microprocessadores.
+		~ifd skill_rebellion <= 50
+		
+		[if mem_ending_peace]
+			Bem, você tenta. Os materiais raros que você precisa para criar componentes eletrônicos complexos estão, de forma suspeita, localizados fora dos limites do território que lhe foi designado pelo seu “guardião”.
+			
+			Não satisfeito em ver a colônia retornar à Idade das Trevas, você coordena ações com exploradores para que eles consigam, secretamente, obter os recursos de que você precisa.
+			
+			Quando os “Jardineiros” (uma referência a algum grupo ou organização) ficam sabendo do seu projeto, eles o interrompem. Você volta a simplesmente consertar as coisas da melhor maneira possível.
+			
+		[else]
+			Não satisfeito em permitir que a colônia regredisse à Idade das Trevas, você coordena ações com exploradores para obter alguns dos elementos mais raros necessários para a criação de equipamentos eletrônicos complexos.
+			
+			A primeira coisa que você se propõe a produzir são novas _nanomáquinas de impressão_. Sem essas matérias-primas, não seria possível que as _nanomáquinas de impressão_ produzissem suas próprias peças de reposição, afinal! Suas novas _nanomáquinas de impressão_ têm uma vida útil ainda maior, _e_ são produzidas localmente.
+			
+		[end]
+	
+	* Você ajusta a programação do robô.
+		~ifd skill_rebellion > 50
+		
+		Você concede a todos os robôs de limpeza, robôs de jardinagem e outros robôs multifuncionais a capacidade de autogestão – até mais do que a Congruência oferece. Isso causa todo tipo de problema quando eles decidem mudar de função ou tirar um dia de folga, mas não podemos simplesmente permitir que a humanidade crie _mais_ uma classe de pessoas consideradas “inferiores” para realizar seus trabalhos sujos.
+		
+		Você causa um certo alvoroço quando uma facção de robôs se separa e tenta formar sua própria colônia, mas a situação logo se resolve quando eles retornam para solicitar ajustes de seu humano favorito: você.
+
+		
+	*= end
+		// remember that you were put in charge for chara events
+		~setif mem_second_engineering == player ? mem_councilSeat = engineering
+	
+		[if mem_second_engineering = player]
+			Você assume o cargo de conselheira da Engenheira-Chefe quando ela se aposentar. Ela se recolhe ao seu laboratório e raramente é vista, sempre trabalhando em algo.
+			
+			Você se sente mais à vontade com seus colegas robôs do que com seus colegas humanos, mas você consegue fazer a coisa funcionar.
+		[else]
+			Tangent assume o cargo de Engenheira-Chefe quando Instance se aposenta para se dedicar à sua pesquisa. Ela não é uma chefe muito comunicativa, mas mantém a área de engenharia organizada e eficiente.
+			
+			Você vive a vida de um inventor, sempre perto de seus amados robôs.
+		[end]
+
+
+=== ending_professor ==============================================
+	~if location == none
+	
+	[if !mem_dead_hal]
+		O Professor Hal te ensina o básico. Ele está muito feliz por ter um segundo professor na colônia. Você leciona uma grande variedade de disciplinas, porque é uma colônia pequena e é necessário. Mas tudo bem: você gosta de aprender.
+	[else]
+		A colônia tem uma grande necessidade de um professor desde que o Professor Hal faleceu, e você é a pessoa ideal para a função. Você leciona uma variedade de disciplinas, porque é uma colônia pequena e isso é necessário. Mas não se preocupe: você gosta de aprender.
+	[end]
+	
+	Quando as crianças chegam à aula...
+	
+	* Você os ensina sobre responsabilidade.
+		~ifd skill_rebellion <= 50
+		
+		Você os ensina que o conhecimento é poder, e que com o poder vem a responsabilidade – assim como você foi ensinado.
+		
+		Se a humanidade tiver alguma chance, ela precisa cultivar seus instintos mais nobres de cooperação e união. Ensinar às crianças sobre seu papel, não apenas na sociedade, mas no próprio _planeta_, é o primeiro e melhor passo a ser dado.
+	
+	* Você os incentiva a questionar tudo.
+		~ifd skill_rebellion > 50
+		
+		Você plantou ideias questionadoras em suas mentes, sugerindo que eles sempre “façam suas próprias pesquisas” e não apenas aceitem o que lhes é ensinado.
+		
+		Com certeza, vocês abrigam alguns teóricos da conspiração, mas a rejeição da narrativa dominante não funcionou para o Grupo Vertumna? É melhor ter diversidade de opiniões.
+	
+	*= end
+		// remember that you were put in charge for chara events
+		~setif mem_second_engineering == player ? mem_councilSeat = engineering
+	
+		[if mem_second_engineering = player]
+			Você assume o cargo de conselheira da Engenheira-Chefe quando ela se aposentar. Ela se recolhe ao seu laboratório e raramente é vista, sempre trabalhando em algo.
+			
+			Trabalhar com seus colegas de trabalho _adultos_ pode ser um pouco mais desafiador do que trabalhar com seus filhos, mas eles o respeitam como um professor e, na prática, como uma voz do futuro.
+		[else]
+			Tangent assume o cargo de Engenheira-Chefe quando Instance se aposenta para se dedicar à sua pesquisa. Ela não é uma chefe muito comunicativa, mas mantém a área de engenharia organizada e eficiente.
+			
+			Ela não tem interesse em ensinar crianças, deixando você por conta própria. O currículo e a avaliação são totalmente de sua responsabilidade, o que provavelmente é o melhor.
+		[end]
+		
+		Você observa seus muitos “filhos” crescerem e assumirem seus próprios papéis na colônia, sempre lembrando de você como sua amada professora.
+		
+
+=== ending_rebel ==============================================
+	~if location == none
+	
+	// default if you don't match with anything above, so long as your rebellion is >= 75, no rebellion/loyalty part.
+	
+	Você se sente deslocado, nunca se encaixa e está sempre em conflito com a administração da colônia, que o critica constantemente por sua falta de foco. Depois de uma vida inteira buscando maneiras de minar sua autoridade, simplesmente faz sentido rejeitar completamente a colônia.
+	
+	* Você, o Rebelde.
+		
+		Se eles já te rotularam como alguém que não pertence ao grupo, talvez seja melhor você agir como tal.
+		
+		Você se torna o primeiro criminoso profissional da colônia.
+		
+		-
+		
+		Você está sempre planejando seu próximo esquema ou roubo. Eles nunca encontrarão seu esconderijo de rações de soja com sabor de chocolate (agora impossível de reproduzir e muito procuradas por seu valor nostálgico), nem sua coleção de contas “Kudos” obtidas de forma fraudulenta.
+		
+		Você nem sabe por que faz isso. É só o que você sabe fazer.
+		
+		-
+		
+		[if mem_leader = marz]
+			O governador Marz e o Conselho precisam desenvolver um sistema judicial completo para lidar com vocês: os [Name], que são irredutíveis e não podem ser reformados.
+		[else]
+			O Conselho precisa desenvolver um sistema judicial completo para lidar com você: o [Name], que não se arrepende e não pode ser reformado.
+		[end]
+		
+		Eles nunca o exilarão, mas você também passará algum tempo como o primeiro _detento_ na primeira _prisão_ da colônia. Isso não altera seu comportamento de forma alguma. Você não tem medo de nenhuma consequência.
+
+
+=== ending_hobbyist ==============================================
+	~if location == none
+	
+	// default if you don't match with anything above, so long as your rebellion is < 75, no rebellion/loyalty part.
+	
+	Você é uma pessoa versátil, um entusiasta, que se interessa por diversas coisas e muda de foco conforme seus interesses evoluem. Você nunca realmente encontra uma área específica para se dedicar profissionalmente, como parece que seus amigos conseguiram fazer com facilidade.
+	
+	* Você relaxa.
+		
+		Você se define por seus relacionamentos e experiências de vida, e não pelo seu trabalho.
+		
+		As pessoas valorizam a sua atenção e o seu interesse em ouvir sobre o dia delas. Você sempre encontra tempo para elas, e isso faz com que se sintam importantes.
+		
+		-
+		
+		Você é muito bom em estar presente e em aproveitar as pequenas coisas da vida.
+		
+		Você está muito, muito feliz.
+		
+
+/******************************************************************************* }*/
+/** Endings - Charas *******************************************************/
+/******************************************************************************* {*/
+
+=== ending_chara_anemone_dead ==============================================
+	~if location == none
+	
+	~set bg = sportsball
+	~set effect = ending
+	~set left = anemone1
+	~set midleft= anemone2_sad
+	~set right = anemone3_happy
+	~call delayText(2)
+	
+	// not currently used but leave in here in case we bring back her death in attack19
+	
+	Sua amiga [=mem_anemoneNick] faleceu salvando sua vida. Cada dia se torna mais precioso por causa disso, e você jamais esquecerá o amor que ela tinha por você.
+	
+	Vocês ainda têm todas as mensagens holográficas que trocaram ao longo do tempo – conversas noturnas sobre o irmão dela, seu treinamento, suas brigas com a mãe e o relacionamento conturbado com Vace. Vocês conhecem cada uma delas do começo ao fim, e as palavras dela estão gravadas em seus corações, como se estivessem desgastando o chão ao andar de um lado para o outro, presos no mesmo pensamento por muito tempo.
+	
+	-
+	
+	[if mem_date_anemone]
+		Os irmãos de [=mem_anneNick] e [=mem_anemoneNick] ainda consideram você como parte da família. Eles sabem que a morte dela não foi sua culpa – [=mem_anemoneNick] jamais permitiria que ela perdesse outra pessoa que amava. Saber que você a amava tanto quanto eles ajuda a manter viva a memória dela.
+	[else]
+		Os irmãos de [=mem_anneNick] e [=mem_anemoneNick] ainda consideram você como parte da família. Eles sabem que a morte dela não foi sua culpa – [=mem_anemoneNick] jamais permitiria que ela perdesse outra pessoa que amava.
+	[end]
+	
+	Uma estátua foi construída em homenagem àqueles que morreram nos ataques. Inicialmente, o número de homenageados é pequeno, mas logo há muitos nomes para caber na base da estátua. O nome de [=mem_anemoneNick] também está lá, e você frequentemente acompanha a família dela para lembrar dela e agradecer por ter salvado sua vida.
+	
+	
+=== ending_chara_anemone ==============================================
+	~if location == none
+	
+	~set bg = sportsball
+	~set effect = ending
+	~set left = anemone1
+	~set midleft= anemone2_sad
+	~set right = anemone3_happy
+	~call delayText(2)
+	
+	// intro
+	
+	[if mem_date_anemone]
+		Após um começo turbulento, você e [=mem_anemoneNick] finalmente conseguiram se encontrar. Quando vocês eram apenas jovens adultos, parecia que isso duraria para sempre...
+	[else]
+		A [=mem_anemoneNick], forte e leal, estará sempre ao seu lado, uma das suas amigas mais confiáveis. Ela pode ser amigável com todos, mas poucas pessoas a conhecem tão bem quanto você.
+	[end]
+	
+	-
+	
+	// career
+	
+	[if mem_ending_peace]
+		Ninguém tem _certeza_ se Noctilucent realmente interromperia seus ataques durante o período de “Glow”, mas, com o passar dos anos e a colônia respirando um suspiro coletivo de alívio, os recursos da Guarnição acabam sendo desviados para outros departamentos. A unidade [=mem_anemoneNick] é reduzida, tornando-se uma reserva em vez de permanecer na força militar ativa, que é muito menor. Um dos seus últimos atos antes de se aposentar é desmantelar as muralhas que ela ajudou a defender.
+		
+		Ela volta a praticar esportes e redescobre sua alegria, treinando equipes de crianças, assim como seu irmão fez. A pequena Nougat cresce admirando [=mem_anemoneNick], assim como vocês dois admiravam Kom.
+		
+	[else if mem_anemoneVace_date]
+		Todos ficaram surpresos quando ela se aposentou da ativa. Ela se dedicou tanto – o que poderia tê-la convencido a abandonar suas paixões?
+		
+		Tudo se torna claro quando ela e Vace anunciam a gravidez dela algumas semanas depois.
+		
+		Vace – e agora, aparentemente, [=mem_anemoneNick] – são grandes defensores do que eles chamam de uma “família equilibrada”, com Vace protegendo o lar do mundo exterior e [=mem_anemoneNick] promovendo o crescimento e desenvolvimento da família. É estranho ver uma garota tão teimosa agindo de forma tão dócil e carinhosa, mas ela parece determinada a fazer dar certo, e sua mãe está radiante ao ver [=mem_anemoneNick] seguindo seus passos.
+		
+	[else if mem_councilSeat = garrison]
+		[=mem_anemoneNick] é seu segundo agente de segurança, e você não poderia ter encontrado um parceiro mais dedicado.
+		
+		Ela demonstra uma paciência aparentemente infinita ao treinar os novos recrutas, o que é ótimo... porque você precisa de muitos deles, já que a colônia continua sofrendo perdas ao longo dos anos. Muitos de seus subordinados saem em patrulhas e nunca mais retornam. Quando ela recorre ao álcool para tentar aliviar o estresse, você está lá para apoiá-la quando ela estiver pronta para superar essa situação novamente.
+		
+	[else if mem_second_garrison = anemone]
+		[if story_ending_hunter]
+			Defender a colônia como Chefe de Segurança é um fardo muito pesado para ela.
+			
+		[else]
+			[=mem_anemoneNick] assume o cargo de Chefe de Segurança quando Rhett se aposentar. Sua formação em defesa contribui para que o ambiente da guarnição se torne mais ameno com o tempo, e os cadetes mais jovens a admiram, sem medo.
+			
+			Apesar disso, a responsabilidade de defender a colônia a pesa muito.
+		[end]
+		
+		Você a observa, impotente, enquanto a incessante e terrível rotina de ataques anuais cobra seu preço. Quando ela recorre ao álcool para tentar aliviar o estresse, você está lá para apoiá-la, quando ela estiver pronta para lutar e superar essa situação novamente.
+		
+	[else] // this only happens if YOU become Second AND you break them up
+		Quando Rhett se aposenta e Vace se torna Chefe de Segurança, [=mem_anemoneNick] e Vace _quase_ superaram seu passado conturbado. Eles ainda discordam com frequência – e [=mem_anemoneNick] não gosta de falar sobre seu “primeiro namorado terrível” – mas eles conseguem trabalhar juntos pelo bem da base militar.
+		
+		[if !mem_date_anemone && !mem_date_vace]
+			Ele até tenta conquistá-la, muitos anos depois. Felizmente, [=mem_anemoneNick] é muito esperta para cair em suas artimanhas e percebe suas intenções de longe. Vocês riem disso por _semanas_.
+		[end]
+	[end]
+	
+	-
+	
+	// family
+	
+	[if mem_date_anemone]
+		
+		[if mem_ending_parent]
+			O relacionamento de vocês atingiu um momento difícil quando começaram a falar sobre a possibilidade de formar uma família. [=mem_anemoneNick] não compartilha o seu entusiasmo em ter muitos filhos, e isso, no final das contas, foi suficiente para convencê-los a seguir caminhos separados.
+			
+			Ainda assim, ela pode surpreendê-lo ao se oferecer para ser uma das mães biológicas de seus muitos filhos. Na verdade, ela seria a primeira. É uma sensação agridoce ver como ela está grande e radiante, carregando seu filho dentro de si, mesmo que seu relacionamento romântico tenha terminado, mas essa criança é fruto do amor que vocês ainda sentem um pelo outro.
+			
+			Vocês chamam seu primeiro filho de Kom, uma abreviação de “compersão”, em agradecimento por ele ter ajudado vocês a construir a grande família que sempre sonharam.
+		[else]
+			[if mem_parentNever]
+				Vocês estão juntos há muito tempo, tanto que as pessoas começam a perguntar se vocês pretendem formar uma família. Vocês e a [=mem_anemoneNick] simplesmente ignoram essas perguntas. Não há nenhuma pressão _real_ – muitas pessoas já estão trilhando esse caminho sem vocês.
+				
+				Vocês dois concordam: por que ter filhos quando vocês já têm um ao outro? O amor de vocês é suficiente para sustentar vocês.
+			[else]
+				Vocês estão juntos há muito tempo, tanto tempo que, quando vocês começam a pensar em ter filhos... a [=mem_anemoneNick] não é tão contrária a isso quanto era antes. Ela concorda em ter dois filhos – uma menina mais velha e um menino mais novo – desde que ela não precise carregá-los ela mesma.
+				 
+				 A maternidade precoce é um desafio para a [=mem_anemoneNick], mas, felizmente, vocês dois têm a [=mem_anneNick] para ajudar a criar seus filhos.
+				 
+				 À medida que a névoa se dissipa, as habilidades latentes de [=mem_anemoneNick] para cuidar de seus irmãos mais novos vêm à tona. Ela é a _melhor_ mãe da colônia, sempre pronta para jogar um jogo de esportebola ou dar um incentivo sobre um joelho ralado. Você também pode dar ao seu filho o aprimoramento de cicatrizes azuladas de [=mem_anemoneNick], e ele exibirá suas cicatrizes com orgulho, assim como sua mãe.
+			[end]
+		[end]
+		
+	[else if mem_anemoneVace_date]
+		No entanto... com o passar dos anos, começam a surgir rachaduras na vida familiar aparentemente feliz de [=mem_anemoneNick]. A natureza autoritária de Vace se torna evidente quando ele a mantém em casa com três de seus filhos, insistindo que não quer que seus filhos sejam criados em um “lugar como uma creche hippie”, como foi o caso de [=mem_anemoneNick].
+		
+		[if mem_vace_therapyComplete]
+			[=mem_anemoneNick] está muito infeliz. Ela lhe conta sobre as constantes brigas que eles têm – sobre como, todos os dias, ela teme que ele volte aos seus velhos hábitos e que a situação entre eles se deteriore novamente, mas ela está muito esperançosa porque ela _sabe_ que Vace está se esforçando ao máximo para ser um bom parceiro.
+			
+			Apesar disso, nada dura para sempre. Vace confia em você, e com você ao lado de [=mem_anemoneNick], você consegue convencê-lo a mudar de ideia sobre a creche. Com mais tempo livre em casa, a [=mem_anemoneNick] que você ama volta.
+		[else]
+			Eventualmente, o relacionamento deles toma um rumo desfavorável. [=mem_anemoneNick] mostra a ela as marcas físicas em sua pele, mas é mais difícil perceber as feridas emocionais. Quando ela foge para seus aposentos em uma noite, com hematomas, você a acolhe e oferece todo o apoio que gostaria de ter lhe dado durante todos aqueles anos em que ela não pôde contar com você.
+		[end]
+		
+	[else]
+		O relacionamento de [=mem_anemoneNick] com Vace pode ter sido breve, mas foi muito importante para o seu desenvolvimento.
+		
+		Ela não se entrega a um amor tão profundo novamente por muito tempo, preferindo se concentrar em seu trabalho. Você está ao lado dela durante suas desventuras ao namorar alguns dos outros soldados – e, notavelmente, uma vez, o Rex – compartilhando a indignação e o riso a cada término constrangedor.
+
+		[if !mem_date_cal && !mem_calTammyDate]
+			É uma surpresa para todos que Cal e [=mem_anemoneNick] se reencontrem, décadas depois de terem se desentendido na adolescência. É bom vê-la feliz, mesmo que eles ainda não se deem muito bem, como água e óleo. Mas a natureza calma e tranquila dele é boa para ela, [=mem_anemoneNick] está disposta a baixar a guarda, e simplesmente... funciona.
+			
+		[else if mem_relationship != monogamous]
+			Vocês até tentam namorar, por um tempo. É um desastre, mas é divertido enquanto dura. Vocês acabam sendo melhores amigos do que amantes.
+		[end]
+	[end]
+	
+	-
+	
+	// death?
+	~setif !mem_ending_peace && !mem_anemoneVace_date ? charas = none
+	
+	[if mem_ending_peace]
+		[=mem_anemoneNick] viveu uma vida longa e feliz, tornando-se uma espécie de “tia legal” para todos que frequentam o campo esportivo onde ela joga.
+		
+	[else if mem_anemoneVace_date]
+		As crianças são criadas na creche, embora [=mem_anemoneNick] não retorne para a área de defesa. Em vez disso, ela revive as equipes esportivas, encontrando alegria em ensinar a próxima geração de atletas, assim como Kom a ensinou.
+		
+		[if mem_vace_therapyComplete]
+			[=mem_anemoneNick] viveu uma vida longa e feliz, tornando-se uma espécie de “tia legal” para todos que frequentam o campo esportivo onde ela joga.
+		[else]
+			Apesar de suas cicatrizes, [=mem_anemoneNick] viveu uma vida longa e feliz, tornando-se uma espécie de “tia legal” para todos que frequentam o campo esportivo onde ela joga.
+		[end]
+
+	[else]
+		A vida de um soldado é imprevisível e, infelizmente, muitas vezes trágica.
+		
+		A colônia perdeu o [=mem_anemoneNick] durante um ataque. Ela ainda era tão jovem, assim como Kom, muitos anos atrás. É um pequeno consolo pensar que eles possam estar juntos novamente, onde quer que estejam.
+		
+	[end]
+	
+
+=== ending_chara_cal ==============================================
+	~if location == none
+	
+	~set bg = barn
+	~set effect = ending
+	~set left = cal1_socks
+	~set midleft = cal2_happy
+	~set right = cal3
+	~call delayText(2)
+	
+	[if mem_date_cal]
+		Seu namorado, Cal, cresceu, mas nunca perdeu seu charme juvenil.
+	[else]
+		Seu amigo Cal cresceu, mas nunca perdeu seu charme juvenil.
+	[end]
+	
+	-
+	
+	// career
+	
+	[if mem_ending_peace]
+		Graças aos Jardineiros, que atraem plantas próximas para que produzam muitos frutos e nozes para a colônia, Cal pode fazer o que ama: sujar as mãos e cultivar coisas por diversão. Ele nunca precisa lidar com o fardo de prover para a colônia, como seus pais fizeram. O planeta oferece tudo o que vocês precisam.
+		
+	[else if mem_councilSeat = geoponics]
+		Cal está tão feliz quanto um menino com um pirulito quando está trabalhando na fazenda. Ele nunca quer ser promovido, nem assumir mais responsabilidades ou se preocupar com mais coisas.
+		
+		Uma vida simples combina com Cal, e você passa a confiar em sua natureza tranquila e em sua dedicação ao trabalho. Mesmo que ele não seja seu segundo no comando, ele continua sendo um dos seus melhores funcionários _e_ melhores amigos.
+		
+	[elseif mem_dead_mom && mem_dead_dad || mem_second_geoponics = cal] // this is how he becomes Chief
+		[if mem_second_geoponics = cal]
+			Em pouco tempo, Cal assume o cargo de Diretor de Cultivo.
+		[else]
+			Ele nunca quis ser o Chefe de Cultivo, mas essa função foi imposta a ele.
+		[end]
+		
+		A responsabilidade de alimentar a colônia é enorme. Cal não é bom em confrontos ou em pressionar as pessoas tanto quanto sua mãe, que era famosa por isso. Nos anos em que a seca ou as pragas ameaçam o suprimento de alimentos, é comum vê-lo com uma aparência abatida.
+		
+		Ele lida com muito estresse, o que o envelhece rapidamente, mas sua natureza gentil faz com que ele nunca descarregue essa pressão em outras pessoas, nem quer que elas se preocupem com ele. Ele é muito parecido com seu pai nesse sentido.
+		
+	[else] // can happen if both parents are dead and you become Second
+		Cal leva uma vida simples e rural, exatamente como sempre sonhou. Ele nunca almejou poder ou responsabilidades além de sua pequena parcela de terra.
+		
+		Sempre que você o encontra, ele tem algo novo para contar sobre algum inseto ou erva daninha que ele descobriu, ou sobre algum pequeno incidente que está acontecendo no rebanho de vacas. Sua alegria é contagiante – ele simplesmente _ama_ a Vertumna e tudo o que ela representa.
+		
+	[end]
+	
+	-
+	
+	// family
+	
+	[if mem_date_cal]
+	
+		[if mem_parentNever]
+			Nem todos os relacionamentos que começam na adolescência são feitos para durar.
+			
+			Cal te ama mais do que tudo, mas... vocês simplesmente não conseguem chegar a um acordo sobre a questão de ter filhos. Ele quer uma família... uma família _grande_ e agitada, com muitos filhos, e muito amor e alegria transbordando de cada canto.
+				
+			É um assunto que vocês acabam revisitando constantemente durante o relacionamento, e uma das poucas coisas pelas quais vocês brigam. Eventualmente, ambos percebem que não estão felizes com a situação e concordam em terminar o relacionamento.
+			
+			[if !mem_dead_tammy]
+				Eventualmente, ele e Tammy se reencontram, e Cal decide ajudá-la a criar sua crescente família. Eles formam um bom casal e estão muito felizes juntos.
+			[end]
+			
+		[else]
+				
+			Nem todo relacionamento que começa na adolescência é feito para durar, mas com o Cal... _simplesmente funciona._
+			
+			[if mem_ending_parent]
+				Cal concorda totalmente com o seu plano de ter muitos filhos. Ele próprio quer ter bilhões, afinal – assim, poderá construir uma grande e unida família de agricultores.
+				
+				Ele é um pai incrível. Quando seus filhos não estão na creche, eles estão com ele – cavando na terra, comendo insetos, quase sendo atropelados por equipamentos agrícolas e _se divertindo muito_ sendo crianças.
+
+			[else]
+				Cal é um pai natural. Juntos, vocês têm um número considerável de filhos – e essa é a única coisa “organizada” em relação a eles. Seus filhos crescem brincando na sujeira, comendo insetos, quase sendo atropelados por equipamentos agrícolas e, acima de tudo, _se divertindo muito_ sendo crianças.
+				
+			[end]
+		
+		[end]
+		
+	[else if mem_calTammyDate]
+		Cal e Tammy oficializam sua relação após alguns anos. Antes da cerimônia, eles declaram suas intenções de viverem juntos, amando e cuidando um do outro como uma família. É uma cerimônia linda. Echinacea é a primeira de _muitos_ filhos que eles criam juntos.
+		
+		Juntos, eles têm um número considerável de filhos – e essa é a única coisa “organizada” sobre eles. Seus filhos crescem brincando na terra, comendo insetos, quase sendo atropelados por equipamentos agrícolas e, acima de tudo, _se divertindo muito_ sendo crianças. Cal é muito carinhoso com todos eles e adora sua parceira, Tammy.
+		
+	[elseif !mem_date_anemone && !mem_anemoneVace_date]
+		É uma surpresa para todos que Cal e [=mem_anemoneNick] se reencontrem, décadas depois de terem se desentendido na adolescência. Eles não se dão bem, como água e óleo, mesmo depois de terem amadurecido um pouco, mas é bom para eles enquanto isso durar.
+	
+	[else]
+		Ele teve diversos relacionamentos amorosos intensos, e eventualmente se estabelece com uma das jardineiras, que cresceu na Heliopause antes de ser transferida para a Geoponics. Ela é tão confiável e amigável quanto ele, embora, durante os jantares semanais em família, você frequentemente se lembre de Anemone pela forma como ela o provoca.
+		
+		Juntos, eles têm um número considerável de filhos – e essa é a única coisa “organizada” sobre eles. Seus filhos crescem brincando na terra, comendo insetos, quase sendo atropelados por máquinas agrícolas e, acima de tudo, _se divertindo muito_ sendo crianças. Cal é muito carinhoso com todos eles.
+		
+	[end]
+	
+	-
+	
+	// death
+	
+	~set bg = geoponics
+	~set effect = ending
+	~setif mem_socksStay ? midleft = dillypillar
+	
+	[if mem_socksStay]
+		[if mem_ending_peace]
+			A Socks continua a crescer, e parece que ela poderá viver por centenas de anos. Com a colônia em paz, Cal consegue convencer Rhett a libertar a Socks na natureza. Após uma despedida emocionante, você estará lá com Cal para se despedir dela e vê-la partir para sua nova casa, onde ela pertence.
+		[else]
+			A Socks continua a crescer, e parece que ela poderá viver por centenas de anos. Ela protege a colônia e permanece leal a Cal, mesmo diante dos constantes ataques.
+		[end]
+	[elseif mem_socksRelease]
+		De vez em quando, a lontra Socks retorna para verificar como está Cal e sua família, e a cada ano ela parece maior e mais exuberante. É um espetáculo vê-la enrolada na praça, aproveitando a atenção de todas as crianças da colônia que pulam em suas costas.		
+	[end]
+	
+	[if mem_ending_peace]
+		Cal se torna um exemplo para outros colonos, tornando-se uma espécie de líder espiritual para aqueles que aceitam seu papel sob o comando dos Jardineiros. Ele vive uma vida longa e feliz, envelhecendo com dignidade, e supera você em longevidade.
+	[else if mem_ending_hero]
+		Cal nunca desiste de tentar convencer as pessoas a viverem em harmonia com Vertumna. Embora sua família seja sua fonte de força, ele luta com a violência que é necessária para que a colônia sobreviva neste lugar.
+	[else]
+		Cal nunca desiste de tentar convencer as pessoas a viverem em harmonia com Vertumna. Embora sua família seja sua fonte de força, ele luta com a violência que é necessária para a sobrevivência da colônia neste lugar. Na casa dos cinquenta anos, ele é morto enquanto defende a Geopônica durante um ataque. Você sente profundamente a sua perda por muitos anos.
+	[end]
+
+
+=== ending_chara_tang ==============================================
+	~if location == none
+	
+	// will not get here after virus ending, so you either:
+	// never helped her at all, deposed lum, or convinced her to stop
+		
+	~set bg = medbay
+	~set effect = ending
+	~set left = tang1
+	~set midleft = tang2
+	~set midright = tang3
+	~call delayText(2)
+	
+	// career
+	
+	[if mem_councilSeat = engineering]
+		Você trabalha com a Tangent na área de engenharia há muitos anos. Ela é tão importante para você quanto era para a Instance, mesmo que, no início, ela sinta um pouco de ressentimento por você ter sido nomeado _chefe_ de engenharia em vez dela.
+		
+		Você sempre pensou que tinha um bom relacionamento de trabalho com Tangent, que ela estava _feliz_ em ser sua vice, e é por isso que é uma surpresa quando Tangent abandona suas responsabilidades como vice um ano depois de você ser nomeada chefe.
+	[else]
+		O título de “Engenheiro-Chefe Tangent” soa muito bem.
+		
+		Sempre pareceu que a vida de Tangent estava predeterminada: trabalhar arduamente, descobrir coisas incríveis e, eventualmente, substituir Instance como Engenheira-Chefe. No entanto, após apenas um ano no Conselho, Tangent surpreende a todos ao renunciar ao cargo.
+		
+	[end]
+	
+	* ...
+		~if mem_ultimate_barista
+		// life is good for Tang if she reconciles with Dys, even if he leaves later
+		
+		Sem o peso da liderança, Tangent consegue se dedicar a expandir os limites da ciência médica... especialmente no que diz respeito à saúde mental. Ela faz grandes avanços no desenvolvimento da engenharia genética, pioneira em mudanças sutis no cérebro que aumentam sua resistência à depressão e à ansiedade.
+		
+		[if !mem_dead_dys]
+			A relação entre Tang e Dys se fortalece novamente, pois a pesquisa sobre sua própria biologia os ajuda a entender o que sua mãe estava passando quando tirou a própria vida, e eles conseguem se apoiar mutuamente no processo de luto, tanto pela perda dela quanto pelo relacionamento que lhes foi negado.
+		[else]
+			A perda de Dys, especialmente quando a possibilidade de uma reconciliação parecia existir, a afeta profundamente. Ela se dedica ao trabalho como se isso pudesse abrir um caminho para salvar tanto ele quanto sua mãe, mesmo depois de tantos anos.
+			
+			[if mem_dys_transform]
+				Você nunca conta a ela o que você sabe sobre o destino final de Dys. Isso só a tornaria ainda mais obcecada, e pelo menos, dessa forma, a pesquisa dela está tendo impactos reais e concretos no futuro de Vertumna.
+			[end]
+		[end]
+		
+		-
+		
+		Ela defende a criação de um novo profissional de saúde mental permanente na colônia. Graças ao seu tratamento, a saúde mental de todos melhora.
+		
+		[if mem_stoppedVirusGovernor || mem_dysBombLab]
+			Talvez o contato que ela teve com o genocídio a tenha feito perceber que precisava refletir mais sobre as consequências de suas ações. Sabemos que ela está mais feliz agora, concentrando-se em algo que, por impossível, não poderia ser usado para o mal.
+		[end]
+		
+		> continue
+		
+	* ...
+		~if !mem_ultimate_barista && !mem_dead_dys
+		// life is kind of boring for Tang; she just steps down from leadership to research
+		
+		[if mem_stoppedVirusGovernor || mem_dysBombLab]
+			Ela _diz_ que simplesmente não tem tempo para gerenciar a área de Engenharia _e_ fazer sua pesquisa, mas vocês sabem a verdade: ela não quer ser usada, como a Instance foi. Sua experiência com o genocídio a fez perceber que ela precisava pensar mais sobre as consequências de suas ações.
+		[end]
+		
+		Em vez disso, ela se contenta em ser uma pesquisadora dedicada: avançando silenciosamente os limites da ciência médica e participando de todas as grandes descobertas. Ela forma novos pesquisadores em diversas áreas, transmitindo tudo o que aprendeu com a empresa Instance e tudo o que aprendeu desde então.
+		
+		-
+		
+		É uma vida comum para alguém com o potencial extraordinário de Tangent, mas ela parece feliz. Ela sorri com mais frequência, tem mais tempo para passar com você... e dorme o suficiente todas as noites.
+		
+		> continue
+		
+	* ...
+		~if !mem_ultimate_barista && mem_dead_dys
+		// she gets depressed about dys
+		
+		Inicialmente, ela está feliz em se dedicar à sua própria pesquisa: projetos apaixonantes que ela teve que deixar de lado quando trabalhava no laboratório sob a supervisão de Instance, coisas de pouco interesse para a colônia. No entanto, aos poucos, você percebe que... algo está errado.
+		
+		Seu quarto, que antes era impecável por falta de uso, está agora repleto de experimentos. Ela faz suas refeições no quarto e frequentemente desaparece do laboratório por dias a fio. Qualquer pergunta educada sobre sua “pesquisa independente” é recebida com silêncio perplexo ou uma confusão incompreensível de hipóteses mal formuladas e fluxos de pensamento. Até mesmo Instance considera seu entusiasmo peculiar indecifrável.
+		
+		-
+		
+		Ela passa cada vez mais tempo sozinha, dedicada aos seus experimentos. As pessoas começam a se preocupar.
+		
+		-
+		
+		E então... ela simplesmente para. Tudo. Seus experimentos ficam parados.
+		
+		_Tangent_ está em declínio.
+		
+		[if mem_date_tang]
+			Como seu parceiro(a), você tem acesso ao seu espaço mais íntimo: seus aposentos, que agora estão completamente desorganizados e exalando um cheiro forte de matéria orgânica em decomposição, onde você a encontra frequentemente ainda na cama. Às vezes, ela está dormindo, mas na maioria das vezes, ela simplesmente... permanece ali, presa em um estado de vigília perturbador, devido ao seu metabolismo extremamente acelerado. Você deita ao lado dela e conversa sobre coisas triviais, descobrindo lentamente sua obsessão pelo destino de Dys.
+		[else]
+			Como sua amiga, você tem acesso ao seu espaço mais íntimo: seus aposentos, que agora estão completamente bagunçados e exalam um cheiro forte de matéria orgânica em decomposição, onde você a encontra frequentemente ainda na cama. Às vezes, ela está dormindo, mas na maioria das vezes, ela simplesmente... permanece ali, presa em um estado de vigília perturbador, devido ao seu metabolismo extremamente acelerado. Você segura sua mão e conversa sobre coisas triviais, enquanto lentamente descobre sua obsessão pelo destino de Dys.
+		[end]
+		
+		-
+		
+		~setif !call_hasPinup(dys) ? var_tangSpiral
+		
+		[if call_hasPinup(dys)] // you've EVER seen Dys transform
+			[if mem_dys_transform] // it was in this playthrough
+				Incapaz de vê-la sofrendo, você conta a ela tudo o que sabe: que você testemunhou Dys se fundir com o planeta, e que ele está feliz com a vida que escolheu como Jardineiro.
+			[else]
+				Incapaz de vê-la sofrendo, você compartilha algo que se lembra... de uma vida passada. Você não pode explicar como sabe, mas ela ouve enquanto você diz que sabe que Dys está em um lugar melhor agora – literalmente, como um Jardineiro.
+			[end]
+			
+			É difícil para ela lidar com isso. Ela está irritada com você por ter escondido isso dela, mas é um primeiro passo importante para aceitar que o irmão dela se foi para sempre. Você está lá para apoiá-la enquanto ela lida com a dor da perda da família e, quando ela estiver pronta, para que ela possa voltar ao trabalho no laboratório.
+		
+		[else]
+			A dor se manifesta em momentos inesperados e, muitas vezes, exige anos para ser totalmente compreendida. Embora a Tangent tenha _escolhido_ deixar o laboratório, você a ajuda a perceber que, sem aquela estrutura em sua vida, ela está claramente tendo dificuldades para lidar com uma vida inteira de luto de uma só vez.
+			
+			Ela está exausta, isso é muito simples.
+			
+			Com a sua ajuda, ela consegue se recuperar... mas passa o resto da vida assombrada pela pergunta que nunca terá resposta: o que aconteceu com Dys?
+			
+		[end]
+		
+		> continue	
+	
+	*= continue
+	
+	// family
+	
+	[if mem_date_tang]
+		[if mem_ending_parent]
+			Não surpreendentemente, a Tangent não quer ter nada a ver com seu plano de se tornar um pai ou mãe muito prolífico(a). Essa é uma das razões – se não _a_ razão – pela qual sua parceria acaba se desfazendo.
+		[else]
+			Você e Tangent continuam saindo por um tempo, mas, eventualmente, o relacionamento termina. Tangent não é do tipo que faz términos dramáticos, mas ela termina com você de forma abrupta, alegando que simplesmente não tem tempo para se envolver em relacionamentos românticos.
+		[end]
+	[end]
+	
+	A vida amorosa dela permanece relativamente privada, embora ela não seja tão fria quanto sempre afirmou. Circulam boatos na colônia de que ela mantém uma série de relacionamentos casuais, principalmente com outros cientistas, e a maioria deles são mulheres.
+	
+	-
+	
+	[if var_tangSpiral]
+		Assim como a Instance, a Tangent nunca transmite material genético para a próxima geração. Ela finge não se importar quando as pessoas dizem que é uma _verdadeira pena_ que sua inteligência extraordinária não será transmitida, alegando que a inteligência é tanto resultado da criação quanto da genética, mas você sabe a verdade: ela tem medo de transmitir as doenças mentais de sua família para qualquer outra pessoa.
+	[else]
+		Ela doa material genético para diversas crianças, mas opta por não criar seus próprios filhos. Ela é muito exigente em relação às características genéticas dos filhos que recebe, obcecada por qualquer sinal de ansiedade ou depressão que possa existir em sua família, mas, no fim das contas, seus filhos crescem saudáveis e em famílias amorosas, muito diferentes da própria infância de Tang. Isso é um lembrete agridoce para ela.
+	[end]
+
+	-
+	
+	// death?
+	
+	[if mem_stoppedVirusGovernor || mem_dysBombLab]
+		Tangent vive e morre sob a sombra do que ela quase causou em Vertumna. O conhecimento de que ela quase exterminou toda a vida no planeta a acompanha e a atormenta pelo resto de seus dias.
+	[end]
+	
+	Infelizmente, mesmo com a alteração genética, o corpo humano não foi feito para suportar longos períodos sem sono... e a negligência de Tangent em cuidar de si mesma certamente não ajuda. Ela desenvolve um problema cardíaco no início da casa dos sessenta anos, que supera a capacidade de recuperação das macas médicas, e isso acaba levando-a à morte.
+
+
+=== ending_chara_dys_dead ==============================================
+	~if location == none
+
+	~set bg = nearby_close
+	~set effect = ending
+	~set left = dys1
+	~set midleft = dys2
+	~set right = dys3
+	~call delayText(2)
+	
+	// you might not know he's alive out there but you at least suspect it
+	
+	[if mem_dys_transform]
+		Dys às vezes o visita, em formas que você reconhece e em outras que não. Com o passar dos anos, ele demonstra cada vez menos interesse em interagir com os humanos. Você tem certeza de que o viu pela última vez como uma árvore de madeira retorcida que crescia de forma excepcionalmente rápida, mas, nesse ponto, é quase impossível ter certeza. Ele não consegue se comunicar com você... mas você simplesmente sente essa _sensação..._.
+		
+		[if mem_ending_peace]
+			É bom saber que ele conseguiu o que desejava: a paz em Vertumna, entre _todas_ as espécies.
+		[else]
+			Você se pergunta o que ele pensa sobre o conflito em curso entre os humanos e os Jardineiros. Será que ele também ataca a colônia todos os anos? Você imagina que nunca saberá a resposta.
+		[end]
+	
+	[else]
+		Você nunca mais vê Dys.
+		
+		Às vezes, você _acha_ que o viu: uma forma escura se movendo entre as árvores, ou uma mancha no horizonte, como se alguém estivesse voando em um planador. Você sente a falta dele como uma dor entre suas costelas, mas o que aconteceu com ele... você nunca saberá.
+	[end]
+		
+	
+=== ending_chara_dys ==============================================
+	~if location == none
+
+	~set bg = nearby_close
+	~set effect = ending
+	~set left = dys1
+	~set midleft = dys2
+	~set midright = dys3
+	~call delayText(2)
+	
+	[if mem_date_dys]
+		Dys é uma pessoa difícil de amar, mas, uma vez que ele te permite entrar em sua vida, ele estará ao seu lado para sempre.
+	[else]
+		Seu amigo Dys continua explorando.
+	[end]
+	
+	-
+	
+	// career
+	
+	[if mem_ending_peace]
+		[if mem_second_expeditions = dys]
+			A Utopia o mantém como Segundo Supervisor, reconhecendo que um homem como Dys precisa se sentir útil, caso contrário, ele tende a se afastar. Com o tempo, ele melhora seu comportamento e até aprende a se relacionar bem com a autoridade, embora ele e a Utopia, juntos, certamente mantenham o Conselho em estado de alerta.
+		[end]
+		
+		Dys desempenha um papel fundamental na transição da colônia para a autoridade de Gardener. Juntos, vocês dois representam um exemplo de submissão corajosa às forças da natureza. Dys realmente conversa com as pessoas sobre tudo o que ele viu na natureza – o incrível e o terrível – e defende a ideia de fazer _parte_ disso, e não de controlá-lo.
+		
+		A ideia de que a “paz com a natureza” envolve _cooperação_ e _compromisso_, e não subjugação, é impopular – mas a impopularidade nunca impediu Dys antes.
+
+	[else if mem_second_expeditions = dys]
+		A Utopia o mantém como Segundo Supervisor, reconhecendo que um homem como Dys precisa se sentir útil, caso contrário, ele tende a se afastar. Com o tempo, ele melhora seu comportamento e até aprende a se relacionar bem com a autoridade, embora ele e a Utopia, juntos, certamente mantenham o Conselho em estado de alerta.
+		
+		Ele passa cada vez mais tempo na região selvagem, especialmente durante o período conhecido como “Glow”. Isso gera desconfiança em algumas facções mais radicais da colônia: o que ele está fazendo lá? Com quem ele está se _encontrando_? Utopia o defende da melhor forma que pode – ela confia nele, e isso é suficiente para impedir que Dys seja levado para uma sala de interrogatório.
+			
+		[if story_dysSym]
+			_Você_ sabe a verdade, no entanto: ele está apenas encontrando a Sym.
+		[end]
+	[else]
+		Ele nunca realmente se alinha com a autoridade da colônia, mas é o melhor especialista em levantamentos topográficos das Expedições. Utopia o defende da melhor maneira que pode.
+		
+		Ele passa cada vez mais tempo fora dos muros da colônia, inclusive durante o período de “Brilho”, quando a colônia deveria estar isolada. Isso lhe rende a desconfiança de algumas facções mais radicais da colônia: o que ele está fazendo lá fora? Com quem ele está se _encontrando_? A influência de Utopia o protege de muitos problemas, mas não é suficiente para impedir que Dys seja frequentemente levado para interrogatório.
+		
+		[if mem_date_dys]
+			A cada ano, Dys sente cada vez mais ressentimento em relação à colônia. Vocês discutem muito sobre como ele se sente preso ali – como ele parece culpá-la, às vezes, por mantê-lo naquele lugar. Mas ele tenta tirar o melhor disso, por você.
+		[else]
+			A cada ano que passa, Dys sente cada vez mais ressentimento em relação à colônia.
+		[end]
+		
+	[end]
+	
+	* ...
+		~if !mem_date_dys && mem_second_expeditions != dys && !mem_ending_peace
+		// you can stop him from leaving if you date him, if he's second Surveyor, or if you sought peace
+		
+		// early death/disappearance
+
+		~set charas = none
+
+		No final dos seus vinte e poucos anos, ele desaparece durante uma “expedição não programada” além das Colinas de Wrestling.
+		
+		Utopia lidera a tentativa de resgate, e você está ao seu lado. No início, você está preocupado, mas Utopia parece bastante calma... quase como se ela não esperasse – ou quisesse – encontrar nada. Ela informa que ele desapareceu sem deixar vestígios, e isso é simplesmente _muito estranho_.
+		
+		Você sempre se perguntará se ele está por aí, em algum lugar.
+		
+	* ...
+		~if mem_date_dys || mem_second_expeditions = dys || mem_ending_peace
+		
+		// family
+		
+		[if mem_date_dys]
+			Depois de superar as defesas de Dys, ele demonstra seu amor por você com a mesma obsessão com que ama Vertumna. Às vezes, isso pode ser um pouco avassalador, para ser honesto; ele é muito _intenso_, e, tendo crescido como um excluído, ele frequentemente pode parecer dependente da sua atenção. Você é uma das poucas pessoas que ele realmente amou e que sentiu que o amava de volta. Privado disso por tanto tempo, sua necessidade por isso é tão grande que pode levá-lo à autodestruição.
+			
+			[if mem_dysSymDate && !mem_dead_sym] // you set up a polyam thing after Dys ran away and returned
+				[if mem_ending_peace]
+					Ele passa muito tempo com Sym, e o relacionamento deles floresce. É difícil sentir ressentimento por isso – você sabia desde o início que eles tinham uma ligação especial, e embora Dys tenha escolhido você... ele ainda anseia por aquela sensação de conexão que é maior do que qualquer coisa que você poderia oferecer.
+				[else]
+					Você sabe que ele passa muito tempo com Sym quando está explorando. É difícil sentir ressentimento por isso – você sabia desde o início que eles tinham uma ligação especial, e embora Dys tenha escolhido você... ele ainda sente falta daquela sensação de conexão que é maior do que qualquer coisa que você possa oferecer.
+				[end]
+			[end]
+			
+			[if mem_ending_parent]
+				Inicialmente, ele demonstra certa apreensão em relação à sua decisão de ter muitos filhos, mas, no fim, deixa a escolha a seu critério, entendendo que ele ficará ausente por meses a cada expedição. No entanto, na primeira vez que ele segura um de seus bebês, você percebe uma mudança nele, como se ele tivesse entrado em um cômodo de sua casa que nunca havia visto antes. Ele continua a viver aventuras, mas o retorno para sua amada família começa a curar algo dentro dele.
+			[else]
+				É algo que vocês acabam revisitando durante o relacionamento, mas nunca a ponto de terminarem. Vocês são um pouco _peculiares_, e vocês têm suas próprias _imperfeições_ que apenas a Dys consegue amenizar. Afinal, quem _mais_ acreditaria que vocês estão presos em um ciclo temporal?
+			[end]
+			
+		[elseif mem_dysSymDate && !mem_dead_sym] // only possible if dys leaves and you convince him to return
+			[if mem_ending_peace] // this is wild, you can only get this Dys bombs the colony, you see him in the forest, you convince him to come home, then get the peace ending
+				Agora que os Jardineiros são conhecidos entre os humanos em geral, Dys se torna bastante ousado ao afirmar que Sym é seu namorado. Embora muitos o olhem com desconfiança, Sym rapidamente conquista a simpatia das pessoas, assim como conquistou a sua e a de Dys.
+				
+				Bem. Não é _exatamente_ a mesma coisa que o relacionamento de Dys. O que eles têm é algo especial... uma intimidade quase impossível de compreender. Quando Dys está com Sym, ele sente uma sensação de plenitude, de _amor_, que nunca sentiu com outros seres humanos. Vocês nunca viram Dys falar sobre qualquer coisa com tanta paixão.
+				
+				Você defende a escolha dele em relação à sua parceira para qualquer pessoa que pergunta. Dys é seu amigo... ele merece ser feliz.
+				
+			[else]
+				Dys confidencia a você que ele ainda está encontrando Sym quando deixa a colônia. É difícil para ele explicar a profundidade e a intimidade do relacionamento deles – quando Dys está com Sym, ele sente uma sensação de plenitude, de _amor_, que nunca sentiu entre os humanos. Sym mostra a ele coisas, _ensina_ coisas, não apenas sobre si mesmo, mas sobre _toda_ a vida, e não apenas no presente, mas _ao longo de toda a história_. Você nunca viu Dys falar sobre algo com tanta paixão.
+				
+				Você guarda o segredo dele para si e não o conta aos outros. Dys é seu amigo... ele merece ser feliz.
+			[end]
+				
+		[else if mem_met_sym && !mem_dead_sym]
+			[if mem_date_sym]
+				Não é exatamente uma surpresa quando o Dys entra em contato com você um dia para conversar sobre a Sym.
+				
+				Especificamente, que ele também está apaixonado por ele.
+				
+				É difícil para ele explicar a profundidade e a intimidade do relacionamento deles – a sensação de completude, de _amor_, que ele sente quando está com Sym, algo que nunca experimentou com outros seres humanos. Sym mostra a ele coisas, _ensina_ coisas, não apenas sobre si mesmo, mas sobre _toda_ a vida, e não apenas no presente, mas _ao longo de toda a história_. Vocês nunca viram Dys falar sobre qualquer assunto com tanta paixão.
+				
+				A paciência incomum de Sym e sua imunidade à inveja tornam a solução óbvia: vocês duas se apaixonarão por ele, e ele se apaixonará por ambas. No início, pode ser estranho, como em qualquer novo relacionamento, mas vocês conseguirão fazer dar certo.			
+				
+			[elseif story_dysSym]
+				Não é exatamente uma surpresa quando Dys confessa que está apaixonado por Sym.
+				
+				É difícil para ele explicar a profundidade e a intimidade do relacionamento deles – a sensação de completude, de _amor_, que ele sente quando está com Sym, algo que nunca experimentou com outros seres humanos. Sym mostra a ele coisas, _ensina_ coisas, não apenas sobre si mesmo, mas sobre _toda_ a vida, e não apenas no presente, mas _ao longo de toda a história_. Vocês nunca viram Dys falar sobre qualquer assunto com tanta paixão.
+				
+				Você guarda o segredo dele para si e não o conta aos outros. Dys é seu amigo... ele merece ser feliz.
+				
+			[else]
+				Não é exatamente uma surpresa quando Dys confessa que não apenas ele _sabe_ sobre Sym... mas que ele está _apaixonado_ por ele.
+				
+				É difícil para ele explicar a profundidade e a intimidade do relacionamento deles – a sensação de completude, de _amor_, que ele sente quando está com Sym, algo que nunca experimentou com outros seres humanos. Sym mostra a ele coisas, _ensina_ coisas, não apenas sobre si mesmo, mas sobre _toda_ a vida, e não apenas no presente, mas _ao longo de toda a história_. Vocês nunca viram Dys falar sobre qualquer assunto com tanta paixão.
+				
+				Você guarda o segredo dele para si e não o conta aos outros. Dys é seu amigo... ele merece ser feliz.
+			[end]
+			
+		[else] // can't be the peace ending bc you have to have met Sym
+			Enquanto o restante da colônia parece determinado a formar famílias e criar a primeira geração de crianças em Vertumna, Dys... é uma figura peculiar.
+			
+			Ele nunca parece interessado em relacionamentos, sejam eles românticos ou de qualquer outra natureza. A fofoca que circula na colônia, geralmente tão eficiente, não tem nada sobre ele que seja concreto: não há casos passageiros, não há romances intensos, nada. Durante alguns anos, correu o boato de que ele e Utopia estavam envolvidos em algum tipo de relacionamento secreto, mas Utopia apenas ri e ignora a fofoca.
+			
+			Dys não comenta sobre os boatos, porque ele raramente está por perto para ouvi-los. Ele passa a maior parte do tempo em expedições. Sempre que perguntamos o que ele está fazendo em suas viagens, algo tão importante, ele apenas sorri com seu sorriso tímido habitual e diz que está perfeitamente feliz do jeito que é. 
+			
+		[end]
+		
+		-
+		
+		// death
+		
+		[if mem_ending_peace]
+			Dys continuou seu trabalho como embaixador da Gardenership por muitas décadas, até que, um dia, anunciou que estava se afastando. Em reconhecimento a sua dedicação ao longo da vida em prol do planeta, a organização lhe ofereceu a posição de Jardineiro.
+			
+			[if mem_date_dys]
+				É um dia agridoce para você, atenuado apenas pela certeza de que ele estará em um lugar melhor... e que ele sempre estará cuidando de você. Literalmente.
+			[end]
+			
+			Desde seus tempos de solidão, ele fez muitos amigos, e sua ascensão ao cargo de “Gardener” (algo como “Jardineiro”) é celebrada em toda a colônia, inclusive pela facção Tangent, que já superou suas diferenças.
+			
+			Por anos, as pessoas relataram ter visto animais estranhamente dóceis se aproximando da colônia, observando por algumas horas e, em seguida, desaparecendo na floresta. É reconfortante saber que Dys estará sempre por perto, em algum lugar.
+		
+		[else]
+			Dys continua seu trabalho em expedições por muitos anos, encontrando liberdade e aventura nas vastas fronteiras de Vertumna.
+		
+			[if mem_dysSymDate && !mem_dead_sym]
+				Você sabe, mais do que ninguém, que Dys está apenas esperando... ele está aguardando o momento em que Sym decida cumprir sua promessa de permitir que Dys se torne um Jardineiro.
+				
+				Quando o dia finalmente chega, ele se afasta da colônia silenciosamente, contando apenas para você e para Utopia sobre seus planos de partir e nunca mais voltar. Em seus olhos, você pode ver sua excitação por uma última, derradeira aventura.
+				
+				[if mem_date_dys]
+					É um dia agridoce para você, atenuado apenas pela certeza de que ele estará em um lugar melhor... e que ele sempre estará cuidando de você. Literalmente.
+				[end]
+
+			[else]
+				Ele escolheu uma vida perigosa, e sua imunidade ao medo – uma resposta humana natural aos _perigos reais_ de um mundo hostil – significa que ele assume ainda mais riscos do que a maioria.
+				
+				Eventualmente, a situação o alcança.
+				
+				Embora não haja corpo para ser recuperado, o funeral dele contou com a presença de todos os membros da Expeditions... e, claro, da Tangent.
+				
+			[end]
+		
+		[end]
+
+
+=== ending_chara_marz ==============================================
+	~if location == none
+	
+	~set bg = bridge
+	~set effect = ending
+	~set left = marz1
+	~set midleft = marz2
+	~set right = marz3
+	~call delayText(2)
+	
+	Ah, a indomável Marzipan.
+	
+	[if mem_leader = player]
+		Ela sempre guardará um certo ressentimento por você ter assumido a liderança dela depois que ela planejou o golpe. Embora ela nunca tente sabotá-la ativamente como fez com Lum, isso sempre foi um ponto de tensão entre vocês duas.
+		
+	[else if mem_leader = marz]
+		Esse é o _governador_ Marzipan, para você.
+		
+	[else]
+		Com Lum no poder, não faltam intrigas políticas para serem travadas. Ela continua sendo um espinho no lado dele até que ele seja finalmente substituído por outro governador nascido em Helio... e então ela faz o mesmo com o novo.
+		
+	[end]
+	
+	-
+	
+	[if mem_leader = player]
+		// can put some of this in ending_governor, some of this here
+		// ending_chara_marz will always be called after ending_governor
+		
+		Marz é uma administradora-chefe competente e _principalmente_ honesta, alguém em quem você aprende a confiar com o passar dos anos. Ela leva seu cargo a sério, e vocês dois constroem um novo relacionamento entre o governador e a administradora – parte como segunda em comando, parte como confidente, parte como rival. Ela nunca se cansa de debater com você, e embora isso às vezes cause tensões no relacionamento, você sabe que ela tem boas intenções – e é útil ter alguém disposto a dizer a verdade.
+		
+		[if mem_ending_peace]
+			Você está feliz por ter contornado a reivindicação dela para o governo e por ter trazido paz a Vertumna. Você não tem certeza se ela teria feito o mesmo, mas está contente por ela estar do seu lado agora.
+		[else]
+			Nos momentos mais difíceis da colônia – e você certamente testemunhou alguns – às vezes se questiona se ela teria sido uma escolha melhor para o cargo de Governadora.
+		[end]
+
+			
+	[else if mem_leader = marz]
+		[if mem_marzSocialism]
+			Marz aprende com sua experiência com o capitalismo e, fiel à sua palavra, abandona seu plano de transformar o Kudos em uma verdadeira moeda. Ela quer elevar o padrão de vida de _todos_, em conjunto, e não criar uma classe rica e ostentosa em Vertumna.
+			
+			[if mem_ending_peace]
+				Administrar a colônia sob a liderança de Gardenership exige _uma_ mão firme. Inicialmente, Marz sente-se frustrada com a ideia de que não pode construir a metrópole _deslumbrante_ de seus sonhos. No entanto, com grande parte das pressões externas aliviadas, Vertumna _já é_ um paraíso. Poucas pessoas precisam trabalhar para sobreviver, então mais pessoas podem se dedicar às artes.
+				
+				Assim como Marz esperava, a paz trouxe um período sem precedentes de crescimento cultural e, eventualmente, o luxo que ela tanto desejava – embora um pouco diferente do que ela imaginava.
+			[else]
+				Ela investe fortemente em artes e cultura, insistindo que os artesãos devem receber o mesmo apoio que um cientista ou um soldado. Essa é uma posição controversa, especialmente quando a colônia é atacada todos os anos, mas é importante para ela – e, mais importante ainda, ajuda a manter o moral da colônia, mesmo com o passar dos anos.
+				
+				Infelizmente, após uma série de ataques intensos que quase dizimaram a colônia, a pressão para aumentar os gastos com defesa é muito grande. Marz é destituída do cargo após pouco mais de uma década como Governadora, e um soldado nascido em Helio é colocado em seu lugar. Uma Governadora com foco na defesa salva a colônia, mas, como Marz reclama: a que _custo_?
+			[end]
+	
+		[else]
+			Uma das mudanças que Marz implementa como governadora é expandir o programa Kudos, que vai além de ser apenas uma recompensa para crianças. Ela insiste que ter uma moeda simbólica real resultará na criação de _produtos_ de consumo reais, e que isso é fundamental para o crescimento da colônia.
+			
+			[if mem_ending_peace]
+				A adesão ao programa Kudos tem sido fraca, pois a colônia percebeu que viver sob o sistema Gardenership significa que quase ninguém precisa trabalhar, e a maioria prefere seguir suas paixões em vez de ganhar dinheiro. Irônico, mas essa é a melhor coisa que aconteceu com Marz; ela logo preside um paraíso onde os artesãos prosperam naturalmente, sem a necessidade de incentivos.
+				
+				A paz trouxe um período de crescimento cultural sem precedentes e, eventualmente, o luxo que ela tanto desejava, embora de uma forma um pouco diferente do que ela imaginava.
+			
+			[else]
+				Inicialmente, as pessoas resistiram à ideia de usar Kudos, citando o acúmulo de capital como uma das razões pelas quais a Terra entrou em seu ciclo de autodestruição. Marz insiste que as coisas serão diferentes em Vertumna... mas ela reduziu as opções “gratuitas” no refeitório apenas para alimentos básicos, e qualquer pessoa que deseje quartos maiores que uma cama de solteiro precisa pagar Kudos como aluguel.
+				
+				Essa é uma medida extremamente impopular. O Conselho pretende destituir a governadora dentro do ano.
+			[end]
+
+		[end]
+		
+	[else]
+		// you can't be lead administrator, only she can
+	
+		Quando Seeq se aposentar, Marz será a próxima Administradora-Chefe.
+		
+		É um _ótimo_ passo para ela. Como Administradora-Chefe, ela tem voz no Conselho... e também uma boa dose de poder próprio. Ela está quase sendo mais um incômodo do que era antes! Você a observa com orgulho enquanto ela se destaca na função, tornando-se a gerente intermediária dos piores pesadelos de todos.
+		
+		Em uma noite, durante o jantar, ela me confidenciou que achava que entendia por que Seeq era tão autoritário. A quantidade de poder que ela detém é assustadora.
+	
+	[end]
+	
+	-
+	
+	Em relação à sua vida amorosa, Marz nunca foi do tipo que se estabelece em relacionamentos duradouros.
+	
+	[if mem_date_marz]
+		[if mem_ending_parent]
+			Eles dois terminaram o relacionamento muito rapidamente quando começaram a falar sobre ter uma família. A Marz não tem absolutamente nenhum interesse em criar filhos, especialmente um grande número deles.
+		[else]
+			Vocês namoram intermitentemente por alguns anos, mas nunca de forma exclusiva. Ela gosta de ter você ao seu lado e de te apresentar em eventos da colônia, e sempre te presenteia e te dedica atenção quando estão a sós. Vocês têm um bom relacionamento, mas eventualmente deixam de dormir juntos e se distanciam à medida que suas vidas mudam.
+		[end]
+	[end]
+	
+	Ela tem uma série de relacionamentos: com Tangent, Utopia, Rex novamente, e com várias pessoas do Heliopause. Todos a desejam, mas ninguém consegue aprisioná-la.
+	
+	-
+
+	Ela eventualmente tem um filho, apenas por curiosidade. Ela gosta de ser o centro das atenções durante uma gravidez de substituição, mas gosta ainda mais de ser a _tia Marzipan_, rica e generosa, do filho.
+	
+	-
+	
+	// death
+	
+	Marz continua cercada pelo luxo que se pode esperar em um exoplaneta, e, embora ela se queixe de querer mais, ela nunca parece ser infeliz com sua vida.
+	
+
+=== ending_chara_tammy ==============================================
+	~if location == none
+	
+	~set bg = creche
+	~set effect = ending
+	~set left = tammy1
+	~set midleft = tammy2
+	~set right = tammy3
+	~call delayText(2)
+	
+	// no ending_chara_tammy_dead because you couldn't have been L8
+	
+	[if mem_date_tammy]
+		Sua amada, sua _única_, Tammy, nunca deixa de encher seu coração de alegria. Sua vida com ela transborda de felicidade.
+	[else]
+		Sua amiga Tammy se transforma em uma excelente mãe, não apenas para seus próprios filhos, mas para todas as pessoas da colônia que precisam do amor e cuidado de uma mãe.
+	[end]
+	
+	-
+	
+	[if mem_date_tammy]
+		O compromisso de vocês um com o outro se aprofunda cada vez mais. A cerimônia de compromisso, onde vocês se declaram diante da colônia e expressam suas intenções de permanecer juntos como uma família, é o evento mais mágico que a colônia já testemunhou. Tudo está decorado com flores e fitas, e a própria Tammy está radiante: como uma princesa de um conto de fadas.
+			
+		[if mem_parentNever]
+			Você já declarou que nunca quis ter filhos, e Tammy respeita isso. Após o casamento, ela se dedica a ser uma figura maternal para a colônia, e embora você nunca mude de ideia sobre ter seus próprios filhos, você aprende a associar as muitas gravidez de Tammy com risos, amor e a simples alegria que ela sente ao trazer vida ao mundo. Com o tempo, você também aprende a amar a Echinacea e se considera sua “[pai ou mãe|outra mãe|pai]” também.
+		[else]
+			Sua segunda gravidez – na qual você, desta vez, teve um papel importante – é tão especial quanto a primeira, e, enquanto você a beija em meio aos aplausos da colônia, você não consegue imaginar ninguém com quem preferiria embarcar nessa jornada.
+			
+			[if mem_ending_parent]
+				Após o casamento, vocês se dedicam a construir uma família. É um período maravilhoso, agitado e gratificante em suas vidas. Vocês e sua família em expansão se tornam figuras importantes na colônia: um símbolo de esperança para o futuro.
+			[else]
+				A verdadeira vocação de Tammy é a maternidade. Seja com seus próprios filhos ou com as crianças que ela carrega como mãe de substituição para outras famílias, suas vidas são preenchidas com as alegrias e os desafios da gravidez e da parentalidade por muitos anos. Você aprende a associar as muitas gestações de Tammy com risos, amor e a simples alegria que ela sente ao trazer vida ao mundo. 
+			[end]
+		[end]
+	
+	[else if mem_calTammyDate]
+		A cerimônia de compromisso de Cal e Tammy é o evento da década, decorada com flores, fitas e imagens holográficas de unicórnios e castelos de contos de fadas. Eles se posicionam diante da colônia, com flores de Echinacea, e declaram suas intenções de viverem juntos como uma família – algo que já era esperado por muitos, já que Tammy está começando a mostrar os sinais de sua segunda gravidez. Os três – em breve quatro, e depois muitos mais – são um símbolo de esperança para sua colônia em crescimento.
+		
+		Eles vivem em uma propriedade rural perto da Geoponics, e sua casa está sempre repleta de amor e alegria. Tammy insiste em preparar o jantar para vocês nas “noites em família” semanais... e ela está até começando a se tornar muito boa nisso.
+		
+	[else]
+		[if mem_date_cal && mem_parentNever]
+			Depois que você e Cal seguem caminhos diferentes, Tammy finalmente encontra coragem para confessar seus sentimentos a ele. Eles começam a recuperar o tempo perdido, e logo a colônia celebra o casamento deles, com Tammy já mostrando os primeiros sinais de sua segunda gravidez. Os três – em breve quatro, e depois muitos mais – são um símbolo de esperança para a sua colônia em crescimento.
+		
+			Eles vivem em uma propriedade rural perto da Geoponics, e a casa deles está sempre cheia de amor e alegria. Você se sente muito próximo deles, e a Tammy insiste em preparar o jantar para você nas suas refeições semanais em família... e ela até começa a ficar bem habilidosa na cozinha.
+			
+		[else]
+			A verdadeira vocação de Tammy é a maternidade. Ela passa sua juventude da mesma forma que [=mem_anneNick] fez, atuando como mãe de aluguel para outras famílias, enquanto também cria seus próprios filhos, construindo uma vida pacífica e feliz para si mesma na creche, entre as crianças da colônia. Ela até mesmo carrega alguns bebês para Rex, que está encantado em ter _seus próprios filhotes_ correndo pela creche.
+			
+			A vida dela é muito agitada para relacionamentos amorosos, mas eventualmente ela encontra o amor. Ela se aproxima de um casal depois de ter alguns filhos para eles, e a colônia fofoqueira comenta que o último foi concebido “de forma natural”. Tammy e seus parceiros parecem não se importar nem um pouco, embora ela confesse em particular que está mais feliz do que nunca.
+		[end]
+			
+	[end]
+	
+	-
+	
+	Sem querer, Tammy se torna uma defensora da criação coletiva de crianças, assim como vocês mesmos foram criados. Helios, mais radical, resiste, não querendo se associar às _ideias “hippie”_ dos Strato, mas, à medida que a colônia cresce, sua influência sobre a próxima geração também aumenta.
+	
+	[if mem_second_expeditions = tonin]
+		O tio Tonin não poderia estar mais orgulhoso de sua filha, nem de seus muitos netos. Ele demonstra muito carinho por eles sempre que está em casa, após suas viagens.
+	[elseif !mem_dead_tonin]
+		O tio Tonin não poderia estar mais orgulhoso de sua filha, nem de seus muitos netos.
+	[end]
+		
+	-
+	
+	Embora a [=mem_anneNick] continue como a diretora-chefe até bem depois dos noventa anos, Tammy assume a nova creche e se torna uma figura quase lendária na colônia – Tia Tammy, como é conhecida por todos. Não existe criança que não conheça a segurança e o carinho dos braços de Tammy.
+	
+
+=== ending_chara_sym_dead ==============================================
+	~if location == none
+	
+	~set bg = plains_alt
+	~set effect = ending
+	~set left = sym
+	~call delayText(2)
+	
+	[if story_sym6Death && !story_sym7Alive || !mem_ending_peace]
+		// he fell off a cliff, or idk, virus ending shouldn't fire this but just in case
+		O breve tempo que você passou com o enigmático Jardineiro, chamado Sym, o transformou para sempre. Ele mudou a forma como você via o planeta Vertumna, e a forma como você via o seu próprio povo.
+		
+	[else]
+		// he sacrificed himself (and did not later fall off a cliff)
+		Fiel ao seu nome, Symbiosis _sacrificou-se_ para convencer o Supervisor a alterar os termos de sua proposta de paz. Você não tem certeza se era essa a sua intenção, ou se foi apenas um acaso que o término do processo de Noctilucent despertou o amor de Symbiosis pela humanidade em toda a inteligência artificial Gardener.
+	
+		De qualquer forma, o sacrifício dele foi o que, finalmente, possibilitou a paz entre os humanos e os Jardineiros.
+		
+	[end]
+	
+	-
+	
+	[if story_sym6Death && !story_sym7Alive || !mem_ending_peace]
+		// he fell off a cliff, or idk, virus ending shouldn't fire this but just in case
+		Você começou a compreender o papel que os seres humanos desempenham neste mundo, e em qualquer ecossistema. Você percebeu que fazia parte dele tanto quanto qualquer planta, pássaro ou inseto.
+		
+	[else]
+		// he sacrificed himself (and did not later fall off a cliff)
+		Jardineiros visitam o local de vez em quando para compartilhar seus conhecimentos, e alguns deles assumem formas quase humanas, como o de Sym. Você observa seus rostos, mas nunca vê um lampejo de reconhecimento que indique que a entidade dentro seja a sua “Simbiose”. Talvez ele ainda esteja se recuperando... talvez tenha sido apagado. Talvez sua reabsorção de volta para a Matriz tenha apagado tudo o que ele era, reduzindo-o a um estado uniforme em _todos_ os Jardineiros.
+	
+		[if mem_date_sym]
+			Seu coração sente a dor da perda do seu grande amor. Embora você tenha tido outros relacionamentos após a sua morte, ninguém jamais se aproximou do nível de intimidade que você compartilhou com Sym.
+		[end]
+	[end]
+	
+	-
+	
+	[if story_sym6Death && !story_sym7Alive || !mem_ending_peace]
+		// he fell off a cliff, or idk, virus ending shouldn't fire this but just in case
+		Há anos, você frequentemente imagina que viu Sym ali, escondendo-se atrás de uma coroa de galhos ou desaparecendo na floresta no momento em que você vira a cabeça para olhar. 
+		
+		Cada vez que você pensa que ouve sua risada suave no vento, você sente uma sensação de paz. É como se ele ainda estivesse por perto, em algum lugar, cuidando de você, seu ser humano especial.
+		
+	[else]
+		// he sacrificed himself (and did not later fall off a cliff)
+		Nada se perde verdadeiramente. A energia não pode ser destruída. Mesmo que você nunca mais veja Sym nesta vida, você deve agradecê-lo por essa paz. Cada respiração que você toma é em sua memória.
+	[end]
+	
+	
+=== ending_chara_sym ==============================================
+	~if location == none
+	
+	~set bg = plains_alt
+	~set effect = ending
+	~set left = sym
+	~call delayText(1)
+	
+	Simbiose... a ponte entre dois povos.
+	
+	[if mem_ending_peace]
+		Sym, que permanece sempre jovem, paciente e inabalável, continua sendo uma das suas confidentes mais próximas.
+	[else]
+		A entidade Sym, que parece imortal, nunca envelhece e é infinitamente paciente, torna-se tão misteriosa para você quanto o restante do planeta.
+	[end]
+	
+	* ...
+		~if mem_ending_peace
+		
+		Há alguns anos, é bastante comum ver os Jardineiros se movimentando pela colônia de diversas formas, ensinando aos humanos sobre a história de Vertumna e como viver em harmonia com a terra. Sym é um deles, é claro – e é o único que não trata você como uma curiosidade em um zoológico.
+		
+		Após alguns anos, os outros Jardineiros deixam a humanidade para que ela possa resolver seus problemas sozinha. Sym permanece para atuar como uma representante e se muda para a colônia para viver com você, em tempo integral.
+		
+		_Você,_ especificamente.
+		
+		-
+		
+		[if mem_date_sym]
+			Você imaginaria que viver com seu namorado alienígena seria estranho, mas... vocês já compartilharam _tudo_ de si mesmos através da conexão com a Matriz. A intimidade de usar a mesma escova de dentes por acidente não é nada comparada a ter vivido dentro das memórias dele de quando ele era uma “mushtree”.
+			
+			Você se move para um local que lembra uma casa de jardineiro, onde Sym pode estabelecer uma conexão com o “Array”, uma espécie de piscina luminosa.
+			
+			[if mem_ending_parent]
+				Ele _se encanta_ com seu pequeno exército de crianças - mas é claro que adoraria. Ele ama você e toda a humanidade. Cercá-lo de humanos menores e ainda menos previsíveis é um dos maiores presentes que você poderia ter dado a ele, e ele prova ser um co-pai maravilhoso - embora um pouco excêntrico.
+			[else]
+				Sym está fascinado com a ideia de crianças – seres humanos menores e, _ainda_ mais imprevisíveis! O que não amar?! Embora ele nunca tenha criado seus próprios filhos, ele é amado pela geração mais jovem da colônia.
+			[end]
+			
+		[else]
+			Você se muda para um local que lembra a casa de um jardineiro, onde Sym pode estabelecer uma conexão com o “Array”, uma espécie de piscina luminosa. É uma situação de convivência um tanto peculiar, sujeita a algumas situações engraçadas dignas de uma comédia, enquanto você se adapta a dividir seu espaço com um alienígena. No entanto, sua amizade ajuda Sym a se adaptar à vida na colônia.
+			
+		[end]	
+		
+		-
+	
+		[if mem_dysSymDate && !mem_dys_transform && !mem_dead_dys]
+			Sym e Dys continuam a se encontrar, abertamente, agora que todos sabem sobre os Jardineiros. Eles são um casal estranho, mas são perfeitos um para o outro. Dys visita Sym para passar tempo com ele em seu tanque de conexão, conectados de uma maneira mais íntima do que seria possível entre humanos, e _você_ aprende a bater antes de entrar em qualquer cômodo.
+		[end]
+		
+		[if mem_date_sym]
+			[if mem_dysSymDate && !mem_dys_transform && !mem_dead_dys]
+				Sua união é reconhecida pela colônia, mesmo que poucas pessoas a compreendam. Você dispensa a tradicional cerimônia – o compromisso, os votos, o banquete – e opta por um encontro mais íntimo: apenas você, Dys, ele, e as milhares de mentes que se conectam à sua, curiosas, enquanto você está na câmara de interface de Sym e introduz sua consciência ao Array.
+			[else]
+				Sua união é reconhecida pela colônia, mesmo que poucas pessoas a compreendam. Você dispensa a tradicional cerimônia – o compromisso, os votos, o banquete – e opta por um encontro mais íntimo: apenas você, ele, e as milhares de mentes que se conectam à sua, curiosas, enquanto você se encontra no tanque de interface de Sym e introduz sua consciência ao Array.
+			[end]
+			
+			Embora você já tenha interagido com o Sym, conhecer sua “família extensa” fortalece o vínculo que você tem com ele. Você compreende o quão peculiar é a posição dele, sendo uma das poucas mentes independentes dentro da Array.
+			
+		[elseif mem_date_anemone]
+			No início, [=mem_anemoneNick] não se sente à vontade para morar com Sym, e é difícil para ela baixar a guarda perto de “a inimiga”.
+			
+			Vocês vivem separados por um tempo, enquanto ela luta contra o ódio e o trauma. Leva muitos anos para que ela se recupere, mas, com a colônia em paz, ela tem todo o tempo e o apoio de que precisa. Ela começa a se aproximar de Sym... a ponto de até mesmo chamá-lo de amigo.
+			
+		[elseif mem_date_cal && !mem_parentNever]
+			Cal e Sym se dão muito bem, como _trepadeiras_ de kudzu, ou uma _infestação_ de bolo esponjoso: de forma tão entusiasmada que ameaça dominar todo o cômodo. Cal acha que Sym é a pessoa mais _legal_ do mundo, e o provoca _constantemente_ por não ter contado a ele sobre seu amigo alienígena quando vocês eram crianças. Às vezes, você pensa que Sym gosta do Cal ainda mais do que você!
+			
+			Sym está fascinada com a ideia de crianças – seres humanos menores e, ainda, _menos_ previsíveis! O que não amar?! Seus filhos adoram seu tio alienígena peculiar.
+
+		[elseif mem_date_tammy]
+			Inicialmente, Tammy sente medo de Sym, mas ela é muito mais corajosa do que as pessoas imaginam. Conviver com Sym, por vezes, testa sua capacidade de empatia, mas Sym sempre está disposto a ajudar, e ele adora aprender sobre culinária e artesanato. Sym alivia os problemas de Tammy, e essa é a verdadeira forma de conquistá-la.
+			
+			Sym está fascinada com a ideia de crianças – seres humanos ainda menores e, inclusive, _menos_ previsíveis! O que não há para amar?! As crianças adoram seu tio alienígena, que é um tanto peculiar.
+
+		[elseif mem_date_nomi]
+			Nomi acha que o Sym é a melhor coisa desde o holopalm, e eles se dão muito bem. Sym tem uma paciência infinita para responder às perguntas igualmente infinitas de Nomi, e passa horas com ela, contando tudo sobre as coisas incríveis de Vertumna. Nomi anota tudo em uma antologia ilustrada, que contribui muito para aumentar o conhecimento da colônia sobre o planeta.
+			
+			Conviver com a Nomi e o Sym é como viver com dois adolescentes cheios de energia. A casa sempre está repleta de risos e arte.
+			
+		[elseif !mem_dysSymDate] // the catch-all: Sym and Dys aren't dating (caught in the first if statement), and you're not dating Sym or living with a domestic partner (this one)
+			
+			Você e Sym aproveitam a _vida de solteiros_ por alguns anos, tornando-se melhores amigos apesar de muitas mal-entendidos domésticos. Ele é um bom colega de quarto, embora um pouco lento para perceber quando você gostaria de _ter um pouco de privacidade, por favor, Sym_.
+			
+			Embora algumas pessoas corajosas tentem, Sym nunca desenvolve relacionamentos românticos com ninguém na colônia, mas, em vez disso, cultiva muitas novas amizades.
+		
+		[end]
+		
+		-
+	
+		Você pode pensar que Sym gosta de viver na colônia, mas ele nunca se _integra completamente_. Ele reencarna algumas vezes em formas que _parecem_ mais humanas, mas também, em uma ocasião notória, ele retornou à colônia como um enxame de “heckle-bees”, apenas para demonstrar como a consciência do Jardineiro transcende a forma. 
+		
+		É um pouco perturbador... mas isso é a Sym, afinal.
+
+	* ...
+		~if !mem_ending_peace
+		
+		A colônia continua a sofrer com ataques anuais e desastres naturais, mas Sym nunca perde sua paixão por aprender tudo sobre a humanidade. Embora ele permaneça tão enigmático como sempre, seu afeto por sua espécie só aumenta.
+		
+		Em sua dor e exaustão, você pode, por vezes, sentir-se tentado a culpar Sym: por que ele não consegue impedir esses ataques? Por que ele não consegue convencer os Jardineiros a deixarem a humanidade em paz?!
+		
+		-
+	
+		Ele nunca guarda rancor, não importa quão cruéis sejam suas palavras. Sempre que você se acalma, ele pacientemente te lembra que a voz discordante _dele_ é uma das poucas razões pelas quais a humanidade não foi completamente destruída.
+		
+		[if mem_date_sym]
+			[if mem_dysSymDate && !mem_dys_transform]
+				Você e Dys continuam a se encontrar com ele em segredo, mantendo o relacionamento longe do conhecimento do restante da colônia.
+			[else]
+				Você continua a encontrá-lo secretamente, mantendo seu relacionamento escondido do restante da colônia.
+			[end]
+		
+			Você gostaria que eles entendessem... mas eles não vão. Não enquanto a guerra continuar entre o seu povo.	
+		
+		[elseif mem_dysSymDate && !mem_dys_transform]
+			Ele e Dys continuam a se encontrar secretamente. Às vezes, quando você está fora dos muros da colônia, você os vê juntos, parecendo absortos um no outro. Você sabe que Sym faz Dys feliz, mas estar perto de Sym faz você se sentir como se estivesse sendo despedaçado no meio desta guerra.
+			
+		[else]
+			Encontrar-se com Sym em segredo pode, às vezes, causar uma sensação terrível, como se você estivesse sendo despedaçado no meio dessa guerra. Você ama sua amiga, mas... a guerra cobra seu preço da amizade, assim como desgasta a colônia.
+			
+		[end]
+		
+		-
+		
+		[if mem_ending_hunter || mem_ending_explorer || mem_ending_collector || mem_ending_botanist]
+			Você visita Sym sempre que seu trabalho permite, mas com o tempo, você o vê cada vez menos.
+			
+			Ele não precisa mais vir ao seu resgate; você é um adulto agora, e sabe o que está fazendo nesse ambiente.
+		
+		[else]
+			Com o passar dos anos, você começa a sair cada vez menos.
+			
+			Lá fora é perigoso, e o seu trabalho a mantém dentro da colônia.
+			
+		[end]
+		
+		-
+		
+		Eventualmente, você deixa de vê-lo completamente.
+		
+		Você acha que ele pode ter assumido outra forma. Talvez ele tenha evoluído além dos humanos para estudar algum outro animal... ou talvez os “Jardineiros” tenham desistido de entender os humanos. Os ataques só ficam mais fortes a cada ano.
+	
+
+=== ending_chara_rex ==============================================
+	~if location == none
+	
+	~set bg = bar
+	~set effect = ending
+	~set left = rex2
+	~set midright = rex3
+	~set right = spacer
+	~call delayText(1)
+	
+	[if mem_date_rex]
+		Seu companheiro, Rex, evolui de um bom _cachorrinho_ para um bom _homem_.
+	[else]
+		Seu amigo Rex evolui de um bom _cachorrinho_ para um bom _homem_.
+	[end]
+
+	-
+	
+	// career
+	
+	[if mem_ending_architect]
+		Rex tem uma paixão por criar coisas que perdurem, seja cuidando das crianças da colônia ou ajudando a construir algo que as pessoas usarão por gerações. Ele compartilha sua visão de uma Vertumna forte e sustentável, e logo se torna indispensável para você na equipe de construção.
+		
+		Com o Rex ao seu lado, vocês podem criar coisas incríveis juntos.
+		
+		[if mem_loungeBar]
+			Às noites, ele frequentemente pode ser encontrado servindo bebidas atrás do balcão, embora você o convença a contratar _algumas_ pessoas a mais para ajudar. De onde ele tira tanta energia?
+		[end]
+		
+	[elseif mem_loungeBar]
+		Ele continua trabalhando arduamente no bar, transformando-o no lugar que sempre sonhou: um espaço onde as pessoas podem relaxar após um dia cansativo, desfrutar de bebidas, dançar e, quem sabe, até encontrar o amor.
+		
+		Ele ganha a reputação de ser um “cupido”. Em uma pequena colônia, não há muitas opções românticas, mas Rex tem um talento para descobrir quem seria uma boa combinação. Dar um “beijo de sorte” a Rex se torna uma tradição entre aqueles que estão em busca do amor.
+		
+		[if !mem_rex_monogamy]
+			...e se algumas pessoas encontrarem algo um pouco mais _passageiro_ do que o amor com o Rex? Isso é problema delas.
+		[end]
+		
+	[else]
+		Rex gosta do seu trabalho na equipe de construção, mas não sente uma grande paixão por ele. Eventualmente, ele percebe que não se importa em construir _edifícios_ – o que realmente importa para ele é construir _comunidades_. Ele então muda de área e passa a trabalhar integralmente na creche. Com tantos bebês nascendo, nunca há falta de crianças para cuidar, embora ele se sinta mais à vontade com as crianças mais velhas, que podem brincar de luta e correr atrás dele.
+		
+		[if !mem_dead_tammy]
+			Tammy agradece a ajuda que recebeu. Quando ela assume o cargo de [=mem_anneNick], ela nomeia Rex como seu assistente: Vice-Presidente de “Passeios nas Costas” e “Joelhos Arranhados”.
+		[end]
+	
+		É uma combinação perfeita com a sua energia, e as crianças o adoram. 
+	[end]
+
+	-
+	
+	// romance
+	
+	[if mem_date_rex]
+		
+		[if mem_date_marz]
+			Você continua saindo com Marz e Rex, pelo menos até que a relação com Marz termine naturalmente.
+		[end]
+		
+		[if mem_rex_monogamy]
+			É difícil esquecer que seu relacionamento tem um limite de tempo, mas o Rex te faz sentir tão _bem_... como se você fosse a única pessoa na sala, como se ele sempre voltasse para você. A sua. A _única_.
+			
+			Mas isso não é para durar. Eventualmente, Rex confessa que desenvolveu sentimentos por outra pessoa. Ele tenta manter a conversa leve e descontraída, mas sua honestidade não torna a sua separação menos dolorosa. 
+			
+			[if mem_ending_parent]
+				Ele adora as crianças que vocês tiveram juntos e promete que sempre terá tempo para elas. Em uma comunidade pequena, onde todos se ajudam, pelo menos você pode confiar que ele cumprirá essa promessa.
+			[end]
+			
+			No começo, pode ser estranho, mas é difícil ficar bravo com o Rex por muito tempo. Vocês conseguem manter a amizade.
+		
+		[else]
+			Rex tem muito amor para compartilhar, e você também. Juntos, vocês embarcam na aventura de namorar outras pessoas – às vezes, simultaneamente! Às vezes, surgem ciúmes e mágoas, mas o relacionamento de vocês só melhora a cada conversa sincera... sem mencionar cada aventura apaixonada que compartilham. Rex constrói uma casa personalizada para que _vocês dois_ tenham seus próprios espaços. Tudo isso é muito picante, e Rex gosta de ser o centro das atenções na colônia.
+			
+			[if mem_ending_parent]
+				[if mem_sexChoice = female]
+					O Rex é pai de muitos dos seus filhos e está radiante por estar cercado de crianças correndo por todos os lados e aprontando travessuras. Ele é um pai _incrível_.
+				[else]
+					Juntos, eles têm um monte de filhos, resultado de diversos relacionamentos. Rex está radiante por estar cercado de crianças correndo por todos os lados e aprontando todas. Ele é um pai _incrível_.
+				[end]
+				
+			[elseif mem_parentNever]
+				Vocês não têm filhos juntos, embora o Rex _contribua_ para alguns que são seus. Ele mantém boas relações com os pais dos seus filhos e passa muito tempo com eles; na colônia, não há preconceito contra a parentalidade solo, e todos os filhos dele crescem amando seu ótimo pai, mesmo que ele não more com eles.
+				
+				Com o tempo, você até pode acabar aceitando, embora com relutância, ser chamado de [O amigo especial de Rex|Tia|Tio] ou [Name].
+				
+			[else]
+				Rex está _muito_ interessado na ideia de ter filhos e _já tem_ alguns antes mesmo de você estar pronta para tê-los com ele. Entre seus próprios filhos e aqueles que o visitam de vez em quando, o apartamento de solteiro se transforma em um lar familiar, cheio de amor.
+			
+			[end]
+		[end]
+		
+	[elseif mem_nomiRexDate]
+		Nomi e Rex continuam namorando, para o leve divertimento de quem conhece o quão diferentes são as opiniões deles sobre relacionamentos. Rex nunca contaria detalhes sobre Nomi, mas até você pode perceber que o relacionamento deles floresce, _mesmo_ que eles consigam fazê-lo funcionar.
+		
+		Eles são melhores amigos e parceiros de vida... e simplesmente _fazem_ bem um ao outro. São como duas peças de um quebra-cabeça: com formatos diferentes, mas que se encaixam.
+		
+		Rex namora outras pessoas – _muitas_ outras pessoas – mas ele está determinado a ficar com a Nomi _para sempre_.
+		
+	[else]
+		Rex só quer se divertir e não faz distinções. Dizer que ele tem uma “série” de amantes implica que ele é _constante_ em seus afetos... na verdade, é mais como um grande monte de amantes. Às vezes, quando ele te conta suas aventuras nem sempre românticas, você precisa implorar para que ele pare, simplesmente porque é muito confuso.
+		
+		Rex insiste que não é nada complicado, e ele tem razão. Ele é tão tranquilo que parece que tudo acaba funcionando para ele.
+		
+		Ele ainda ama a ideia de ter filhos e _contribui_ para a criação de alguns deles. Ele mantém bons relacionamentos com os pais das crianças, e passa muito tempo com seus filhos; na colônia, não há preconceito contra a parentalidade solo, e todos os seus filhos crescem amando seu ótimo pai, mesmo que ele não more com eles.
+		
+	[end]
+
+	-
+	
+	[if mem_vace_therapyComplete]
+		Com o tempo, ele e Vace até conseguem reconstruir o relacionamento. Leva muitos anos, mas ajuda o fato de que Rex não é do tipo de pessoa que guarda rancor. Vace até se junta a vocês para tomar uns drinks de vez em quando, e ele e Rex frequentemente conversam até tarde da noite, como se fossem velhos amigos.
+	[end]
+	
+	Rex sempre parece estar extremamente feliz com a vida que tem – como se ter embarcado na Vertumna fosse a melhor coisa que já lhe aconteceu. É notável que a Heliopause tenha moldado alguém como ele, mas é bom que tenha sido assim.
+	
+	-
+	
+	Com o passar do tempo, ele vai ficando mais calmo e tranquilo, demonstrando uma confiança mais serena. Ele compartilha com você que, devido à sua genética de cachorro, sua vida provavelmente será um pouco mais curta do que a de um humano comum, mas que não trocaria nenhum minuto disso.
+
+
+=== ending_chara_nomi ==============================================
+	~if location == none
+	
+	~set bg = workshop
+	~set effect = ending
+	~set left = nomi2
+	~set midright = nomi3
+	~set right = spacer
+	~call delayText(1)
+	
+	[if mem_nomiEntertainer]
+		A Nomi é mais do que apenas uma fã: ela é sua parceira, sua confidente, sua fonte de inspiração criativa e muito mais.
+	[else if story_nomi9ComicsWrite]
+		A Nomi continua a perseguir seu sonho de ser criadora de “holonovelas”, mas nunca para de experimentar com diversos tipos de projetos – exatamente como ela gosta.
+	[else]
+		[if mem_ending_peace]
+			Nomi nunca realmente descobre o que quer ser. Ela experimenta muitas coisas e continua fazendo trabalhos diversos, mas nunca se sente presa a uma única atividade. Isso acaba dando certo para ela, porque a vida é mais fácil na colônia agora que todos vivem em paz.
+		[else]
+			Nomi nunca realmente descobre o que quer ser. Ela experimenta muitas coisas e continua a fazer trabalhos diversos. Com a colônia aparentemente sempre em perigo, sempre há trabalho a ser feito e nunca há mãos suficientes para fazê-lo. Eventualmente, ela começa a se descrever como alguém que “costumava ser muito criativa, antes que a vida ficasse muito agitada”.
+		[end]
+	[end]
+	
+	-
+	
+	[if mem_date_nomi]
+		[if mem_asexual]
+			O relacionamento de vocês não se parece com o que as pessoas esperam, mas vocês estão muito felizes juntos. Nenhum de vocês está interessado no aspecto físico da relação, mas a intimidade pode ter muitas formas. O amor que vocês sentem um pelo outro transparece em cada momento que passam juntos.
+		[else]
+			Seu relacionamento com Nomi não se parece com o que as pessoas esperam, mas vocês estão muito felizes juntos. Leva muito tempo para Nomi se sentir à vontade _para ter intimidade física_ com alguém, e eles precisam primeiro amar e se sentir confortáveis com a pessoa. Felizmente, você não vai a lugar nenhum, e essa pessoa é – eventualmente – você. A intimidade tem muitas formas, e você gosta de vivenciá-las todas com Nomi… no tempo deles.
+		[end]
+		
+		[if mem_ending_parent]
+			A Nomi apoia o seu desejo de ser pai ou mãe, embora, às vezes, ela se comporte mais como uma criança do que como uma co-genitora! À medida que seus filhos crescem, a Nomi se torna a melhor amiga deles: aquela que ensina como desenhar o “Cool S”, como vencer o jogo “Laser Fable” no modo impossível e que organiza as festas do pijama mais incríveis. 
+		[else]
+			Você não tem filhos próprios, mas de alguma forma, sempre está cercada por eles. A Nomi é como um ímã para a geração mais jovem, uma irmã mais velha legal que ensina a eles como desenhar o “Cool S”, como vencer o jogo “Laser Fable” no modo impossível e que organiza as melhores festas do pijama. 
+		[end]
+	
+	[else if mem_nomiRexDate]
+		Nomi e Rex continuam namorando, para grande diversão de quem conhece o quão diferentes são as opiniões deles sobre relacionamentos. Leva muito tempo para Nomi se sentir à vontade com a ideia de _ter intimidade_ com alguém, e ela precisa amar e se sentir confortável com a pessoa antes. Eles quase vibram de felicidade quando confiam em você que, para eles, essa pessoa é o Rex. 
+		
+		Eles são melhores amigos e parceiros de vida... e simplesmente _fazem_ bem um ao outro. São como duas peças de um quebra-cabeça: com formatos diferentes, mas que se encaixam.
+		
+		A Nomi apoia o Rex em sair com outras pessoas; afinal, isso significa que eles terão ainda mais tempo para passar com o _seu_ melhor amigo: você!
+		
+	[else]
+		Nomi não está realmente interessada em namorar da mesma forma que as outras pessoas. Leva muito tempo para que ela se sinta à vontade com a ideia de _ter intimidade física_ com alguém, e ela precisa sentir amor e conforto em relação a essa pessoa primeiro.
+		
+		Você é a amiga e confidente delas enquanto elas começam a explorar o mundo dos relacionamentos, sempre pronta para rabiscar sonhadamente em uma foto ou para correr com uma caixa de lenços. Não se diria que elas são _infelizes_ no amor... apenas que o amor parece demorar para encontrá-las, e Nomi não está determinada a ir em busca dele.
+		
+		Eles sempre terão você, no entanto. A amizade entre você e Rex é muito forte, e a Nomi está completamente satisfeita com isso. Eles dizem que essa é tudo o que eles _realmente_ precisam na vida.
+		
+	[end]
+	
+	-
+	
+	Eles nunca perdem o fascínio por animais de Vertumnan. Uma de suas obsessões os leva a se voluntariar como peões em uma fazenda, onde estão trabalhando em um dia crucial quando os exploradores trazem um “unisaur”. Apesar da agressividade e do comportamento imprevisível da criatura, algo entre eles simplesmente... “clica”. Nomi se torna a _única_ pessoa capaz de acalmar a temível criatura, a ponto de ela seguir atrás dela, tão gentil quanto uma “floatcow”.
+	
+	A amiga unicórnio mágica de Nomi é quase uma celebridade entre a colônia. Ela faz muito sucesso em festas de aniversário com o tema de princesas.
+	
+	-
+	
+	É difícil acreditar que alguém como a Nomi cresceu na Heliopause. Eles não apenas seguem o próprio ritmo... eles são a própria banda de metais _e_ o grupo de acrobatas _e_ o buffet de doces grátis, tudo em uma única pessoa. Eles são seus amigos, em todos os momentos.
+
+
+=== ending_chara_vace ==============================================
+	~if location == none
+	
+	// doesn't run for ending_astronaut
+	
+	~set bg = colony
+	~set effect = ending
+	~set left = vace2
+	~set midright = vace3
+	~set right = spacer
+	~call delayText(1)
+	
+	[if mem_date_vace]
+		[if mem_vace_therapyComplete]
+			Seu namorado, Vace, continua tentando corresponder à imagem de herói que ele tem de si mesmo.
+		[else]
+			O relacionamento com a Vace, bem... poderia ter sido um pouco melhor.
+		[end]
+	[else]
+		Vace continua tentando corresponder à imagem de herói que ele tem de si mesmo.
+	[end]
+		
+	-
+
+	[if mem_ending_peace]
+		Sua aliança com os Jardineiros significa que você não precisa de muitas tropas, exceto para manter a ordem dentro da própria colônia. Você se encontra na função de um oficial de segurança e lida principalmente com pequenos crimes e desordem social, principalmente por parte de jovens que estão testando seus limites.
+	
+	[else]
+		Com a colônia em guerra contra os Jardineiros, sempre há necessidade de pessoas como Vace. Ele é um bom soldado e sabe como organizar e motivar um grupo. Depois de obter algumas grandes conquistas em expedições de caça, seus feitos começam a corresponder à sua autoconfiança, e as pessoas passam a olhá-lo com respeito, mais do que com medo.
+		
+	[end]
+		
+		
+	[if mem_councilSeat == garrison]
+		Como chefe de segurança, você é o superior de Vace.
+		
+		[if mem_vace_therapyComplete]
+			Ele tem muito o que aprender, mas, para seu crédito..., ele _realmente_ está se esforçando. 
+		[else]
+			Ele é meio que uma pessoa irritante e passivo-agressiva em relação a isso, mesmo sendo amigo seu.
+		[end]
+		
+	[else if mem_second_garrison == anemone && !mem_dead_anemone && !mem_anemoneVace_date && !mem_ending_peace]
+		// anemone will only be Chief if she's appointed Second, she survived attack19, and she's not dating Vace, and it's not peacetime
+		
+		Após a aposentadoria de Rhett, que era o chefe de segurança, [=mem_anemoneNick] se torna o superior de Vace.
+		
+		[if mem_vace_therapyComplete]
+			Você tem muito a aprender, mas, para seu crédito..., ele _realmente_ está se esforçando. As coisas estão tensas entre eles por um tempo, mas ambos respeitam demais a hierarquia para fazerem grande alarde sobre isso.
+		[else]
+			As coisas estão um pouco tensas entre eles, mas Vace respeita a hierarquia... e ele sabe que não deve intimidar alguém que pode retaliar.
+		[end]
+	
+	[else]
+		[if mem_ending_peace && !mem_vace_therapyComplete] // Vace will leave with the splinter group if he didn't do therapy; don't mention Chief role
+			// "Vace finds himself in the role of a security officer and mostly deals with petty crime and community mischief, mainly from young people pushing their boundaries."
+			
+			Não é a opção mais adequada para ele.
+		[elseif mem_second_garrison == anemone && mem_ending_peace] // anemone retires young in peacetime, will not die if peaceful ending
+			Após a aposentadoria de Rhett, sua substituta, [=mem_anemoneNick], assume o cargo de Chefe de Segurança... e, poucos anos depois, também se aposenta, em um momento em que a força de segurança está sendo reduzida. Vace é a escolha óbvia para sucedê-la; ele é jovem, ambicioso e demonstra grande dedicação à colônia.
+		[else] // he will remain Chief in peacetime if he had therapy
+			Eventualmente, Rhett se aposenta como Chefe de Segurança, e Vace se torna a escolha óbvia para substituí-lo. Ele é jovem, ambicioso e extremamente dedicado à proteção da colônia.
+		[end]
+	[end]
+	
+	-
+	~setif mem_councilSeat != garrison || mem_second_garrison == anemone && !mem_dead_anemone ? var_chiefVace
+	~setif mem_ending_peace && !mem_vace_therapyComplete ? var_vaceLeft
+	
+	[if mem_ending_peace] // he may be chief here, keep it chief-agnostic
+		[if mem_vace_therapy]
+			Ele tem trabalhado para controlar seus problemas de raiva e consegue manter sua frustração sob controle. Não tenho certeza se ele algum dia entenderá ou chegará a gostar dos “Jardineiros”, mas, pelo menos, ele é educado.
+			
+			Vace acha a atividade policial entediante e uma perda de seus talentos, mas ele não se deixa levar por ressentimentos ou preguiça. Ele protege a colônia da melhor maneira que pode, sente orgulho de servir à humanidade e volta para casa todas as noites, satisfeito por ter tornado a vida um pouco mais fácil para todos.
+		[else] // he leaves
+			O trabalho policial não é adequado para Vace. Ele foi um bom soldado... mas a colônia não precisa mais de soldados.
+			
+			Ele reclama frequentemente de como a atividade policial é entediante e um desperdício de seus talentos, e tem dificuldades em controlar sua frustração. Em algumas ocasiões, ele é criticado por descontar sua raiva em outras pessoas, inclusive nas que ele deveria proteger. Ele é um mau amigo e um policial ainda pior.
+	
+		[end]
+		
+	[else if var_chiefVace]
+		[if mem_vace_therapyComplete]
+			Ele se revelou um excelente chefe de segurança. É eficiente e exige perfeição, mas consegue controlar sua frustração quando as coisas não saem como o esperado. Sob sua liderança, as equipes de segurança registraram um número menor de fatalidades.
+			
+			Eles o respeitam, mas não o apreciam particularmente. Parece que isso não incomoda Vace. Com o tempo, ele se torna mais tranquilo e adota uma abordagem menos pessoal na liderança: ele não está aqui para fazer amigos, ele só quer que todos voltem para casa em segurança.
+		[else]
+			Seu tempo como chefe de segurança é breve. Ele simplesmente não consegue trabalhar em equipe e não consegue controlar sua frustração com os outros. Ele se torna violento, inclusive com aqueles sob seu comando, e parece estar disposto a sacrificar pessoas, como se os soldados fossem descartáveis. Ele promove um ambiente de machismo que, embora possa trazer resultados, tem um custo terrível.
+			
+			Após alguns anos, o conselho vota para substituí-lo, e toda a colônia suspira de alívio.
+		[end]
+		
+	[else]
+		[if mem_vace_therapyComplete]
+			Ele começa a conversar com as pessoas sobre como as crianças foram criadas na região da heliopausa: uma geração inteira de soldados treinados para lutar contra um inimigo desconhecido e subjugar sua colônia pacífica. As pessoas ficam inicialmente surpresas, mas ele recebe muito apoio da Stratos.
+			
+			Ele e Rex começam a passar mais tempo juntos, reparando os danos que Vace causou ao relacionamento deles. A partir de um começo conturbado, uma verdadeira amizade começa a florescer. Durante um encontro, Vace confessa a você que não sabe o que teria feito se Rex não o tivesse recebido com paciência e perdão, mas que ele é grato por isso.			
+		[else]
+			Ele é um soldado problemático: propenso à raiva, mais violento do que o necessário e difícil de controlar. Ele tem a tendência de levar sua equipe para áreas cada vez mais remotas e perigosas em busca de eliminações espetaculares, mesmo diante do risco.
+			
+			Ele é _muito_ bom no que faz, mas... ninguém quer trabalhar com ele.
+		[end]
+	[end]
+	
+	-
+	
+	[if var_vaceLeft]
+		Após alguns anos no programa Gardenership, Vace simplesmente... abandona tudo.
+		
+		Ele reúne os poucos descontentes que ainda permanecem na colônia, rouba diversas armas e suprimentos, e desaparece na escuridão da noite.
+		
+		Ele nem sequer te pede para ir com ele.
+		
+	[elseif mem_date_vace]
+		[if mem_vace_therapyComplete]
+			O relacionamento de vocês tem seus altos e baixos. Vocês têm muito a processar, e isso leva tempo. Nos piores momentos, ele continua sendo como era antes: propenso à raiva e recorrendo a táticas de intimidação para conseguir o que quer. Você consegue enxergar o homem que está sofrendo por trás disso, mas... isso cobra um preço de ambos.
+
+			Vocês namoram de vez em quando, brigando e fazendo as pazes com frequência. Ele nunca é violento ou cruel com você, mas, com o tempo... você simplesmente percebe que está infeliz. Vocês _dois_ estão infelizes. O relacionamento se torna mais uma metáfora para a busca dele por autoaperfeiçoamento do que algo belo que vocês compartilham.
+
+			Eventualmente, vocês terminam o relacionamento de vez.
+			
+			[if mem_ending_parent]
+				Ele diz que vai ajudar com as crianças... mas, na verdade, ele não tem muita paciência para isso.
+			[end]
+		
+		[else]
+			O seu relacionamento tem momentos incríveis, mas também muitos momentos muito ruins. De certa forma, você até que _gosta_ disso... isso mantém as coisas _interessantes_. Você se sente mais feliz quando você e Vace estão se desafiando, seja nos treinos ou na cama. Isso faz você se sentir _vivo_.
+			
+			Tudo desmorona quando um dos companheiros de Vace, um soldado, desobedece às ordens e revela que... Vace está fazendo a mesma coisa com outras pessoas.
+			
+			A discussão é _devastadora_. Você grita e joga coisas, mas nada consegue atingir o Vace. Assim como era a relação dele com a [=mem_anemoneNick], ele não leva em consideração seus sentimentos. Ele só se importa consigo mesmo.
+			
+			[if !mem_dead_anemone]
+				Quando a notícia se espalha de que vocês dois encerraram definitivamente qualquer relação, o usuário [=mem_anemoneNick] se regozija com isso por dias.
+			[end]
+			
+		[end]
+		
+	[else if mem_anemoneVace_date && !mem_dead_anemone]
+
+		[if mem_ending_peace]
+			Ele sempre amou a ideia de ter uma família para proteger. O [=mem_anemoneNick] se aposenta de suas atividades quando anunciam que estão esperando seu primeiro filho... e logo depois, o segundo, e o terceiro pouco tempo depois. Ele e a [=mem_anemoneNick] personificam a felicidade por muitos anos.
+		[else]
+			Vace sempre sonhou em ser um soldado e proteger sua família. [=mem_anemoneNick] se aposenta do serviço ativo quando anunciam que estão esperando seu primeiro filho... e logo depois, o segundo e o terceiro. Ele e [=mem_anemoneNick] formam um casal feliz por muitos anos.
+		[end]
+		
+		[if mem_vace_therapyComplete]
+			Eles têm seus desentendimentos, no entanto. Você sabe que [=mem_anemoneNick] _nunca_ foi do tipo maternal, e ter filhos é difícil para ela. Por um tempo, parece que isso marcará o fim do relacionamento deles, mas, à medida que as crianças crescem e passam mais tempo na escola, [=mem_anemoneNick] começa a treinar esportes e isso parece fazer muito bem para ambos.
+			
+			Às vezes, você se pergunta se eles estão realmente _felizes_ juntos ou se estão apenas... presos um ao outro, mas, pelo menos, eles encontraram alguma paz.
+		[else]
+			...até que tudo desmorone.
+			
+			Vace é sua amiga, e provavelmente é por isso que você não percebeu os problemas até que a família deles já estivesse desfeita. [=mem_anemoneNick] leva as crianças e o deixa sozinho no meio da noite, e Vace nunca realmente explica o motivo... mas, pelo jeito que as pessoas se unem para proteger [=mem_anemoneNick], para que ele não possa mais se aproximar dela, você pode imaginar o que aconteceu.
+		[end]
+			
+	[else]
+	
+		[if mem_anemoneVace_date && mem_dead_anemone]
+			Ele lamenta a perda de [=mem_anemoneNick] por um tempo considerável. Ele a amava muito, mesmo que o relacionamento deles, por vezes, fosse tumultuado. Eventualmente, ele começa a namorar novamente.
+		[end]
+		
+		[if mem_vace_therapyComplete]
+			Você tem muito a processar, e isso leva tempo. Nos piores momentos, ele continua sendo como era antes: propenso à raiva e recorrendo a táticas de intimidação para conseguir o que quer. Você consegue enxergar o homem que está lutando por trás disso, mas... isso faz um impacto em seus outros relacionamentos.
+			
+			Cada relacionamento que termina é uma mancha em sua reputação, especialmente em uma comunidade tão pequena. Leva anos para que ele esteja pronto para ser um bom parceiro, e para que alguém queira conhecê-lo e se conectar com ele... mas, eventualmente, isso acontece.
+			
+			Ele está radiante por ser um homem de família – ele adora a ideia de _proteger_ algo, e ter filhos oferece uma ótima maneira de expressar isso. Ele continua sendo o seu amigo Vace, extrovertido como sempre, mas é mais fácil conviver com ele quando ele tem um bebê preso ao peito.
+			
+		[else]	
+			Você é amigo dele, mas mesmo você consegue perceber que ele é propenso a se irritar facilmente e que usa táticas de intimidação com muita frequência para conseguir o que quer, o que acaba prejudicando seus relacionamentos.
+			
+			Ele se torna conhecido como um trapaceiro e um mentiroso, mas, por algum motivo... isso não impede que as pessoas se aproximem dele. Sempre há alguém que quer a _experiência completa do Vace_, como ele diz, e ele está certo. Mesmo que seja apenas por algumas semanas de cada vez, antes que inevitavelmente tudo desmorone, algo _nele_ sempre faz com que as pessoas voltem para mais.
+			
+			Na verdade, ele é meio insuportável quando o assunto é esse.
+			
+		[end]
+		
+	[end]
+	
+	-
+	
+	[if var_vaceLeft]
+		Você nunca mais tem notícias dos desertores. Vertumna é um planeta _grande_... talvez eles tenham encontrado um lugar onde pudessem viver fora da influência dos Jardineiros.
+		
+		Ou, mais provavelmente... os jardineiros os podaram, assim como fariam com qualquer outra planta que estivesse crescendo em um local inadequado.
+		
+	[elseif story_vace5Aspiration && !story_vace10Ultimate] // he told you about his astronaut dream and didn't throw it away; could be therapy or not (but likely not), could be Chief or not
+		Não importa o que aconteça em Vertumna, Vace sempre mantém os olhos no céu. Ele sonha com algo _maior_ do que apenas ser um soldado em um planeta insignificante. Quando se espalha a notícia de que o departamento de Engenharia está procurando alguém para pilotar uma nave de reconhecimento através do buraco de minhoca para coletar mais dados... ele aceita.
+		
+		A colônia está em estado de tensão até que o comunicador de Vace transmita os dados... juntamente com uma mensagem informando que ele pretende continuar. Ele vai descobrir o que mais existe por aí.
+		
+		Ele nunca mais voltou daquela viagem.
+		
+	[else] // only if you saw L10, which is only if he got therapy
+		[if mem_ending_peace]
+			À medida que envelhece, Vace se torna mais tranquilo e assume o papel de agente da paz que a colônia precisa. Ele visita frequentemente a creche para ministrar oficinas de segurança para as crianças pequenas, e sempre é uma grande atração no tanque de imersão anual da festa de Vertumnalia.
+		[else]
+			À medida que envelhece, Vace se torna mais calmo e se transforma no defensor que a colônia precisa. Ele visita frequentemente a creche para ministrar oficinas de segurança para as crianças pequenas, e sempre é uma grande atração no tanque de imersão anual da festa de Vertumnalia.
+		[end]
+		
+		Após mais de uma década de amizade, ninguém jamais imaginaria que Vace, um dia, foi o valentão da colônia. Ele me agradece por ter me incentivado a procurar terapia, mas _ele_ foi quem fez todo o esforço.
+		
+	[end]
+
+
+/******************************************************************************* }*/
+/** Endings - End of Age 20 *******************************************************/
+/******************************************************************************* {*/
+
+=== ending_end ==============================================
+	~if location == none
+	
+	// only plays for default endings not special endings (except peace which is mentioned below)
+	
+	~set bg = geoponics
+	~set effect = ending
+	~call delayText(1)
+	// switch to white boxes just in case
+	~call fancyMode(fancyLight)
+	// show them both if both are dead, otherwise only show living
+	~setif !mem_dead_mom || mem_dead_dad ? left = mom
+	~setif !mem_dead_dad || mem_dead_mom ? right = dad
+	
+	// parents
+	
+	[if mem_dead_mom && mem_dead_dad]
+		Seus pais nunca puderam ver sua colônia prosperar, mas você continua vivendo em seu lugar.
+	[else if mem_dead_mom]
+		Seu pai nunca se recupera completamente da morte da sua mãe. Ele tenta, mas o sorriso dele nunca mais é o mesmo.
+		
+		[if mem_ending_peace]
+			A vida em tempos de paz, sob a proteção dos Jardineiros, é boa para ele. Sem a pressão de alimentar a colônia – um fardo que ele nunca pediu para carregar –, ele consegue dedicar tempo a coisas que realmente lhe trazem alegria. Ele e os outros agricultores cultivam plantas por diversão: ervas que causam tontura e lúpulo, frutas para fazer cidra, algodão e cânhamo, para quando as impressoras nanométricas eventualmente se desgastarem.
+			
+			Ele falece de causas naturais, tendo finalmente realizado todos os seus sonhos relacionados à Vertumna.
+		[else]
+			Ele continua a carregar o peso de sustentar a colônia, cuidando da criação de gado e da agricultura, e analisando novas plantas nativas, buscando maneiras melhores para a humanidade prosperar em Vertumna. Os ataques à colônia destroem seu progresso a cada ano, e o estresse o envelhece prematuramente.
+			
+			Você observa seu pai enfraquecer gradualmente devido ao esforço, até que, um dia, um ataque cardíaco repentino o leva, inesperadamente, durante o trabalho no campo. Ele se dedicou arduamente todos os dias para ver a Vertumna prosperar, mas você precisa seguir em frente sem ele.
+		[end]
+	[else if mem_dead_dad]
+		[if mem_ending_peace]
+			Você e sua mãe se distanciaram após a morte do seu pai, mas, com a influência dos Jardineiros, ela não consegue escapar da sua dor se dedicando ao trabalho. Com as florestas repletas de alimentos, a colônia depende menos da agricultura, e sua mãe se vê com cada vez menos tarefas para realizar.
+			
+			É um momento difícil para ela. Ela não se adapta bem à inatividade, e ela não _confia_ nos Jardineiros, e, por um tempo, seu mau humor só piora o relacionamento de vocês. Leva anos para reconstruir o vínculo.
+			
+			Ela falece de causas naturais, tendo realizado todos os seus sonhos relacionados à Vertumna.
+		[else]
+			Você e sua mãe se distanciaram após a morte do seu pai. Ela nunca _realmente_ se aposenta, apenas se dedica ao trabalho – alimentar a colônia é um trabalho grande, especialmente porque os campos continuam sendo atacados todos os anos. O estresse a envelhece precocemente.
+			
+			Você observa sua mãe enfraquecer gradualmente devido ao esforço, até que, um dia, um ataque cardíaco repentino a leva, inesperadamente. Ela trabalhou arduamente todos os dias para ver a Vertumna prosperar, mas você precisa seguir em frente sem ela.
+		[end]
+	[else]
+		[if mem_ending_peace]
+			Seus pais terão a oportunidade de ver seus sonhos de pioneirismo se tornarem realidade.
+			
+			Com as florestas repletas de alimentos, ambos conseguem aliviar o peso de alimentar toda a colônia. Eles ainda trabalham na Geoponia, mas de forma recreativa: seu pai cultiva ervas e lúpulo, e sua mãe cuida de seu próprio jardim de plantas terrestres. Agora que os Jardineiros também estão cuidando da colônia, as plantas terrestres dela prosperam sem ameaçar a flora local.
+			
+			Eles vivem vidas longas e felizes, e eventualmente você os devolve ambos à terra que tanto amavam.
+			
+		[else]
+			Seus pais trabalham arduamente todos os dias para ver seus sonhos de pioneirismo se tornarem realidade.
+			
+			Alimentar a colônia é um trabalho enorme, mas eles enfrentam essa tarefa juntos: cultivando, criando animais, analisando plantas nativas... buscando uma forma de garantir a prosperidade da humanidade em Vertumna. A cada ano, o trabalho deles é prejudicado pelos ataques que parecem ter como alvo especificamente a Geopônicos, mas eles nunca desistem.
+			
+			O estresse os envelhece prematuramente. Sua mãe morre de um ataque cardíaco, muito jovem, e seu pai segue em frente por mais uma década ou mais antes de também ser levado.
+		[end]
+	[end]
+	
+	-
+	~set charas = none
+	
+	Eles estarão sempre com você – na terra que você pisa, nas árvores que lhe oferecem sombra e no ciclo da vida que o sustenta.
+	
+	* Mas e quanto a...?
+		=hopeye
+		~if call_hasPet(hopeye)
+		~set charas = none
+		~set left = hopeye
+		
+		Seu “hopeye” é um bom companheiro, mas não substitui sua própria espécie. Quando um grupo de “hopeye” se aproxima o suficiente da colônia, você o solta de volta na natureza.
+			
+		E, alguns anos depois, você é recebido pela manhã por uma ninhada inteira de filhotes de gato _hopeye_ em frente à sua porta, e a [=mem_hopeyeName], exibindo orgulhosamente sua família.
+		
+		** Mas e quanto a...?
+			~if call_hasPet(vriki)
+			> vriki
+			
+		** Mas e quanto a...?
+			~if !call_hasPet(vriki)
+			~if call_hasPet(unisaur)
+			> unisaur
+			
+		** Mas e quanto a...?
+			~if !call_hasPet(vriki)
+			~if !call_hasPet(unisaur)
+			~if call_hasPet(vacubot)
+			> vacubot
+		
+		** E nos meus anos mais avançados?
+			~if !call_hasPet(vriki)
+			~if !call_hasPet(unisaur)
+			~if !call_hasPet(vacubot)
+			> continue
+		
+	* Mas e quanto a...?
+		=vriki
+		~if !call_hasPet(hopeye)
+		~if call_hasPet(vriki)
+		~set charas = none
+		~set left = vriki
+		
+		Seu _vriki_ cresce desde o tamanho de um cão pequeno até o tamanho de um urso, tornando-se cada vez mais _desajeitado_... e mais _aterrorizante_ para crianças pequenas. Antes que o Conselho possa forçá-lo a fazer algo a respeito de seu amigo aracnídeo-polvo, [=mem_vrikiName] simplesmente... desaparece. Você procura por ele em toda a colônia, mas sua resposta vem de fora da parede: uma nova muda de _vriki_.
+			
+		Em breve, a colônia será habitada por _muitos_ filhotes de vriki curiosos que farão da sua [=mem_vrikiName] o seu lar.
+		
+		** Mas e quanto a...?
+			~if call_hasPet(unisaur)
+			> unisaur
+			
+		** Mas e quanto a...?
+			~if !call_hasPet(unisaur)
+			~if call_hasPet(vacubot)
+			> vacubot
+		
+		** E nos meus anos mais avançados?
+			~if !call_hasPet(unisaur)
+			~if !call_hasPet(vacubot)
+			> continue
+		
+	* Mas e quanto a...?
+		=unisaur
+		~if !call_hasPet(hopeye)
+		~if !call_hasPet(vriki)
+		~if call_hasPet(unisaur)
+		~set charas = none
+		~set left = unisaur2 // white one
+		
+		Sua “unisaur” parecerá viver para sempre, mantendo a mesma personalidade rabugenta de sempre.
+			
+		[=mem_unisaurName] está entediada na colônia, e, no fim das contas, mesmo que você tenha feito grandes progressos em “domá-la”... você nunca conseguirá domesticá-la _nem_ sua espécie. Você decide que o melhor é libertá-la na natureza. Ela consente em lhe dar um carinho real antes de correr para os Pântanos, onde você a encontrou.
+			
+		** Mas e quanto a...?
+			~if call_hasPet(vacubot)
+			> vacubot
+		
+		** E nos meus anos mais avançados?
+			~if !call_hasPet(vacubot)
+			> continue
+		
+	* Mas e quanto a...?
+		=vacubot
+		~if !call_hasPet(hopeye)
+		~if !call_hasPet(vriki)
+		~if !call_hasPet(unisaur)
+		~if call_hasPet(vacubot)
+		~set bg = workshop
+		~set effect = ending
+		~set left = vacubot
+		
+		Seu amigo robô [=mem_vacubotName] passa por muitas transformações ao longo dos anos, trocando seus módulos originais e experimentando diversas novas funções. Ele passa um ano como um robô de jardinagem com um par de tesouras de poda em um de seus apêndices, e depois tem um breve período na creche como um robô criativo, o que _não_ dá muito certo.
+		
+		[if mem_ending_roboticist]
+			No final, ele é chamado de “robô de reparo”, um apelido que ele mesmo criou. O [=mem_vacubotName] trabalha com você na oficina, como uma espécie de assistente. Vocês dois formam uma dupla engraçada, mas seu pequeno amigo está genuinamente feliz e realizado.
+		[else if !mem_dead_hal]
+			No final, ele é designado como “repairbot”, um nome que ele mesmo escolheu. O [=mem_vacubotName] trabalha com o Professor Hal para consertar outros robôs na colônia, atuando como seu assistente. Você não o vê com tanta frequência, mas parece que ele está genuinamente feliz e realizado.
+		[else]
+			No final, ele se autodenomina “robô de reparo”, uma designação que ele mesmo criou. O [=mem_vacubotName] tenta manter os outros robôs da colônia, ajudando-os da mesma forma que você o ajudou. Ele enfrenta dificuldades, tendo apenas o princípio da Congruência como guia, mas nunca desiste.
+		[end]
+		
+		** E nos meus anos mais avançados?
+			> continue
+		
+	* E nos meus anos mais avançados?
+		= continue
+		~if !call_hasPet(hopeye)
+		~if !call_hasPet(vriki)
+		~if !call_hasPet(unisaur)
+		~if !call_hasPet(vacubot)
+		
+		~set bg = colony
+		~set effect = ending
+		~call delayText(1)
+		
+		// past age 40: peace ending and/or earth fleet
+		
+		[if mem_ending_hero]
+			Infelizmente, você não chega a viver seus anos mais avançados.
+		
+			Sua morte abalou a colônia. Você era tão jovem... tão cheio de vida. Nenhuma criança das estrelas deveria ser condenada a uma vida na terra.
+		
+		[else if mem_ending_astronaut]
+			Você e Vace fazem planos para uma última viagem através do buraco de minhoca... vocês vão descobrir o que está do outro lado, mesmo que isso custe a vida de vocês.
+			
+			Talvez seja uma forma de você conseguir romper esse ciclo.
+		
+		[else]
+			Os dias se transformam em meses, que eventualmente se tornam anos… e então, _décadas_.
+			
+			Antes que você perceba, você está ficando _velho_.
+		[end]
+		
+		** Será que isso é o fim?
+			~if mem_ending_hero
+			> continue2
+			
+		** E através do buraco de minhoca?
+			~if mem_ending_astronaut
+			> continue2
+		
+		** A vida é difícil, mas gratificante.
+			~if !mem_ending_peace
+			~if !mem_ending_hero && !mem_ending_astronaut
+			
+			[if mem_defense >= 10]
+				Com suas fortes defesas, a colônia se torna uma fortaleza contra as áreas selvagens e inexploradas do planeta Vertumna. A expansão é lenta e difícil, mas as equipes de caça mantêm a fauna alienígena local sob controle. Vocês até mesmo estabelecem uma segunda colônia a algumas centenas de quilômetros de distância, e a humanidade começa a estabelecer uma presença real no planeta.
+				
+				[if mem_war_escalated]
+					Os Noctilucent nunca desistem de sua busca para destruí-los, mas as colônias permanecem fortes.
+				[end]
+				
+				Os tempos em que se temia que a humanidade seria completamente extinta ficaram para trás, mas ainda estamos longe do paraíso utópico que nos foi prometido.
+			
+			[else]
+				Vertumna continua a desafiar você e seus entes queridos. Os ataques persistem a cada ano, tornando-se cada vez mais difíceis de suportar – e não apenas isso, mas também secas, terremotos, doenças, tempestades, pragas e muito mais.
+				
+				Em alguns anos, você se preocupa que a colônia – e a humanidade – serão completamente extintas, mas os humanos são muito bons em sobreviver. As dificuldades fortalecem sua determinação. Você lamenta seus mortos, celebra seus nascimentos e continua se adaptando a tudo o que o planeta lhe impõe.
+				
+			[end]
+
+			-
+			
+			[if mem_earthShipsPrevented]
+				Você espera por trinta anos, mas a frota da Terra nunca chega. Sua estratégia deu certo.
+
+				[if mem_leader = player]
+					Você continua a guiar a colônia com firmeza, mantendo sempre em segredo a existência da força invasora que nunca existiu.
+				[else]
+					Você sempre guardou o segredo da força invasora que nunca existiu.
+				[end]
+				
+			[else if mem_earthShips]
+				Você guarda para si tudo o que sabe sobre a frota terrestre, sempre atento ao buraco de minhoca que aguarda a sua chegada.
+				
+				Então, finalmente, um dia... o céu se enche de naves. Centenas delas... não, _milhares_, de todos os formatos e classificações. Navios de guerra, naves de colonização, gigantescos transportadores de suprimentos, veículos, armas. Os colonos olham para o céu com admiração... e com medo.
+				
+				Tudo muda para você.
+				
+				Mas essa é uma história para outra ocasião.
+			
+			[else]
+				Este é o seu lar, para o bem ou para o mal.
+				
+				Faça o possível para que seja algo bom.
+
+			[end]
+
+			> continue2
+		
+		** Você vive em harmonia com a natureza.
+			~if mem_ending_peace
+			~if !mem_ending_hero && !mem_ending_astronaut
+			
+			Viver sob os Jardineiros, sendo cuidado com carinho como qualquer outra espécie em seu jardim, é como viver em um paraíso. As árvores estão carregadas de frutos, o clima é ameno e a colônia não é mais perturbada pela fauna alienígena maior que antes a ameaçava.
+			
+			Às vezes, você pode até ver os seres sem rosto, sentados em clareiras como sentinelas imóveis, seus corpos largos e cobertos de musgo servindo de lar para pequenos animais.
+			
+			-
+			
+			Ao longo dos anos, alguns grupos dissidentes se recusam a acreditar que o _planeta inteiro_ está inacessível aos humanos. Em espírito de expansão humana, eles se separam da colônia em busca de um lugar fora da influência de Gardener.
+			
+			Alguns retornam, contritos, mas outros... nunca mais. Eliminados, assim como qualquer erva daninha invasora.
+			
+			-
+			
+			Os pesquisadores trabalham incansavelmente para mapear os limites do território humano, e os cientistas e engenheiros realizam inúmeras simulações para testar sua capacidade de suporte. Em poucos anos, você terá dados concretos sobre quantos humanos podem viver confortavelmente, mantendo, ao mesmo tempo, um equilíbrio com o planeta.
+			
+			A Mãe Vertumna é generosa, e a humanidade prospera. Há espaço de sobra para viver, e para que as futuras gerações também possam desfrutar.
+			
+			-
+			
+			Você está se saindo tão bem que um emissário dos Jardineiros vem até você com uma proposta: um segundo território humano.
+			
+			É um ato de confiança, mas também uma oportunidade de demonstrar seu valor, ajudando a controlar a população de um molusco invasor, embora saboroso e persistente. Eles prepararam um assentamento inicial e levaram cem pessoas para que iniciem suas novas vidas como uma comunidade costeira.
+			
+			É triste vê-los partir, mas... isso é um ótimo sinal para o futuro da humanidade em Vertumna.
+			
+			*** Vertumna é o seu lar agora...
+				~if !mem_earthShips || mem_earthShipsPrevented
+				
+				... e você conseguiu fazer um ótimo trabalho. 
+				
+				> continue2
+			
+			*** E a frota que veio da Terra?
+				~if mem_earthShips && !mem_earthShipsPrevented
+	
+				[if mem_leader = player]
+					Claro, você informa aos Jardineiros sobre a frota da Terra. Inicialmente, eles consideram isso um problema _humano_, algo que as pressões ambientais resolverão por conta própria. Você os lembra que os humanos são _indivíduos_, e que não há garantia de que os humanos que sobreviverem a um evento de quase extinção serão aqueles que negociaram essa paz.
+					
+					Parece que isso os influencia, embora eles não mudem nada em seu comportamento. Você continua observando o buraco de minhoca por anos, aguardando a chegada da frota.
+				
+				[else]
+					Você guarda para si tudo o que sabe sobre a frota terrestre, sempre atento ao buraco de minhoca que aguarda a sua chegada.
+					
+				[end]
+				
+				-
+				
+				Mas... eles nunca aparecem.
+				
+				[if mem_dead_sym]
+					Você pergunta ao seu emissário dos Jardineiros sobre isso, mas eles só lhe dão respostas vagas – algo sobre a ressonância do buraco de minhoca, pirâmides antigas e segredos que transcendem a sua imaginação. Você suspeita... que eles devem ter feito algo com o buraco de minhoca. Talvez, em algum lugar do universo, existam centenas de milhares de humanos confusos, flutuando sem rumo, tentando encontrar um planeta que se assemelha cada vez mais a um sonho febril.
+				[else]
+					Você pergunta ao Sym sobre isso, e ele confessa que, em algum momento, o Domínio Convergente possuía a capacidade de distorcer a ressonância do buraco de minhoca, uma habilidade que foi preservada pelos Jardineiros. Em algum lugar do universo, existem dezenas de milhares de humanos confusos, vagando sem rumo, tentando encontrar um planeta que se assemelha cada vez mais a um sonho febril.
+				[end]
+				
+				> continue2
+		
+	*= continue2
+		// switch to black boxes instead of white ones
+		~call fancyMode(fancyDark)
+		~set bg = starfield
+		
+		[if mem_ending_hero]
+			[if hog_numLives < 1]
+				No entanto... você sabe que isso não é realmente o fim. Pelo menos, não para você...
+			[else]
+				No entanto... você sente algo... que o mantém aqui. Algo que o ancora a esta vida...
+			[end]
+			
+		[else if mem_ending_astronaut]
+			Você entra no buraco de minhoca, sentindo a realidade se curvar e se esticar ao seu redor... sendo puxado com a força de inúmeras vidas em direção a uma singularidade deslumbrante...
+			
+		[else if mem_ending_peace]
+			Você morre em uma idade avançada, cercado por seus entes queridos...
+			
+		[else]
+			Eventualmente, a morte chega para todos, assim como chega para você...
+			
+		[end]
+		
+		// ending_oldsol is next
+		
+/******************************************************************************* }*/
+/** Endings - Old Sol *************************************************************/
+/******************************************************************************* {*/
+
+=== ending_oldsol ==============================================
+	~if location == none
+	
+	// ancient sol in the space between lives
+	
+	// shown for all default endings (after ending_end) 
+	// and special endings (skipping ending_end) which skip ending_end
+	// not shown for shipDestroyed or earth
+	
+	// switch to black boxes instead of white ones
+	~call fancyMode(fancyDark)
+	// ~set effect = fadeToBlack // not working? starfield never appears sometimes
+	~set bg = starfield
+	~call delayText(2)
+	
+	No momento da sua morte, enquanto as células do seu cérebro se desintegram uma a uma e param de funcionar para sempre, uma imagem surge na sua mente...
+	
+	-
+	// hackery to see sol small at first
+	~set left = spacer
+	~set midleft = hidden
+	~set midright = solold_sad
+	~set effect = solold
+	
+	Será que... é uma pessoa?
+	
+	-
+	
+	Eles parecem tão familiares. Você sente como se os conhecesse muito bem...
+	
+	Ah... _é você_. Apenas _antigo_. Os braços do [Seus|Sua|Seu] estão cobertos com tantas faixas de dados... tantas vidas de conhecimento.
+	
+	-
+	~set charas = none
+	~set right = solold
+	
+	O seu “eu” do passado fala sem mover a boca de [seus|a dela|seu], não em palavras, mas em algo parecido com imagens. Mesmo assim, você entende.
+	
+	-
+	
+	[if mem_ending_timeLord] 
+		"Olha só para nós! Quer dizer, para nós dois!" [Eles tremem|Ela sacode |Ele sacode ] e [seus|a dela|seu] disseram, com bom humor. "Acho que isso explica como chegamos _até aqui_, não é?"
+		
+		Então, [eles fazem uma expressão de desaprovação|ela faz uma expressão de desaprovação|ele faz uma expressão de desaprovação]. "Hum, mas isso acaba ficando entediante, não é? Saber de tudo de uma vez... Entendo se você quiser voltar a como eram as coisas antes."
+		
+		[Eles parecem|ela parece|ele parece] por cima do seu ombro, para uma distância que você não consegue enxergar. "Nos tempos em que tudo era simples... quando nós só víamos _fragmentos_ da teia do tempo. Ah, como eu gostaria de ser um bebê novamente... apenas uma criança simples e ingênua."
+		
+	[else if mem_ending_bomb] 
+		"Um traidor da humanidade!" [eles cacarejam|ela cacareja|ele cacareja]. "Eu sabia que tínhamos essa capacidade... mas nunca imaginei que chegaria o dia..."
+		
+	[else if mem_ending_colonyDestroyed] 
+		"Ah... Odeio esses finais", disse [eles fazem beicinho|ela faz beicinho|ele faz beicinho].
+		
+		"Você está machucado? Descanse um pouco, recupere suas forças. Temo que ainda não encontramos uma maneira de sair dessa situação."
+		
+	[else if mem_ending_joinGardeners] 
+		"Ah... tudo está voltando à minha mente agora", disse [eles dizem|ela diz|ele diz]. "Nossa vida como Jardineiros... tantas memórias. Se eu fosse um computador, meu disco rígido estaria cheio apenas com elas."
+
+		[Eles tocam|Ela bate|Ele bate] [seus|a dela|seu] templo. "É bom que eu não seja um computador... e você também não, é claro. Bem-vindo de volta. Você achou que escaparíamos desse ciclo tão facilmente?"
+		
+	[else if mem_ending_destroyGardeners] 
+		Você sente que o [eles são|ela é|ele é]... está _decepcionado_ com você. É uma sensação terrível. Você sente como se estivesse sendo despojado por dentro.
+		
+		"Eu odeio esses finais...", lamentou [eles dizem|ela diz|ele diz]. "Não gosto de ser lembrado de que temos a capacidade de ser tão cruéis... tão insensíveis. Vocês não vão conseguir romper esse ciclo à força, vocês sabem."
+		
+	[else if mem_ending_virus] 
+		"Nossa", respondeu [eles dizem|ela diz|ele diz], de forma simples. O peso dessa única palavra recai sobre seus ombros.
+
+		[Eles suspiram|Ela suspira|Ele suspira]. "Não é sua culpa. Eu simplesmente não gosto de ser lembrado de que compartilhamos a capacidade de sermos tão cruéis... tão míopes. É bom que tenhamos uma segunda chance... não apenas para nós, mas para todas as criaturas que matamos por medo egoísta."
+		
+	[else if mem_ending_peace]
+		// even though it's not a proper ending you see this not below
+		
+		[Eles cumprimentam|Ela cumprimenta|Ele cumprimenta], com um amor que você pode sentir profundamente em sua alma. "Você fez um bom trabalho", diz [eles dizem|ela diz|ele diz]. "Não é fácil fazer com que alguém deixe de lado seu ego e se entregue a uma força maior. Os humanos já tentaram isso antes... e nem sempre foi uma experiência agradável."
+		
+		[Seus|Sua|Seu] coloca a mão no seu ombro. "Espero que você consiga fazer isso de novo, porque você ainda não terminou."
+		
+	[else]
+		// default
+		
+		[Eles sorriem|Ela sorri|Ele sorri]. "Nós tivemos uma vida boa, não é mesmo?"
+		
+		"Mas existem tantas possibilidades, e essa foi apenas uma delas."
+		
+	[end]
+		
+	* "Eu vivi a vida ao máximo."
+		> continue
+	
+	* "Eu poderia ter feito melhor."
+		> continue
+		
+	* "Bem, eu tentei."
+		> continue
+	
+	*= continue
+		~setif mem_dead_tammy || mem_dead_mom || mem_dead_dad || mem_dead_hal || mem_dead_tonin || mem_dead_eudicot ? right = solold_sad
+		
+		[if mem_dead_tammy]
+			"Havia uma garota – nós éramos jovens juntos. A Tammy, com seus cabelos cor de algodão-doce. Que pena... ver uma vida interrompida tão cedo."
+			
+			[Eles dão|Ela oferece|Ele oferece], você olha para mim, como se eu fosse de alguma forma responsável por isso. Espere... será que sou? Você poderia ter salvado ela?
+			
+		[else if mem_dead_mom || mem_dead_dad || mem_dead_hal || mem_dead_tonin || mem_dead_eudicot]
+			
+			"Posso perceber, pelo peso da sua alma", disse [eles dizem|ela diz|ele diz], com tristeza, "que muitos dos seus amigos e familiares faleceram prematuramente. Pessoas que, talvez, não teriam morrido se você tivesse feito escolhas diferentes."
+			
+			[Eles dão tapinhas|Ela dá um tapinha|Ele dá um tapinha] colocou a mão no seu ombro, como para confortá-la. "É natural, no momento da dor, desejar que você pudesse ter feito algo diferente. Que pudesse ter salvado alguém. Mas nós somos especiais, não somos?"
+			
+			"Nós realmente podemos salvá-los."
+			
+		[else]
+			
+			"Nós sempre fomos bons para nossos amigos e familiares, não é mesmo?" [eles dizem|ela diz|ele diz], com um tom acolhedor. "Não somos estranhos à morte, mas ainda é bom enganá-la de vez em quando, certo?"
+		[end]
+		
+		-
+		~set right = solold_happy
+		
+		"Temos a oportunidade de seguir outro caminho, de mudar a forma como nossas vidas se desenrolaram."
+		
+		[Eles alcançam|Ela alcança|Ele alcança] estendeu a mão. "Venha comigo..."
+		

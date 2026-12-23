@@ -1,0 +1,4453 @@
+	
+/******************************************************************************* }*/
+/** Hunting - Start ******************************************************/
+/******************************************************************************* {*/
+
+=== huntStart ==============================================
+	~if job = hunt
+	~if mapspot = high_start
+	
+	~set sprite = utopia
+	
+	~set bg = swamp
+	~set left = utopia
+	~set midright = rhett
+	~set right = spacer
+	~set speaker = rhett
+	
+	Você olha para o rifle de drone em suas mãos. Isso é o que há de mais moderno... finalmente, você vai entrar em ação e levar a luta até o inimigo.
+	
+	"Não há espaço para brincadeiras por aí", afirma o chefe de segurança, Rhett. "Esses animais são perigosos. Eles _querem_ te matar, provavelmente tanto quanto você quer matá-los. Seu trabalho é chegar a eles primeiro."
+	
+	-
+	
+	~set speaker = utopia
+	
+	Utopia suspira. "E, ao dizer '_sem brincadeiras_', ele quer dizer para você não correr riscos", ela diz. Como chefe das Expedições, ela é, tecnicamente, a responsável por você no campo... embora Rhett seja quem o preparou para isso. "Sempre haverá animais por aí, mas você é muito mais difícil de substituir."
+	
+	"E se vocês encontrarem algo comestível", ela acrescenta, "identifiquem-no para que possamos recuperá-lo e levá-lo de volta para a colônia."
+	
+	-
+	~set charas = none
+	~set left = vace
+	~set midright = utopia
+	~set right = rhett
+	~set speaker = vace
+	
+	Vace está quase vibrando de entusiasmo ao seu lado.
+	
+	[if love_vace >= 40]
+		Rhett os coloca juntos para que saiam juntos, e Vace parece cético. "Mas, senhor", ele diz. "Não deveria o [Name] ficar para trás? É bem perigoso o lugar para onde eu vou. O [Eles|Ela|Ele] pode se machucar."
+	[else]
+		Rhett os coloca juntos para que saiam juntos, e Vace suspira. "Eu não preciso de um companheiro", ele resmunga. "Sem querer ofender, [Name], mas você só vai me atrapalhar."
+	[end]
+	
+	-
+	~set speaker = rhett
+	
+	Rhett balança a cabeça. "Vocês dois combinam muito", ele insiste. "Quero que vocês se protejam mutuamente. Mantenham-se sempre dentro do alcance de comunicação um do outro."
+	
+	"Talvez nem sempre seja possível alcançar a colônia ou a utopia, mas vocês terão uns aos outros. Nunca enfrentem o inimigo sozinhos."
+	
+	* "Eu não vou decepcioná-lo, senhor."
+	
+		Você pode imaginar que, se o chefe de segurança Rhett diz que você precisa de um parceiro, Vace não é uma má opção. Pelo menos, ele é habilidoso com um rifle.
+		
+		> continue
+		
+	* "Nós vamos formar uma ótima equipe, certo, Vace?"
+	
+		Rhett sorri e bate nas costas de vocês dois. "Ótimo. Trabalho em equipe é a palavra-chave aqui. Equipe. Trabalho."
+		
+		Você vai dar um “high five” em Vace, e ele te olha como se você fosse uma cobra voadora. Eventualmente, seus ombros caem e ele levanta a mão. Você completa o “high five”.
+	
+		> continue
+	
+	* "Eu não preciso de você."
+		~set love_vace--
+		~set speaker = vace
+		
+		[if love_vace >= 30]
+			Você bufa. "Sim, você faz, mas eu não quero ser responsável por você."
+		[else]
+			"O sentimento é recíproco", murmura Vace.
+		[end]
+		
+		-
+		
+		~set speaker = rhett
+		
+		Rhett dá um tapinha em cada um de vocês no ombro e se aproxima, com a voz quase inaudível. "Se algum de vocês voltar sozinho, eu pessoalmente vou dar uma surra em vocês e empurrá-los de volta pelo buraco de minhoca", ele diz, mantendo um sorriso firme no rosto.
+		
+		"Junte-se à equipe, ou fique em casa."
+		
+		** Tudo bem, vamos trabalhar juntos.
+			> continue
+		
+		** Fique em casa.
+			~call goHome()
+		
+	*= continue
+		~set charas = none
+		~set right = vace
+		
+		Rhett entra no planador e decola, e Vace se vira para você.
+		
+		[if love_vace >= 30]
+			"Acho que vamos fazer o melhor que podemos", diz Vace. "Eu sou mais do tipo que prefere trabalhar sozinho... mas você tem sorte. Você vai aprender muito comigo."
+		[else]
+			"É melhor você me acompanhar", ele debocha. "Podemos estar presos juntos, mas isso não significa que eu preciso da sua ajuda. Eu vou conseguir todas as eliminações e todos os elogios, então, apenas me deixe fazer todo o trabalho e fique fora do meu caminho."
+		[end]
+		
+		-
+		~set left = utopia
+		~set speaker = utopia
+		
+		"As áreas pantanosas submersas são especialmente perigosas", diz Utopia. "Algo no ar torna as criaturas daqui muito instáveis. Pode ser por causa das tempestades, mas normalmente animais dóceis se tornam um pouco mais agressivos."
+		
+		Ela morde o lábio. "E, para ser completamente sincera, existem coisas realmente assustadoras por aí, nos pântanos."
+		
+		-
+		
+		"Não gosto nada da ideia de estarmos enviando vocês, crianças, para uma zona de conflito real", diz Utopia. "Eu já estive nos Pântanos, antes de tudo isso começar, e é um lugar lindo, mesmo que seja um pouco assustador. É doloroso ver soldados destruindo tudo por ali."
+		
+		Ela esboça um sorriso. "Mas eu sei que adolescentes podem ser tão capazes quanto adultos quando se trata de levantamento de dados e caça", ela diz. "Vocês têm reflexos mais rápidos e maior resistência do que muitos desses velhos."
+		
+		-
+		
+		"Só não se arrisque em coisas perigosas, tudo bem? Promete para a sua tia, que é como se fosse da família?"
+		
+		-
+		
+		~set speaker = vace
+		
+		Vace bufa. "Você não é minha tia", ele murmura. "E eu não preciso de um covarde me dizendo do que sou capaz."
+		
+	
+=== huntAnemone ==============================================
+	~if job = hunt
+	~if mapspot = start
+	~if story_huntStart > 0 // been at least a month since huntStart
+	~if mem_anemoneVace_date
+	
+	~set sprite = anemone
+	
+	~set bg = swamp
+	~set left = anemone
+	~set right = vace_happy
+	~set speaker = anemone
+
+	[=mem_anemoneNick] está aqui para se despedir de você e da Vace – bem, ela está principalmente aqui por causa da Vace.
+	
+	"Hum, tenha cuidado, herói", ela diz, beijando-o com entusiasmo. Como ela é responsável por sua própria equipe de defesa, raramente participa de missões de campo. "Eu vou proteger a colônia enquanto você estiver ausente."
+	
+	-
+	~set speaker = vace
+	
+	"Estou contando com você", responde Vace, e aperta-lhe as nádegas. Ela ri. "Mantenha a casa aquecida. Voltarei antes que você perceba."
+	
+	* "Você vai acabar com esses caras!"
+		
+		> continue
+	
+	* "Desapareça, [=mem_anemoneNick]."
+	
+		Você diz a eles que podem se beijar depois – agora é hora de caçar alguns animais de verdade. [=mem_anemoneNick] estica a língua para você.
+		
+		> continue
+	
+	* "Ei, eu também estou indo para um lugar perigoso!"
+		~set speaker = vace
+	
+		Vace revira os olhos. "Ah, por favor. Eu poderia fazer isso sozinho", ele diz com desdém, e segura o objeto [=mem_anemoneNick]. "Não é mesmo, Nemmie?"
+		
+		> continue
+	
+	*= continue
+		~set speaker = anemone
+	
+		"Bem..." [=mem_anemoneNick] diz, passando o dedo na armadura de Vace com um sorriso malicioso. "Talvez eu devesse ir com você algum dia. Sabe, para te proteger."
+		
+		-
+		
+		~set right = vace
+		~set speaker = vace
+		
+		O sorriso presunçoso dele se desfaz. "Você acha que eu não sou capaz de me defender?", ele pergunta, em tom baixo.
+		
+		-
+		
+		~set left = anemone_happy
+		~set speaker = anemone
+		
+		Os olhos de [=mem_anemoneNick] se arregalam e ela o abraça fortemente. "Não, meu amor!", ela diz, com um tom doce. "Eu só quero estar com _você!_ É só isso! Me desculpe..."
+		
+		-
+		
+		~set speaker = vace
+		
+		A mão dele aperta a cintura dela. "Isso é o que eu queria."
+		
+
+=== huntTrackStart ==============================================
+	~if job = hunt
+	~if mapspot = start
+	~if story_huntStart > 0 // been at least a month since huntStart
+	~if mem_work_hunt >= 2 // at least the third time hunting (incremented afterward)
+	
+	~set sprite = utopia
+	
+	~set bg = swamp_close
+	~set right = utopia
+	~set left = vace
+	~set speaker = utopia
+	~set mem_xeno_airsquid++
+	
+	Você está recebendo dicas de rastreamento da Utopia, aprendendo a observar e identificar os sinais sutis que indicam que um animal passou por ali... ou, pior, que ele está caçando _você_.
+	
+	Ela para e levanta a mão. "Silêncio", ela sussurra. "Você ouve isso?"
+	
+	-
+	
+	Você presta muita atenção aos sons do pântano e ouve um coaxar longo e prolongado. É parecido com o som de uma coruja, mas... mais assustador. Isso te faz sentir um arrepio.
+	
+	"É um 'airsquid'", continua Utopia. "Estou rastreando um grupo deles há alguns dias. É difícil – eles flutuam acima do solo, como as 'floatcows'."
+	
+	"Talvez você tenha mais sorte."
+	
+	* "É perigoso?"
+	
+		Utopia suspira, sorrindo levemente. "Exatamente. Eles são caçadores notórios e perigosos."
+		
+		"Não sabemos muito sobre eles, mas sabemos que, se você vir um, provavelmente é porque ele decidiu que vai te comer."
+		
+		> continue
+	
+	* "Seria ótimo ver um!"
+		~set speaker = vace
+		
+		Você bufa. "Você viu um? Seria legal _matar_ um."
+		
+		-
+		~set speaker = utopia
+	
+		Utopia acena com a cabeça. "Se você vir um, é porque ele decidiu que vai te atacar. Lembre-se disso. Você pode estar caçando-o, mas ele também pode estar caçando _você_."
+		
+		> continue
+	
+	* "Então, você quer que nós a eliminemos?"
+		~set love_vace++
+		
+		"Sim!" Vace responde, em um tom excessivamente alto. "Vamos eliminar essa criatura feia!"
+		
+		> continue
+		
+	*= continue
+		~set speaker = utopia
+	
+		"O mais importante é observar o animal", diz Utopia. "Se ele não estiver agindo de forma agressiva e parece estar se afastando da colônia, você pode deixá-lo em paz."
+		
+		"Tente fazer o melhor que puder", ela disse, encolhendo os ombros. "Se você conseguir uma boa foto, Rhett ficará satisfeito, então pelo menos isso."
+		
+		-
+		
+		"Alguns topógrafos ficaram incapacitados por causa disso", ela acrescenta. "Então, fiquem atentos e _mantenham-se unidos_."
+	
+	
+/******************************************************************************* }*/
+/** Hunting - Bottleneck *******************************************************/
+/******************************************************************************* {*/
+
+=== huntTrack2 ==============================================
+	~if job = hunt
+	~if mapspot = high_miniboss
+	~if story_huntTrackStart >= 0 // could be today (0) but not never (-1)
+	
+	~set sprite = fog
+	
+	~set bg = swamp_alt
+	
+	Você ouve novamente aquele som estranho e perturbador. A criatura aquática, a “Utopia”, que você foi designado para rastrear e observar. Você sabe que está se aproximando, então é melhor manter a atenção. Parece que ela está se movendo.
+	
+	* Pare para ouvir.
+		~set skill_perception++
+		
+		Você presta muita atenção para identificar o som e determinar a direção em que ele está se movendo, e então segue em frente.
+	
+	* Avance em sua direção.
+	
+		Você e Vace correm pelo pântano até o local de onde vocês achavam que o som estava vindo. Quando vocês chegam lá, o som já desapareceu, mas...
+		
+		-
+		~set mem_xeno_eyebeast++
+		~set skill_animals++
+		
+		Você se depara com o que provavelmente era sua presa: uma criatura com uma aparência de animal, mancando e separada de seu grupo. Essa criatura, que se assemelha a um cão, possui olhos espalhados por todo o seu corpo escuro e sem pelos, e está olhando para todos os lados ao mesmo tempo, de forma ansiosa, preocupada com a possibilidade de que aquilo que a machucou possa voltar.
+		
+		Quando alguns de seus olhos fazem contato visual com você, ele para e rosna.
+		
+		-
+		~set skill_combat++
+		~set left = vace
+		~set speaker = vace
+		
+		Vace dispara seu rifle com dardo antes que você possa reagir. O projétil inteligente “visa os olhos”, voando em direção à criatura com um zumbido agudo. Ele penetra no flanco da criatura e explode, matando-a instantaneamente.
+		
+		"Com certeza!" Vace exclamou, erguendo o punho em sinal de entusiasmo.
+		
+		Parece que o barulho que você fez assustou a criatura voadora. Você não a ouve mais.
+		
+	
+=== huntTrack3 ==============================================
+	~if job = hunt
+	// code will try to spawn this immediately after huntTrack3 but in a different miniboss spot
+	~if mapspot = high_miniboss
+	~if story_huntTrack2 >= 0 // could be today (0) but not never (-1)
+	
+	~set sprite = fog
+	
+	~set bg = swamp_alt
+	
+	Você tem certeza de que a criatura marinha deve estar por perto. Você tem estado seguindo seus sons, mas não os ouve há algum tempo.
+	
+	* Procure por sinais.
+		~ifd skill_perception >= 40
+		~set skill_animals++
+		~set mem_huntTrack3Success
+		
+		As “Airsquids” não deixam rastros, pois flutuam.
+		
+		Mas você _pode_ ver sinais de uma luta nas proximidades, onde uma lula aérea deve ter encontrado uma presa na vegetação rasteira. Seu _holopalm_ diz que elas penduram seus tentáculos e agarram tudo o que se aproxima demais. Algo deve ter lutado, porque você encontra um pequeno pedaço de tentáculo de lula aérea, com apenas cinco centímetros de comprimento e ainda se movendo.
+		
+		Um pouco mais adiante, há um rastro de sangue escuro. Os sinais são recentes, então definitivamente está na área. Deve estar mais à frente.
+		
+	* Tente imitar o seu coaxar.
+		~call battle(animals_18)
+		
+		**= win
+			~set mem_huntTrack3Success
+			~set skill_animals++
+			~set left = vace
+			~set speaker = vace
+			
+			"O que você está...?" Vace faz uma careta quando você emite aquele som estranho com a boca. Você faz um gesto para que ele fique quieto, o que ele faz, a contragosto.
+			
+			Alguns segundos depois, você fica igualmente impressionado, embora com alguma relutância, ao ouvir um “airsquid” responder à sua chamada. Você continua rastreando.
+		
+		**= lose
+			~set skill_animals++
+			~set left = vace
+			~set speaker = vace
+		
+			"Pare de assustá-lo com esses barulhos idiotas", rosnou Vace. Ele não ficou impressionado quando você insistiu que era o chamado de acasalamento. Você aprendeu isso no seu dispositivo holográfico...
+			
+			Você escuta os sons do pântano, mas não ouve nada. O rastro está frio.
+		
+	* Deixe que Vace faça isso.
+		~set left = vace
+		~set speaker = vace
+	
+		Você procura ao redor, mas não encontra nada.
+		
+		"Que animal idiota!" Vace grita, e dispara seu rifle contra uma árvore, tomado pela frustração. Uma variedade de criaturas voadoras explode das galhas, emitindo sons de alerta.
+		
+		Os peixes-voadores têm uma audição extremamente sensível. Se ele estava por perto, certamente ouviu você e fugiu. Você pode esperar um bom tempo, mas não ouvirá mais nenhum som.
+	
+	
+=== huntTrack4 ==============================================
+	~if job = hunt
+	~if mapspot = high_bottleneck
+	// right away if you successfully tracked it, otherwise next month or later
+	~if mem_huntTrack3Success || story_huntTrack2 >= 1
+	
+	~set sprite = creature
+	
+	~set bg = swamp
+	
+	Você e Vace finalmente localizaram sua presa: a esquilo-do-ar, uma criatura rara e difícil de encontrar.
+	
+	Seu rosto, desprovido de olhos, se assemelha a uma carne cinzenta e marcada, como a de um tubarão velho. Suas inúmeras bocas, semelhantes a feridas, permanecem abertas, e seus longos dentes pontiagudos se movem como guelras enquanto ele respira. Parece algo morto que foi trazido pelas ondas até a costa, exceto que... está flutuando no ar.
+	
+	* Observe-o.
+		~ifd skill_perception >= 30
+		~set skill_animals++
+		
+		Você observa como ele se move lentamente, com seus tentáculos próximos ao chão, em busca de presas. Os tentáculos, extremamente sensíveis, podem detectar vibrações, como o ritmo cardíaco de uma pequena criatura, e possivelmente, sinais elétricos.
+		
+		Seus tentáculos, extremamente sensíveis, são complementados por sua audição apurada. É claro que ele consegue ouvi-lo quase que instantaneamente.
+	
+		> fight
+	
+	* Ataque-o.
+	
+		Você já viu o suficiente; essa criatura é um monstro, e precisa ser eliminada. Não adianta esperar que ela perceba você.
+	
+		> fight
+	
+	* Evite.
+		~set left = vace
+		
+		"Nem pensar que vamos sair daqui", Vace murmura, enquanto prepara seu rifle.
+		
+		Parece que o “airsquid” notou você, de qualquer forma. É hora de agir com violência!
+	
+		> fight
+		
+	*= fight
+		~set skill_animals++
+		
+		Então, uma coisa que você aprende é que os “airsquid” podem ser incrivelmente rápidos quando precisam ser.
+		
+		Sua presa estende seus tentáculos contra o chão para se impulsionar em sua direção, como um torpedo feito de uma leão-marinha morta combinada com um polvo gigante.
+		
+		** Defenda-se!
+			~call battle(combat_20)
+		
+		**= win
+			~set skill_kudos + 10
+			~set card = tracking
+			~set skill_combat++
+			~set left = vace_happy
+			
+			Você e Vace lançam a criatura aérea. Seu corpo, semelhante ao de um cadáver, murcha e cai no chão, espalhando carne cinzenta pelo leito do pântano.
+			
+			"Isso mesmo!" Vace exclama, e dispara seu rifle para o alto em sinal de vitória. Em seguida, ele insiste em tirar selfies com a presa, por mais repugnante que seja a criatura morta.
+			
+			> snippet_doneboss
+		
+		**= lose
+			~set skill_stress + 30
+			~set status = injured
+			
+			Você tenta atacar a criatura marinha, mas não é rápido o suficiente. Aqueles tentáculos terríveis se enrolam em você e te arrastam para a boca do monstro, e você grita enquanto sente seus dentes, como agulhas, começarem a rasgar seu ombro.
+			
+			-
+			~set left = vace
+			~set card = tracking
+			
+			ZZZZIP! POW! Os projéteis do seu drone atingem a criatura, e ela o solta com um uivo lamentoso. Você a elimina enquanto se recupera da experiência quase fatal.
+			
+			*** "Você atirou em mim!!"
+			
+				Vace dá de ombros. "Esses rifles de drone inteligentes conseguem diferenciar xenos de humanos", diz ele, de forma indiferente. "Vamos, me ajude a tirar uma boa selfie com essa coisa."
+				
+				>! continue
+				
+			*** "Você salvou a minha vida!"
+			
+				Vace encolhe os ombros. "Foi fácil", ele diz. "Vamos lá, me ajude a tirar uma boa foto comigo e com isso."
+				
+				>! continue
+						
+			***= continue
+			
+				Você ajuda Vace a posar com o corpo inflado do “airsquid”. Ele passa a próxima hora ajustando os filtros e criando a melhor legenda, e então exige que você deixe um comentário confirmando que ele foi quem desferiu o golpe final.
+					
+				**** Volte para casa.
+					~call goHome()
+
+	
+=== huntUnisaurSpy ==========================================
+	~if job = hunt
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = unisaur
+	
+	~set bg = swamp
+	// distant unisaur using double spacer hack
+	~set left = spacer
+	~set midleft = unisaur
+	~set right = hidden
+	
+	[if first]
+		Um “unisaur” tem estado seguindo você e Vace à distância; você o vê de vez em quando, no canto do olho.
+		
+		Parece não estar agressivo e parece ter sido alimentado recentemente, então não está caçando você em busca de comida. Este é um comportamento bastante incomum para uma criatura que normalmente é muito arisca.
+		
+	[else]
+		Outro “unisaur” está te seguindo, assim como a Vace, como se estivesse te espionando debaixo das grandes e viscosas árvores de salgueiro. Assim como o anterior, ele exibe exatamente o mesmo comportamento estranho.
+	
+	[end]
+	
+	* Envie seu pet Unisaur para investigar!
+		~if call_hasPet(unisaur)
+		~set skill_animals++
+		~set right = unisaur2
+		
+		[=mem_unisaurName] está completamente perturbada por essa outra criatura. Ela simplesmente permanece parada, sem demonstrar nenhum comportamento previsível, como laços, lutas ou interações típicas de animais.
+		
+		-
+		
+		Após cheirar e examinar o objeto, [=mem_unisaurName] rejeita essa imitação de um dinossauro, claramente considerando-o algo estranho e um pouco perturbador, mas, principalmente, entediante. Ela relincha e volta para o seu lado.
+		
+		>>>
+	
+	* Assista a isso.
+		~set skill_perception++
+		~set charas = none
+		
+		Quando percebe que você está olhando, ele desaparece.
+		
+		-
+		~set left = unisaur
+		~set midright = spacer
+		~set right = hidden
+		~set speaker = vace
+		
+		Então, ele volta. Parece que ele poderia fazer isso o dia todo.
+		
+		"É isso," diz Vace, colocando o rifle no ombro. "Já chega disso."
+		
+		A presença do perigo parece ativar uma nova sequência de comandos nos instintos do “unisaur”. Ele avança contra você!
+		
+		** Defenda-se!
+			~call battle(combat_18)
+		
+	* Faça amizade com ele
+		~ifd skill_animals >= 30
+		~set skill_animals++
+		
+		Não se comporta como um animal selvagem, mais como um algoritmo. Não tem interesse na sua comida, nos seus carinhos, em nada que você possa oferecer. É algo perturbador e estranho.
+		
+		Ele continua a se afastar e a manter uma distância segura de você e da Vace. Quando percebe que vocês estão prestando atenção, ele se afasta ainda mais, e depois retorna para observar vocês.
+		
+		-
+		~set speaker = vace
+		
+		"É isso," diz Vace, colocando o rifle no ombro. "Já chega disso."
+		
+		A presença do perigo parece ativar uma nova sequência de comandos nos instintos do “unisaur”. Ele avança contra você!
+		
+		** Defenda-se!
+			~call battle(combat_18)
+	
+	* Ataque-o.
+		= attack
+		~call battle(combat_18)
+		
+	*= win
+		~set skill_kudos + 10
+		~set skill_combat++
+		~set charas = none
+		
+		Ela nem sequer se defende. É bizarro! Vocês e o Vace a derrotam, e ela morre como qualquer outro Unisaur perfeitamente comum.
+		
+		Que pena que a carne deles é tóxica para os humanos...
+		
+		-
+		~set bg = swamp_close
+		~set left = vace
+		
+		Uma hora depois, você percebe que um peixe está te observando da água. Ele mergulha novamente quando você chama a atenção de Vace para ele, mas alguns minutos depois, ele volta.
+	
+		"Argh! Estou cansado de ser vigiado!" Vace exclama. Ele caminha com raiva até a beira do pântano, espalhando lama e água salobra.
+		
+		[if story_artifactsDysMonitoring]
+			Você se lembra da estação de monitoramento que encontrou nas Montanhas, junto com Dys, onde você pôde ver através dos olhos de uma criatura. Talvez ele esteja mais certo do que imagina.
+		[end]
+		
+	*= lose
+		~set charas = none
+	
+		O “unisaur” se move rapidamente, desviando-se habilmente para não ser atingido nem para acertá-lo antes de desaparecer de volta entre os salgueiros viscosos. Você não o vê novamente, mas sente uma sensação estranha de que ele ainda está por perto, observando você.
+		
+		-
+		~set left = vace
+		
+		"Argh! Estou cansado de ser vigiado!" Vace exclama. Ele caminha furiosamente pela área pantanosa, espalhando lama e água salobra.
+		
+		[if story_artifactsDysMonitoring]
+			Você se lembra da estação de monitoramento que encontrou nas Montanhas, com Dys, onde você viu através dos olhos de uma criatura. Talvez você esteja mais certo do que imagina.
+		[end]
+
+
+=== huntGoopface ==============================================
+	~if job = hunt
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = bushbub
+	
+	~set bg = swamp
+	~set mem_xeno_goopface++
+	
+	Existem variedades diferentes de “bushbub” aqui, nas áreas pantanosas: criaturas viscosas, com aparência lisa e pegajosa, assim como o restante da vegetação. Elas parecem ser tão lentas quanto suas parentes que vivem em ambientes mais secos, mas demonstram uma inteligência que levanta suspeitas.
+	
+	Você se depara com um dos pequenos santuários deles e encontra seus caminhos bem trilhados na terra argilosa. Enquanto você está examinando o santuário, você ouve um ruído borbulhante e gutural, e Vace lhe dá um tapa com a coronha de seu rifle para chamar sua atenção.
+	
+	-
+	~set effect = screenShake
+	
+	Dois sentinelas da espécie “goopface bushbub” surgem de diferentes direções ao longo do caminho, comunicando-se entre si como se estivessem à espreita. Eles atacam!
+
+	* Defenda-se!
+		~call battle(combat_18)
+
+	*= win
+		~set skill_combat++
+		~setif first ? mem_defense++
+		
+		Você mata um, e o outro foge.
+		
+		Bem... mais ou menos. Você nunca viu um animal se mover de uma forma tão peculiar, como se fosse um saco de aveia ambulante.
+		
+		** Analise o cadáver.
+			~ifd skill_perception >= 30
+			~set skill_animals++
+			~set skill_stress + 5
+			
+			Você suspira ao se ajoelhar para examinar mais de perto aquela planta viscosa.
+			
+			Essa deve ser alguma subespécie de “bushbub” que não consta no bestiário do seu “holopalm”. Sua pele, que se assemelha à de uma rocha, é muito mais fina e viscosa, e seus galhos não parecem ter tido folhas em nenhum momento.
+			
+			-
+			~set skill_biology++
+			
+			Você a corta e seus órgãos simplesmente não fazem _sentido_. Eles estão apenas misturados ali, de forma aleatória. Você nem consegue imaginar como essa criatura digeria os alimentos.
+			
+			Talvez seja uma aberração genética, mas... havia _dois_ deles.
+			
+		** Siga em frente.
+			~call preventDoneCancel()
+			// end
+	
+	*= lose
+		~set skill_stress + 30
+		~set status = injured
+		~set bg = darkness
+		
+		Enquanto Vace enfrenta uma das criaturas viscosas, a que está vindo em sua direção o atinge como um saco de aveia – molhado e espesso, muito mais pesado do que parece.
+		
+		Você perdeu a consciência.
+		
+		-
+		
+		~set bg = expeditions
+		~set left = vace
+		
+		Quando você recupera a consciência, está sendo retirado de um veículo da Expedições e levado para a enfermaria. O rosto preocupado de Vace se endurece e assume sua expressão habitual de carrancuda ao perceber que você está voltando a si.
+		
+		"Não se machuque de novo", ele murmura. "Você me custou uma oportunidade de eliminar alguém."
+		
+		Ah, ele realmente se importa.
+		
+		** Volte para casa.
+			~call goHome()
+
+	
+=== huntMuck ==============================================
+	~if job = hunt
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = pond
+	
+	~set bg = swamp
+	
+	A pior coisa sobre caçar em um pântano é... bem, o próprio pântano. Você fica com as pernas até os joelhos em lama pegajosa, que gruda e suga suas botas a cada movimento. Você fica preso.
+	
+	Você cutuca com um galho, e depois perde o galho. _Até onde_ isso vai?
+	
+	* Analise cuidadosamente.
+		~set skill_stress + 5
+		
+		Vace, com sabedoria, decidiu que você deveria ir na frente, para que ele pudesse observar de um local mais seguro e seco, enquanto você avançava.
+		
+		Se existe um ponto mais profundo por aqui, você ainda não o encontrou. Você se submerge até a cintura e começa a entrar em pânico quando o pântano começa a te puxar para baixo.
+		
+		** "Você! Ajuda!"
+			~ifd love_vace >= 50
+			~set left = vace
+			
+			Antes mesmo que você consiga gritar, mãos fortes te agarram pelas axilas e Vace te tira da lama.
+			
+			Ele está muito feliz com a oportunidade de ser um herói, e lembra você disso a cada dez minutos durante todo o dia, enquanto reclama da lama em seu uniforme.
+			
+		** "Oh, não..."
+			~set skill_stress + 10
+			~set left = vace
+		
+			Você apenas ri de você, da margem, enquanto você escorrega e é sugado para dentro da água até a altura dos seus braços. Você entra em pânico, se debate e piora a situação.
+			
+			Finalmente, você agarra algumas cipós e, lentamente, se arrasta para fora. Você está exausto, sujo e tremendo de medo. "Você nem estava em perigo _real_, seu bobo", Vace debocha, e então vai procurar um caminho melhor.
+		
+	* Construa uma ponte.
+		~ifd skill_engineering >= 40
+		> bridge
+		
+	* Construa uma ponte.
+		= bridge
+		~ifd skill_creativity >= 40
+		~if skill_engineering < 40
+		~set skill_stress + 5
+		~set skill_engineering++
+		
+		Você encontra alguns galhos que parecem leves o suficiente e os amarra com grama alta, formando uma espécie de jangada. Você a coloca na lama, onde ela permanece sem afundar. Em seguida, você constrói uma segunda jangada, caminha até o final da primeira e a coloca ali. Depois, você pega a primeira jangada, caminha até o final da segunda e a coloca ali também.
+		
+		Continuando dessa forma, com suas duas jangadas, você e Vace conseguem atravessar sem sequer se molhar. Leva uma eternidade, mas funciona!
+		
+	* Encontre outra solução.
+		~call keep
+		
+	
+=== huntMuckwalker ==============================================
+	~if job = hunt
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = pond
+	
+	~set bg = swamp_alt
+	~set mem_xeno_muckwalker++
+	
+	[if first]
+		A área pantanosa foi inundada, e a água subiu a ponto de quase cobrir completamente as árvores. As “ilhas” por onde você se desloca são, na verdade, os topos de árvores gigantes com copas em forma de cogumelo, que mal se elevam acima do pântano. A água está mais clara do que o normal, permitindo que você veja através da camada subaquática até a floresta que se encontra abaixo da superfície.
+		
+		Você acha que é maravilhoso observar a floresta subaquática, mas Vace está inquieto e procurando algo com o qual lutar. Ele avança, explorando o terreno.
+		
+	[else]
+		Vace está procurando algo com o qual lutar e não quer esperar enquanto você “admira a paisagem” ou o que quer que ele ache que você esteja fazendo. Ele avança, explorando o terreno.
+	
+	[end]
+	
+	-
+	
+	Você está se esforçando para alcançar, quando de repente, vários animais de criação saem correndo daquele local, bem na sua frente!
+
+	Elas são duas vezes mais longas do que você é alto, e se movem em sua direção com movimentos bruscos e sinuosos, exibindo centenas de pequenas nadadeiras. Essas criaturas são lentas e desajeitadas fora da água, mas isso não importa muito quando elas são tão grandes.
+	
+	* Lute contra eles!
+		~call battle(combat_18)
+		
+		**= win
+			~set skill_kudos + 5
+			~set skill_combat++
+			~set speaker = vace
+			
+			Em sua desajeitada forma, os “muckwalkers” parecem mais propensos a esmagá-lo ou afogá-lo do que a realmente comê-lo. Assumindo que essa seja a intenção deles, é difícil dizer.
+			
+			Você mata um e o outro escapa.
+			
+			Você aparece justamente quando eu termino. "Ah, não," ele faz beicinho. "Você sempre se diverte."
+		
+		**= lose
+			~set skill_stress + 10
+			
+			Em sua desajeitada maneira, eles parecem mais propensos a esmagá-lo ou afogá-lo do que a realmente comê-lo. Você _realmente_ acaba sendo bastante esmagado e afogado, no entanto. Você acidentalmente cai no pântano, onde é quase tão desajeitado quanto eles, e você continua escorregando enquanto tenta sair.
+			
+			Com um choque de medo, você percebe que os “muckwalkers” têm a vantagem.
+			
+			-
+			
+			De repente, uma videira é lançada na sua frente.
+			
+			Você se agarra e percebe que é tão resistente quanto uma corda. Você o usa para se afastar dos seres aquáticos que se debatiam e retornar à terra firme. Eles param de se debater e deslizam de volta para águas mais profundas.
+			
+			-
+			~setif mem_met_sym && !mem_dead_sym ? midleft = sym
+			~set midright = spacer
+			~set right = hidden
+			~set mem_symSaved++
+			~setif mem_symSaved == 1 ? card = stranger
+			~setif mem_symSaved == 2 ? card = stranger2
+			~setif mem_symSaved >= 3 ? card = stranger3
+			
+			[if mem_met_sym && !mem_dead_sym]
+				Você olha para a margem do rio, onde a videira está amarrada a um galho de árvore, e vê Sym agachada ali, com uma expressão preocupada.
+				
+				"Você está... terrivelmente sujo", ele comenta.
+				
+				Você olha para suas roupas. Sim, é isso mesmo. Quando você levanta a cabeça novamente, Sym sumiu.
+				
+			[else]
+				Você olha para a margem do rio, onde a videira está amarrada a um galho de árvore, e vê uma figura agachada em cima de uma árvore. Será que é o Vace?
+				
+				Você limpa a lama dos seus olhos e percebe que a figura desapareceu.
+			
+			[end]
+			
+			-
+			~set charas = none
+			~set left = vace
+			
+			Naquele momento, Vace aparece correndo atrás de você. "Eca, que nojo!", ele diz. "O que te atacou e te deixou assim?" Ele parece desapontado por ter perdido a luta.
+		
+	* Fugir!!
+		~call keep
+	
+	
+=== huntStream ==============================================
+	~if job = hunt
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = pond
+	
+	~set bg = swamp
+	~set speaker = vace
+	
+	Um riacho largo, mas raso, bloqueia seu caminho neste ponto. Se você conseguir ganhar impulso, talvez consiga saltar sobre ele. Ou, existem grandes folhas de nenúfar que podem suportar seu peso. A superfície dessas folhas está desgastada, como se animais da região as utilizassem regularmente como uma ponte.
+	
+	Ele salta por cima. "Vamos lá, grandalhão!" ele exclama. Embora ele tenha a vantagem da altura... pode não ser tão fácil para você.
+	
+	* Pule por cima!
+		~ifd skill_toughness >= 50
+		~set skill_toughness++
+		~set left = vace_happy
+		~set love_vace++
+		
+		Você aterrissa suavemente do outro lado, e Vace ri e te dá um “high five”.
+		
+	* Pule de folha em folha.
+		~call battle(perception_18)
+		
+		**= win
+			~set skill_biology++
+		
+			Uau! Eles brilham quando você pisa neles, e emitem um zumbido como se estivessem liberando eletricidade!
+			
+			É lindo, mas Vace não está interessado. Ele apenas diz para você apressar as coisas.
+		
+		**= lose
+			~set skill_perception++
+		
+			Uau! Eles brilham quando você pisa neles, e emitem um zumbido como se estivessem liberando eletricidade! Você para para observá-los mais de perto...
+	
+			-
+			~set skill_stress + 10
+			~set skill_kudos - 10
+			~set speaker = vace
+			
+			...então a folha de vitória-régia em que você está pisando cede e afunda na água sob o seu peso. Você cai na água e precisa descartar parte do seu equipamento (que agora está encharcado e danificado) para conseguir nadar de volta à margem.
+
+			"Idiota!" Você grita do outro lado. "Estou dizendo ao Rhett que você quebrou aquele equipamento!"
+			
+	* Encontre outra solução.
+		~call keep
+	
+	
+=== huntElectricStorm ==============================================
+	~if job = hunt
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = pond
+	
+	~set bg = swamp_alt
+	~set mem_xeno_electriceel++ // not named
+	
+	Tempestades elétricas podem representar um perigo real ao se aventurar em áreas pantanosas, e não apenas por causa do óbvio. Algo na sensação da eletricidade no ar atrai criaturas até então desconhecidas para a superfície, e seus comportamentos são estranhos e desconhecidos.
+	
+	Algo parecido com uma enorme enguia elétrica surgiu aqui e está erguendo uma longa antena para fora da água. Parece que está _tentando_ atrair raios.
+	
+	-
+	~set left = vace
+	
+	"Talvez devêssemos dar a ela o que ela quer", diz Vace, colocando luvas de proteção e sorrindo de forma sádica.
+	
+	* Em vez disso, use rifles acoplados a drones para disparar.
+		~set effect = screenShake
+		
+		Bem, ele não gosta disso! Com um chiado estridente, ele dispara raios em você!
+	
+		** Defenda-se!
+			~call battle(combat_18)
+	
+	* Deixe que a Vace faça isso por você.
+		~set skill_animals++
+		~set effect = screenShake
+		
+		A criatura absorve a eletricidade das luvas de Vace de forma inofensiva... na verdade, parece absorvê-la com uma expressão de satisfação em seu rosto largo, que lembra o de um peixe.
+		
+		Então, ele dispara eletricidade de volta para você!
+	
+		** Defenda-se!
+			~call battle(combat_20)
+		
+	*= win
+		~set skill_combat++
+		
+		Você o mata... você acha? Ele afunda na água, então não há troféu, nem mesmo uma prova de que você o fez.
+		
+		Vace tira as luvas de proteção.
+
+	*= lose
+		~set skill_stress + 30
+		~set charas = none
+		~set effect = screenShake
+	
+		Vocês dois são pegos pelo impacto e arremessados para trás. Ai! Você sente seu coração batendo acelerado no peito, atordoado pelo choque.
+		
+		-
+		~set effect = screenShake
+		
+		Então, um raio poderoso desce do céu e atinge a antena da criatura - _psssssh-ZAP!_
+		
+		A criatura parece estar absolutamente extasiada com o fluxo de energia, e não demonstra nenhum sinal de choque ou sofrimento. Ela lança mais um olhar significativo e então mergulha de volta para debaixo da água.
+		
+	* Simplesmente evite.
+		~call keep
+		
+	
+=== huntSnapbladder ==============================================
+	~if job = hunt
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = creature
+	
+	~set bg = swamp
+	~set mem_xeno_snapbladder++
+	
+	[if first]
+		Você e Vace estão caminhando por uma trilha feita por alguma criatura – provavelmente, “bushbubs”. Eles gostam de criar trilhas.
+		
+		O que você encontra, no entanto, não é um “bushbub” – é um “snapbladder”, um adversário muito mais agressivo. Você já viu ninhos dessas criaturas, se contorcendo e emitindo sons, tentando atrair pessoas para suas bocas famintas, mas esta está em movimento. Ela está rastejando pelo caminho.
+		
+		L-e-n-t-a-m-e-n-t-e. Pela sua forma arredondada e irregular, você se pergunta se ela está grávida.
+	[else]
+		Você avista uma criatura chamada “snapbladder” se movendo pela trilha. Essa é particularmente feia: apenas uma massa disforme e viscosa, mal contida por uma pele quase transparente. Você consegue ver o que ela comeu no almoço. Que nojo.
+	[end]
+	
+	-
+	
+	Essas criaturas representam um perigo para os topógrafos e podem até mesmo matar alguém que caísse em um ninho. Elas incham tanto que ficam imóveis e, em vez disso, se enterram parcialmente, esperando que a presa se aproxime demais.
+	
+	-
+	~set left = vace
+	
+	"Eca, você fica com essa", diz Vace, gesticulando para a criatura enorme. "Parece que é do seu estilo."
+		
+	* Envie-o rapidamente.
+		~ifd skill_combat >= 40
+		~set skill_combat++
+		
+		Você observa, sem demonstrar entusiasmo. "Eficiente, mas entediante", ele diz. "Tente ser mais criativo na próxima vez."
+	
+	* Analise-o.
+		~call battle(animals_18, winAnimals, loseAnimals)
+		
+		**= winAnimals
+			~set skill_animals++
+			~set charas = none
+		
+			A criatura parece não ter interesse em você, estando mais preocupada em chegar ao seu destino. Você consegue obter algumas medições muito precisas de sua bioquímica, e até mesmo coletar uma amostra de seu muco transparente e viscoso.
+			
+			-
+			~set left = vace
+			
+			Você demora tanto, que eventualmente Vace pega seu cortador a plasma e o abre. "Aqui," ele diz. "Agora você pode fazer uma autópsia. Disponha."
+			
+			> insides
+		
+		**= loseAnimals
+			~set skill_animals++
+			
+			Você fica encarando aquela coisa por tanto tempo sem descobrir nada, que eventualmente Vace pega seu cortador a plasma e a abre. "Aqui", ele diz. "Agora você pode fazer uma autópsia. Disponha."
+			
+			-
+			
+			= insides
+			~set skill_biology++
+			~set skill_stress + 5
+			~set charas = none
+			
+			A carcaça da criatura, com a membrana rompida, exala uma nuvem tóxica de névoa ácida. Essa névoa irrita seus olhos e causa uma sensação de formigamento nos lábios, mas você está bem.
+			
+			...e isso lhe dá a oportunidade de examinar também o que está _por dentro_! _Ciência!_
+	
+	* Elimine-o com estilo.
+		~call battle(combat_15, winCombat, loseCombat)
+		
+		**= winCombat
+			~set skill_combat++
+			~set left = vace_happy
+			~set love_vace++
+			
+			Você pega seu cortador a plasma e faz um movimento giratório impressionante, saltando sobre alguns troncos e encaixando a ferramenta... bem, na bexiga da criatura. Ela exala uma nuvem de névoa ácida tóxica.
+			
+			Você aplaude.
+			
+		**= loseCombat
+			~set skill_stress + 30
+			~set left = vace_happy
+			~set effect = screenShake
+			
+			Você se prepara mentalmente, girando o cortador de plasma entre as mãos, antes de saltar e pegar a bolsa com um movimento rápido.
+			
+			Com um gemido, a criatura chamada “bolha estouradora” o derruba na terra e rasteja por cima de você, felizmente mais interessada em seu destino do que em comê-lo. Sua substância pegajosa e ácida queima sua pele, mas o deixa relativamente ileso, embora um pouco envergonhado.
+			
+			Ele sorri de forma debochada e não oferece ajuda.
+		
+		
+=== huntHopeyesLine ==============================================
+	~if job = hunt
+	~if mapspot = miniboss
+	~if repeat
+	
+	~set sprite = hopeye
+	
+	~set bg = swamp
+	~set midleft = vace
+	~set midright = hidden
+	~set right = spacer
+	
+	[if first]
+		A Utopia avisou que criaturas normalmente dóceis se tornam agressivas neste pântano, mas você não esperava encontrar uma matilha de _hopeye_ assassinos!
+	[else]
+		Você e Vace se deparam com mais um bando de peixes-olhos em pânico!
+	[end]
+	
+	Eles avançam diretamente em sua direção pela trilha, suas garras poderosas batendo no chão e produzindo um barulho suficiente para um animal cinco vezes maior. Vace levanta seu rifle e se prepara para atirar.
+	
+	* Saia do caminho deles.
+		~set charas = none
+		
+		Você agarra Vace e o arrasta para fora da trilha, em direção às árvores.
+		
+		As criaturas “Hopeyes” passam correndo bem ao seu lado. Elas parecem exaustas, quase com a boca espumando. Você percebe que estão indo na direção da sua colônia e se pergunta se deveria tê-las impedido... mas a distância é grande, e com a velocidade que estão, certamente elas se exaurirão e morrerão antes de chegar?
+		
+	* Mate-os.
+		~call battle(combat_18)
+		
+		**= win
+			~setif !mem_huntHopeyesAttack_Killed ? mem_defense++
+			~set mem_huntHopeyesAttack_Killed
+			~set card = slaughterHordes
+			~set charas = none
+			
+			Individualmente, eles são realmente inofensivos, e estão tão exaustos por terem saltado por tanto tempo que é fácil capturá-los.
+	
+			Você destrói todas aquelas pequenas esperanças. Você faz isso com uma espécie de alegria assustadora.
+			
+		**= lose
+			~setif !mem_huntHopeyesAttack_Killed ? mem_defense++
+			~set mem_huntHopeyesAttack_Killed
+			~set skill_stress + 50
+			~set charas = none
+			
+			Você é constantemente derrubado por suas pequenas patas saltitantes, mas eles estão tão determinados a avançar naquela linha – uma linha bem reta que, por acaso, está direcionada para a sua colônia – que não ficam para terminar o trabalho.
+			
+			Vocês e Vace conseguem matar ou ferir gravemente cerca de metade deles. Isso provavelmente será suficiente para ajudar a proteger a colônia deles... pelo menos é o que vocês esperam.
+		
+		
+=== huntSickManticore ==============================================
+	~if job = hunt
+	~if mapspot = miniboss
+	~if repeat
+	
+	~set sprite = manticore
+	
+	~set bg = swamp_close
+	~set right = manticore
+	
+	Você se depara com uma manticore mal-humorada e doente. Ela perdeu metade de sua crista florida, e está completamente careca e com uma aparência negligenciada. Ela balança para frente e para trás em suas patas pontudas, e seus rosnados são interrompidos por tosses ocasionais.
+	
+	Apesar de sua aparência frágil, ele ainda mostra seus dentes e abaixa a cabeça, como se ainda quisesse lutar.
+	
+	-
+	~set speaker = vace
+	
+	"Fácil de eliminar", Vace murmura ao seu lado, levantando seu rifle de drones.
+	
+	* Tente acalmá-lo.
+		~set skill_stress + 5
+		
+		Você se aproxima da mantícora lentamente, emitindo sons suaves para acalmá-la. Ela se move e se contorce algumas vezes antes de atacar!
+		
+		** Defenda-se!
+			~call battle(combat_18)
+			
+	* Estude-o.
+		~set skill_animals++
+		
+		Você segura a criatura enquanto ele faz anotações sobre o comportamento da antiga quimera, lembrando-o de que isso pode ser útil para futuros caçadores e exploradores. Não é comum ter a oportunidade de estudar uma quimera enquanto ela não está se alimentando de nada ou de ninguém.
+		
+		-
+		
+		A mancorra solta um som gutural em sua direção, de longe, e parece irritada. Ela coça as nádegas em uma árvore, ainda demonstrando irritação. Em seguida, afia suas lâminas em um toco, enquanto lança olhares ameaçadores em sua direção.
+		
+		>>>
+	
+	* Ataque!
+		~call battle(combat_18)
+		
+		**= win
+			~set charas = none
+			~set left = vace_happy
+			~set love_vace++
+			
+			Para uma mantícora velha e doente, a criatura demonstra uma resistência surpreendente! Eventualmente, você consegue derrotá-la, mas a luta é acirrada.
+			
+			Você insiste em tirar uma selfie com seu troféu.
+		
+		**= lose
+			~set skill_stress + 20
+			~set charas = none
+			~set left = vace_happy
+			
+			Para uma mantícora velha e doente, a criatura demonstra uma resistência surpreendente! Ela te derruba com bastante força, mas Vace consegue acertá-la com um tiro de drone antes que ela possa te despedaçar.
+			
+			Ele posou para uma selfie com seu troféu.
+			
+	* Deixe-o em paz.
+		~set love_vace--
+		~set charas = none
+	
+		Você se vira e deixa seu parceiro para trás. Depois de alguns minutos, Vace vem atrás de você, resmungando que você desperdiçou uma oportunidade perfeita de “derrotar _a mais incrível e formidável pessoa dos pântanos_” - depois dele, é claro.
+		
+		
+/******************************************************************************* }*/
+/** Hunting - Miniboss *******************************************************/
+/******************************************************************************* {*/
+	
+=== huntThumper ==============================================
+	~if job = hunt
+	~if mapspot = miniboss
+	// you've found a thumper before
+	~if mem_job_artifacts
+	// repeat until you destroy the thing
+	~if repeat
+	~if !mem_huntThumperDestroyed
+	
+	~set sprite = alienBuilding
+	
+	~set bg = swamp
+
+	Espere... você reconhece esse som. É um “thumper”, como aquele que você encontrou com o Dys.
+		
+	-
+	~set left = vace
+	~setif first ? midright = rhett
+	~setif first ? right = utopia
+	~setif first ? speaker = rhett : speaker = vace
+		
+	[if first]
+		Você e Vace seguem o som e encontram Rhett e Utopia fazendo a mesma coisa.
+		
+		"Você está dizendo que isso é algum tipo de tecnologia alienígena?" Rhett pergunta e Utopia assente.  "Huh", continua Rhett, "eles devem ter deixado o carro funcionando quando saíram. É por isso que os animais são tão agressivos aqui?"
+		
+	[else]
+		Vace faz uma careta e coça a orelha. "Ei, está aquele barulho de novo", ele reclama. "Vocês ainda têm aquelas explosivos?"
+		
+	[end]
+	
+	-
+		
+	[if first]
+		Rhett faz um gesto para que você se aproxime. "Olá, esta é a minha equipe de caça a estrelas", ele diz, e Vace sorri, orgulhoso.
+		
+		"Teremos mais sorte em encontrar esse dispositivo se nos separarmos", diz Rhett, e entrega a você um pacote de explosivos. "Aqui, pegue isso e, se você encontrar, faça-o explodir para que volte para o espaço."
+
+		“Vace” olha para você como se não pudesse acreditar na sua sorte. Uma missão de demolição de alta prioridade!
+		
+	[else]
+		Com certeza. Você tem carregado uma quantidade de explosivos suficiente para derrubar um prédio de pedra. Para dizer o mínimo, tem sido uma experiência tensa.
+		
+	[end]
+	
+	* Localize o dispositivo vibratório.
+		~if !mem_huntThumper_found
+		~set right = none
+		~set midright = none
+		
+		~call battle(perception_18, winPerception, losePerception)
+
+		**= winPerception
+			> found
+
+		**= losePerception
+			~call keep
+			~set bg = swamp_close
+
+			Você e Vace tentam seguir o barulho até sua origem, mas ele continua escapando de vocês. Eventualmente, vocês desistem, cansados de discutir sobre qual direção seguir.
+
+	* Volte para lá.
+		= found
+		// either after winning perception battle, or skip here when returning later
+		~if mem_huntThumper_found
+		~set bg = swamp_close
+		~set left = thumper
+		
+		[if mem_huntThumper_found]
+			Você se aproxima da pirâmide, que vibrava e pulsava, e estava parcialmente submersa na lama.
+			
+		[else]
+			Você segue um som forte até uma dessas pirâmides alienígenas, feitas de rocha negra brilhante. Esta pirâmide está parcialmente submersa na lama, e suas vibrações liquefizeram grande parte do solo ao redor, fazendo com que a água parada ondulasse nervosamente. As criaturas próximas também estão agindo de forma estranha.
+			
+			A aparência é de algo antigo e abandonado, mas também demonstra uma tecnologia avançada, muito além do que você consegue compreender. É uma combinação estranha de elementos orgânicos e inorgânicos, e, de alguma forma, ainda está funcionando.
+		
+		[end]
+		
+		-
+		~set mem_huntThumper_found
+		
+		Você poderia destruí-lo, como Rhett pediu, ou poderia estudá-lo. Você já sabe qual das duas opções você preferiria.
+		
+		Enquanto você avalia suas opções, ouve um ruído gutural vindo de trás. Várias criaturas alienígenas emergem da lama gelada, enlouquecidas pelo incessante barulho.
+		
+		** Lute contra eles.
+			~call battle(combat_18, winCombat, loseCombat)
+			
+			***= winCombat
+				> continue
+				
+			***= loseCombat
+				~set skill_stress + 30
+				~set status = injured
+				
+				Você consegue enfrentar a primeira onda de criaturas, mas você e Vace são rapidamente dominados pela próxima. Vocês escapam por pouco com vida e precisam solicitar apoio de emergência para serem evacuados para as instalações médicas.
+				
+				**** Volte para casa.
+					~call goHome()
+			
+		** Fugir!
+			~call keep
+		
+	*= continue
+		// no option to leave and come back from here down, but repeats if you don't destroy it
+		~set card = thumper
+		~set mem_thumper
+		~set speaker = vace
+	
+		Vocês e Vace conseguem eliminar as criaturas até que restem apenas alguns indivíduos atordoados. Ele chuta um cadáver de volta para o pântano. "Que animais idiotas...", ele murmura, com um sorriso. "Vamos destruir isso agora, ou o que?"
+		
+		// so we won't repeatedly get the card above when returning to continue2
+		>! continue2
+		
+	*= continue2
+		
+		** Exploda isso!
+			~set love_vace++
+			
+			Você coloca os explosivos que conseguiu de Rhett, uma espécie de gelatina enriquecida com cristais que a Helios trouxe. Você se afasta, mantendo uma distância que parece segura, e...
+			
+			-
+			
+			~set effect = screenShakeFlashDim
+			~set mem_huntThumperDestroyed
+			~set charas = none
+			
+			...a onda de choque o derruba _com força_ de costas, e sua visão fica branca e seus ouvidos zumbem intensamente enquanto sua cabeça bate em uma rocha.
+			
+			-
+			~set skill_stress + 30
+			~set status = injured
+			~set mem_defense++
+			~set effect = none
+			
+			Você retorna à realidade alguns segundos depois, embora os sóis estejam começando a se pôr e você ainda esteja deitado no chão. Utopia está abaixada sobre você, verificando seus sinais vitais, e você sente... a pior dor de cabeça que teve nos últimos tempos.
+			
+			-
+			~set right = utopia
+			~set speaker = utopia
+			
+			"Olá, bem-vindo de volta", diz Utopia, com um tom acolhedor. "Apenas fique tranquilo, tudo bem? Aquilo te deixou completamente desacordado."
+			
+			Você murmura algo sobre o batedor e Utopia coloca a mão fria em sua cabeça latejante. "Você acertou, querido. Desapareceu."
+		
+			*** Volte para casa.
+				~call goHome()
+		
+		** Estude-o.
+			~set skill_engineering++
+			
+			Este equipamento vibratório está em melhores condições do que aquele que você encontrou com a Dys. Mesmo parcialmente submerso, ainda é possível ver claramente como ele funciona, e o som é alto e nítido.
+			
+			Você analisa o ruído e determina que se trata de um sinal, uma espécie de onda portadora com padrões regulares. Seu dispositivo de leitura também registra níveis mais elevados de feromônios animais neste local.
+			
+			-
+			
+			Você descobre que os dispositivos de emissão de vibrações também podem ser direcionados, e que as criaturas tentarão se mover ao longo do caminho emitido, como se fosse um feixe de luz – uma linha de energia. Isso explica os caminhos que se irradiam do primeiro dispositivo de emissão de vibrações... são trilhas de animais.
+			
+			De perto, é possível ouvir os sons graves, mas as ondas de baixa frequência, que estão abaixo da faixa audível humana, podem se propagar por distâncias muito maiores, assim como as frequências de rádio. É provável que todos os animais na área consigam ouvir esse som, e provavelmente melhor do que você.
+			
+			E o _cheiro_... parece que ele está emitindo algum tipo de substância química da estrutura semelhante a um coral que está em seu centro, liberando-a em pulsos sincronizados com o ritmo. Seriam feromônios? Esporos fúngicos?
+			
+			-
+			~set skill_animals++
+			
+			Pelo comportamento dos animais aqui, essa estrutura deve atraí-los e deixá-los agressivos, provocando-os para... algo. Talvez estejam protegendo algo? Ou reunindo um exército?
+			
+			-
+			~set speaker = vace
+			
+			Vace se apoia no equipamento e suspira. "Você é um verdadeiro _nerd_," ele reclama. "Podemos simplesmente explodir isso já?"
+			
+			>>>
+			
+		** Tente redirecioná-lo.
+			~ifd skill_engineering >= 30
+			~if once
+			
+			~call battle(engineering_20, winPhysics, losePhysics)
+			
+			**= winPhysics
+				~set skill_engineering++
+				~set mem_defense++
+				~set mem_huntThumperDestroyed
+			
+				É uma tecnologia alienígena muito além do seu conhecimento, mas você se dedica a compreendê-la e, com a ajuda do seu dispositivo holográfico e alguma ousadia, você consegue redirecionar o feixe, desviando-o da colônia.
+
+				...então, desmonte o mecanismo para poder revertê-lo, caso seja necessário.
+				
+				-
+				~set charas = none
+				~set skill_kudos + 5
+				
+				Rhett ficou um pouco chateado por você não ter destruído aquilo, mas Utopia te elogiou por preservar o objeto para estudos futuros.
+			
+			**= losePhysics
+				
+				É uma tecnologia alienígena muito além do seu conhecimento. Você está mexendo nela e pensa que está progredindo, quando...
+				
+				*** ...
+					~if skill_stress < 70
+					~set skill_stress + 30
+					~set effect = screenShakeFlashDim
+					
+					Ai! Uma descarga elétrica percorre seu braço, fazendo o mundo girar ligeiramente para a esquerda, e então você percebe que está caído no chão. Seu coração está acelerado e você sente um gosto de ferro na boca.
+					
+					-
+					~set left = vace
+					~set effect = none
+
+					Você bufa. "Bom trabalho, gênio."
+					
+					Você se recompõe e reavalia suas opções.
+					
+					>> continue2
+			
+				*** ...
+					~if skill_stress >= 70
+					~set skill_stress + 30
+					~set effect = screenShakeFlashDim
+					
+					ZZZZAP! Estalido!
+					
+					Aquele choque foi fatal. O mundo parece desaparecer e reaparecer enquanto seus neurônios danificados tentam processar a realidade, e então tudo se torna escuro. Você nem sente seu corpo atingir o chão.
+					
+					-
+					
+					~set bg =  medbay
+					
+					Você acorda na enfermaria. Você deve ter sido levado de volta para cá, ou, pelo menos, alguém solicitou uma evacuação.
+					
+					Ah, que horror... ele vai te provocar por _dias_, pelo menos até que você consiga voltar e terminar o trabalho.
+					
+					**** Ah, que seja.
+						~call goHome()
+				
+	
+=== huntNoctilucent ==============================================
+	~if job = hunt
+	~if mapspot = miniboss
+	// only if you've met sym and haven't met noctilucent during main_attack17 or huntUltimate
+	~if mem_met_sym
+	~if !mem_met_noctilucent
+	
+	~set sprite = faceless
+	
+	~set bg = swamp_close
+	
+	Apesar de terem te avisado para ficar atento, Vace foi à frente e provavelmente encontrou algo para matar indiscriminadamente. Para piorar a situação, ele te deixou com sua mochila pesada, como se você estivesse aqui apenas para carregar as coisas dele.
+	
+	Você suspira e coloca a mochila no ombro, tentando seguir os rastros de Vace no terreno encharcado. Seu transceptor holográfico informa que ele não pode ter ido _longe_...
+	
+	-
+	~set bg = swamp
+	~set midleft = noctilucent_silhouette
+	
+	Você está tão concentrado em rastrear Vace que não percebe que algo está rastreando _você_.
+	
+	-
+	
+	~set midleft = noctilucent
+
+	Ele emerge de debaixo de um galho de uma árvore viscosa e bloqueia seu caminho.
+	
+	Há algo profundamente perturbador nessa criatura. A parte inferior parece ser de uma espécie de besta quimérica, coberta por tiras rasgadas de carne, mas, da altura do tronco para cima, ela se assemelha quase a um ser humano – e parece estar segurando... estrelas? Será que ela está empunhando uma _arma_?!
+	
+	O mais perturbador é como sua clavícula parece... _desabotoar_ em uma massa caótica e carnuda de dentes, revelando um pescoço de tecido e músculos brilhantes. Seu rosto, semelhante ao de um inseto, parece realmente _olhar_ para você, com uma inteligência astuta em seus olhos leitosos.
+	
+	Isto - eles - falam:
+	
+	-
+	
+	"Eu sou Noctilucent. Sou um jardineiro."
+	
+	A voz deles é rouca e chiada, e eles têm dificuldade em formar as palavras, como se suas cordas vocais não fossem adequadas para a fala. Eles inspiram profundamente, com um som áspero.
+	
+	"Você está associado a um processo destrutivo, à simbiose. Você é uma praga. Uma erva daninha. Você não pertence a este jardim."
+	
+	-
+	
+	[if mem_met_noctilucent]
+		Ouvir o nome de Sym faz você lembrar: Noctilucent! O Jardineiro, que ele mencionou, “não se importa” com os humanos!
+		
+		Você levanta corajosamente o olhar para o rosto deles, observando atentamente as características que lembram, de forma sutilmente desumana, as de Sym, e que parecem refletir-se em você. O cabelo deles também é um pouco parecido com o de Sym, como se estivesse vivo de alguma forma, balançando em uma brisa que não existe.
+	[else]
+		Espere... eles conhecem a Sym?! Você levanta corajosamente o olhar para o rosto deles, observando atentamente as características que lembram, de forma sutilmente “não humana”, a Sym, refletidas em seus traços. O cabelo deles também é um pouco parecido com o da Sym, como se estivesse vivo de alguma forma, balançando em uma brisa que não existe.
+	[end]
+	
+	Seja o que for, eles esperam pacientemente por sua resposta. A delicada arma, com formato de pétala, que eles seguram em suas mãos, emite um zumbido ameaçador.
+	
+	* "Hum... Viemos em paz?"
+		
+		> continue
+	
+	* "Por que vocês têm tentado nos matar?"
+	
+		> continue
+		
+	* "Estou do seu lado!"
+	
+		> continue
+		
+	*= continue
+		
+		Eles riem... você acha? É mais como um som de estalo. Faz com que os pelos da nuca se arrepiem.
+		
+		Parece que eles esgotaram sua capacidade de manter conversas informais com você. Eles continuam a te observar... a te _analisar_. Você tenta procurar por Vace ao redor deles, mas percebe que, se eles são como Sym, eles organizaram esse encontro apenas com você.
+		
+		-
+		
+		Eles apontam a arma para você e dizem:
+		
+		"Arma. Você entende. Posso te matar."
+		
+		** "Você vai?"
+		
+			Pausas luminosas noturnas.
+			
+			"Não", eles respondem. Então: "Talvez."
+			
+			> peace
+		
+		** "Por favor, não me atire!"
+		
+			Eles apontam a arma para você, mas não a disparam.
+			
+			> peace
+		
+		** Chamada para a Vace.
+		
+			Você ativa o transmissor local do seu holopalm e grita com Vace para que ele volte imediatamente _estamos com problemas_. 
+			
+			As criaturas luminescentes avançam, agarrando seu pulso e fixando o olhar em seu dispositivo holográfico. "Tecnologia humana", sibilam elas. Suas mãos ásperas, estranhamente semelhantes às humanas, torcem e arranham sua pele.
+			
+			*** Defenda-se!
+				~call battle(combat_20, winCombat, loseCombat)
+		
+		** Ataque Notilúcido.
+			~call battle(combat_20, winCombat, loseCombat)
+			
+			***= winCombat
+				~set charas = none
+			
+				Você vai direto para a arma de Noctilucent, o que parece surpreendê-los.
+				
+				Você luta para pegar a arma e, eventualmente, consegue controlá-la. Você dispara contra Noctilucent – as estrelas! Essa coisa é uma espécie de arma... _sônica_; você pode sentir a vibração nas suas mãos enquanto as pétalas fazem um som de “_whoomph_” e Noctilucent cai, morta.
+				
+				Você observa, maravilhado, a arma capaz de liquefazer o cérebro... e, enquanto isso acontece, ela se desintegra em nada em sua mão, como um vídeo em câmera lenta de uma planta morrendo.
+				
+			***= loseCombat
+			
+				Você vai direto para a arma de Noctilucent, o que parece surpreendê-los.
+				
+				Você tenta agarrar a arma, mas a Noctilucent se recupera rapidamente e, durante a luta, ela escorrega de suas mãos e dispara.
+				
+				-
+				
+				~set effect = screenShake
+				~set skill_stress + 30
+				~set status = injured
+				
+				A dor é indescritível – é como se você tivesse um ombro antes, e agora tivesse um saco de fragmentos ósseos ensanguentados rasgando seus tendões. Há _muitos_ nervos no ombro, e _todos_ eles estão gritando.
+				
+				Noctilucent parece surpreso com a sua dor e se afasta. "Diga aos seus humanos", ele diz, embora você mal consiga ouvi-lo por causa dos seus próprios gritos. "Não é o jardim de vocês."
+				
+				-
+				~set charas = none
+				~set midleft = vace
+				
+				Seus gritos provavelmente chamaram a atenção de Vace, pois ele surge correndo entre os salgueiros, pronto para resgatá-la.
+				
+				Noctilucent se dissolve nas sombras da floresta com a mesma facilidade que Sym, e, após alguns segundos de busca frustrada, Vace retorna para você e pressiona seu ombro, de onde o líquido está escorrendo.
+				
+				"Aguarde", diz Vace, com firmeza. "Uma equipe de resgate está a caminho."
+				
+	*= peace
+	
+		** "Não precisamos lutar, podemos coexistir!"
+	
+			~call battle(persuasion_20, convinceWin, convinceLose)
+			
+			***= convinceWin
+				
+				Algo no tom da sua voz faz com que os membros de Noctilucent abaixem suas armas. "Como?", eles perguntam. "Espécies invasoras não coexistem com as espécies nativas."
+				
+				Você responde às perguntas deles com algumas das suas próprias, apenas para mantê-los falando enquanto você tenta retomar o controle da situação.
+				
+				Eles revelam que têm observado a colônia desde o seu desembarque. Assim como qualquer jardineiro, inicialmente eles tentaram apenas convencê-lo a partir, e quando isso não funcionou, eles passaram a tentar matá-lo diretamente.
+				
+				-
+				
+				"Um único organismo é frágil", resmunga Noctilucent. "Muitos juntos são... resistentes."
+				
+				Eles estreitam os olhos. "Adaptável. Destrutivo."
+				
+				-
+				~set mem_defense++
+				
+				Eles gesticulam com a arma. "A mão humana é adaptável", dizem, flexionando uma mão que parece estranhamente humana. "Para agarrar. Como esta arma."
+				
+				"Mas a tecnologia humana...", eles continuam com desdém, olhando para o cano em formato de flor, que não é _tão_ diferente do rifle pendurado no seu ombro. "Para vocês, tudo é guerra."
+				
+				> vace
+				
+			***= convinceLose
+				
+				Algo no tom da sua voz faz com que os membros de Noctilucent abaixem suas armas. "Como?", eles perguntam. "Espécies invasoras não coexistem com as espécies nativas."
+				
+				Você responde às perguntas deles com algumas das suas próprias, mas Noctilucent é tão teimoso quanto perturbador. Eles continuam insistindo que você é um incômodo que precisa ser removido do jardim, e se recusam a responder às suas perguntas.
+				
+				-
+				~set mem_defense--
+				
+				Você acha que a única razão pela qual eles não te matam é porque estão tentando encontrar uma fraqueza, algo que possa ser usado para eliminar toda a colônia.
+				
+				Você espera que eles não tenham encontrado.
+			
+				> vace
+				
+		** "Vocês, jardineiros, são fracos, nós vamos derrotá-los."
+		
+			Noctilucent volta a rir, e a risada é tão perturbadora quanto antes.
+			
+			"Vocês não têm consciência," eles resmungam. "Vocês são apenas ervas daninhas que precisam ser eliminadas."
+			
+			*** Defenda-se!
+				~call battle(combat_20, winCombat, loseCombat)
+		
+	*= vace
+		~set charas = none
+		~set midleft = vace
+		
+		Eventualmente, a cabeça de Noctilucent se move bruscamente em direção à floresta, seguindo o som de Vace que estava voltando. Eles se viram e desapareceram de volta entre as árvores, no momento exato em que Vace conseguiu alcançá-los.
+		
+		"Onde você esteve?" Vace pergunta. "Se você não consegue acompanhar o ritmo, simplesmente fique em casa."
+		
+	*= end
+		~set mem_xeno_centaur++
+		~set mem_met_noctilucent = true
+		~set hog_met_noctilucent = true
+		~set mem_war_escalated
+		~set card = noctilucent
+		~set charas = none
+		
+		Então... nem todos os Jardineiros são amigáveis.
+		
+		** Deixe-me falar sobre a Noctilucent.
+			~set mem_triedTellVaceNoct
+			~set left = vace
+		
+			Você explica que uma criatura saiu dos pântanos e _falou_ com você – não qualquer criatura, mas um alienígena senciente! Um Jardineiro!
+			
+			Surpreendentemente, Vace ouve atentamente o que você diz. Ele absorve suas palavras com a expressão séria de alguém que está recebendo um briefing importante.
+			
+			"Não. O Rhett _jurou_ que estávamos apenas caçando animais", ele diz, quando você termina. "Se você realmente chegasse a conversar com um deles..."
+			
+			-
+			
+			Ele começa a se afastar, visivelmente abalado.
+			
+			"É a neblina. Você está vendo coisas", ele murmura, sem olhar para você.
+			
+			*** Volte para casa.
+				~if status = injured
+				~call goHome()
+		
+		** Mantenha o silêncio.
+			~set left = vace
+		
+			Você empurra a mochila pesada de Vace para ele e diz para que ele não saia da sua vista.
+			
+			"Ah, você está com medo?", ele provoca.
+			
+			Ele nem sequer sabe o que existe por aí...
+			
+			*** Volte para casa.
+				~if status = injured
+				~call goHome()
+		
+		
+=== huntBalneal ==============================================
+	~if job = hunt
+	~if mapspot = miniboss
+	
+	~set sprite = creature
+	
+	~set bg = swamp
+	~set left = vace
+	~set mem_xeno_balneal
+	
+	Você está avançando lentamente pela floresta quando Vace levanta o punho para sinalizar que você deve parar. Ele aponta para os olhos, depois para um arbusto e, através dele, para um banquinho que está no meio de uma área pantanosa rasa. 
+	
+	Enquanto você observa, a enorme criatura xenófoba, que vive tanto na água quanto na terra, inclina lentamente a cabeça e desliza pela superfície do pântano, filtrando a água turva através de suas placas filtradoras antes de expelir o restante pelo orifício respiratório.
+	
+	-
+	~set left = vace_happy
+	
+	Vace levanta seu rifle. "Essa vai ser fácil."
+
+	* "Mas eles são pacíficos!"
+		~ifd skill_animals >= 10
+		
+		Você aponta que os _balneal_ são dóceis e _nunca_ foram conhecidos por atacar topógrafos ou a colônia, mesmo nos pântanos. Além disso, eles também não são comestíveis – as algas que eles consomem são tóxicas para os humanos.
+		
+		"Às vezes, eles entram em pânico e se agitam", observa Vace. "Quanto menos animais, melhor."
+
+		>>>
+		
+	* Ataque-o diretamente.
+		~call battle(combat_20, winAttack, loseAttack)
+		
+		**= winAttack
+			~set charas = none
+		
+			Você não terá dificuldades em eliminar essa criatura lenta e pacífica. Ela emite um gemido e afunda no pântano, morta.
+			
+			> wonContinue
+			
+		**= loseAttack
+			~set skill_stress + 30
+			~set status = injured
+			~set charas = none
+			
+			Para uma criatura tão lenta e pacífica, a experiência com o “balneal” pode ser absolutamente _devastadora_.
+			
+			Você pensa que o encurralou em águas profundas, até que ele usa a própria cabeça como um canhão de água, derrubando você e ele, ambos, com a força do jato de água suja. O chão ao seu redor rapidamente se transforma em um campo lamacento.
+			
+			Ele te esmaga até transformá-lo em lama. Você tem sorte que não seja um carnívoro.
+			
+			*** Volte para casa.
+				~call goHome()
+	
+	* Empurre-o para dentro da lama pegajosa.
+		~call battle(perception_18, winTrap, loseTrap)
+		
+		**= winTrap
+		
+			Você está perturbando o equipamento de banho, empurrando-o lentamente para dentro do poço de areia, onde ele fica preso.
+			
+			A partir daí, é muito fácil eliminar aquela criatura lenta e pacífica. Ela geme e afunda na lama.
+			
+			> wonContinue
+		
+		**= loseTrap
+			~set skill_stress + 10
+			
+			É raro ver a “balneal” fora da água, e a gente nem imagina o quão incrivelmente longas são suas pernas. Você passa o dia todo planejando seu ataque e perseguindo a “balneal” até a área de lama, apenas para descobrir que ela não tem _nenhum_ problema em atravessá-la... indo direto para o outro lado, onde você não consegue alcançá-la. Você desiste, derrotado.
+			
+			"Devíamos ter simplesmente eliminado aquilo", resmunga Vace. "O plano _seu_, tão estúpido, nos custou um dia inteiro..."
+			
+	* Não o machuque.
+		~set love_vace--
+		
+		Este animal gigante e dócil é uma parte importante do ecossistema local! Ele ajuda a controlar a quantidade de algas na água e remove a matéria orgânica acumulada. Além disso, serve de alimento para diversas espécies de pequenos animais voadores que se alimentam dos pequenos peixes que ele expele.
+		
+		Você conta tudo isso para Vace, mas ele apenas revira os olhos.
+		
+	*= wonContinue
+		~set love_vace++
+		
+		Eles são impróprios para consumo... mas sua pele pode, potencialmente, ser utilizada como material de construção, e sua gordura pode, talvez, ser queimada como fonte de combustível.
+		
+		Mas seria incrivelmente desagradável colher... além disso, tudo está preso na lama.
+		
+		Você tenta?
+		
+		** Colha-o.
+			~set skill_stress + 20
+			~set card = fellingGiant
+			
+			Não faz sentido matar um animal sem utilizar seu corpo para alguma finalidade.
+			
+			...o que é mais fácil dizer do que fazer. Vace deixa você fazer isso sozinho, dizendo que tem algum _trabalho_ importante para fazer em outro lugar.
+			
+			-
+			~set skill_kudos + 20
+			
+			Cinco horas depois, você estará exausto e coberto da cabeça aos pés de lama e de uma substância viscosa e tóxica. O cheiro é indescritível.
+			
+			Você carrega a criatura em um veículo flutuante e a arrasta de volta para a colônia. Utopia fica horrorizada com essa criatura repugnante, mas te elogia pelo seu trabalho. Talvez a equipe de construção tenha alguma ideia do que fazer com dez metros quadrados de pele de criatura aquática.
+			
+		** Deixe que apodreça.
+		
+			Tenho certeza de que algo aparecerá rapidamente para devorar o cadáver dessa criatura.
+			
+	
+=== huntDysUnisaur ==============================================
+	~if job = hunt
+	~if mapspot = miniboss
+	
+	// dys can be 'dead', but not a tree
+	~if !mem_dys_transform
+	
+	~set sprite = unisaur
+	
+	~set mem_xeno_unisaur++
+	~set bg= swamp_close
+	~set right = unisaur
+	
+	Você e Vace estão rastreando um unisauro – um filhote, que ainda não é habilidoso em esconder seus rastros. Quando vocês o encurralam, ele parece... confuso. Ele pisca para vocês com curiosidade.
+	
+	Mas quando Vace move a mão em direção à arma, ela abre sua terrível boca e ruge para você, revelando o horrível forno de seu ventre vazio, enquanto sua face se retrai.
+	
+	-
+	~set left = dys
+	
+	De repente, Dys aparece entre você e o unisaur. "Não este," ele diz.
+	
+	-
+	
+	~set charas = none
+	~setif mem_wallGoBoom && mem_dead_dys ? left = vace_furious : left = vace
+	~set right = dys
+	~set speaker = vace
+	
+	[if mem_wallGoBoom && mem_dead_dys]
+		"É você!" Vace exclama, apontando a arma para Dys. "Seu terrorista! Eu vou te prender!"
+	[else]
+		"Saia da minha frente", rosnou Vace. "Senão, as coisas vão ficar feias."
+	[end]
+	
+	-
+	
+	~set right = dys_angry
+	~set speaker = dys
+	
+	"Quero ver você tentar, seu boneco de ação idiota!", responde Dys, levantando os punhos como se estivesse pronto para lutar contra Vace, com seu rifle de precisão e tudo.
+	
+	* "Vamos, temos coisas melhores para fazer."
+		~ifd love_vace >= 80
+		~set left = vace
+		
+		Ele olha fixamente para Dys, depois para você. Suas narinas se dilatam com a respiração pesada.
+		
+		"Tudo bem", ele murmura, abaixando o rifle. "Afinal, é só um filhote."
+		
+	* Mude entre Dys e Vace.
+		~set left = vace_furious
+		~set speaker = vace
+		
+		"O que você está fazendo?!" Vace exclama. "Você deveria ser meu parceiro! Por que você está protegendo esse animal idiota?"
+		
+		-
+		
+		~set speaker = dys
+		
+		"Não é burrice!", rebate Dys. "É para ele viver aqui, não nós! Não se pode simplesmente matar algo por estar fazendo o que deveria fazer!"
+		
+		Ele afasta o dinossauro de volta para a floresta e, em seguida, corre em uma direção diferente.
+		
+		-
+		~set charas = none
+		~set left = vace
+		~set love_vace--
+		~set speaker = vace
+		
+		Você acompanha Dys com seu rifle, mas você agarra o braço dele para impedir que ele faça algo muito estúpido.
+		
+		[if mem_wallGoBoom && mem_dead_dys]
+			"Vou contar ao Rhett que você se aliou a um traidor", rosnou Vace.
+		[end]
+		
+	* Apoie a Vace.
+		~set left = vace
+		~set love_dys - 10
+		
+		Vace levanta a arma e mira no dinossauro. Dys solta um grito de guerra, com a voz embargada, e ataca-o com um bastão.
+		
+		** Lute contra a dislexia!
+			~call battle(combat_18)
+			
+			***= win
+				~set right = dys_sad
+				
+				Dys golpeia Vace com a bengala no rosto, quase o derrubando, mas você não cai tão facilmente. Você tropeça Dys e o chuta com força nas costelas. Talvez um pouco forte demais – você sente como se algo tivesse se quebrado.
+				
+				Dys se encolhe em posição fetal e solta um soluço de dor, provavelmente tanto pela dor física quanto pela incapacidade de defender essa criatura da floresta. Essa criatura horrível e mortal, que teria matado e comido Dys com a mesma facilidade que qualquer outro.
+				
+				Você ouve Vace atirar no Unisaure. Ele se aproxima e oferece ajuda a Dys para que ela se levante.
+				
+				-
+				~set love_dys--
+				
+				"Vai à merda", murmura Dys, encolhendo-se ainda mais.
+				
+				Os dois o deixem lá.
+				
+			***= lose
+				
+				Vocês são dois dos soldados mais dedicados da colônia! Não há como vocês perderem para...
+				
+				-
+				
+				~set right = dys
+				~set skill_stress + 20
+				~set effect = screenShake
+				
+				WHAP! Tudo bem, o Dys pode ser um nerd magricelo, mas ele sabe como usar aquela bengala. E não é como se você quisesse _atirar_ nele, então você está em uma posição desfavorável em termos de alcance, e...
+				
+				...pelo menos, é o que você se diz quando é jogado no chão, encarando o céu. Há um zumbido agudo nos seus ouvidos, e você tem quase certeza de que é uma concussão.
+				
+				-
+				
+				~set speaker = vace
+				
+				Você e Vace conseguem se levantar, cambaleando. O dinossauro robótico desapareceu, mas Dys ainda está lá, olhando para vocês e respirando com dificuldade.
+				
+				Você cospe sangue. "Tudo bem, de qualquer forma, já acabou. Vamos."
+				
+				-
+				
+				Ao se despedir, Vace se vira para olhar para Dys novamente. "Da próxima vez que você fizer algo assim", Vace o ameaça, "eu vou te matar. Ninguém saberá, ninguém se importará, ninguém contará."
+				
+				Então, ele te encara até que você engula em seco e acene com a cabeça em sinal de concordância.
+		
+		
+=== huntUnisaurAggro ==============================================
+	~if job = hunt
+	~if mapspot = miniboss
+	
+	~set sprite = unisaur
+	
+	~set bg = swamp
+	~set mem_xeno_unisaur++
+	
+	É um unisaur! Você e Vace se escondem entre a vegetação para observá-lo. Ele se esfrega contra uma árvore viscosa, aparentemente sem perceber a sua presença...
+	
+	-
+	~set left = unisaur
+	~set effect = screenShake
+	
+	...até que, de repente, acontece! Sua cabeça se vira bruscamente em sua direção, suas narinas se dilatam enquanto ela detecta seu cheiro. Sua mandíbula se abre cada vez mais, revelando dentes finos e brilhantes, e uma luz terrível que emana de seu interior. Parece que ela não se alimenta há algum tempo.
+	
+	Ele rosna e avança. Você o observa, com os olhos arregalados. O que você faz?
+	
+	* Peça para o seu “unisaur” de estimação ajudar!
+		~if call_hasPet(unisaur)
+		~set right = unisaur2
+		
+		[=mem_unisaurName] se move rapidamente entre você e o unisaur furioso. Ele para, levanta o corpo e, em seguida, se aproxima dela lentamente, abaixando a cabeça em sinal de submissão.
+		
+		Você observa os dois animais circulando um ao redor do outro, enquanto o segundo dinossauro se aproxima cada vez mais do chão, esgueirando-se. 
+		
+		-
+		~set skill_animals++
+		
+		Então... o [=mem_unisaurName] regurgita parte da sua última refeição para compartilhar com o dinossauro faminto. É... bem, vocês podem imaginar que isso é uma coisa que eles fazem.
+		
+		Você está com nojo. "Eca, o que você dá para essa criatura comer?"
+		
+	* Mantenha-se firme
+		~call battle(combat_18)
+		
+		**= win
+			~set mem_unisaurWounded
+			~set love_vace++
+			
+			Você e Vace emergem da vegetação, correspondendo à energia do unisauro. A criatura se levanta e ruge surpresa com sua tática de intimidação, e vocês se abaixam e disparam seus rifles.
+			
+			As balas do drone perfuram a pele coriácea do unisauro, que ruge novamente, desta vez de dor, e gira para se embrenhar na mata.
+			
+			-
+			~set charas = none
+			~set left = vace
+			
+			"Droga!" Vace exclama. "Quase consegui!"
+			
+			Você está vivo, o que já é um bom sinal. Talvez ele morra por causa dessas feridas!
+			
+		**= lose
+			~set mem_unisaurWounded
+			~set skill_stress + 30
+			~set status = injured
+			~set charas = none
+			
+			Você causa ferimentos fatais no Unisaur, mas está muito machucado para persegui-lo quando ele foge. Talvez você encontre seu corpo um dia.
+			
+			Você pede por socorro e se apoia em uma árvore, esperando ser resgatado.
+			
+			*** Volte para casa.
+				~call goHome()
+		
+	* Corra o mais rápido que puder.
+		~call battle(animals_18, winAnimals, loseAnimals)
+		
+		**= winAnimals
+			~set charas = none
+		
+			Você não precisa ser mais rápido que o “unisaurio”... apenas mais rápido que o Vace.
+			
+			Você sabe que os dinossauros Unisa não gostam de atravessar água, então você escolhe um caminho pela parte mais profunda do pântano. Vace segue sua liderança, e vocês dois escapam do xenomorfo furioso.
+			
+			Você _provavelmente_ não o teria deixado para trás... ele a teria deixado? Que bom que você não precisa descobrir.
+		
+		**= loseAnimals
+			Você não precisa ser mais rápido que o “unisaurio”... apenas mais rápido que o Vace.
+			
+			-
+			~set skill_stress + 30
+			~set status = injured
+			
+			Infelizmente, você não é mais rápido que o Vace. Ele escapa, e você... bem, digamos que não tem a mesma sorte.
+			
+			A criatura, semelhante a um dinossauro, dá uma mordida forte no seu braço e te arrasta, depois te cospe e tosse repetidamente. Você imagina que deve ter um gosto ruim. Ela te dá um chute irritado.
+			
+			-
+			~set charas = none
+			
+			Quando Vace retornar para você, o dinossauro já terá partido, desanimado e ainda faminto. Apesar de estar vivo, você está gravemente ferido e incapaz de continuar.
+			
+			*** Volte para casa.
+				~call goHome()
+		
+		
+=== huntUnisaurAggroHorn ==============================================
+	~if job = hunt
+	// will spawn immediately after huntUnisaurAggro, hopefully not in the same place
+	~if mapspot = high_miniboss
+	~if mem_unisaurWounded
+	~if repeat
+	
+	~set sprite = dirt
+	
+	~set bg = swamp
+	~set skill_kudos + 10
+	~set mem_unisaurWounded = false
+	~set card = unisaurHorn
+	
+	Olha só isso. É um cadáver de um dinossauro, apodrecendo aqui nessa lama grossa. Talvez seja aquele que você feriu!
+	
+	A carne não é comestível, mas você imagina que poderia coletar aquela chifre brilhante. _Alguém_ provavelmente vai querer estudá-la.
+	
+	
+=== huntManticores ==============================================
+	~if job = hunt
+	~if mapspot = miniboss
+	~if repeat
+	
+	~set sprite = manticore
+	
+	~set bg = swamp_close
+	
+	Você e Vace ouvem um barulho alto e gutural vindo de perto: duas mantícoras estão lutando! Elas estão tão concentradas na batalha que nem notam a aproximação de vocês.
+	
+	-
+	~set left = manticore
+	~set right = manticore2
+	~set speaker = manticore // bigger in front
+	
+	Uma das criaturas mantícoras parece muito mais velha que a outra, com a cauda cortada e a juba emaranhada, adornada com flores antigas e desbotadas. A mais jovem está em muito melhor estado, mas é significativamente menor.
+	
+	* Torça pelo jovem.
+		~set var_root = young
+		> watch
+		
+	* Torça pelo mais experiente.
+		~set var_root = old
+		> watch
+		
+	* Elimine-os dois.
+		~call battle(combat_20, winBoth, loseBoth)
+		
+		**= winBoth
+			~set mem_huntManticores_killed
+			~set skill_combat++
+			~set speaker = vace
+			
+			Você saca seu rifle e o aponta para o casal que está brigando. "Com certeza", Vace murmura, fazendo o mesmo.
+			
+			As mantícoras estão tão distraídas que você consegue eliminá-las rapidamente.
+			
+			-
+			~set charas = none
+			~set love_vace++
+			~set skill_kudos + 5
+			~setif !mem_huntManticores_killed ? mem_defense++
+			~set left = vace_happy
+			
+			Você e Vace se dão um tapinha de mãos. Mais duas criaturas que não atacarão a colônia! A carne delas não é comestível, e suas peles não têm muita utilidade, mas você remove seus rabos e garras – talvez alguém lhe dê alguns elogios por isso.
+			
+		**= loseBoth
+			~set love_vace++
+			~set speaker = vace
+			
+			Você saca seu rifle e o aponta para o casal que está brigando. "Com certeza", Vace murmura, fazendo o mesmo.
+			
+			Ao ouvir o som dos seus rifles de dardo, as mantícoras se viram e fixaram sua localização. Com um grito estrondoso que fazia os ossos tremerem, elas se moveram em uníssono e avançaram em sua direção, atravessando a vegetação rasteira, esquecendo suas disputas.
+			
+			-
+			~set skill_stress + 50
+			~set charas = none
+			
+			Vace consegue ferir uma criatura o suficiente para que ela se vire e fuja, mas a outra consegue enroscar suas garras no ombro de Vace antes que ele consiga assustá-la.
+			
+			Ai...
+			
+	*= watch
+		~set skill_animals++
+		
+		Você e Vace se acomodam para assistir à luta.
+		
+		A jovem mantícora tem a velocidade a seu favor e confunde a mais velha, chicoteando-a com o rabo no rosto. _Crack crack!_ Como um chicote, ela golpeia a mantícora mais velha na testa. Enquanto a mantícora mais velha abre a mandíbula em dor furiosa, a jovem se move rapidamente e ataca com suas garras semelhantes às de um caranguejo.
+		
+		[if var_root = young]
+			Você torce silenciosamente por si mesmo. Vace levanta o punho em sinal de vitória. Viva a juventude!
+		[end]
+	
+		-
+		~set skill_combat++
+	
+		Mas o mais velho tem paciência, resistência e sabedoria. Ele aguenta os golpes, esperando até que o mais jovem comece a se cansar. Ele recua sempre que o mais jovem ataca, até que suas patas traseiras estejam firmemente apoiadas em uma árvore. O mais jovem, confiante de que seu oponente não pode escapar, vai para o ataque final...
+		
+		O mais velho estava guardando suas energias para este momento. Ele apoia as patas traseiras na árvore e se impulsiona para cima, caindo diretamente sobre o mais jovem, em suas costas! Ele ataca com ferocidade as laterais do mais jovem!
+		
+		-
+		~set charas = none
+		~set left = manticore
+		
+		A luta termina em um instante. A mantícora mais velha, com metade da cauda, vence e domina a área. A mais jovem tenta escapar, mas desaba perto dali, sangrando abundantemente devido a ferimentos profundos nas laterais do corpo. Parece que ela não conseguirá se levantar novamente.
+		
+		[if var_root = old]
+			Você acena com a cabeça, demonstrando respeito pela mantícora mais velha, admirando-a. A sabedoria supera a juventude. Algo para se lembrar.
+		[end]
+		
+		Vace faz um gesto como se estivesse apontando uma arma e atirando – ele acha que você deveria matá-los agora.
+		
+		** Mate-os.
+			~call battle(combat_18, winOne, loseOne)
+			
+			**= winOne
+				~setif !mem_huntManticores_killed ? mem_defense++
+				~set mem_huntManticores_killed
+				~set charas = none
+				~set love_vace++
+				~set left = vace_happy
+				~set skill_kudos + 5
+			
+				Você elimina o vencedor e, em seguida, finaliza o mais jovem.
+			
+				Você e Vace se dão um tapinha de mãos. Mais duas criaturas que não atacarão a colônia! A carne delas não é comestível, e suas peles não têm muita utilidade, mas você remove seus rabos e garras – talvez alguém lhe dê alguns elogios por isso.
+				
+			**= loseOne
+				~set charas = none
+				
+				Você elimina o vencedor e então se volta para terminar o trabalho no mais jovem...
+				
+				...espera, para onde foi?
+				
+				-
+				
+				~set right = manticore2
+				~set effect = screenShake
+				~set skill_stress + 30
+				~set status = injured
+				
+				...não estava tão indefesa como você pensava! Ela salta por trás de você e crava seu “pé-agulha” no seu ombro. Você grita de dor, alertando Vace, que a afasta.
+				
+				Enquanto a criatura se esconde na floresta, Vace solicita uma evacuação de emergência.
+				
+				*** Volte para casa.
+					~call goHome()
+				
+		** Deixem-nos em paz.
+			~set love_vace--
+			~set charas = none
+			~set left = vace
+			
+			Você se vira e vai embora. Assim que você se afasta o suficiente das mantícoras, Vace se volta para você.
+			
+			"Do que se tratava aquilo?", ele exige. "Nós _deveríamos_ estar eliminando animais perigosos aqui! Aquela era a oportunidade perfeita!"
+			
+			*** "Ele mereceu uma morte digna de um guerreiro."
+			
+				Você parece estar um pouco mais tranquilo com essa resposta.
+				
+				"Foi uma luta boa", ele admite. "Ela merecia ser tratada com respeito."
+				
+				>! continueVace
+			
+			*** "Não importa, logo estará morto."
+			
+				Você bufa. "Provocar brigas com oponentes mais jovens e mais rápidos? Provavelmente."
+				
+				>! continueVace
+			
+	* Dê o fora daqui!
+		~set love_vace--
+		~set charas = none
+		~set left = vace
+		
+		Você se vira e vai embora. Assim que estiver longe o suficiente das mantícoras, Vace exige uma explicação.
+		
+		"Que droga?", ele diz, aproximando-se de você. "Poderíamos ter esperado para ver o que aconteceria!"
+		
+		** "Eu não queria ver eles se matando."
+		
+			Vace debocha. "O que, como se fosse diferente quando se usa um rifle acoplado a um drone?"
+			
+			>! continueVace
+			
+		** "Nós não conseguimos levar os dois."
+		
+			"Podíamos simplesmente ter deixado que eles se desgastassem e, em seguida, matado o vencedor", resmunga Vace.
+			
+			>! continueVace
+		
+	*= continueVace
+	
+		"Da próxima vez," ele avisa, "eu vou entrar. Com você ou sem você."
+	
+			
+=== huntSymWarn ==============================================
+	~if job = hunt
+	~if mapspot = miniboss
+	~if repeat
+	~if !mem_dead_sym
+	
+	~set sprite = manticore
+	
+	~set bg = swamp_close
+	
+	Você e Vace estão caminhando por uma área densamente arborizada. As árvores “goopwillow”, com seus galhos pendentes, parecem se fundir umas nas outras, formando uma massa impenetrável. Você mal consegue enxergar algo ao seu redor enquanto avança com cuidado.
+	
+	[if love_sym >= 20]
+		Você percebe que Sym está escondido atrás de uma árvore. Ele coloca o dedo nos lábios e faz um gesto para que você se aproxime.
+	[else]
+		Você teve a impressão de ter visto algum movimento no canto do olho, mas quando você olha para lá, não há nada.
+	[end]
+	
+	* Recue-se e sussurre para a Sym.
+		~if love_sym >= 20
+		~set left = sym_happy
+		
+		[if mem_date_sym]
+			"O que uma pessoa tão boa como você está fazendo em um lugar como este?", diz Sym, beijando sua testa.
+		[else]
+			"O que uma pessoa tão boa como você está fazendo em um lugar como este?", pergunta Sym, sorrindo.
+		[end]
+		
+		-
+		~set left = sym
+		
+		"Achei que você gostaria de saber que está prestes a ser atacada por um grupo de mantícoras", ele continua. "Elas estão te seguindo e vão atacar quando você chegar na clareira que está à frente."
+		
+		"Se você seguir para o oeste e atravessar o rio, eles não o seguirão."
+		
+		** Evite as mantícoras.
+			~set charas = none
+			
+			Você diz a Vace que vê uma rota melhor do outro lado do rio. Ele resmunga, mas concorda em mudar de direção.
+			
+			Não é necessariamente _melhor_, mas pelo menos não há monstros por lá.
+	
+		** Avise Vace e lute contra as mantícoras.
+			~set skill_rebellion--
+			~set var_warn
+			~set left = sym_sad
+			
+			Você veio até aqui para caçar criaturas perigosas, e as mantícoras são criaturas perigosas. Pelo menos, você está preparado para enfrentá-las.
+			
+			Sym parece surpreso quando você compartilha seu plano cruel. "O que... por quê?", ele pergunta, franzindo a testa. "Eu estou tentando te manter _seguro_, não..."
+			
+			-
+			~set charas = none
+			~set speaker = sym
+			
+			Ele balança a cabeça. "Eu pensei que você fosse diferente", ele diz, em tom suave, e então desaparece entre as árvores, sem deixar vestígios.
+			
+			Você o avisa com antecedência. Ele sorri, cheio de entusiasmo.
+			
+			*** Combate!
+				~call battle(combat_18)
+	
+		** Não avise o Vace.
+			~set skill_rebellion++
+			~set charas = none
+			
+			Você fica para trás, fingindo que está cansado. Como era de se esperar, Vace não diminui o ritmo para que você consiga alcançá-lo; ele simplesmente diz para você apressar o passo e segue em frente.
+			
+			Você está a uma distância segura quando ouve os sons de uma emboscada, e então ouve Vace gritando – e, em seguida, gritando desesperadamente.
+			
+			-
+			
+			~set left = vace
+			~set love_vace--
+				
+			Você vai ao seu resgate e afasta os invasores com algumas fotos aéreas bem tiradas.
+			
+			"Obrigado, _parceiro_," Vace resmunga. Ele sofreu apenas ferimentos leves, mas nada que uma cama de tratamento não possa resolver. O que o incomoda, principalmente, é o fato de que você teve que salvá-lo. Isso, junto com a dor, o torna uma companhia bem... peculiar.
+		
+	* Finja que você não viu a Sym.
+		~if love_sym >= 20
+		
+		> ambush
+	
+	* Atenção: Informe sobre a presença de Sym.
+		~if love_sym >= 20
+		~set left = vace
+		
+		Sym desaparece na floresta tão rapidamente que, quando Vace se vira, ele já sumiu.
+		
+		"O _que?_" Vace franze a testa. "Vamos lá, abra os olhos e preste atenção, [Name]. Concentre-se no que realmente estamos aqui para fazer: matar alienígenas!"
+		
+		> ambush
+	
+	* Continue.
+		= ambush
+		~if love_sym < 20
+		~set bg = swamp
+	
+		Você continua pelo único caminho, passando pelas árvores com uma substância pegajosa, até que ele finalmente se abre em uma clareira. Você suspira de alívio – estava ficando bem claustrofóbico ali!
+		
+		-
+		~set left = manticore
+		~set effect = screenShake
+		
+		Seu momento de tranquilidade é interrompido por um rosnado – e então, as mantícoras atacam!
+		
+		** Defenda-se!
+			~call battle(combat_20)
+		
+		**= win
+			~set mem_huntSymWarn_Win
+			~set charas = none
+			
+			[if var_warn]
+				Você não se surpreendeu com a emboscada, graças ao aviso de Sym. A partir daí, é só eliminá-los até que estejam mortos.
+			[else]
+				Você é pego de surpresa, mas não importa – o importante é eliminá-los antes que eles possam te matar.
+			[end]
+			
+			-
+			~setif !mem_huntSymWarn_Win ? mem_defense++
+			
+			É possível perceber pelos corpos que essas mantícoras eram jovens e estavam mal alimentadas. Provavelmente, estavam desesperadas para tentar atacar você e Vace. Elas são bonitas, de certa forma, quando não estão tentando comê-los.
+			
+		**= lose
+			~set skill_stress + 30
+			~set status = injured
+			~set mem_symSaved++
+			~set charas = none
+			
+			Você está completamente desorientado. Acha que vai ser atacado e ter a garganta rasgada, mas de repente, o animal levanta a cabeça, fareja o ar e foge rapidamente.
+			
+			Vace assume o crédito por ter assustado a criatura, mesmo enquanto solicita uma evacuação médica de emergência.
+		
+			*** Volte para casa.
+				~call goHome()
+				
+				
+=== huntFaceless ==============================================
+	~if job = hunt
+	~if mapspot = miniboss
+	// save the faceless for the facility before they show up here
+	~if mem_huntFacilityWon
+
+	~set sprite = faceless
+	
+	~set bg = swamp
+	~set mem_xeno_faceless++
+	~set left = vace
+	
+	Você _sente_ o tremor antes de ouvi-lo, uma vibração profunda no seu peito que faz você sentir, instintivamente, um arrepio de medo. O “animal” que existe em seu corpo _lembra_ desse som.
+	
+	Mesmo Vace hesita em avançar. Ele se abaixa e se move lentamente, abrindo caminho entre as árvores viscosas, até que simplesmente... para.
+	
+	"Droga," ele pragueja, olhando para você com medo e surpresa. "Será que é...?"
+	
+	-
+	
+	~set charas = none
+	~set left = faceless
+	
+	Você supera seu medo e se arrasta até ficar ao lado de Vace. Através de uma fresta nas árvores, você vê a forma colossal de uma Criatura Sem Rosto, a mesma criatura que destruiu sua colônia pouco antes do seu décimo quinto aniversário.
+	
+	É do tamanho de um prédio, mesmo quando está deitado. Os tentáculos rosados e carnudos que formam sua “cabeça” pulsam e se contorcem dentro da abertura, ladeada por dentes, que serve de pescoço, e alguns se projetam para fora, como uma cornucópia de horror.
+	
+	-
+	= what
+	
+	Você e Vace estão paralisados de terror diante da criatura que está à sua frente.
+	
+	Você não consegue saber se a criatura está _dormindo_ ou apenas... ignorando você, como um predador de topo ignora um inseto, mas parece que ela não notou sua presença.	
+	
+	* Toque nele para provar sua coragem.
+		~if once
+		~ifd skill_bravery >= 50
+		~call battle(animals_18, winPoke, losePoke)
+	
+		**= winPoke
+			
+			Você se aproxima lentamente e coloca a mão em seu flanco coriáceo. Está quente ao toque, e de perto, você pode ver como sua pele está coberta de pequenas manchas de musgo e fungos.
+			
+			-
+			~set love_vace++
+			
+			Ele continua sem perceber a sua presença. Você retorna cuidadosamente para perto de Vace, que o observa com uma mistura intensa de admiração e inveja.
+			
+			>> what
+			
+		**= losePoke
+			~set skill_stress + 10
+			
+			Você se aproxima lentamente e coloca a mão em seu flanco coriáceo. Está quente ao toque, e de perto, você pode ver como sua pele está coberta de pequenas manchas de musgo e fungos.
+			
+			Ele respira profundamente e se move durante o sono – talvez em um estado de repouso? – e quase te esmaga quando se vira para encontrar uma posição mais confortável. Você quase se molha de tanto se esforçar para escapar.
+			
+			-
+			~set love_vace++
+			
+			Você rapidamente retorna para Vace, que o observa com uma mistura intensa de admiração e inveja.
+			
+			>> what
+	
+	* Ataque-o diretamente.
+		~ifd skill_combat >= 70
+		~call battle(combat_25, winImpossible, loseImpossible)
+	
+		**= winImpossible
+					
+			[if story_huntThumper]
+				Você ainda tem alguns explosivos que sobram de quando você destruiu o dispositivo de detecção. Vace acha desonesto usá-los contra um inimigo adormecido, mas ele segue sua liderança enquanto você coloca os explosivos o mais perto possível dos seres sem rosto, tanto quanto se atreve.
+				
+				Para finalizar, você joga sua última carga explosiva na boca tentacular e brilhante da criatura e _corre_. A Criatura Sem Rosto desperta justamente a tempo de ser atingida pelas explosões. Seu gemido ensurdecedor sacode o chão, quase te derrubando, mas você se recompõe e dispara seu rifle de drones para eliminá-la.
+			[else]
+				Preparem-se, vocês dois. Enfrentar um “Faceless” sozinho... vocês têm sorte que Rhett e Utopia não estão aqui para ver isso!
+				
+				Vocês se separam, na esperança de forçar a criatura a dividir sua atenção, e então, a atacam com seus rifles de drone. A Criatura Sem Rosto desperta com um gemido que sacode o chão, e ela tenta se levantar... mas então, cai novamente, derrotada pelo seu poder de fogo.
+			[end]
+			
+			-
+			~set charas = none
+			~set love_vace++
+			~set card = defeatedFaceless
+			~set mem_defeatedFaceless
+			~call cheevo(story_kill_faceless)
+			
+			Você teve muita sorte... e também, foi _extremamente ousado_ até mesmo tentar isso! Você está _radiante_. Ele sobe em cima do Ser Sem Rosto e uiva de vitória.
+			
+			-
+			~set mem_defense++
+			
+			Você se aproxima do corpo da enorme criatura com um pouco mais de hesitação. Suas lembranças da destruição da colônia ainda estão muito vívidas – uma dor que Vace jamais poderia compreender. No entanto, você sente uma estranha sensação de... _alívio_, ao perceber que, desta vez, você _venceu_.
+			
+			_Este_ ser sem rosto não irá destruir a colônia, nem matar aqueles que você ama.
+			
+		**= loseImpossible
+			
+			O Ser Desprovido de Rosto aceita o seu desafio, erguendo-se acima de você e abrindo sua terrível boca, repleta de dentes, para lançar contra você um rugido ensurdecedor que faz tremer suas entranhas.
+			
+			Você... percebe rapidamente que está em desvantagem, mas não rápido o suficiente para se salvar. Vace é derrubado por uma patada de suas poderosas patas traseiras, e seu corpo emite um terrível som de _estalido_ ao cair, e ele não se levanta novamente.
+			
+			-
+			
+			Então... a criatura se volta para você. Ela _olha_ para você, de alguma forma; você sente que ela percebe sua presença, de uma maneira quase sobrenatural. Com um rugido terrível, ela avança em sua direção, usando todo o seu peso contra você...
+			
+			-
+			
+			~set bg = darkness
+			~set skill_stress + 30
+			~set status = injured
+			
+			É como ser atingido por um pequeno planeta. Você ouve seus ossos estalarem enquanto ele o esmaga na lama, e então...
+			
+			...você deixa de sentir qualquer coisa.
+			
+			-
+			
+			~set bg = medbay
+			~set left = utopia
+			~set speaker = utopia
+			~set card = leftForDead
+			
+			Você acorda na enfermaria, desorientado e sentindo dor. Sua cabeça, em particular, está latejando tanto que mal consegue pensar. Utopia está segurando sua mão.
+			
+			"Doces, não nos assuste mais nunca", ela diz, limpando os olhos com a outra mão. Você olha para o lado e vê Vace, visivelmente abalada, bebendo um copo de suco, enquanto Rhett a observa com preocupação.
+			
+			-
+			
+			"Talvez o Helios não saiba o que aquelas criaturas são capazes de fazer", diz Utopia, com a voz quase inaudível, "mas nós, os garotos da colônia, sabemos melhor. Não desperdice sua vida tentando consertar algo que já aconteceu."
+			
+			Você teve muita sorte de ter sobrevivido.
+			
+			*** Volte para casa.
+				~call goHome()
+	
+	* Solicitação de reforço.
+		~set skill_animals++
+		
+		A comunicação de vocês não alcança a base a partir daqui, então vocês ficam para monitorar a criatura gigante, enquanto Vace vai procurar ajuda.
+		
+		O seu trabalho é simples, durante a primeira hora. A criatura, quase sem rosto, mal se move, quase nem respira. Após uma hora, ela parece... despertar de seu estado de dormência, mas apenas para se levantar e balançar os pés, agitando seus tentáculos aparentemente de forma aleatória.
+		
+		Uma criatura semelhante a um pássaro pousa em suas costas e bicava o musgo vivo que cresce em seus ombros largos, mas ele não percebe.
+		
+		-
+		
+		~set charas = none
+		~set midright = utopia
+		~set right = vace
+		~set speaker = utopia
+		
+		Depois de um total de duas horas, Utopia e Vace e uma segunda equipe de caça chegam em seus planadores. Utopia dá uma olhada no Sem Rosto e empalidece. "Estrelas", ela amaldiçoa baixinho. "Tem certeza que está... inativo?"
+
+		Você confirma que ele não se moveu de onde está.
+		
+		-
+		
+		~set speaker = vace
+		
+		"Então, como vamos fazer isso?", pergunta Vace, movendo-se de um pé para o outro, com uma excitação quase incontrolável. "Sua equipe vai se aproximar do outro lado, ou...?"
+		
+		-
+		
+		~set speaker = utopia
+		
+		"O que?", pergunta Utopia, sem tirar os olhos da Criatura Sem Rosto. "Ah, querida, não temos a menor chance de derrotar essa coisa. Vamos apenas marcá-la, para garantir que ela não se aproxime mais da colônia."
+		
+		-
+		
+		~set speaker = vace
+		
+		"Podemos pegá-la!" Vace insiste. "Ela está praticamente dormindo! É presa fácil!"
+		
+		-
+		
+		~set skill_kudos + 5
+		~set speaker = utopia
+		
+		Utopia o encara com um olhar de superioridade. "Bem, eu não faço ideia do que você está falando", ela diz, arrastando as palavras. "Mas não vou permitir que você vá por aí agindo de forma tola por causa disso."
+		
+		Vace abre a boca, estreita os olhos e, em seguida, a fecha. A forma de falar peculiar de Utopia, que parece ter saído diretamente dos vídeos holográficos, parece tê-lo deixado sem palavras.
+		
+		A equipe de caçadores mais experiente identificou a criatura “Sem Rosto”, e a Utopia lhe concedeu alguns pontos de reconhecimento por tê-la encontrado.
+		
+	* Deixe isso.
+		~set charas = none
+	
+		Você se vira e vai embora. Você já tem memórias suficientes dessa criatura para durar uma vida inteira.
+		
+		Ele tenta te provocar sobre isso, mas você apenas balança a cabeça. Ele não consegue entender o quão traumático é apenas estar perto de um desses.
+		
+		
+/******************************************************************************* }*/
+/** Hunting - Boss ************************************************************/
+/******************************************************************************* {*/
+
+=== huntUnisaurChill ==============================================
+	~if job = hunt
+	~if mapspot = boss
+	
+	~set sprite = unisaur
+	
+	~set bg = swamp
+	~set mem_xeno_unisaur++
+	
+	Está ficando tarde, e você e Vace deveriam estar indo para casa em breve.
+	
+	Então, você o avista. Lá, em um planalto a meio quilômetro de distância, brilhando sob um raio de luz azul do entardecer: um “unisaur”.
+	
+	-
+	~set bg = swamp_close
+	~set left = unisaur2
+	
+	Você retira seus óculos de visão avançada. Este, em particular, tem uma coloração muito bonita, um azul-branco pálido. Os últimos raios de sol brilham em sua crina multicolorida enquanto ela bate o chão com as patas e fareja o ar.
+	
+	Você se sente atraído por sua beleza sombria. A questão é... quando foi a última vez que ele se alimentou?
+	
+	[if story_huntDysUnisaur]
+		Você olha ao redor, procurando por Dys... mas, desta vez, não há sinal dele.
+	[end]
+	
+	* Tente se aproximar.
+		~call battle(animals_18)
+		
+		**= win
+			~set skill_animals++
+			
+			Ela te observa, esperando que algo de ruim aconteça.
+			
+			Você se aproxima muito, muito lentamente, parando por alguns minutos de cada vez para que ele se acostume com o seu cheiro. Leva quase uma hora para você chegar ao platô, mas, quando você finalmente chega, o dinossauro se curva, como se estivesse aceitando sua presença.
+			
+			O que você faz?
+			
+			*** Capture-o.
+				~ifd skill_animals >= 40
+				
+				~set mem_capturedUnisaur++
+				
+				Esta criatura selvagem e magnífica está longe de ser domesticada, e você se pergunta se essa é a atitude correta. Mas você sabe que, se fosse a escolha de Vace, ele simplesmente a mataria, e certamente isso seria menos cruel.
+				
+				Você tem um momento em que olha nos olhos da pessoa e vê inteligência. Uma inteligência perigosa.
+				
+				-
+				
+				...mas, na verdade, ele te acompanha pela encosta sem nenhum problema. Você sente que ele _escolheu_ você... ou, pelo menos, ele está curioso o suficiente sobre você para querer saber mais sobre você.
+				
+				-
+				
+				~set bg = geoponics
+				~set effect = holopalm
+				~setif mem_dead_dad ? left = cal : left = dad
+				~set mem_job_tendAnimals
+				
+				[if mem_dead_dad]
+					Você usa o rádio para avisar a Cal de que está levando um novo dinossauro para casa.
+				[else]
+					Você entra em contato com seu pai por rádio para avisá-lo de que você está levando um novo “unisaur” para casa.
+				[end]
+				
+				"Um _unisaurio_?" ele ri. "Não faço ideia do que vamos fazer com _um daqueles_, mas... vamos descobrir."
+				
+				"Parece que ele confia muito em você", ele continua. "Certifique-se de visitar a Geoponics para fortalecer esse vínculo. Também poderíamos usar sua ajuda com os outros animais."
+				
+				> snippet_doneboss
+				
+			*** Elimine-o.
+				~set skill_kudos + 10
+				~set card = unisaurHorn
+				~set charas = none
+				
+				Você desferiu um golpe fatal no alienígena surpreso e sinalizou para uma equipe de resgate.
+				
+				A carne não é própria para consumo e a pele não tem muito valor, mas eles aproveitam os chifres e outros ossos para estudos.
+				
+				> snippet_doneboss
+				
+			*** Filme isso.
+				~set love_vace--
+				~set skill_animals++
+				~set speaker = vace
+				~set card = beautiful
+				
+				Com cuidado, você direciona seu dispositivo de captura de imagem para o majestoso animal e registra sua beleza cintilante. Ele o observa com curiosidade, e, no momento em que você o captura em vídeo, ele levanta ligeiramente uma das patas e urina, criando um arco-íris brilhante que cintila em um raio de luz solar.
+				
+				De tirar o fôlego.
+				
+				-
+				~set charas = none
+				~set left = vace
+				~set love_vace--
+				
+				"Você não entende", ele sussurra. "Qual é o sentido de estarmos aqui? Somos caçadores, não estamos gravando um documentário sobre a natureza."
+				
+				Ele arma seu rifle de forma barulhenta, e o momento é interrompido. A criatura “unisaur” foge antes mesmo que ele consiga disparar. Você fica aliviado.
+		
+		**= lose
+			~set left = unisaur
+			
+			Enquanto você se aproxima desajeitadamente do planalto, você se depara com mais dois dinossauros da espécie Unisaurs – e esses parecem famintos!
+			
+			Seus rostos serenos, semelhantes aos de cavalos, se abrem em sorrisos enormes, revelando fileiras de dentes afiados como agulhas. Suas mandíbulas se deslocam enquanto eles avaliam sua presa – você – e tentam determinar se conseguem engoli-lo inteiro.
+			
+			-
+			~set skill_stress + 30
+			~set status = injured
+			~set effect = screenShake
+			
+			Ambos ignoram Vace e atacam você, rasgando seu traje de proteção com suas enormes garras.
+			
+			Você pensa que, definitivamente, chegou ao fim, mas então, de repente, Vace salta para as costas de um deles. A criatura se levanta e se contorce, tentando derrubá-lo.
+			
+			-
+			~set skill_combat++
+			~set charas = none
+			
+			O segundo dinossauro gigante hesita, sua enorme garra a poucos centímetros do seu rosto, enquanto observa Vace montando em seu amigo.
+			
+			Eles se movimentam pela clareira por quase trinta segundos, antes que ela finalmente ataque Vace e fuja para a selva. Sua companheira o observa por um momento e, em seguida, o segue.
+			
+			-
+			~set left = vace_happy
+			
+			Seu terno está destruído e você está gravemente ferido, mas você ainda está vivo. E o Vace... bem, você tem que admitir: ele é um herói.
+			
+			Você solicita uma evacuação de emergência e volta para casa para cuidar de seus ferimentos.
+			
+			*** Volte para casa.
+				~call goHome()
+			
+	* Deixe-o.
+		~set skill_animals++
+			
+		Você lança um último olhar enquanto ele inclina a cabeça em direção ao céu noturno e solta um uivo melancólico. É um som incrivelmente belo, como o toque profundo de um sino que ecoa à distância.
+			
+		> snippet_doneboss
+		
+		
+=== huntFacility ==============================================
+	~if job = hunt
+	~if mapspot = boss
+	~if repeat
+	~if !mem_huntFacilityWon
+	// first step to destroying the gardeners and repeats until you kill the faceless
+	
+	~set sprite = cave
+	
+	~set bg = swamp_close
+	~set right = vace
+	
+	[if first]
+		Há algo de estranhamente... _comum_ nessa clareira. Algo que não parece natural.
+		
+		"Tem algo aqui, eu sinto," Vace murmura. "Não vamos embora até descobrirmos o que é. Nem _pensem_ em me arrastar para baixo, como vocês sempre fazem."
+	
+	[else]
+		Este é o local. Aquele ser sem rosto ainda está lá embaixo, impedindo que você explore o restante da instalação. Você terá que lutar contra ele se quiser prosseguir.
+	[end]
+	
+	-
+	~setif first ? charas = none
+	
+	[if first]
+		Tudo bem, se é assim que ele quer agir...
+		
+		Vocês se separam e caminham para os lados opostos da estranha clareira para investigar. A lama está tão... _uniforme_ aqui, como se tivesse sido alisada por uma espátula gigante ou vibrada a partir de baixo para ficar perfeitamente nivelada.
+		
+		Você se vira para ver se Vace tem alguma ideia...
+		
+	[else]
+		[if mem_huntFacilityVaceLost]
+			Vace observa a cratera no chão com alguma hesitação. É evidente que ele está se lembrando de como se machucou da última vez.
+			
+			"Fico feliz que você esteja me apoiando desta vez", ele diz. "Vamos resolver isso, juntos."
+			
+		[else if mem_huntFacilityVaceConvinced]
+			Vace olha para o buraco no chão com uma determinação sombria. "Nós vamos conseguir desta vez", ele diz, "juntos."
+			
+		[else]
+			Vace observa o buraco no chão com um ar de superioridade. "Isso vai descer", ele se gaba. "Apenas fiquem atrás e observem como um verdadeiro herói faz."
+			
+			Você imagina que ele ainda está determinado a fazer isso sozinho...
+		[end]
+	[end]
+	
+	* Mais uma vez, vamos à luta!
+		~if !first
+		> continue
+	
+	* Espere, onde foi parar o Vace?
+		~if first
+		
+		Você se foi...?
+		
+		Você corre até o local onde o viu pela última vez e descobre que o terreno desce abruptamente, revelando um buraco perfeitamente dimensionado para uma pessoa. A mochila de Vace está próxima; ele deve estar dentro.
+		
+		Você chama para ele, e ouve o eco distorcido da voz dele respondendo. Ele encontrou algo!
+		
+		-
+		~set bg = cave
+		~set skill_bravery++
+		
+		Você se arrasta atrás dele. O túnel desce abruptamente e é mais longo e estreito do que você se sente confortável. Você sente alívio quando finalmente consegue se espremer e chegar a uma grande caverna.
+		
+		Vace te ajuda a se levantar, com uma expressão assustada, e você se levanta para ver...
+		
+		-
+		~set bg = cave_array
+		~set left = faceless
+		~set speaker = vace
+		
+		...flutuando em um enorme tanque de água luminosa, está... uma Criatura Sem Rosto?!
+		
+		O recipiente, semelhante a um frasco de amostra, mas de dimensões _enormes_, é revestido por todos os lados com formações cristalinas que parecem orgânicas. Algumas são transparentes, permitindo que se veja a aberração crescendo no interior. A água dentro do recipiente ondula suavemente, projetando padrões de luz no teto da caverna. Luzes piscam em painéis de controle embutidos nas paredes próximas.
+		
+		"Que _inferno_ é este lugar", Vace murmura, dando um passo em direção ao tanque. "Aquela coisa está viva? Alguém a _criou_?"
+		
+		-
+		
+		À medida que ele se aproxima, a criatura sem rosto, dentro do recipiente, se volta para você. Seus tentáculos pressionam contra o vidro de cristal transparente, _detectando_ sua presença.
+		
+		Você observa como seus tentáculos se grudam no vidro, flexionando, ondulando e se estendendo, enquanto seu grande corpo se afasta do vidro... oh, não.
+		
+		-
+		
+		~set effect = screenShake
+		
+		_CRACK!_
+		
+		A criatura sem rosto se choca contra as paredes internas do recipiente, e você ouve um som de rachadura preocupante.
+		
+		Você e Vace ficam paralisados de horror. Com a única saída sendo uma lenta e penosa passagem pela terra que está atrás de vocês, vocês estão presos.
+		
+		-
+		
+		~set effect = screenShake
+		
+		_CRACK! CRACK!_
+		
+		A água jorra da rachadura – primeiro um jato, depois mais dois, depois cinco, e então toda a estrutura cede e se estilhaça de uma vez. Você e Vace são atingidos por estilhaços de cristal, e em seguida, são derrubados no chão por uma verdadeira parede de água.
+		
+		-
+		
+		~set effect = screenShake
+		~set skill_stress + 5
+		
+		Você bate com força na parede da caverna e perde a consciência por alguns segundos. Ao recobrar os sentidos, percebe que ainda está tossindo e se debatendo, enquanto a água rapidamente escoa pelos ralos no chão.
+		
+		Toda a sala treme com um rugido ensurdecedor. O Ser Sem Rosto está solto!
+		
+		-
+		
+		~set charas = none
+		~set right = faceless
+		~set left = vace_furious
+		
+		"[Name]!" Vace grita para você. "Levante-se e corra!"
+		
+		Você pisca, tentando forçar seus olhos a se ajustarem. Vace está parado na sua frente, com seu rifle apontado. E, além de Vace... estão os Desfigurados.
+		
+		Sua forma gigantesca mal cabe nesta caverna; seus tentáculos carnudos pressionam o teto, e suas pernas grossas, como troncos de árvores, estão espremidas embaixo, de forma desajeitada, como um brinquedo de pelúcia mal feito. Todo o seu corpo parece... _murcho_. Quase líquido. Como se não estivesse completamente... _finalizado_ ali.
+		
+		Ele ruge novamente, espalhando saliva e fluidos viscosos em ambos. Vace gesticula em direção ao buraco. "Vá! Eu vou impedir que ele avance!"
+		
+		> continue
+	
+	*= continue
+		~set bg = cave_array
+		~set charas = none
+		~set left = vace
+		~set right = faceless
+		
+		[if first]
+			Você se levanta com dificuldade, e o movimento faz sua cabeça latejar, enquanto uma sensação de náusea se instala em seu estômago. Você deve ter se machucado feio ao bater naquela parede.
+		
+			"Eu disse para você sair da minha frente, [Name]", Vace grita. "Este aqui é _meu_!"
+		
+		[else]
+			Você se arrasta pelo buraco e emerge na caverna com o grande recipiente de cristal. A Criatura Sem Rosto ainda está aqui, aparentemente imóvel, até que ela sente sua presença.
+			
+			Ele se lança em sua direção, mas para a poucos metros de distância – está preso! O teto é simplesmente muito baixo para ele, o que lhe dá alguns metros preciosos de segurança para que você possa se recompor antes de enfrentá-lo.
+			
+			Você acha que talvez algo tenha dado errado durante o seu... desenvolvimento? Tipo, talvez não fosse para que ela _escapasse_ daquele recipiente quando o fez.
+		[end]
+		
+		-
+		
+		[if first]
+			O buraco está logo atrás de você, e Vace parece determinado a se lançar em algo _verdadeiramente_ heroico. Você pode aproveitar a oportunidade para fugir, ou...
+		
+		[else]
+			Independentemente do motivo, ele ainda está aqui. E ainda é enorme. E perigoso. Você precisará lidar com isso antes de poder explorar este cômodo.
+		[end]
+		
+		** "Eu não vou te deixar!"
+			~if first
+			~if !mem_huntFacilityVaceLost && !mem_huntFacilityVaceConvinced
+			~if love_vace >= 90
+			
+			> vaceConvinced
+		
+		** "Vamos fazer isso, parceiro!"
+			~if !first
+			~if !mem_huntFacilityVaceLost && !mem_huntFacilityVaceConvinced
+			~if love_vace >= 90
+			
+			> vaceConvinced
+		
+		** "Eu vou lutar ao seu lado!"
+			= vaceConvinced
+			~if !mem_huntFacilityVaceLost && !mem_huntFacilityVaceConvinced
+			~ifd skill_persuasion >= 30
+			~if love_vace < 90
+			
+			// for next time if you lose
+			~set mem_huntFacilityVaceConvinced
+			
+			[if first]
+				Você se recompõe das suas feridas e se coloca ao lado de Vace, que lhe dedica um sorriso sombrio e um breve aceno de aprovação, como um soldado.
+			
+				"Fico feliz que você me apoie", ele diz. "Vamos fazer isso."
+			[else]
+				Você aponta seu rifle para o ser sem rosto, e Vace lhe dedica um sorriso sombrio e um breve aceno de aprovação, como um soldado.
+			
+				"Fico feliz que você me apoie", ele diz. "Vamos fazer isso."
+			[end]
+			
+			*** Lutemos juntos.
+				~call battle(combat_20)
+		
+		** Lutemos juntos.
+			// after he loses once he's humbled enough to work with you
+			~if mem_huntFacilityVaceLost || mem_huntFacilityVaceConvinced
+			
+			~call battle(combat_20)
+			
+			***= win
+				~set charas = none
+				~set left = vace
+				
+				Esta criatura, chamada “Faceless”, é... bem, “juvenil” não parece ser a palavra certa, mas... ela está _incompleta_, e isso se reflete em sua resistência e na falta geral de agressividade. Você e Vace se separam e a atacam em conjunto, e eventualmente conseguem disparar tantas balas de drone nela que ela cai no chão, transformando-se em uma montanha absurdamente grande de carne deformada.
+				
+				-
+				~set card = defeatedFaceless
+				~set mem_defeatedFaceless
+				~call cheevo(story_kill_faceless)
+				~set left = vace_happy
+				~set love_vace++
+				
+				Você o observa, em choque. A destruição da colônia está tão presente em suas memórias que você não consegue evitar uma sensação de irrealidade, mesmo ao olhar para o corpo do ser sem rosto.
+				
+				[if first]
+					Até mesmo Vace está muito surpreso para se vangloriar.
+				[else]
+					Ele usa o pé para empurrar o objeto, certificando-se de que ele está inerte.
+				[end]
+				
+				> wonContinue
+				
+			***= lose
+				
+				The Faceless é enorme _e_ está em seu próprio território. Simplesmente não há espaço suficiente para você escapar de seu alcance, _e_ eventualmente ele o alcança.
+				
+				Você grita enquanto a criatura o arrasta para sua enorme boca cheia de dentes, esmagando-o com seus tentáculos.
+				
+				-
+				
+				~set bg = darkness
+				~set skill_stress + 30
+				~set status = injured
+				
+				É difícil dizer o que te matará primeiro: a asfixia, o ácido digestivo ou ser esmagado pela força muscular das suas entranhas.
+				
+				A dor é insuportável, mas o medo é ainda pior.
+				
+				-
+				
+				~set bg = cave
+				~set right = vace
+				~set effect = screenShake
+				
+				_PUA! CORTE!_
+				
+				Você é expelido da escuridão em um jato de fluidos corporais, como um parto. Vace te agarra e te puxa para fora, para a segurança do túnel. O Ser Sem Rosto ruge de dor e frustração, seus tentáculos batem no chão tentando alcançá-lo, e suas entranhas vazam por toda parte.
+				
+				"Você está ferido?", ele pergunta, examinando você.
+				
+				Você _está_ ferido. Você está tão machucado que quase não sente mais dor. Você solicita uma evacuação de emergência.
+				
+				**** Volte para casa.
+					~call goHome()
+				
+		** Corra para o túnel.
+			// next time he won't insist on attacking it alone
+			~if first
+			~if !mem_huntFacilityVaceLost && !mem_huntFacilityVaceConvinced
+			~set mem_huntFacilityVaceLost
+			~set charas = none
+			
+			Você se espreme no túnel estreito, deixando Vace para enfrentar a situação sozinho.
+			
+			Do outro lado da caverna, Vace grita e chama a atenção da criatura. O ser sem rosto ruge, fazendo com que pedrinhas caiam sobre sua cabeça, e então o persegue.
+			
+			Você nunca teve a menor chance.
+			
+			-
+			
+			O Faceless derrota o Vace facilmente e, em seguida, começa a arremessar o corpo inconsciente dele como se fosse um brinquedo. É doloroso apenas de assistir.
+
+			Quando a criatura finalmente perder o interesse e se afastar ainda mais para dentro da caverna, você se esgueira para fora e arrasta Vace para a segurança do túnel, tentando não olhar para o pedaço exposto onde seu braço mecânico costumava estar.
+			
+			Ele recupera a consciência, geme e agarra as costelas machucadas. "Quase... consegui...", ele ofega.
+			
+			-
+			~set left = faceless
+			
+			Você olha para o seu rifle de dardo, depois para o xenomorfo aterrorizante. Ele caminha sobre os fragmentos do recipiente quebrado e emite outro rugido furioso. Você poderia simplesmente deixá-lo ali e voltar com um plano melhor.
+			
+			-
+			
+			Ou você _poderia_ tentar enfrentá-lo sozinho. Depois de ver o que ele fez com Vace, isso provavelmente seria suicídio. É algo realmente, verdadeiramente, incrivelmente perigoso, até mesmo para tentar. Você poderia morrer.
+			
+			[if mem_defeatedFaceless]
+				Mas imagine os elogios que você receberia, derrotando mais um _“Inimigo Desconhecido”_ em combate individual, algo que Vace não conseguiu fazer.
+			[else]
+				Mas imagine os elogios que você receberia, derrotando um _Faceless_ em combate individual, algo que Vace não conseguiu fazer.
+			[end]
+			
+			*** Pela glória!
+				~call battle(combat_25, winAlone, loseAlone)
+			
+				****= winAlone
+					~set mem_kudos + 50
+					~set var_winAlone
+					~set charas = none
+					~set card = defeatedFaceless
+					~set mem_defeatedFaceless
+					~call cheevo(story_kill_faceless)
+					
+					Contra todas as probabilidades, você transforma a Criatura Sem Rosto de volta em um monte caótico de partes do corpo disformes e grotescas. Ela geme e desaba no chão, exalando tripas e fluidos fétidos por toda parte.
+					
+					Você o observa, em choque. A destruição da colônia está tão presente em suas memórias que você não consegue evitar uma sensação de irrealidade, mesmo ao olhar para o corpo do ser sem rosto.
+					
+					-
+					
+					Você se vira para Vace, que desmaiou novamente, e o examina com seu dispositivo de comunicação. Ele está em estado grave, mas... estável. Agora você pode explorar livremente as instalações.
+					
+					> wonContinue
+					
+				****= loseAlone
+				
+					~set bg = starfield
+					
+					Enquanto você é esmagado dentro da terrível e contorcida boca da criatura, você pensa nas pessoas da colônia que sempre se perguntarão o que aconteceu com você e com Vace, aqui, no meio do deserto.
+					
+					-
+					~set skill_stress + 30
+					~set status = injured
+					~set card = leftForDead
+					
+					Mas, contra todas as probabilidades, e apesar do seu desejo óbvio de se arriscar ao enfrentar um “Faceless” sozinho, você sobrevive.
+					
+					Parece que a criatura perdeu o interesse em você assim que você desmaiou, assim como fez com Vace. Ambos foram deixados para morrer lá, no subsolo.
+					
+					-
+						
+					~set mem_symSaved++
+					~setif mem_symSaved == 1 ? card = stranger
+					~setif mem_symSaved == 2 ? card = stranger2
+					~setif mem_symSaved >= 3 ? card = stranger3
+					~set bg = swamp_close
+					~setif mem_met_sym && !mem_dead_sym ? left = sym : left = stranger_silhouette
+					~set speaker = sym
+					
+					[if mem_met_sym && !mem_dead_sym]
+						Você acorda na superfície, e Sym o coloca delicadamente no chão, ao lado de Vace. Seus olhos prateados e profundos encontram os seus, enquanto ele diz, com tristeza:
+						
+						"Eu posso ser um tolo, [Name]. Mas não se pode dizer que eu não tentei."
+						
+					[else]
+						Você acorda na superfície, e um homem estranho a deita com cuidado no chão, ao lado de Vace. Seus olhos prateados e profundos encontram os seus, e ele diz, com tristeza:
+						
+						"Talvez eu seja um tolo por fazer isso... mas não se pode dizer que eu não tentei."
+					[end]
+					
+					-
+					~set effect = fadeToBlack
+					~set bg = starfield
+					
+					Você volta a ser envolvido pela escuridão antes de poder responder.
+					
+					***** Volte para casa.
+						~call goHome()
+					
+			*** Retirada para um local seguro.
+			
+				Ele perdeu a consciência. Você o examina com seu dispositivo holográfico – seus ferimentos internos são graves, e ele provavelmente não teria sobrevivido, mesmo que você tivesse vencido, ao se arriscar contra os Desembaraçados.
+				
+				Você arrasta o corpo dele, que não responde, pelo túnel e ativa um sinal de emergência.
+				
+				**** Volte para casa.
+					~call goHome()
+				
+		** Agarre o Vace e vá embora.
+			~call keep
+			~set charas = none
+			~set right = faceless
+			
+			[if first]
+				Você não vai permitir que Vace morra por você.
+				
+				Você o agarra pela parte de trás da farda e o puxa para trás, arrastando-o para dentro do túnel.
+			[else]
+				Pensando melhor, não há como você estar preparado para lidar com essa criatura, e você também não permitirá que Vace coloque sua vida em risco!
+				
+				Você está enojado com a covardia dele, mas... ele o segue de volta para o túnel. Ele _sabe_ que não pode enfrentar essa situação sozinho.
+			[end]
+		
+			A criatura tenta persegui-lo, rastejando com dificuldade sobre a barriga e estendendo seus horríveis tentáculos em sua direção, mas não consegue segui-lo para dentro do espaço estreito.
+			
+			-
+			~set charas = none
+			
+			Você não conseguirá explorar este lugar sem passar pelo “Indivíduo Sem Rosto” primeiro.
+			
+	*= wonContinue
+		~set mem_huntFacilityWon
+		
+		Você ouve um barulho se aproximando pelo túnel atrás de você e levanta novamente o rifle com drone. 
+		
+		-
+		~set bg = cave_array
+		~set charas = none
+		~set right = rhett
+		~set left = utopia
+		
+		[if var_winAlone]
+			O chefe de segurança Rhett, Utopia e uma equipe médica saem do túnel, e você abaixa seu rifle, aliviado. A equipe médica vai verificar Vace; Rhett observa as instalações, enquanto Utopia olha para os “Sem Rosto” e te puxa para um abraço.
+		[else]
+			O chefe de segurança Rhett, Utopia e uma equipe médica saem do túnel, e você abaixa seu rifle, aliviado. Rhett observa os arredores do local, enquanto Utopia olha para os “Sem Rosto” e te puxa para um abraço.
+		[end]
+		
+		"Você está bem, querida?", ela pergunta, examinando você. "Seus sinais vitais estavam bem preocupantes; viemos para te dar apoio, mas parece que você está se saindo muito bem sozinha! Nossa, olha isso!"
+		
+		-
+		
+		~set speaker = rhett
+		
+		[if mem_job_artifacts]
+			"Esta é uma descoberta incrível", diz Rhett, olhando ao redor com admiração. Esta instalação é muito, muito antiga – tão antiga que parte dos equipamentos está enterrado sob estalagmites, mas é evidente que algumas partes ainda estão em uso. "Sabíamos que havia ruínas alienígenas em Vertumna e que algumas ainda estavam energizadas, mas _esta_..."
+			
+			Ele passa a mão sobre um painel. "Este aqui está _funcionando_. Parece ser uma instalação de clonagem ativa."
+			
+		[else]
+			"O que é _isto_, afinal?", diz Rhett, passando a mão sobre um painel. "Isso é... não são _ruínas_. É uma instalação em funcionamento."
+			
+			Ele observa o tanque e o corpo sem rosto. Esta instalação é muito, muito antiga – tão antiga que parte dos equipamentos está enterrado sob formações de estalactites, mas, obviamente, algumas partes ainda estão em uso. "É aqui que eles estão vindo?" 
+		[end]
+		
+		-
+		~setif !var_winAlone ? left = vace
+		
+		[if var_winAlone]
+			A equipe médica termina de ressuscitar Vace e de administrá-lo com analgésicos suficientes para ele conseguir chegar em casa. Enquanto o colocam em uma maca, ele murmura: "bom trabalho, parceiro."
+		[else]
+			Vace se move com cuidado, desviando do corpo enorme do Faceless que estava caído. "Sim, é aqui que eles estão vindo, com certeza."
+		[end]
+		
+		-
+		~set charas = none
+		
+		Você explora o restante da antiga instalação. No extremo oposto, há uma rampa que leva a uma porta gigantesca, provavelmente a saída que os seres sem rosto usariam.
+		
+		Existem mais fileiras de tanques de clonagem de diversos tamanhos e em diferentes estados de deterioração. A criatura destruiu esses tanques em seus momentos finais, e todas as luzes piscantes estão apagadas agora. Até mesmo a água dentro deles está começando a perder seu brilho.
+		
+		Em um dos tanques, você vê o que poderia ter se desenvolvido em outro ser sem rosto. Você ilumina com a lanterna sua forma irregular e deformada – como um embrião, mas do tamanho de uma pessoa.
+		
+		-
+		~set bg = swamp
+		~set mem_defense++
+		~set mem_kudos + 10
+		
+		A empresa Utopia contrata uma equipe de topógrafos para documentar tudo, e então, Rhett instala explosivos por todo o local.
+		
+		Quando você retorna à superfície, ele detona os explosivos. Você observa a estranha área se expandir e, em seguida, afundar, formando uma depressão que, provavelmente, com o tempo, se transformará em um lago.
+		
+		-
+		~set left = rhett
+		
+		Rhett te chama para perto e coloca a mão pesadamente em seu ombro. "Bom trabalho", ele diz. "Quem sabe quantas vidas você salvou hoje."
+		
+		"Mas, escute, não vamos falar sobre este lugar", ele diz para você em tom baixo. "Ainda não. Suspeitamos que essa tecnologia alienígena está apenas funcionando no modo automático desde que seus criadores a abandonaram há milênios, mas mesmo assim, nem todo mundo está pronto para ouvir sobre isso."
+		
+		Você acena com a cabeça em sinal de concordância. "Bom garoto", ele diz.
+	
+		> snippet_doneboss
+	
+	
+=== huntUltimateStart ==============================================
+	~if job = hunt
+	~if mapspot = high_start
+	~if mem_huntFacilityWon
+	// any time?
+	// ~if age >= 19
+	// starts a quest to destroy the array and end the game
+	// this will appear on the map once
+	// then may later be called via option on Expeditions and Garrison locations
+	// after the first time may be called again only from locations
+	
+	~set sprite = utopia
+	
+	~set bg = swamp
+	~set left = rhett
+	~set right = utopia
+	
+	// this event stays on the map until the game ends
+	~call keep
+	
+	~setif first ? mem_quest_payload = start
+
+	Rhett e Utopia montaram um acampamento na região pantanosa. Eles estão estudando seus monitores holográficos com atenção, como generais em uma sala de guerra – e, de certa forma, eles são.
+	
+	[if first]
+		Rhett faz um gesto para que você se aproxime. "Aqui está o nosso herói", ele diz. "Escute, [Name], nós estivemos analisando as informações que coletamos na instalação de clonagem."
+	[else]
+		[if mem_garrisonRank == leader]
+			// unlikely but possible. Rhett still treats you like a child though.
+			Rhett faz um gesto para que você se aproxime. "O que você tem para relatar, governador?"
+		[else if mem_garrisonRank == lieutenant]
+			Rhett faz um gesto para que você se aproxime. "O que você tem para relatar, tenente?"
+		[else if mem_garrisonRank == officer]
+			Rhett faz um gesto para que você se aproxime. "O que você tem para relatar, oficial?"
+		[else if mem_garrisonRank == cadet]
+			Rhett faz um gesto para que você se aproxime. "O que você tem para relatar, cadete?"
+		[else]
+			Rhett faz um gesto para que você se aproxime. "O que você tem para relatar, [Name]?"
+		[end]
+	[end]
+	
+	* "O que você aprendeu?"
+		~if first && !var_firstMoreInfo
+		~set var_firstMoreInfo
+		~set mem_job_artifacts = true
+		
+		"Bem, nossas suspeitas estavam corretas: aquele era um centro de clonagem", diz Rhett. "Pelo menos, era antes de nós o destruirmos."
+		
+		[if mem_ancientAliens]
+			Rhett acena com a cabeça em direção a Utopia. "A Pia, que está aqui, diz que a construção dessa instalação é semelhante às ruínas do Domínio Convergente, localizadas nas Colinas de Luta," ele me informa. "O problema é que essas ruínas estão abandonadas há milhares de anos, mas essa instalação de clonagem... bem, estava claramente em funcionamento."
+			
+		[else]
+			Rhett acena com a cabeça em direção a Utopia. "A Pia, que está aqui, diz que a construção dessa instalação se assemelha a algumas ruínas que seus topógrafos encontraram nas Colinas de Luta," ele diz. "Eles estão chamando a civilização que construiu essas ruínas de 'Domínio Convergente'."
+			
+			"A questão é que eles estão mortos há dez, talvez vinte mil anos. Suas ruínas estão em ruínas, quase transformadas em pó, mas aquela instalação de clonagem... bem, estava claramente ainda em funcionamento."
+		[end]
+		
+		-
+		
+		~set mem_ancientAliens
+		
+		Ele exibe o relatório do levantamento topográfico. "Muito antes da nave Stratospheric deixar a Terra", ele começa, "nós escaneamos a região de Vertumna exaustivamente. Não encontramos sinais de vida inteligente ativa. Mas _havia_ algo aqui, algo que o Domínio Convergente deixou para operar suas instalações."
+		
+		[if mem_councilKnowsGardeners]
+			"É uma espécie de sistema de defesa ecológica, operado por inteligência artificial – os Jardineiros, exatamente como você disse."
+		
+		[else]
+			"A Congruence descobriu: é uma espécie de sistema de defesa ecológica, operado por inteligência artificial. Eles se chamam 'Os Jardineiros'."
+		
+			[if mem_knowGardenersCreated]
+				Você acena com a cabeça, como se estivesse ouvindo isso pela primeira vez.
+			[else if mem_met_sym]
+				Você acena com a cabeça, pensando em Sym.
+			[end]
+			
+		[end]
+		
+		-
+		
+		~set speaker = utopia
+		~set mem_councilKnowsGardeners
+		
+		"Como aqueles pequenos robôs jardineiros da Geoponics", Utopia comenta, "Só que este sistema abrange _todo_ o planeta. Não acredito que ainda esteja funcionando."
+		
+		Ela balança a cabeça, maravilhada. "Imagine um cachorro ainda caçando milhares de anos depois que seu dono faleceu."
+		
+		-
+		
+		~set speaker = rhett
+		
+		Rhett bufa. "Pelo que sabemos, foi esse cachorro que matou todos eles. Você não cria aqueles Faceless apenas para arrancar algumas ervas daninhas."
+		
+		-
+		
+		Ele se vira para você. "Nossa suposição é que, agora, _nós_ somos as ervas daninhas. Devemos ter acionado isso quando pousamos, e agora está atrás de nós."
+		
+		"Precisamos de algum meio de acessar sua mainframe, ou seja lá o que for", conclui Rhett. "Para que possamos destruí-lo antes que ele nos mate. Este sistema de defesa pode ser responsável pelos ataques durante o Glow, e quem sabe o que mais."
+		
+		-
+	
+		Rhett olha para você. "Você esteve lá fora, [Name]. Você viu coisas. Tem algo a acrescentar?"
+		
+		** "Eu conheço um jardineiro. O nome dele é Sym."
+			~if mem_met_sym
+			> sym
+		
+		** "Talvez devêssemos tentar conversar com ele?"
+			> talking
+			
+		** (Mentindo) "Ah... não, não sei."
+			~if mem_met_sym
+			
+			>> start
+		
+		** "Não, é a primeira vez que ouço falar disso."
+			~if !mem_met_sym
+
+			>> start
+	
+	* "Eu sei como acessar o array!"
+		~if !first || var_firstMoreInfo
+		~if mem_array
+		~if !mem_toldRhettAboutArray
+		~set mem_toldRhettAboutArray
+		
+		Você explica a Rhett como conseguiu se conectar à Rede, que ele chama de “mainframe de defesa ecológica” do Domínio Convergente, e marca no mapa todos os locais onde você descobriu que isso é possível.
+		
+		"Provavelmente existem centenas desses nós", disse Rhett, pensativo. "Bom trabalho, garoto. Mais alguma coisa para nós?"
+	
+		>> start
+	
+	* "Eu tenho a carga."
+		~if !first || var_firstMoreInfo
+		~if mem_quest_payload = done
+		~if !mem_toldRhettAboutPayload
+		~set mem_toldRhettAboutPayload
+		~set mem_quest_payload = false
+		
+		Você informa a Rhett que o vírus de computador está pronto para ser carregado no sistema central da rede Convergent Domain.
+		
+		Rhett acena com a cabeça, com uma expressão séria. "Bom trabalho, garoto", ele diz. "Estamos um passo mais perto de derrotar essa coisa de uma vez por todas."
+		
+		>> start
+	
+	* "Talvez devêssemos tentar nos comunicar?"
+		= talking
+		~if !first || var_firstMoreInfo
+		~if !mem_toldRhettAboutDiplomacy
+		~set mem_toldRhettAboutDiplomacy
+		// whether or not you know about Sym or have told anyone about him
+		
+		Rhett balança a cabeça. "Olha, mesmo que este sistema de segurança seja inteligente – mesmo que seja mais esperto que a Congruence – ele nunca vai pensar fora de sua programação. Ele nos identificou como intrusos e não vai parar até que todos nós estejamos mortos."
+		
+		Ele toca no rifle. "É como essa arma para drones. Uma vez que você dispara um projétil inteligente, não é possível negociar com ele. Você não pode ser _amigo_ dele."
+		
+		"Ele tem uma função a cumprir, e essa função é matar."
+		
+		** "Tanto faz, então, tenha a sua guerra idiota!"
+			~set charas = none
+			~set left = utopia
+		
+			Você sai bufando da tenda, e Utopia te segue. "Ei, não leve para o lado pessoal", ela diz. "Você conhece aqueles tipos de soldados... ele é um martelo, então vê pregos por onde quer que vá."
+			
+			[if mem_leader != player]
+				"Ele pode ser difícil de trabalhar," ela admite. "Se você quer que ele faça alguma coisa, geralmente precisa contorná-lo e falar com alguém acima dele. Tente conversar com o Governador sobre isso."
+			[else]
+				"Você sabe que o Conselho o ouve", ela disse. "Mas... você é o Governador. Se você insistir nessa questão, ele o apoiará."
+			[end]			
+			
+			// end the event
+			
+		** "Desculpe, senhor, foi apenas um pensamento bobo."
+			
+			"Todos nós passamos por isso", admite Rhett. "Você tem mais alguma coisa a acrescentar?"
+			
+			>> start
+		
+	* "Eu conheço um jardineiro. O nome dele é Sym."
+		=sym
+		~if !first || var_firstMoreInfo
+		~if mem_met_sym
+		~if !mem_toldRhettAboutSym
+		~set mem_toldRhettAboutSym
+		~set skill_rebellion--
+		
+		[if mem_dead_sym]
+			Correção: você _conhecia_ um Jardineiro.
+		[end]
+		
+		[if mem_symGaveData]
+			Conte a eles tudo o que você sabe sobre Symbiosis: como ele sempre te salvava do perigo, como ele parece não querer machucar humanos de forma alguma, e como ele praticamente _parece_ humano. Você até conta a eles sobre como roubou um dispositivo holográfico com conteúdo da Terra, para que ele pudesse aprender mais sobre a humanidade.
+		[else]
+			Conte a eles tudo o que você sabe sobre Symbiosis: como ele sempre te salvava do perigo, como ele parece não querer machucar humanos de forma alguma, e como ele praticamente _parece_ um humano.
+		[end]
+		
+		[if mem_met_noctilucent]
+			Depois disso, você deve falar sobre Noctilucent. Eles precisam saber que nem todos os Jardineiros são tão fascinados pela humanidade quanto Symbiosis.
+		[end]
+		
+		-
+		~set speaker = rhett
+		
+		Rhett e Utopia olham para você enquanto você compartilha tudo o que sabe. Rhett parece ficar cada vez mais perturbado quanto mais você fala.
+		
+		"Suspeitamos que o sistema de inteligência artificial possua agentes capazes de assumir forma física", ele disse, em tom baixo. "Mas a escolha de imitar humanos para se infiltrar em nossas fileiras, através de nossos _filhos_?"
+		
+		"Este sistema de defesa pode ser mais inteligente e mais perigoso do que imaginávamos. O que mais ele será capaz de fazer?"
+		
+		-
+		
+		~set speaker = utopia
+		
+		"Querida," diz Utopia, com gentileza, "por que você não _contou_ para ninguém?"
+		
+		** "Eu fiz! Eu contei para meus pais!"
+			~if mem_toldParentsSym
+			
+			Utopia e Rhett trocam um olhar. "Por que eles não nos _contaram?_"
+			
+			> notBelieved
+
+		** "Eu precisava conquistar a confiança de Sym."
+			~set skill_rebellion--
+			> symContinue
+			
+		** "Eu prometi para a Dys que não faria isso."
+			~if story_dysSym
+			~set speaker = utopia
+			
+			[if mem_dead_dys]
+				Rhett e Utopia trocam um olhar. "O Dys também sabia disso?", pergunta Utopia, com um tom magoado. "Eu não entendo... você deveria ter me _dito_!"
+			[else]
+				Rhett e Utopia trocam um olhar. "O Dys também sabe disso?", pergunta Utopia, com um tom de mágoa. "Eu não entendo... você deveria ter me _dito_!"
+			[end]
+			
+			> symContinue
+		
+		** "Ele parecia ser uma pessoa boa..."
+			~set speaker = rhett
+		
+			"Você já conheceu uma 'Flor Mentirosa', garoto?", Rhett pergunta, com um tom divertido. "Muitas coisas aqui 'parecem' boas, até você estar bem no meio delas, se perguntando onde tudo deu errado."
+		
+			> symContinue
+	
+		** "Eu não sabia de qual lado eu estava."
+			~set skill_rebellion++
+			
+			Rhett e Utopia trocam olhares preocupados.
+			
+			>! symContinue
+	
+		** "Ninguém acreditaria em mim!"
+			= notBelieved
+			~set speaker = rhett
+		
+			"Bem, para ser justo...", diz Rhett, batendo na lateral da cabeça. "Nós gostamos de você, garoto, mas você já disse... algumas _coisas_."
+			
+			Ele se vira para a tela holográfica. "Sinto muito por não termos levado você a sério", ele diz. "Quem poderia imaginar que uma criança soubesse mais do que nós?"
+						
+			> symContinue
+			
+		**= symContinue
+			~set mem_defense++
+			~set speaker = rhett
+		
+			"O importante é que finalmente sabemos", diz Rhett. "Isso nos ajudará a nos defendermos melhor das táticas desse sistema. Mais alguma informação a ser comunicada?"
+			
+			>> start
+		
+	* "Não há mais nada a relatar, senhor."
+		= continue
+		~if !first || var_firstMoreInfo
+		~set mem_job_artifacts = true
+		
+		[if !mem_toldRhettAboutArray]
+			"Certo, bem, a primeira coisa que precisamos fazer é entender melhor esse sistema de vigilância. Aquele laboratório de clonagem utilizava tecnologia avançada, provavelmente orgânica. Eles devem estar conectados de alguma forma."
+			
+			Ele olha para Utopia, que acena com a cabeça. "Pia disse que existem mais ruínas do Domínio Convergente nas Colinas de Luta. Seria um bom lugar para começar a procurar algum tipo de ponto de acesso."
+			
+			[if mem_toldRhettAboutSym]
+				Rhett debocha. "Ou você pode simplesmente perguntar ao seu amigo, Symbiosis. Se ele vai espionar nossos filhos, nós podemos espionar de volta."
+			[end]
+			
+		[else if !mem_toldRhettAboutPayload]
+			"Agora que temos acesso a este dispositivo," ele disse, "precisamos descobrir o que fazer com ele."
+			
+			Ele bate os dedos no queixo. "Precisaremos de algo que possa desativar todo o sistema de uma vez, para que ele não tenha para onde se esconder e se replicar. Algo como um vírus de computador..."
+			
+			"Vá conversar com a equipe de Engenharia da Congruence sobre o projeto de uma carga útil", ordena Rhett. "Pode ser que seja preciso usar uma inteligência artificial para destruir outra inteligência artificial."
+			
+		[else if mem_quest_huntEndgame = key]
+			"A cabeça daquela criatura deve permitir que você acesse a instalação de controle nos pântanos", diz Rhett.
+
+			Ele acena com a cabeça para você. "O futuro da humanidade depende de você para enviar essa carga. Comece já!"
+		
+		[else if mem_quest_huntEndgame]
+			"Temos as coordenadas de uma das instalações de controle deles, localizada nos pântanos", diz Rhett, reenviando a localização no mapa para o seu dispositivo holográfico. "Equipes de reconhecimento não conseguiram acessar o local, mas vimos um dos agentes clonados do sistema – uma criatura feia – entrando e saindo."
+			
+			"Ele tem a chave que você precisa", ele diz. "Encontre-a e pegue-a."
+			
+		[else]
+			Rhett analisa as informações que tem diante de si. "É hora de acabar com isso, de uma vez por todas."
+			
+		[end]
+		
+		** "Quer dizer que finalmente podemos...?"
+			~if mem_toldRhettAboutArray
+			~if mem_toldRhettAboutPayload
+			~if !mem_quest_huntEndgame
+			~set mem_quest_huntEndgame = start
+			~set right = vace
+			~set speaker = rhett
+			
+			Rhett acena com a cabeça e chama Vace. "Muito bem, vocês dois. Chegou a hora de infiltrar uma instalação de controle do Domínio Convergente. Nossos exploradores encontraram uma aqui, nos pântanos, com a ajuda dos dados de sua pesquisa."
+			
+			"Sabemos onde ele está, sabemos como acessar o Array a partir dele, e temos os recursos necessários para desativá-lo assim que o acessarmos."
+			
+			-
+			
+			"Só existe um problema...", ele diz, com um tom sombrio. "Não conseguimos entrar. A instalação possui uma fechadura com código biológico, e apenas um dos agentes clonados do sistema pode abri-la. É como uma espécie de avatar: um corpo físico com uma mente artificial. Já vimos esses agentes em atividade na área. Eles são chamados de _Jardineiros_."
+			
+			[if mem_met_sym && !mem_dead_sym]
+				Você sente um aperto de medo por Sym – qual foi a última vez que você o viu? Ele encontrou outros humanos?
+			[end]
+			
+			"Você precisa encontrar um e obter a chave dele", ordena Rhett. "Eu já informei ao Tenente Vace sobre os detalhes."
+			
+			-
+			
+			"Vocês dois, Vace, são jovens, mas já realizaram um trabalho incrível aqui, nos Pântanos", ele disse, gesticulando para vocês dois. "Vocês são nossos melhores agentes de campo. Vocês _conhecem_ os Pântanos e viram do que o Domínio Convergente é capaz. Se alguém pode lidar com isso, vocês podem."
+			
+			-
+			
+			~set left = utopia
+			
+			Utopia se manifesta. "Sinceramente, essa situação inteira parece impossível", ela diz. "E eu não estou disposta a enviar crianças para fazerem o trabalho de um adulto. É _perigoso_, [Name]. Rastrear um agente de inteligência artificial em seu próprio território? Invadir sua base?!"
+			
+			Ela coloca a mão no seu ombro. "Você não será designado para isso", ela continua, em tom suave. "Você terá a oportunidade de se voluntariar."
+			
+			*** "Eu escolho ir."
+				~set skill_rebellion--
+				> endThisContinue
+			
+			*** "Vamos eliminar alguns alienígenas!"
+				> endThisContinue
+			
+			*** "Eu não consigo..."
+				~set speaker = vace
+				
+				Você parece chocada. "Você vai desistir _agora_?!" ele exclama.
+				
+				-
+				~set left = rhett
+				
+				Rhett balança a cabeça. "Não, Vace. Você já se envolveu em muitas situações perigosas por conta própria, mas eu não posso permitir que uma criança participe de uma operação secreta."
+				
+				"A opção está disponível caso você mude de ideia, [Name]", ele disse.
+				
+				// ends event
+				
+			***= endThisContinue
+				~set speaker = vace
+			
+				Rhett se volta para Vace e faz a mesma pergunta, mas Vace já está prestando atenção. 
+				
+				"Você pode contar comigo, senhor!" Vace responde. "Se o [Name] não funcionar, eu vou tirar essa carga de dentro do [seus|a dela|seu], mesmo que seja à força, e instalá-la eu mesmo."
+				
+				-
+				~set left = rhett
+				~set speaker = rhett
+				
+				Utopia faz uma careta, mas Rhett apenas ri. "Ótima energia, tenente! Agora vá lá e mostre aos alienígenas quem manda!"
+			
+		** "Entendido, capitão!"
+			~call preventDoneCancel()
+			// ends event
+			
+	
+=== huntUltimate1==============================================
+	~if job = hunt
+	// will spawn immediately after huntUltimateStart replacing another event
+	~if mapspot = high_bottleneck
+	// from huntUltimateStart once you have both the array and the payload
+	~if mem_quest_huntEndgame = start
+	~if repeat
+	
+	~set sprite = faceless
+	
+	~set bg = swamp_close
+	
+	[if first]
+		Vocês e Vace estão à procura de um “agente” de inteligência artificial alienígena, para que possam usar sua chave e obter acesso à instalação de comando.
+		
+		Quando você pensa que nunca encontrará ninguém – ou algo – que não esteja escondido nos pântanos, você se depara com uma criatura que bloqueia seu caminho. Simplesmente... ali, como se estivesse esperando por você.
+	[else]
+		[if mem_met_noctilucent]
+			Você e Vace rastreiam Noctilucent para a segunda rodada.
+		[else]
+			Você e Vace partem em busca do agente Gardener. Vocês têm uma conta a ajustar.
+		[end]
+	[end]
+	
+	-
+	
+	~set left = noctilucent
+	~set mem_xeno_centaur++
+	~setif !first ? speaker = noctilucent
+	
+	[if first]
+		[if mem_met_noctilucent]
+			...é a Noctilucent. Você percebe um traço de reconhecimento em seu rosto, que é ao mesmo tempo familiar e estranho.
+			
+			Vace recua, assustado, e levanta seu rifle. Noctilucent levanta seu emissor sônico, demonstrando uma espécie de... diversão com a inclinação de suas partes mais humanoides.
+		[else]
+			Há algo profundamente perturbador nessa criatura. A parte inferior parece ser de uma espécie de besta quimérica, coberta por tiras rasgadas de carne, mas, da altura do tronco para cima, ela se assemelha quase a um ser humano – e parece estar segurando... estrelas? Será que ela está empunhando uma _arma_?!
+	
+			O mais perturbador é como sua clavícula parece... _desabotoar_ em uma massa caótica e carnuda de dentes, revelando um pescoço de tecido e músculos brilhantes. Seu rosto, semelhante ao de um inseto, parece realmente _olhar_ para você, com uma inteligência astuta em seus olhos leitosos.
+		
+		[end]
+		
+	[else]
+		[if mem_met_noctilucent]
+			Você os encontra quase no mesmo lugar de antes... como se estivessem esperando por você. "Você demorou muito. Para um humano", eles resmungam. "Não para um Jardineiro. Nós somos pacientes."
+			
+		[else] // they introduce themself if you just went straight on the attack last time
+			Você o encontra quase no mesmo lugar de antes... como se estivesse esperando por você. Ele o observa com hostilidade evidente à medida que você se aproxima.
+			
+			"Eu sou Noctilucent. Um Jardineiro", dizem eles, com uma voz rouca e fraca. A pronúncia é difícil, como se suas cordas vocais não fossem feitas para a fala.
+			
+			[if mem_met_sym]
+				"Você está associado a um processo destrutivo, à simbiose. Você é uma praga. Uma erva daninha. Você não pertence a este jardim."
+			[else]
+				"Vocês são pragas. São ervas daninhas. Não têm lugar neste jardim."
+			[end]
+		[end]
+	[end]
+	
+	-
+	
+	~set left = vace
+	~set right = noctilucent
+	~set speaker = vace
+	
+	[if first]
+		"É ele," Vace sussurra. "O agente que o Rhett quer que nós eliminemos."
+	[else]
+		Vace levanta seu rifle de drone. "Você não vai escapar desta vez, monstro!"
+	[end]
+	
+	O que você faz?
+	
+	* Ataque!
+		= fight
+		~call battle(combat_18)
+		
+		**= win
+			~set mem_quest_huntEndgame = one
+			~set mem_war_escalated
+			~set charas = none
+			~set left = vace
+		
+			[if mem_met_noctilucent]
+				Você e Vace descarregam tudo o que têm em Noctilucent, até que eles se viram e correm em direção às árvores viscosas. Com um toque de suas mãos, a folhagem úmida e pendente se fecha atrás deles, deixando você diante de uma parede impenetrável de gosma.
+				
+				[if !var_talk] 
+					// you know its Noct but you didn't talk to them and tell Vace their name
+					Você suspira e coloca a mão contra os salgueiros, murmurando _maldito Noctilucent_. Vace inclina a cabeça. "O que você disse? Espere, você _sabia_ daquela coisa?"
+					
+					[if mem_triedTellVaceNoct]
+						Você diz a Vace que já conheceu Noctilucent antes, e que naquela vez ele fugiu à sua frente. "_É_ sobre isso que você estava falando?", diz Vace, surpreso. "Eu... eu não acreditei em você antes. Desculpe."
+					[else]
+						Você diz a Vace que já conheceu Noctilucent antes, e que naquela ocasião ele escapou de você. Ele franze a testa. "Se você tinha informações sobre ele, deveria ter dito algo antes."
+					[end]
+				[end]
+					
+			[else]
+				// you've never met Noct and you didn't stop to learn their name
+				Você e Vace despejam tudo o que têm na criatura, até que ela se vira e corre em direção às árvores viscosas. Com um toque de sua mão, a folhagem úmida e pendente se fecha atrás dela, deixando você diante de uma parede impenetrável de gosma.
+			[end]
+			
+			-
+			
+			[if mem_met_noctilucent]
+				Vace balança a cabeça, incrédulo. "Isso é inacreditável...", ele diz. "Alienígenas que conseguem conversar conosco?"
+			[else]
+				"Que _diabo_ era aquela coisa?" Vace pergunta, com os olhos arregalados. "Um _monstro_ mutante, uma aberração da natureza? Uma arma?"
+			[end]
+			
+			Ele gesticula para o chão, manchado com sangue de um azul turquesa vibrante. "A situação está bem complicada", ele diz. "Provavelmente, ele já está morto. Vamos continuar rastreando-o e conseguir aquela chave."
+		
+		**= lose
+			~set skill_stress + 30
+			~set status = injured
+			~set mem_war_escalated
+			~set charas = none
+			
+			[if mem_met_noctilucent]
+				Você nem chega perto de Noctilucent antes que eles o ataquem com seu emissor sônico.
+			[else]	
+				Você nem chega perto da criatura antes que ela o atinja com seu estranho raio de energia, que se assemelha a uma arma floral.
+			[end]
+			
+			Imediatamente, sua visão começa a ficar turva, à medida que a pressão aumenta atrás dos seus olhos. A dor é intensa – como se seu cérebro estivesse se expandindo e tentando fazer com que seus olhos saltem de suas órbitas.
+			
+			Você cai de joelhos, percebendo vagamente que Vace está fazendo o mesmo ao seu lado. Quando você recupera a consciência, seu agressor já sumiu.
+			
+			*** Volte para casa.
+				~call goHome()
+		
+	* Converse com eles.
+		~if first
+		~if mem_met_noctilucent
+		~set var_talk
+		
+		Você já conheceu a Noctilucent, mas o Vace não. Ele já está apontando seu rifle para atirar quando você faz um gesto para que ele pare e abaixe a arma – ele obedece ao primeiro pedido, mas _não_ ao segundo.
+		
+		Você rapidamente informa a Vace os detalhes: que você _conhece_ Noctilucent, que ele é um dos Jardineiros, e que ele falará com você.
+		
+		-
+		
+		Ele te olha como se estivesse tentando resolver um problema de matemática.
+
+		"Vocês conhecem essa aberração?", ele exclama.
+		
+		Você acena com a cabeça e dá um passo em direção a Noctilucent, com as mãos desarmadas levantadas. Eles o observam por um longo tempo, ponderando, e então algo em sua postura muda e eles levantam seu emissor sônico.
+		
+		-
+		
+		~set effect = screenShake
+		
+		Você atira. Você pode sentir o _som_ dos projéteis do drone passando por cima do seu ombro.
+		
+		Os Noctilucent respondem com rosnados e disparos, mas seus tiros erram o alvo, atingindo apenas o ombro. Mesmo sem acertá-lo diretamente, o feixe sônico causa náuseas.
+		
+		** Defenda-se!
+			~call battle(combat_18)
+	
+	* Converse com eles.
+		~if !mem_met_noctilucent
+		~set mem_met_noctilucent = true
+		~set hog_met_noctilucent = true
+		~set var_talk
+	
+		Você dá um passo em direção à criatura, com as mãos desarmadas levantadas. Ela o observa por um longo tempo, parecendo ponderar.
+		
+		Então, ela _fala_:
+			
+		-
+		
+		~set speaker = noctilucent
+		
+		"Eu sou Noctilucent. Sou um jardineiro."
+	
+		A voz deles é rouca e chiada, e eles têm dificuldade em formar as palavras, como se suas cordas vocais não fossem adequadas para a fala. Eles inspiram profundamente, com um som áspero.
+	
+		[if mem_met_sym]
+			"Você está associado a um processo destrutivo, à simbiose. Você é uma praga. Uma erva daninha. Você não pertence a este jardim."
+		[else]
+			"Vocês são pragas. São ervas daninhas. Não têm lugar neste jardim."
+		[end]
+		
+		-
+		
+		~set speaker = vace
+		
+		Você ouve o rifle de dardo de Vace sendo carregado. "Eu pertenço a qualquer lugar onde _estiver_, seu pedaço de merda", Vace rosna, e então atira em Noctilucent. Você pode sentir o _som_ dos projéteis do dardo passando por cima do seu ombro.
+		
+		Os Noctilucent respondem com rosnados e disparos, embora seus tiros errem o alvo e apenas atinjam o ombro. Mesmo sem acertá-lo diretamente, qualquer projétil emitido por sua arma a laser causa uma sensação de náusea.
+		
+		** Defenda-se!
+			~call battle(combat_18)
+	
+	* Deixe isso para depois.
+		~call keep
+	
+		[if mem_met_noctilucent]
+			Você pode sentir o olhar de Noctilucent sobre você enquanto se vira e vai embora. Você não tem certeza do motivo, mas ela permite que você saia desse lugar em paz.
+		[else]
+			Você sente o olhar da criatura sobre você enquanto se vira e vai embora. Você não tem certeza do motivo, mas ela permite que você saia desse lugar em paz.
+		[end]
+	
+	
+=== huntUltimate2 ==============================================
+	~if job = hunt
+	// may spawn immediately after huntUltimate1
+	~if mapspot = high_miniboss
+	~if mem_quest_huntEndgame == one
+	// until you "win" which just advances to #3
+	~if repeat
+	
+	// mem_met_sym will be automatically set when this event ends
+	// also show him on the map and skip exploreSymMeet if we haven't run it yet
+	~set mem_map_sym = true
+	
+	~set sprite = faceless
+	
+	~set bg = swamp_close
+	
+	[if story_huntUltimate1 == 0]
+		Você segue o rastro de sangue azul-turquesa através do pântano. Ele emite um brilho tênue, o que facilita a sua identificação – e também torna fácil perceber quando você o perde completamente. Simplesmente... ele desaparece.
+	[else]
+		[if mem_met_noctilucent]
+			Faz algum tempo desde o seu confronto com Noctilucent; qualquer rastro que possa ter levado você até eles já foi completamente apagado pela chuva.
+		[else]
+			Já faz algum tempo desde o seu confronto com o agente da Gardener, e qualquer rastro de sangue que possa ter levado você até ele já foi completamente lavado pela chuva.
+		[end]
+	[end]
+		
+	Você vagueia por um tempo, procurando por qualquer sinal de um Jardineiro ferido. Depois de um certo período, você encontra... não exatamente o que estava procurando, mas...
+
+	-
+	
+	// use noctilucent for single (xenolike, with feet), noctilucent_polite for 2 person (humanoid, no feet)
+	~set right = noctilucent_polite
+	~set mem_xeno_centaur++
+	
+	[if mem_met_noctilucent]
+		"Olá, humanos", Noctilucent cumprimenta vocês com sua voz áspera, como se fossem lixa em vidro. Eles estão à vista, com os braços ao lado, completamente sem medo. Além disso, estão completamente _ilados_. Não há vestígio dos danos que vocês conseguiram causar a eles durante a breve, mas sangrenta, luta.
+		
+	[else] // last chance to learn their name - you must do this by now
+		A criatura está parada diante de você, em uma clareira, com os braços ao lado do corpo. Parece completamente sem medo de você. Além disso, ela está completamente _ilesa_. Não há vestígios dos danos que você conseguiu causar a ela durante o breve, mas sangrento, confronto.
+		
+		"Eu sou Noctilucent. Um Jardineiro", dizem eles, com uma voz rouca e fraca. A pronúncia é difícil, como se suas cordas vocais não fossem feitas para a fala.
+	
+		[if mem_met_sym]
+			"Você está associado a um processo destrutivo, à simbiose. Você é uma praga. Uma erva daninha. Você não pertence a este jardim."
+		[else]
+			"Vocês são pragas. São ervas daninhas. Não têm lugar neste jardim."
+		[end]
+	[end]
+	
+	-
+	
+	~set left = vace
+	
+	Você avança alguns passos. "Impossível!" ele exclama. "Nós... _você_... nós quase te matamos! Por que você ainda não está morto?"
+	
+	Noctilucent não _sorri_, de nenhuma forma que você reconheça como um sorriso, mas dá a impressão de que está... divertido.
+	
+	-
+	~set left = sym_sad
+	
+	Então, outra pessoa surge das árvores.
+	
+	[if mem_met_sym]
+		Sym.
+		
+		Ele está no ponto médio entre você e Noctilucent. "[Name]...", ele diz, com o rosto quase humano marcado pela preocupação, "Sinto muito, eu... não estou aqui para salvá-los como costumo fazer."
+		
+		Ele olha para Noctilucent. "Você tem certeza de que isso é inevitável? Não podemos simplesmente..."
+		
+	[else]
+		Eles são... humanos. Bem, _humanoides_, especialmente em comparação com os Noctilucentes, que são muito mais híbridos. No entanto, ao observar como o humanoide se aproxima do Noctilucente, é possível notar as semelhanças na forma de seu rosto, quase humano. Mais uma criação dos Jardineiros...?
+		
+		Eles parecem menos dispostos a interagir com você do que o Noctilucent, mas emitem um som próprio.
+	[end]
+	
+	[if mem_dead_sym]
+		Mas... você pensava que ele estava morto!
+	[end]
+	
+	-
+	~set speaker = noctilucent
+	
+	[if mem_met_sym]
+		"Você quer que elas se multipliquem?" Noctilucent interrompe Sym. "Como a erva-espinho explosiva no continente sul? Irmãozinho Symbiosis. Não finja que não sabe. Uma espécie invasora prejudica o jardim."
+	
+		"Meu irmão incentiva as ervas daninhas", eles continuam, falando diretamente com você. "Ele as rega. Ele cuida delas. É da natureza dele investigar e aprender." Eles estreitam os olhos e movem a mão em direção ao emissor de som. "Ele esqueceu seu propósito, mas agora o lembrará."
+		
+	[else]
+		"Meu irmãozinho sente muito pela sua situação", diz Noctilucent, de forma amigável. "Ele te rega. Ele cuida de você. É da natureza dele perguntar e aprender... não é, Simbiose?"
+		
+		O robô Gardener menor, chamado _Symbiosis_, parece estar constrangido.
+		
+		Noctilucent estreita os olhos e move a mão em direção ao emissor sônico. "Ele esqueceu seu projeto, mas agora irá recordá-lo."
+	[end]
+	
+	"Para cuidar do jardim, devemos arrancar as ervas daninhas pela raiz."
+	
+	-
+	
+	~set speaker = sym
+	
+	[if mem_met_sym]
+		[if mem_date_sym]
+			[if story_sym10Ultimate]
+				"Por favor, meu amor", implora Sym. "Vire-se e volte para a colônia. Leve a proposta de paz do Supervisor para o seu povo."
+			[else]
+				"Por favor, meu amor", implora Sym. "Vire-se e volte para a colônia. Eu não posso te ajudar se você continuar por este caminho."
+			[end]
+		[else]	
+			[if story_sym10Ultimate]
+				"Por favor, [Name]", implora Sym. "Vire-se e volte para a colônia. Leve a proposta de paz do Supervisor ao seu povo."
+			[else]
+				"Por favor, [Name]", implora Sym. "Volte e retorne para a colônia. Eu não posso te ajudar se você continuar por este caminho."
+			[end]
+		[end]
+	[else]
+		Symbiosis balança os braços enquanto segura sua arma sônica, como se estivesse estranho a ela. "Por favor, vire-se e volte para sua colônia", ele diz. "Você não precisa morrer assim."
+	[end]
+	
+	* Ataquem!
+		~call battle(combat_18)
+			
+		**= win
+			~set mem_quest_huntEndgame = two
+			~set charas = none
+			~set right = noctilucent
+			
+			Você e Vace abrem fogo contra os dois Gardeners, e o ar logo se enche de projéteis de drones, enquanto seus estranhos e perturbadores dispositivos sônicos ecoam.
+			
+			Você percebe que Sym não parece estar te atacando – na verdade, ele parece estar tentando apenas desviar _seu_ fogo. Ele é surpreendentemente habilidoso em direcionar seus projéteis inteligentes para atingir árvores ou desviá-los para o céu.
+			
+			-
+			~set charas = none
+			~set right = sym_sad
+			
+			"O que aconteceu?", ele provoca Vace. "Suas armas avançadas estão com defeito? Que _pena_ para você!"
+			
+			Vace rosna e concentra seus ataques em Sym. No meio da confusão, nenhum de vocês percebe, até que seja tarde demais, que Noctilucent está desaparecendo na mata.
+			
+			-
+			~set left = vace
+			
+			"Droga!" Vace exclama. "Aquela criatura centauro enorme e feia ainda tem a chave! Por que estamos perdendo tempo com isso?!"
+			
+			-
+			~set bg = swamp
+			~set charas = none
+			
+			Você e Vace perseguem Noctilucent, deixando para trás o som da risada de Sym, enquanto se afundam em uma lama que chega até os joelhos. Quando vocês finalmente se libertam, Sym também desapareceu.
+			
+			-
+			~set charas = none
+			~set left = vace_furious
+			
+			"Eu vou matar vocês, seus inúteis!" Vace grita para a paisagem indiferente. "Da próxima vez que vocês vierem atrás de Vace, acabou! Vocês estarão mortos!"
+		
+		**= lose
+			~set charas = none
+						
+			Apesar das chances desfavoráveis, você e Vace estão completamente superados. Antes mesmo que você consiga levantar seu rifle, a equipe Noctilucent disparou seu emissor sônico, transformando a clareira em um verdadeiro massacre sonoro.
+			
+			Você grita e cai no chão, encolhido em posição fetal, cobrindo os ouvidos, mas é inútil. O som está _dentro_ do seu corpo.
+			
+			-
+			
+			~set bg = darkness
+			
+			Você desmaia.
+			
+			-
+			
+			~set bg = swamp_close
+			~set skill_stress + 30
+			~set status = injured
+			
+			Quando você recupera a consciência, tanto Noctilucent quanto Symbiosis desapareceram, e Vace ainda está inconsciente. Você não tem ideia de quanto tempo se passou.
+			
+			Você pede uma evacuação de emergência antes de perder a consciência novamente.
+		
+			*** Volte para casa.
+				~call goHome()
+				
+	* Acesse o site da Sym.
+		~if mem_date_sym
+		// for the icon
+		~set mem_flirt_sym
+		
+		Você corre para Sym, que abre os braços para te acolher em um abraço apertado. "Meu amor", ele sussurra com veemência, "por favor, eu imploro: Noctilucent vai te _matar_. E se ele optar por usar a violência contra você... eu também farei o mesmo."
+		
+		Você se afasta, assustada, mas Sym simplesmente coloca a mão em sua bochecha e olha profundamente em seus olhos. "Noctilucent e eu somos partes de um mesmo todo", ele diz. "Podemos parecer tomar decisões diferentes, mas somos controlados pela mesma inteligência coletiva, assim como seus braços e pernas se movem de forma independente, mas servem ao seu cérebro."
+		
+		-
+		
+		"Fui encarregado de encontrar uma solução pacífica para a invasão humana, mas... se vocês continuarem a agir de forma a nos destruir, eu terei falhado." Ele toca seus lábios na sua testa. "Não terei escolha. Eu _devo_ agir de acordo com a vontade do Array."
+		
+		> talkFight		
+		
+	* Tente conversar com eles.
+		~ifd skill_persuasion >= 10
+	
+		[if mem_met_sym]
+			Você dá alguns passos em direção a Sym, mas ele apenas se aproxima mais de Noctilucent. "Estou falando sério, [Name]. Noctilucent vai te _matar_. E se ele optar por usar a violência contra você... eu também farei o mesmo."
+			
+			Você recua, alarmado, mas fica claro que as palavras de Sym não são uma ameaça. Elas são apenas a verdade, expressa da forma mais direta possível. "Noctilucent e eu somos partes de um todo", ele diz. "Podemos parecer tomar decisões diferentes, mas somos controlados pela mesma inteligência coletiva – assim como seus braços e pernas se movem de forma independente, mas servem ao seu cérebro."
+			
+		[else]
+			Concentre seus argumentos em Symbiosis – de ambos, ele parece ser o mais propenso a ouvi-lo.
+			
+			Infelizmente, não existe uma maneira realmente eficaz de formular a frase “entregue a chave da sua base subterrânea para que possamos enviar um vírus e destruí-lo”. Você pode tentar, mas...
+		[end]
+			
+		-
+		
+		[if mem_met_sym]
+			"Fui encarregado de encontrar uma abordagem pacífica para essa invasão humana, mas... se vocês continuarem avançando com a intenção de nos destruir, eu terei falhado." Ele retira um emissor sônico de sua própria posse e o levanta, relutantemente. "Não terei escolha. Eu _devo_ agir de acordo com a vontade do Conjunto."
+			
+		[else]
+			"Simplesmente volte para a sua colônia", Symbiosis repete. "Ainda há tempo para corrigir isso."
+			
+			Ele lança um olhar suplicante para o outro Jardineiro. "Por favor, Noctilucent... Eu prometo, ainda há esperança para os humanos. Eles _podem_ ser cuidados."
+		[end]
+		
+		> talkfight
+		
+	*= talkFight
+		~set left = vace
+		~set speaker = vace
+		
+		"Chega de conversa, [Name]!" Vace exclama. "Um alienígena, dois alienígenas... eu não me importo! Devemos matar todos eles!"
+		
+		-
+		
+		~set charas = none
+		~set right = noctilucent
+		
+		"Nisso concordamos", diz Noctilucent, sacando sua arma. Após uma pausa, ele acrescenta: "..._alienígena_...", pronunciando a palavra lentamente, como se estivesse saboreando-a.
+		
+		Eles começam a disparar uns contra os outros. Você se apressa para pegar seu rifle de drone, pego de surpresa.
+		
+		** Defenda-se!
+			~call battle(combat_20)
+	
+	* Retorne à colônia.
+		~call goHome()
+	
+	
+=== huntUltimate3 ==============================================
+	~if job = hunt
+	~if mapspot = high_bottleneck
+	~if mem_quest_huntEndgame == two
+	~if repeat
+	
+	~set sprite = faceless
+	
+	~set bg = swamp_close
+	~set right = noctilucent
+	~set mem_xeno_centaur++
+	
+	Algo está bloqueando o seu caminho.
+	
+	Noctilúcido.
+	
+	-
+	
+	[if story_huntUltimate2 == 0]
+		Vocês _acabaram_ de lutar contra eles, mas eles parecem completamente ilesos.
+	[end]
+	
+	Eles parecem... diferentes do que eram antes. Maiores. Sua presença parece ocupar todo o caminho à sua frente, e você não tem certeza se isso se deve ao fato de que eles são fisicamente maiores ou se é porque toda a natureza parece... se curvar ao redor deles, abrindo espaço para eles.
+	
+	-
+	
+	Desta vez, os Noctilucent não esperam. Eles sacam seus emissores sonoros e atacam.
+	
+	* Defenda-se!
+		~call battle(combat_20)
+	
+	*= win
+		~set mem_quest_huntEndgame = key
+		
+		O primeiro ataque do emissor quase te derruba, mas ele erra o alvo, dando a Vace o tempo que ele precisa para contra-atacar. Quando a tontura passa, você os segue pela trilha.
+		
+		É evidente que Noctilucent está tentando te afastar da instalação, mas Vace não vai deixá-lo escapar novamente. Quando você os alcança, Vace já havia derrubado Noctilucent com uma chuva de tiros de drones, e quando você adiciona seu próprio poder de fogo, Noctilucent finalmente, _finalmente_, desaba.
+		
+		-
+		~set charas = none
+		
+		Você espera um bom tempo para ter certeza de que eles realmente morreram. O pântano está estranhamente silencioso.
+		
+		** Pegue a arma deles.
+			= weapon
+			~set card = alienWeapon
+			~set var_weapon
+			
+			Você pega a arma deles, aquele estranho dispositivo que se assemelha a uma flor e que parece ser baseado nos seus próprios armamentos. Você aponta experimentalmente para uma árvore e pressiona o gatilho suavemente.
+			
+			Você ouve um zumbido agudo, mas nada acontece. À medida que você aumenta gradualmente a pressão, a árvore começa a tremer, depois a vibrar, e de repente racha e se divide ao meio.
+			
+			-
+			
+			Bem, isso é eficaz.
+			
+			*** Procure a chave do estabelecimento.
+				~if !var_key
+				> key
+		
+		** Procure a chave do estabelecimento.
+			= key
+			~set var_key
+			
+			Você revista o corpo de Noctilucent, mas não encontra nenhum _bolso_ propriamente dito, pelo menos nada que pudesse conter uma chave.
+			
+			"Ei...", diz Vace, sacando seu cortador de plasma. "A instalação é protegida por códigos biológicos, certo?"
+			
+			-
+			
+			~set effect = screenShake
+			
+			Vace corta com a serra a pele, os tendões e os músculos expostos no pescoço de Noctilucent. É um trabalho sangrento e lento, mas, eventualmente, Vace arranca a cabeça do corpo, fazendo jorrar um jato de sangue azul-turquesa. Para garantir, ele também corta uma das mãos de Noctilucent, que parecem estranhamente humanas. O que resta de Noctilucent desaba no chão, formando um monte inerte de partes desconexas.
+			
+			"Lá," diz Vace. "Agora podemos entrar nas instalações deles."
+			
+			*** Pegue a arma deles.
+				~if !var_weapon
+				> weapon
+		
+	*= lose
+		
+		Pego de surpresa, o ataque sonoro agride seus sentidos e faz você cair na terra. Você cobre os ouvidos, mas não consegue bloquear o som; ele está _dentro_ de você, transformando seus órgãos internos em uma massa.
+		
+		-
+		
+		~set bg = darkness
+		
+		Você desmaia.
+		
+		-
+		
+		~set bg = swamp_close
+		~set left = vace
+		~set skill_stress + 30
+		~set status = injured
+		
+		Quando você recupera a consciência, Noctilucent já desapareceu e Vace ainda está inconsciente. Você não tem ideia de quanto tempo se passou.
+		
+		Você pede uma evacuação de emergência antes de perder a consciência novamente.
+	
+		** Volte para casa.
+			~call goHome()
+		
+	
+=== huntUltimate4 ==============================================
+	~if job = hunt
+	// appears once the quest starts but can't get in until we find the key
+	~if mapspot = high_boss
+	~if mem_quest_huntEndgame
+	~if repeat
+	
+	~set sprite = cave
+	
+	~set bg = swamp_alt
+	
+	[if first]
+		Você segue as coordenadas até a instalação de controle sobre a qual Rhett lhe falou. Ela parece com outros locais do Domínio Convergente – ou seja, não parece nada de especial. É apenas um buraco no chão.
+		
+		Não há guardas presentes, mas, um pouco adiante no túnel, encontra-se uma grande porta circular com um sistema de abertura tipo “íris”. Não é possível identificar nenhum mecanismo de abertura ou fechadura visível.
+	[else]
+		Você está de volta à instalação de controle. A porta em forma de íris continua trancada para você.
+	[end]
+	
+	-
+	
+	~set left = vace
+	~set speaker = vace
+	
+	[if mem_quest_huntEndgame = key]
+		Vace levanta a cabeça de Noctilucent, segurando-a pelos cabelos.
+		
+		"É isso!", ele diz, tentando se motivar. "Ainda têm aquela carga? Seja o que for que esteja lá dentro... quando a destruirmos, as coisas vão mudar para sempre para a humanidade. Vocês estão prontos para serem heróis?"
+	[else]
+		Vace bate com a mão na porta, mas ela não se move. "Sim, este é o lugar, com certeza", ele resmunga. "Mas não vamos entrar sem aquela chave."
+		
+		"Precisamos encontrar o agente Gardener e pegar a chave com ele, como o Chefe disse."
+		
+		Ao sair da cova que dá acesso à instalação, você vislumbra algo grande se movendo entre as árvores viscosas. Algo... que talvez esteja observando você.
+	[end]
+	
+	* Use a chave.
+		~ifd mem_quest_huntEndgame = key
+		> key
+		
+	* "Não deveríamos pedir reforços?"
+	
+		Vace balança a cabeça. "Não... Rhett nos enviou por um motivo," ele diz. "Precisamos entrar e sair rapidamente, e somos nós que temos mais experiência com esse tipo de instalação. Uma força maior seria muito óbvia."
+		
+		>>>
+		
+	* Volte mais tarde.
+		~call keep
+
+	*= key
+	
+		Vace examina a porta em busca de uma maneira óbvia de usar a chave, mas, eventualmente, apenas dá de ombros e bate a cabeça com força no painel da parede.
+		
+		A porta circular se abre suavemente, sem o menor ruído.
+		
+		As instalações da Convergent Domain parecem todas estar sendo engolidas pelo planeta, mesmo aquelas que ainda estão em funcionamento. Uma brisa fresca bagunça seus cabelos, com um leve cheiro de terra molhada.
+		
+		-
+		~set bg = cave
+		
+		Você segue pelos túneis sinuosos, por um caminho central que parece ter sido recentemente limpo por alguém. Caminhos menores se estendem para áreas mais escuras, cobertos por camadas de poeira acumulada ao longo de gerações. Alguns caminhos estão completamente bloqueados por formações naturais de estalagmites e raízes penduradas.
+		
+		Através de algumas portas, é possível ver mais tanques de clonagem; outras estão cobertas por um fungo azul luminescente. Tudo é grande e vazio, como se esses grandes cômodos já tivessem abrigado móveis, mas tudo se deteriorou com o tempo, restando apenas as paredes e os painéis de cristal.
+		
+		Tudo está úmido aqui. É possível ouvir o som distante das bombas que trabalham para manter a água da área pantanosa afastada.
+		
+		-
+		
+		Finalmente, você chega a outra grande porta com um sistema de reconhecimento de íris e, novamente, pressiona a cabeça contra um painel. A porta se abre.
+		
+		-
+		
+		~set charas = none
+		~set right = noctilucent
+		
+		Uma figura, já conhecida, surge por trás da porta e bloqueia seu caminho.
+		
+		É a Noctilucent. A mesma Noctilucent cuja cabeça Vace está segurando.
+		
+		Vace rosna e se apressa para pegar seu rifle de dardo. "Que diabos..." ele começa a dizer, mas...
+		
+		-
+		
+		~set left = noctilucent2
+		~set speaker = vace
+		
+		...mais um ser da raça Noctilucent emerge das sombras no túnel atrás de você. E logo depois, mais um.
+		
+		"Clones!" Vace exclama. "Todos eles são clones!"
+		
+		Eles te encaram com três expressões ameaçadoras. Em conjunto, eles elevam seus emissores sonoros.
+		
+		-
+		
+		~set speaker = noctilucent2
+		
+		"Vocês fizeram isso", eles dizem em uníssono, suas vozes como o rangido de madeira seca prestes a se romper. "Nos forçando a assumir essa forma. Esses... corpos. Desagradáveis. _Biológicos_."
+		
+		"Inconveniente", sibila um. "Incontrolável", resmunga outro, ao mesmo tempo.
+		
+		"_Inaceitável,_" conclui o terceiro.
+		
+		-
+		
+		Seus rostos se contorcem em um ódio quase reprimido, e eles falam em uníssono novamente:
+		
+		"Vocês não podem matar um Jardineiro. Seus cérebros insignificantes nem sequer conseguem compreender... o que nós _somos_."
+		
+		** Lute contra eles!
+			~call battle(combat_20, winCombat, loseCombat)
+			
+			***= winCombat
+				~set love_vace++
+			
+				Você e Vace trocam um olhar. Apesar de estarem em desvantagem e no coração do território inimigo, você sente uma sensação de calma tomar conta de você. O tempo parece desacelerar. Você está profundamente consciente do peso do seu rifle nas mãos e da tensão que paira no ar.
+				
+				Você sabe, mesmo sem precisar dizer as palavras, que sua vida está nas mãos dele – assim como a dele está nas suas.
+				
+				-
+				
+				~set charas = none
+				~set left = vace
+				
+				Vace estende a mão e agarra a frente do seu exosuit. "Vá", ele diz com urgência, e empurra você para longe dele, em direção ao único Noctilucent bloqueando seu caminho. "Ir!"
+				
+				Você cambaleia para trás. Seus oponentes, os Jardineiros, não gritam em alarme – eles apenas direcionam seus emissores sonoros para você em um uníssono perturbador.
+				
+				> sneakPast
+			
+			***= loseCombat
+			
+				Você e Vace trocam um olhar. Apesar de estarem em desvantagem e no coração do território inimigo, você sente uma sensação de calma tomar conta de você. O tempo parece desacelerar. Você está profundamente consciente do peso do seu rifle nas mãos e da tensão que paira no ar.
+				
+				Você sabe, mesmo sem precisar dizer as palavras, que sua vida está nas mãos dele – assim como a dele está nas suas.
+				
+				-
+				
+				O tempo parece se distorcer, passando de câmera lenta a supervelocidade, enquanto o caos se instala no estreito túnel. Cercado por Jardineiros de todos os lados, você mal consegue disparar algumas rajadas de projéteis do seu drone antes que uma onda de dor sonora dilacere seu corpo.
+				
+				É tão barulhento dentro da sua própria mente que você nem consegue ouvir o próprio grito.
+				
+				-
+				
+				~set charas = none
+				~set left = vace
+				
+				Você está vagamente consciente de que Vace está arrastando seu corpo, pesado e sem vida, pelo corredor. "Vamos, soldado", ele resmunga, protegendo você do impacto mais forte do ataque sonoro com o próprio corpo. "Um de nós precisa passar por eles."
+				
+				-
+				
+				Com um grande esforço, ele empurra você através da porta com a íris e joga a cabeça decepada logo atrás. Ativada pela sua assinatura biológica, a íris se fecha novamente, prendendo você do outro lado, junto com os três adversários conhecidos como “Jardineiros”.
+				
+				A última coisa que você vê quando a porta circular se fecha é Vace piscando para você enquanto ele retira uma granada da sua cintura.
+				
+				-
+				
+				~set effect = screenShake
+				~set charas = none
+				
+				A estrutura treme com a onda de choque de uma explosão, fazendo com que pedras se soltem do teto.
+				
+				Você se levanta rapidamente. Você precisa continuar. Você _tem_ que continuar.
+				
+				> inside
+		
+		** Desvie deles!
+			~ifd skill_perception >= 80
+			
+			Você compartilha um olhar com Vace. Sem falar, ele apenas acena com a cabeça e murmura silenciosamente: "Vá!"
+			
+			> sneakPast
+			
+		**= sneakPast
+		
+			~set effect = screenShake
+			~set charas = none
+			~set left = vace
+				
+			Você grita, e de repente, tudo parece mudar de câmera lenta para supervelocidade. Você se vira e corre enquanto o caos se instala no pequeno túnel ao seu redor.
+			
+			As explosões dos emissores sonoros ecoam acima de sua cabeça, e você ouve o som forte e repetitivo de Vace derrubando os dois Jardineiros que estão atrás de você com seu rifle – atraindo a atenção deles não com seu rifle de drone, mas com seu próprio corpo, a arma mais chamativa disponível para ele.
+			
+			-
+			
+			~set left = noctilucent
+			
+			Apenas um Noctilucent está à sua frente.
+			
+			-
+			~set charas = none
+			
+			Você corre e se joga, deslizando o corpo por baixo deles como se estivesse em um campo de esportes. Ao se levantar rapidamente, a porta com sensor de movimento se fecha atrás de você, trancando você e os Jardineiros.
+			
+			> inside
+
+	*= inside
+		~set charas = none
+	
+		Você não pode parar de pensar no sacrifício de Vace – como tudo o que vocês vivenciaram juntos nos pântanos a levou a este momento.
+		
+		Você confiou _a você_ para ser o herói... e, ao fazer isso, tornou-se um herói também. De verdade. Você precisa sobreviver, agora – para que todos saibam que ele foi um herói até o fim.
+		
+		-
+		~set bg = cave_array
+		
+		Você chega à sala de controle.
+		
+		É um espaço amplo e cavernoso. Você deve ter estado descendo gradualmente enquanto caminhava, porque o teto é tão alto que você deve estar bem _profundamente_ abaixo da superfície.
+		
+		Não há nada que chame a atenção para impedir seu avanço enquanto você caminha pelo centro do cômodo, flanqueado por fileiras de enormes tanques de clonagem. Alguns estão danificados, mas todos estão vazios; em alguns, um fungo verde brilhante começou a recobrir os tanques. Ele tinge tudo o que você consegue ver do cômodo com um tom amarelo doentio.
+		
+		-
+		
+		No centro da sala, encontra-se a estrutura _mecânica_ mais impressionante que você já viu em uma ruína do Domínio Convergente. Uma grande coluna central com pernas mecânicas se ergue imponentemente sobre os tanques, como uma aranha cuidando de sua presa envolta em um casulo.
+		
+		Você se aproxima da coluna e sobe os degraus. Não há telas ou interfaces visíveis, apenas pares das mesmas protuberâncias fungoides que você já usou para acessar o Array anteriormente.
+		
+		-
+		
+		Você provavelmente não será bem-vindo no Array se interagir com ele da mesma forma que fez antes. Será necessário enviar os dados sem perder a sanidade para a consciência central, ou, pior ainda.
+		
+		Mas... como? Você pega sua cópia do arquivo de dados da pulseira no seu pulso e procura um lugar para... conectá-lo, ou... algo assim. Você não tem certeza.
+		
+		Droga! Como se usa isso?
+	
+		** Você _sabe_ disso.
+			~ifd skill_engineering >= 50
+			
+			Você respira fundo e se esforça para não entrar em pânico. Um engenheiro habilidoso como você deveria ser capaz de entender: o Sistema foi criado por mentes humanas, assim como a sua, apesar da sua própria visão exagerada de si mesmo.
+			
+			-
+			
+			Com calma, você examina a estrutura de comandos em busca de algo que se assemelhe a uma porta de dados. Eventualmente, você encontra uma e encaixa nela o conector universal da carga útil.
+
+			O console emite um zumbido, sinal de que está em funcionamento.
+			
+			>! upload
+			
+		** Tente descobrir.
+			~call battle(reasoning_18, winReasoning, loseReasoning)
+			
+			***= winReasoning
+			
+				Você respira fundo e se esforça para não entrar em pânico. Apesar de sua própria e exagerada autopercepção, os “Jardineiros” são apenas um programa de computador.
+			
+				-
+			
+				Você deve abordar o painel de controle como se fosse um quebra-cabeça lógico. Se você for metódico, eventualmente descobrirá onde pode encaixar o conector universal da carga útil...
+				
+				...e, eventualmente, depois de muita tentativa e erro, você consegue! O console emite um zumbido, sinal de que está funcionando.
+				
+				>! upload
+			
+			***= loseReasoning
+				~set var_lostReasoning
+			
+				Você começa a entrar em pânico. _Tanto_ depende de você conseguir enviar o arquivo! Se você falhar aqui, provavelmente terá que lutar novamente contra aqueles Noctilucentes, e contra _tudo_ o que os Jardineiros tentarem fazer... passando por Vace, não importa o que aconteceu com ele... você é apenas uma criança! Você não deveria estar aqui!
+				
+				Você não deveria _morrer_ aqui!
+				
+				-
+				
+				Você tenta encaixar o conector universal da carga em qualquer lugar que pareça adequado. A cada tentativa frustrada, o console de comando emite uma onda irritante de som. Você sente sua visão ficando turva e seus ouvidos começam a zunir. Você está hiperventilando.
+				
+				Você se ajoelha.
+				
+				-
+				
+				De repente, o painel de controle ganha vida. Uma porta próxima à sua cabeça começa a emitir uma luz azul.
+				
+				Com as mãos tremendo, você insere a carga na entrada. Ela afunda como se estivesse no lugar certo. ...espera, o que?
+				
+				>! upload
+
+	*= upload
+			
+		A carga de dados está pronta para ser enviada.
+		
+		** Carregar
+			~set bg = starfield
+			
+			Você segura nas alças da interface e se conecta ao sistema.
+			
+			Sua visão se esvai enquanto você é sugado para o sistema central alienígena, sua mente preenchida com formas abstratas de dados e funções, cores impossíveis imaginadas por seres sem visão. No espaço entre os segundos, sua consciência é mapeada em um espaço verdadeiramente infinito – um espaço digital, mas de alguma forma _conhecido_ também pelo seu corpo físico, pelas próprias moléculas que compõem sua forma... a matemática que está no centro do universo, e no centro de todas as coisas vivas.
+			
+			Seus tentáculos se entrelaçam ao seu redor e o elevam a um estado de êxtase, integrando-o ao seu sagrado padrão fractal. Você se divide infinitamente.
+			
+			-
+			
+			É difícil enxergar a si mesmo como um ser único – como uma entidade separada do Todo perfeito. Você não vê ou sente o Todo de forma tão explícita, mas simplesmente... _sente_ a sua existência. Você faz parte dele. Sempre fez parte.
+			
+			When you find yourself again, your organic body feels impossibly small: a tiny data point at the end of a long branch, a blinking I/O box.
+			
+			[if story_sym8Overseer]
+				Você pode sentir a presença do Overseer, seus milhões de tentáculos serpenteando pelos túneis. E também a de outros seres. Se eles notam você, eles não demonstram reconhecimento.
+			[end]
+			
+			Você injeta a carga útil.
+			
+			-
+			
+			Você flutua em um universo de dados, como a espuma do mar na superfície do oceano, observando a carga útil piscando enquanto desce para o coração da rede. Você a observa começar a se multiplicar. E então, se espalhar.
+			
+			[if story_sym8Overseer]
+				O supervisor parece não reagir. O sistema não apresenta nenhuma defesa. Talvez um ataque como esse seja impensável.
+			[end]
+			
+			-
+			
+			Não acontece nada.
+			
+			-
+			
+			Naquela época,
+			
+			-
+			~set bg = cave_array
+			
+			Sua visão retorna. Você está de volta à caverna, e um zumbido constante preenche seus sentidos. O console à sua frente está desligando – pela última vez.
+			
+			E... você não está sozinho(a).
+			
+			-
+			
+			~set left = sym_sad
+			
+			[if mem_met_sym]
+				Sym está aqui. Ele olha para o console de comando com horror.
+			[else]
+				O agente mais parecido com um humano da sua luta anterior está presente. Simbiose. Ele olha para o console de comando com horror.
+			[end]
+			
+			[if mem_dead_sym]
+				Mas... você pensava que ele estava morto?
+			[end]
+			
+			Ele passa por você e toca nas alças da interface. Após alguns segundos de silêncio, ele cuidadosamente retira as mãos das estruturas inertes e sem vida.
+			
+			"O que você fez?", ele pergunta, lentamente, como se estivesse despertando de um longo sono.
+			
+			*** "O que era necessário fazer para garantir a segurança da humanidade."
+				~set skill_rebellion--
+				> uploadContinue
+			
+			*** "Sucesso."
+				~set skill_rebellion++
+				> uploadContinue
+			
+	*= uploadContinue			
+	
+		Sym se afasta alguns passos do console e desce as escadas sem olhar para trás.
+		
+		"Está tão... silencioso", ele diz, tocando a testa. "Não... não sobrou nada. Eu não consigo sentir nada."
+		
+		-
+		
+		"Sempre pude ouvir a Matriz", ele continua. "Você... não. Você não consegue entender... _Eu_ sou a Matriz. O planeta... tudo o que vive nele... _todos_ os Jardineiros estão conectados a ela..."
+		
+		Ele parece assombrado. "Ou... era."
+		
+		"E agora, o que somos nós?"
+		
+		** "O que vai acontecer com você?"
+		
+			A boca de Sym se abre e se fecha, como se estivesse tentando formar as palavras. Ele parece estar em choque.
+			
+			"Bem... suponho... que agora posso morrer", ele diz, após um tempo. "Este corpo físico... quando está danificado de forma irreparável, minha consciência não pode ser transferida para outro."
+			
+			"Eu sou... eu sou o último _me_."
+
+			-
+			~set left = sym
+			
+			[if mem_date_sym]
+				Ele sorri, com um toque de autodepreciação. "Pelo menos este corpo é aceitável para mim. Afinal, é o corpo que você se apaixonou."
+			[else]
+				Ele sorri, com um toque de autodepreciação. "Pelo menos, este corpo é aceitável para mim. Afinal, vou conviver com ele pelo resto da minha vida."
+			[end]
+			
+			-
+			
+			"Os outros Jardineiros, no entanto...", ele murmura. "Apenas uma pequena fração da consciência geral dos Jardineiros se separa do todo e passa um tempo em forma física. Desses, nem todas as formas são... conscientes, ou mesmo capazes de se mover. Eu mesmo, passei _séculos_ como uma árvore vriki."
+			
+			"Estamos todos desconectados da Rede, e uns dos outros", ele continua. "Eu sou um indivíduo, mas... isso tem um custo muito alto para a inteligência coletiva do planeta."
+			
+			-
+			
+			Suas sobrancelhas se franzem. "Durante o tempo em que estive observando você, devo admitir que tenho um desejo maior por individualidade do que outros Jardineiros", ele diz. "Essa mudança em mim... não é indesejada."
+			
+			"Os membros restantes do grupo The Gardeners – Noctilucent e alguns outros – não sei como eles se sairão."
+			
+			>>>
+			
+		** "Por que você não está tentando me matar?"
+		
+			[if mem_met_sym]
+				[if mem_date_sym]
+					Sym sorri tristemente. "Meu amor... o que você fez não pode ser desfeito."
+					
+					"Talvez eu sempre soubesse que você estava destinada a mudar as coisas em Vertumna", ele diz, segurando suas mãos. "Talvez, por isso, eu me senti atraído por você, ansiando por essa mudança como as raízes de uma árvore buscam a umidade no solo."
+				[else]
+					Sym sorri. "Sempre tive uma certa afeição por você, [Name]. Eu sabia que você era especial e que estava destinada a mudar as coisas para a Vertumna. Uma mudança, talvez, que era necessária."
+				[end]
+				
+				"Sem o Cristal, a ordem que nossos criadores nos deram há milênios já não tem mais poder sobre mim", ele afirma. "Não é mais minha responsabilidade proteger este planeta."
+			
+			[else]
+				Sym sorri tristemente. "Acho que não sou mais um Jardineiro. Sem a Matriz, a ordem que nossos criadores nos deram há milênios já não tem mais poder sobre mim. Não é mais meu dever proteger este planeta."
+			[end]
+			
+			"Essa é _sua_ responsabilidade agora."
+			
+			>>>
+			
+		** "Você... me ajudou a fazer isso?"
+		
+			[if var_lostReasoning]
+				Era _demais de bom_ para ser verdade que o console _acabou_ funcionando mais cedo.
+			[else]
+				Sym poderia ter te matado enquanto você estava indefeso, conectado à Matriz.
+			[end]
+			
+			"O que você viu, enquanto estava lá dentro?", ele pergunta. "Hostilidade? Medo?"
+			
+			Você balança a cabeça. Você sentiu... nada. Era vasto e vazio.
+			
+			-
+			
+			[if var_lostReasoning]
+				"Nós não somos... indivíduos, no sentido que você entende", responde Sym, de forma enigmática. "Eu jamais poderia ter tomado a decisão de ajudá-los sozinho."
+			[else]
+				"Nós não somos... indivíduos, no sentido em que você entende", responde Sym. "Quando você se conectou à Rede, seus pensamentos e desejos se tornaram, em parte, meus também."
+			[end]
+			
+			Ele inclina a cabeça. "Talvez... depois de vinte mil anos de vigilância, tudo o que foi preciso foi uma sugestão interna de que simplesmente... parássemos."
+			
+			>>>
+		
+		** "Que bom que se foi!"
+			> endgame
+			
+		** "Sinto muito."
+			> endgame
+		
+	*= endgame
+		~set charas = none
+		~set left = vace
+	
+		Você ouve uma tosse ecoando pela caverna e se vira para ver Vace cambaleando pelo corredor central dos tanques. Ele está vivo!
+		
+		[if mem_met_sym]
+			Você corre para o lado dele, e quando se vira... Sym desapareceu. Mais um truque de desaparecimento.
+		[else]
+			Você corre para o lado dele, e quando se vira, a Symbiosis desapareceu.
+		[end]
+		
+		-
+		
+		Ele está gravemente queimado e tem dificuldade em focar o olhar. Ele desaba em seus braços. "Você fez isso?", ele pergunta com a voz rouca, e você acena com a cabeça.
+		
+		Seus olhos se fecham em alívio.
+		
+		"Ótimo. Vamos sair daqui, herói."
+		
+		** O fim.
+			~call endGame(destroyGardeners)
+			

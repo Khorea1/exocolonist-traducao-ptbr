@@ -1,0 +1,2883 @@
+
+/******************************************************************************* }*/
+/** Cal - High Priority **************************************************************/
+/******************************************************************************* {*/
+
+	
+=== calRebuilding ==============================================
+	~if chara = _high_cal
+	~if mem_rebuilding
+	~if repeat
+	
+	~set bg = destroyed
+	~set left = cal // no sad art for cal age 14, so he's trying hard to stay positive
+	
+	[if random]
+		"Não... não é tão ruim assim", diz Cal. "Já construímos algo parecido antes, e podemos fazer de novo."
+	[else]
+		"Talvez a nova colônia possa ter um parque de pranchas flutuantes", diz Cal, tentando manter um sorriso. "Isso seria muito legal, não acha?"
+	[elseif mem_dead_mom]
+		"Eu sei que é difícil", diz Cal, mexendo nervosamente em um franjinha na camisa, "mas eu só penso: o que sua mãe faria agora? Ela certamente não reclamaria."
+	[else]
+		Cal força um sorriso. "Temos muito pelo que agradecer", ele diz. "Estamos vivos. Isso tem que significar alguma coisa, certo?"
+	[else]
+		Cal está desanimado. "Nós merecemos essa tragédia?", ele pergunta. "Será que a causamos nós mesmos, ao prejudicar o planeta?"
+		
+		Então, em um tom quase inaudível: "Será que nunca deveríamos ter vindo para cá?"
+	[end]
+
+	
+=== calTammyDead ==============================================
+	~if chara = high_cal
+	~if mem_dead_tammy
+	~if story_main_tammyDie <= 2
+	
+	~set left = cal_sad
+	
+	Cal está sentado no jardim de flores da sua mãe, com o rosto nas mãos. É evidente que ele tem chorado durante toda a manhã, e provavelmente também durante todo o dia anterior.
+	
+	Ele e a Tammy eram muito próximos. Sempre que vocês brincavam de casinha na creche, a Tammy sempre era a _mamãe_ e o Cal era o _paizinho_. Mesmo sendo apenas crianças... vocês sempre riam da forma como era óbvio que eles ficariam juntos para sempre, como uma princesa e um cavaleiro.
+	
+	* "Você está... bem?"
+	
+		"Sim," ele diz, fungando, e olha para você. É possível ver o quão inchados e vermelhos estão seus olhos.
+		
+		"Hum, quer dizer, não, não realmente... isso é só o que as pessoas querem que eu diga, certo?"
+		
+		> continue
+	
+	* "Eu também sinto a falta dela."
+	
+		"Eu também," ele diz, fungando, e olha para você. É possível ver o quão inchados e vermelhos estão seus olhos.
+		
+		"Eu também, muito mesmo."
+		
+		> continue
+	
+	* "Pelo menos você finalmente saiu do seu quarto..."
+		
+		Cal limpa os olhos. "Sim, minha mãe disse que eu precisava de ar fresco, então..." 
+		
+		Parece que ele está esquecendo o que estava dizendo.
+		
+		> continue
+	
+	*= continue
+		
+		"A Tammy sempre gostou dessas flores", ele murmura. "Às vezes, eu colhia algumas para ela."
+	
+		Ele passa os dedos delicadamente pelas belas flores brancas. "Não... não conte para a sua mãe, tudo bem?"
+		
+		-
+		
+		Lágrimas começam a se formar e escorrem lentamente de seus olhos. Ele nem pisca, apenas observa as flores enquanto as lágrimas percorrem suas bochechas.
+		
+		Você decide dar a ele um pouco de espaço.
+		
+	
+=== calTammyDeadRepeat ==============================================
+	~if chara = _high_cal
+	~if mem_dead_tammy
+	~if story_calTammyDead < 1
+	~if repeat
+	
+	~set left = cal_sad
+	
+	Provavelmente, o melhor é deixar o Cal em paz por enquanto.
+	
+	
+=== calMourning ==============================================
+	~if chara = _high_cal
+	// block any happier events while you're in mourning for something not caught above
+	~if status = mourning
+	~if repeat
+	
+	[if mem_dead_dad && story_main_shimmerEnd <= 2]
+		Cal lhe oferece um sorriso hesitante. "Ei...", ele diz, em voz baixa. "Eu realmente precisava de um abraço do seu pai agora, sabe?"
+	[else if mem_dead_mom && story_main_starveDeath <= 4]
+		Cal parece tão abalado quanto todos os outros em Geoponics. "Ei, [Name]", ele diz, em voz baixa. "Hum... Acho que deveríamos voltar ao trabalho agora, mas..."
+		
+		Ele suspira. "Não consigo acreditar que ela se foi. Ela era tão... forte."
+		
+	[else if mem_dead_sym && story_sym6Death <= 2]
+		Cal lhe oferece um sorriso compreensivo. "Ei, [Name]," ele diz. "Não importa o que seja, você só precisa esperar."
+	[else]
+		Cal lhe oferece um sorriso compreensivo. "Ei, [Name]", ele diz. "Vamos ficar bem."
+	[end]
+	
+	
+=== calIntro ==============================================
+	~if chara = high_cal
+	~if age <= 13
+	~if week > 10-quiet-1
+	
+	~set bg = garden
+	~set left = cal1_hoverboard
+	
+	Cal está andando pelos jardins de agricultura vertical em seu patinete elétrico. O patinete para abruptamente, com um solavanco, no terreno rochoso à sua frente. Cal cai, mas consegue recuperar o equilíbrio antes de cair na terra.
+	
+	"Olá, [Name]! Hum, o terreno real é muito mais difícil de ser sobrevoado do que os pisos das naves. Existem irregularidades por toda parte!"
+
+	* "Sim, que chato."
+	
+		"Não, de jeito nenhum, não foi isso que eu quis dizer!" exclama Cal. "Na verdade, é muito legal!"
+		
+		> continue
+		
+	* "Talvez os patinetes flutuantes não funcionem ao ar livre?"
+	
+		"Ah, eles definitivamente fazem!", exclama Cal. "Eu já estive _em todos os lugares_ com essa coisa!"
+		
+		> continue
+	
+	* "Todos nós precisamos nos adaptar."
+	
+		"Sim!" exclama Cal. "As coisas estão realmente muito, muito melhores no planeta!"
+		
+		> continue
+	
+	*= continue
+		"É incrível poder observar de fora – olha só isso!"
+		
+		Ele corre até uma pequena depressão em uma colina próxima e a apresenta como se fosse algo extraordinário.
+		
+		"Olha isso! É uma _pista de skate_!"
+		
+		** "Que legal! Posso experimentar?"
+			= try
+			~set skill_toughness++
+			~set love_cal++
+			
+			"Claro! Mas, hmm, por favor, tenha cuidado. Minha mãe disse que, se eu quebrar meu patinete flutuante, não poderemos fazer outro."
+			
+			Você se reveza para andar ao redor da pista, tentando ganhar velocidade suficiente ao descer por um lado para conseguir subir pelo outro. Você não consegue realizar nenhum truque – é difícil apenas permanecer na prancha com esse terreno irregular – mas ainda assim é divertido.
+			
+		** "O que foi isso?"
+			"É, parece ser tudo arredondado e as laterais sobem?", Cal gesticula em direção à tigela. "Então, dá para fazer manobras no ar?"
+			
+			Ele pega sua prancha e demonstra como se faz.
+			
+			*** "Posso experimentar?"
+				> try
+	
+			*** Apenas observe-o.
+				~set skill_stress - 5
+				
+				Você passa uma hora observando Cal andar na pista, tentando fazer manobras e, às vezes, até conseguindo executá-las. Na maioria das vezes, ele cai, mas logo se levanta e volta a andar.
+				
+				O ar aqui é tão fresco e agradável! É estranho sentir a _temperatura_ dessa forma. Começa a ficar um pouco frio quando o primeiro sol se põe, e um sol ligeiramente mais frio e azul aparece. Cal, é claro, nem percebe.
+
+
+=== calBffs ==============================================
+	~if chara = high_cal
+	~if story_main_bffsStart < 2
+	~if mem_bff = null
+	~if !mem_bffCalTammy
+	~if repeat
+	
+	~set bg = garden
+	~set left = cal
+	
+	[if first]
+		Cal está em cima de um penhasco, despejando cuidadosamente um balde de água sobre a terra de um dos lados. Ele está coberto de lama.
+	
+		"Ei, olha só o meu escorregador de lama!", ele exclama. Ele pega um pedaço de chapa de metal e desliza pela pilha de terra, como se estivesse surfando. A lama vai para _todos_ os lados.
+		
+		Ele volta correndo e entrega a você a chapa de metal. "Agora é a sua vez de tentar!"
+	[else]
+	
+		"Olá, [Name]! Você voltou para brincar no escorregador de lama?"
+	[end]
+	
+	* "Ok!"
+		Você consegue descer sem cair, mas acaba com a lama espalhada por toda a _sua_ perna. No entanto, é bem divertido, como um _hoverboard_, mas... mais “rústico”.
+	
+		** "Queremos ser melhores amigos para sempre?"
+			~if !mem_dead_tammy
+			
+			"Hum," ele diz, mexendo nervosamente na barra da camisa. "Eu já pedi para a Tammy ser minha melhor amiga? Ela sabe fazer biscoitos. Vocês deveriam pedir para ela fazer alguns para você!"
+			
+			Ele pensa por um momento. "Acho que ela não gosta de deslizamentos de terra... ei, você pode perguntar a ela se ela gosta de deslizamentos de terra? Obrigado."
+			
+		** "Queremos ser melhores amigos para sempre?"
+			~if mem_dead_tammy
+			
+			~set mem_bff = cal
+			~set love_cal++
+			
+			"Umm", ele responde, arrastando o dedo do pé na terra. "Acho que sim? Perdi meu antigo melhor amigo, então... sim. Ok. Quer tentar o deslizamento de terra de novo?"
+			
+			Vocês passam mais uma hora na lama, até que ambos estejam completamente cobertos da cabeça aos pés. Vocês não poderiam estar mais felizes.
+			
+		** "Eu tive um sonho em que envelhecemos juntos."
+			~if hog_love_cal
+			~set mem_flirt_cal
+			~set mem_delusions++
+			
+			Cal fica muito, muito vermelho e não diz nada. Ele apenas esfrega sua bochecha e desvia o olhar, e então volta a tentar atravessar a área de lama.
+			
+			Você não tem certeza se aquilo é um “sim” ou um “não”...
+			
+			>>>
+				
+		** "Acho que já fiz tudo o que precisava por enquanto."
+		
+			"Ok!", diz Cal. "Você pode voltar quando quiser e usar a área com a lama, não importa para mim! Estarei aqui!"
+	
+	* "Talvez mais tarde..."
+	
+		Você tem melhores amigos para sair e se divertir. Você não tem certeza se vale a pena se sujar todo por causa do Cal.
+	
+		"Ok!", diz Cal. "Você pode voltar quando quiser e usar a área com a lama, não importa para mim! Estarei aqui!"
+
+
+=== calBffsEnd ==============================================
+	~if chara = high_cal
+	~if story_main_bffsStart < 2
+	~if mem_bff = null
+	~if mem_bffCalTammy
+	
+	~set bg = garden
+	~set left = cal
+	
+	~set mem_bff = cal
+	~set love_cal++
+	
+	Você volta para Cal, no local onde ocorreu o deslizamento de terra, e entrega a ele a pulseira de amizade que Tammy fez.
+	
+	Cal prende cuidadosamente a pulseira em seu pulso, coberto de lama. "Uau", ele admira, "A Tammy faz todos os tipos de coisas incríveis, não é? Ela é realmente a melhor amiga de todas nós."
+	
+	* "A Tammy disse que nós duas podemos ser sua melhor amiga."
+	
+		Ele lhe oferece um sorriso caloroso e bate o punho no seu. "Bem, acho que, se ela disser que tudo bem, nós também podemos ser grandes amigos!"
+		
+		Vocês passam mais uma hora na lama, até que ambos estejam completamente cobertos da cabeça aos pés. Vocês não poderiam estar mais felizes.
+	
+
+=== calParkUnlock ==============================================
+	~if chara = high_cal
+	~if mem_work_geoponics >= 10 || call_hasPet()
+	~if age >= 11
+	
+	~setif call_hasPet(hopeye) ? var_petName = mem_hopeyeName
+	~setif call_hasPet(vriki) ? var_petName = mem_vrikiName
+	~setif call_hasPet(unisaur) ? var_petName = mem_unisaurName
+	
+	Você encontra Cal no portão dos jardins. Ele está carregando um balde grande cheio de pedras. "Olá, [Name]!", ele exclama.
+		
+	[if var_petName]
+		Ele faz uma pausa para acariciar seu animal de estimação na cabeça. "E olá para você também, [=var_petName]!"
+	[end]
+	
+	-
+	~set mem_job_relaxPark = true
+	
+	[if mem_newShip]
+		"Ei, você sabia que estão abrindo um novo parque perto da Geoponics?", diz Cal. "Será bom ter um lugar tranquilo para relaxar na natureza, mas ainda assim, com a segurança de estar dentro de um espaço delimitado."
+		
+		Ele sorri. "Eu ajudei a construir isso!"
+	[else]
+		"Ah, eu deveria te dizer que agora tem um novo parque perto da Geoponics", diz Cal. "Podemos correr à vontade e ninguém vai dizer que estamos pisando nas plantações. Você deveria ir brincar lá algum dia!"
+	[end]
+	
+	[if var_petName]
+		"E tragam o [=var_petName], eles vão adorar!"
+	[end]
+	
+	
+=== calSecretAdmirer ==============================================
+	~if chara = high_cal
+	~if mem_quest_secretAdmirer
+	
+	~setif season = dust ? bg = geoponics : bg = greenhouse
+	~set left = cal_happy
+	
+	[if season == dust]
+		Você encontra Cal descansando na sombra de um dos galpões de jardinagem, com um chapéu de aba larga puxado para baixo, cobrindo seus olhos. Ao ouvir sua aproximação, ele levanta a aba e lhe sorri. "Olá, [Name]! Também está tirando um descanso?"
+	[else]
+		Você encontra Cal aproveitando um momento de tranquilidade nas cúpulas da Geoponics. A chuva bate suavemente no vidro acima, caindo em grandes gotas. Cal parece estar absorto, mas lhe lança um sorriso. "Olá, [Name]", ele diz. "Não é lindo?"
+	[end]
+	
+	_Alguém_ lhe deu uma pulseira de dados. Talvez tenha sido o Cal...
+	
+	* "Você é meu admirador secreto?"
+		~if mem_quest_secretAdmirer == cal
+		~set mem_quest_secretAdmirer = false
+		
+		Cal desvia o olhar, e seu sorriso se torna um pouco constrangido. "Está tudo bem?"
+		
+		** "Sim! Eu também gosto de você!"
+			~set love_cal++
+			~set mem_flirt_cal
+			
+			Cal pisca os olhos. "Nossa... mesmo? Eu, hum... eu não esperava isso..."
+			
+			*** Vá lá e dê um beijo!
+			
+				Você se aproxima e beija Cal na bochecha. Ele ri calorosamente e toca o local onde seus lábios tocaram, ficando corado. "Hum... obrigado", ele sussurra. "Acho que você gostou da apresentação..."
+				
+			*** Deixe o momento passar.
+				
+				Cal acena com a cabeça, absorvendo toda a alegria. "Que legal... que legal...", ele murmura. "Hum... acho que isso significa que você gostou do databand..."
+			
+		** "Obrigado, mas não, obrigado."
+			
+			O sorriso de Cal desaparece. "Oh... e-então... desculpe", ele diz, desviando o olhar. "Eu não quis dizer nada com isso... podemos apenas ser amigos! Tudo bem!"
+		
+	* "Você é meu admirador secreto?"
+		~if mem_quest_secretAdmirer != cal
+		~set left = cal
+		
+		Cal inclina a cabeça. "O que você disse...?"
+		
+		Hum... parece que não.
+		
+	* Deixe-o em paz por enquanto.
+		~set charas = none
+		// run again next time you talk to the chara, 'if first' will still be true, won't log story
+		~call keep
+		
+		Você se desculpa. Sempre pode perguntar novamente mais tarde... se tiver coragem.
+		
+	* Isso não tem sentido. Eu não quero saber.
+		// end secret admirer phase
+		~set mem_quest_secretAdmirer = false
+		~set charas = none
+		
+		Você guarda a fita de dados no bolso e decide que tem coisas mais importantes para fazer do que descobrir quem a lhe entregou.
+
+	
+=== calTammyBackOff ==============================================
+	~if chara = high_cal
+	~if age == 15
+	~if !mem_dead_tammy
+	~if !mem_calTammyDate // birthday year 16
+	~if mem_flirt_tammy
+	
+	~set bg = garden
+	~set left = cal
+	
+	// putting yourself between them requires love 80 during age 15
+	
+	// Cal says he's seen you flirt with Tammy. He feels very protective of her... you aren't sure if this is a challenge or a warning not to hurt her.
+	
+	Cal está construindo algumas treliças no jardim. "Ei, [Name]!", ele diz. "Você pode me passar... sim, aquela coisa?"
+	
+	Você empurra uma das vigas de suporte para a posição e ele a fixa com marteladas. Ele se pendura na viga superior, balançando os pés, antes de descer até o chão. "Pronto! Está firme como uma rocha!"
+	
+	-
+	
+	Ele limpa as mãos. "Fico feliz que me encontrou. Eu estava conversando com a Tammy há pouco, e ela me contou algumas coisas... sabe, sobre você. E isso me fez pensar."
+	
+	Ele olha ao redor, certificando-se de que você está sozinho. "Olha, você e ela... você não _gosta_ dela, certo?"
+	
+	* "Sim. Eu faço."
+		// Tammy doesn't belong to nobody, she can make her own decisions!
+		~set left = cal_angry
+		
+		[if love_cal >= 80]
+			Cal parece estar chocado. "Mas... eu sou apaixonado por ela há _muito_ tempo, cara! Eu a _amo_! Você sabe disso!"
+		[else]
+			Cal parece estar chocado. "Mas..."
+		[end]
+		
+		** "Tammy é capaz de tomar suas próprias decisões."
+		
+			"Sim, sim! Quer dizer, claro, mas..." Cal gagueja, depois olha para baixo, envergonhado. "Quer dizer, sim, obviamente..."
+			
+			Ele fica em silêncio por um longo período.
+			
+			-
+			
+			Faz muito tempo.
+			
+			É possível ouvir o mugido das vacas flutuantes ao longe.
+			
+			-
+			
+			[if love_cal >= 80]
+				"Acho que vocês dois também combinariam bem...", ele disse, finalmente, soltando um suspiro pesado. "Vocês são, afinal, um dos meus melhores amigos. Eu... eu apenas... imaginei..."
+				
+				Ele chuta a terra com o pé. "Acho que eu meio que a deixei de lado. Eu simplesmente _supus..._ Quer dizer, eu nem tenho certeza se ela sente algo por mim. Ela é tão tímida... mas ela fala de _você_ o tempo todo."
+				
+			[else]
+				"Não."
+				
+				Ele diz isso com convicção, cerrando os punhos em sinal de desafio.
+				
+				"Eu _não tenho certeza_ se a Tammy _gosta_ de mim também, mas eu _a amo_. E eu não vou desistir só porque _você_ quer ela. Você está certo. Ela pode fazer a própria escolha."
+			[end]
+			
+			*** "Eu e a Tammy estamos juntas, meu amigo. Desculpe."
+				~ifd love_cal >= 80
+				~set mem_calTammyDateNever
+				~call cheevo(love_prevent_cal_tammy)
+				
+				"Ah...", diz Cal, quase em um sussurro. "O-oh... bem... tudo bem..."
+				
+				Ele fecha o punho. "E-então, você tem que prometer que vai cuidar dela, certo?! Você sempre tem que ser gentil com ela, e eu quero dizer _realmente_ gentil, senão eu vou saber! E você tem que protegê-la, e sempre dizer a ela que tudo vai ficar bem, porque ela se assusta facilmente!"
+				
+				"E a sua sobremesa de soja favorita é aquela amarela, que tem sabor de limão..."
+				
+				"...e ela realmente gosta quando você a acaricia atrás das orelhas..."
+				
+				-
+				
+				~set left = cal_sad
+				
+				As lágrimas de Cal finalmente escorrem, e ele as enxuga com teimosia. "Apenas... seja gentil com ela, tudo bem?"
+				
+				Você promete que sim, e Cal vai embora antes que você possa vê-lo chorar ainda mais.
+				
+			*** "Certo... então, a decisão cabe à Tammy."
+				~if love_cal >= 80
+			
+				Ele levanta a cabeça, surpreso. "Espera, então você não vai me dizer para desistir? Ainda tenho uma chance?"
+				
+				**** "Claro que não, cara. Boa sorte."
+					~set left = cal
+				
+					Cal lhe dedica um sorriso corajoso e esperançoso. "Você é um amigo muito bom, [Name]", ele diz. "Como você mesmo disse... a decisão é da Tammy!"				
+		
+			*** "Certo... então, a decisão cabe à Tammy."
+				~if love_cal < 80
+			
+				Ele levanta a cabeça, surpreso. "Espera, é isso? Então ainda tenho uma chance?"
+				
+				**** "Boa sorte."
+					~set left = cal
+				
+					Um sorriso corajoso e esperançoso ilumina seu rosto. "Como você disse... tudo depende da Tammy!"
+		
+	* "Não é bem assim."
+		~set mem_flirt_tammy = false
+		
+		"Ah...", diz Cal, após uma breve pausa. "Você tem certeza? Porque ela parece estar realmente... você não deveria criar falsas esperanças nela, cara. É totalmente falta de educação. Ela é uma pessoa muito sensível."
+		
+		Ele sorri timidamente. "E... bem, para mim e para ela, é mais ou menos assim. Na verdade, é _muito_ parecido com isso. Eu gosto muito dela, ok? E acho que ela também gosta de mim."
+		
+		-
+		
+		Ele coça a parte de trás da cabeça. "Bem... com a Tammy, às vezes é difícil saber ao certo..."
+		
+	* "Ah, pelo amor de Deus! Convida ela já, seu idiota!"
+		~set love_cal++
+		~set mem_flirt_tammy = false
+		~set mem_calTammyDateAlways // ignores negative mem_tammyConfidence
+		
+		Cal pisca para você e, em seguida, ri. "Ah... Acho que é realmente tão óbvio, né!"
+		
+		Ele arrasta o pé na terra. "Somos amigos há muito tempo, você sabe? Acho que eu estava esperando que ela, sabe, me desse um sinal ou algo que indicasse que... ela queria algo mais."
+
+		** "Você já conheceu a Tammy, certo?"
+			> met
+			
+		** "Tammy? A _nossa_ Tammy?"
+			= met
+			
+			Cal ri. "Sim, acho que foi meio bobo. Ela é muito tímida para tomar a iniciativa."
+			
+			"Obrigado, [Name]!", ele diz. "Vou conversar com ela sobre isso pessoalmente. Eu só precisava de um incentivo, sabe?"
+			
+	* "Na verdade... eu gosto _de você_, Cal."
+		~ifd love_cal >= 80
+		~set mem_calTammyDateNever
+		~set mem_likeCal
+		
+		Os olhos de Cal se arregalam. "O que você fez?! Como? Quer dizer... por quê?!" ele gagueja, dando alguns passos para trás. O rosto dele está completamente vermelho. "Eu... não importa! Acho que ouvi minha mãe me chamando!"
+		
+		E com isso, ele partiu como um raio. Você deve ter sobrecarregado os circuitos dele.
+		
+		
+		
+=== calPetQuestEnd ==============================================
+	~if chara = high_cal
+	~if mem_socks
+	~if mem_quest_socksFood = rocks || mem_quest_socksFood = plants
+	~if age < 14
+	
+	~set bg = barn
+	~set left = cal
+	
+	Você encontra Cal e, cheio de entusiasmo, o leva até o celeiro, onde ele guarda seu animal de estimação, um “dillypillar”.
+	
+	* "Eu descobri o que ela come! Pedras!"
+		~if mem_quest_socksFood = rocks
+		~set skill_animals++
+		
+		Você conta para Cal sobre a criatura estranha que você viu nas planícies.
+		
+		"Ela vai mesmo crescer tanto assim...?" Cal suspira. Ele parece tão preocupado quanto você se sente.
+		
+		-
+		
+		Cal, hesitante, coloca as pedras à sua frente. Ela pega uma delas com suas pequenas e delicadas patas dianteiras, morde-a... e então a coloca na boca!
+		
+		Ela mia e corre em círculos, agitando as patas como se pedisse mais.
+		
+		"Funcionou!" Cal exclama, dando um abraço apertado em você. "Obrigado, [Name]! Você salvou o Socks!"
+	
+	* "Eu trouxe algumas plantas para o Socks experimentar!"
+		~if mem_quest_socksFood != rocks
+		
+		Você conta para Cal sobre a criatura estranha que você viu nas planícies.
+		
+		"Ela vai mesmo crescer tanto assim...?" Cal suspira. Ele parece tão preocupado quanto você se sente.
+		
+		-
+		
+		Você coloca as plantas nativas para a Socks experimentar. Ela cheira cada uma delas... morde uma, depois outra. Ela rejeita todas as gramíneas e galhos. O Cal geme e puxa os cabelos.
+		
+		Por último, temos a flor laranja. Existem algumas pedras sujas presas às suas raízes, e quando você tenta removê-las, isso chama a atenção dela. Ela se aproxima, rasteja até o seu braço, cheira as pedras com mais atenção e, em seguida, lambe uma delas timidamente. Então, ela emite um som de alegria e coloca a pedra na boca.
+		
+		-
+		
+		"Não, Socks! Isso não é comida!", exclama Cal. Então... você ouve ela mastigando com os dentes. Ela tem molares muito grandes. Eles quase parecem feitos de cristal, em vez de osso. "Espere... você tem... dentes de diamante?"
+		
+		Você examina as rochas com mais atenção. Hum... parece que são do mesmo mineral iridescente que a falésia. Você lambe uma delas, mas não tem gosto de nada.
+		
+		Vocês dois dão de ombros. É a coisa mais feliz que Cal viu a Socks fazer nas últimas semanas. Aparentemente, ela precisava de algumas pedras na dieta!
+		
+	*= end
+		
+		// end the quest
+		~set mem_quest_socksFood = false
+		~set mem_socksFood
+		~set hog_socksFood
+		
+	
+/******************************************************************************* }*/
+/** Cal - Direct Calls ***********************************************************/
+/******************************************************************************* {*/
+
+=== date_cal ==============================================
+	~if location = none
+	
+	~set bg = garden
+	~set left = cal
+	
+	Cal sorri. "Sim, claro! Sempre posso encontrar um tempo para você!"
+	
+	* Você caminha pelo jardim...
+		~if random
+	
+		Você e Cal passeiam de braços dados pelos jardins. Cal é uma fonte inesgotável de conhecimento sobre as diversas plantas e fungos que crescem aqui, e sobre como as espécies trazidas da Terra se transformaram desde que você chegou.
+		
+		-
+		~set skill_stress - 20
+		~set left = cal_happy
+		
+		Você caminha até o gazebo, onde senta por um tempo e aprecia o ar fresco. A mão de Cal está quente e calejada na sua. Ele passa o polegar sobre seus nós dos dedos e te olha com amor. "Este é o meu lugar favorito na colônia", ele diz, e beija o dorso da sua mão. "E você é a pessoa favorita da minha vida."
+		
+	* Ele conhece um lugar muito bom...
+		~if random
+		
+		"Ei, tive uma ideia...", ele diz, sorrindo de forma travessa. "Venha comigo."
+		
+		-
+		~set skill_stress - 20
+		~set bg = barn
+		~set left = cal_happy
+		
+		Cal te leva até o galpão de jardinagem e fecha a porta atrás de você, envolvendo você em poeira e pouca luz. Ele te empurra contra a bancada e te beija, profundamente. "Ninguém mais entra aqui, não durante esta época", ele diz, deslizando as mãos pela sua blusa com um sorriso. "Você pode fazer o barulho que quiser, querida. Não vai incomodar ninguém."
+		
+		Você considera isso um desafio, e Cal se dedica a tornar esse desafio ainda mais complexo.
+		
+	* Você come alguma coisa...
+		~if random
+		
+		Cal se alonga e massageia a barriga. "Estou famintíssimo", ele diz. "Vamos comer alguma coisa, que tal?"
+		
+		-
+		~set skill_stress - 20
+		~set bg = cafeteria
+		~set left = cal_happy
+		
+		Você e Cal vão até o refeitório, onde Cal enche seu prato com comida suficiente para alimentar pelo menos duas pessoas. "Eu estou crescendo", ele diz, apontando para o seu prato. "Trabalhar ao ar livre exige muita energia!"
+		
+		Você passa uma hora de almoço agradável, reconectando-se com Cal, que terá todo prazer em contar tudo, desde as técnicas de rotação de culturas até quem está namorando na equipe de jardinagem. É muito bom! 
+		
+	* Retorne aos seus alojamentos...
+		~if random
+		
+		Cal estica os braços acima da cabeça e se alonga, e você ouve todos os ossos de suas costas estalarem. "Ai!", ele diz, curvando-se como se suas cordas tivessem sido cortadas. "Estou exausto, e você? Que tal voltarmos para o meu apartamento e trocarmos massagens nas costas? Eu até posso começar."
+		
+		-
+		~set skill_stress - 20
+		~set bg = bedroom
+		~set left = cal_happy
+		~set effect = fadeSexy
+		
+		Você e Cal se retiram para seus aposentos, onde, cumprindo sua promessa, Cal lhe oferece uma massagem incrivelmente relaxante antes mesmo de tentar tirar a própria camisa. "Está bom?", ele murmura, beijando a sua escápula. E _está_ bom; as mãos de Cal são fortes e calejadas, exatamente da maneira certa.
+		
+		Você se joga ao lado dele e exibe seus braços finos, e Cal ri. "Eu posso esperar", ele diz, envolvendo seus próprios braços em você e beijando-o, da mesma forma lenta e apaixonada que suas mãos.
+	
+	
+/******************************************************************************* }*/
+/** Cal ***********************************************************/
+/******************************************************************************* {*/
+		
+	
+=== cal1Sports ==============================================
+	~if chara = cal
+	~if love_cal >= 10
+	~if age <= 13
+	~if !mem_dead_mom
+	
+	// There are EIGHT outcomes: refuse to play (calLove--), play poorly and take the blame (bravery++ and empathy++), play poorly and let Cal get in trouble, fail the game in the garden and take the blame (bravery++ and empathy++), fail the game in the garden and let Cal get in trouble, fail the game in the courtyard by falling, fail the game in the courtyard by letting Marz bully you, and succeeding in the game. Whew!!!
+	
+	~set bg = garden
+	
+	Você está procurando pelo Cal no jardim quando quase tropeça em outra pessoa: uma das crianças mais novas, e ela está... vendada?
+	
+	"Ei!" eles exclama, arrancando a venda dos olhos e jogando-a no chão. É o Cirrus, um dos irmãos da Anemone! Ele te encara com raiva. "Eu estava quase terminando!"
+	
+	-
+	
+	~set left = cal
+	
+	Cal corre até Cirrus e o abraça de forma amigável, colocando o braço em volta do pescoço dele e bagunçando seus cabelos ruivos. "Cara! Você quase conseguiu!"
+	
+	Cirrus bate os pés e reclama que você atrapalhou ele.
+	
+	"Não é culpa do [seus|a dela|seu]!", diz Cal. "O [Eles|Ela|Ele] não sabia que estávamos brincando. Me dá um segundo, quero ensinar o [eles|a dela|ele] a jogar."
+	
+	-
+	
+	Cal se vira para você enquanto Cirrus sai. "Desculpe, [Name]", diz ele, timidamente, "eu estava ensinando um novo jogo ao Cirrus, mas ele é mais parecido com o Anemone do que eu pensava. Muito competitivo, sabe?"
+	
+	Ele se inclina para pegar a venda, tirando a sujeira. "Tenho tentado inventar tipos diferentes de jogos, além de esportes," ele diz. "Sem vencedores ou perdedores. Eu só quero me divertir com meus amigos!"
+	
+	Cal olha para você com expectativa. "Você gostaria de aprender a jogar?"
+	
+	* "Isso parece uma perda total de tempo."
+		~set love_cal--
+
+		"Ah...", diz Cal, balançando para trás nos calcanhares. "Tudo bem. Eu só pensei... talvez fosse divertido? Mas, tudo bem se você não quiser..."
+		
+		-
+		
+		Cal olha ao redor do jardim. "Bom, vou procurar alguém que queira jogar", ele diz. Se ele estivesse chateado, você diria que ele já superou isso.
+		
+		Deixe-o fazer o que quiser. Sério! Quem quer mesmo praticar um esporte tão sem graça que você nunca consegue vencer?
+	
+	* "Deixe-me verificar minha agenda... ah, SIM!!"
+		~set love_cal++
+	
+		O sorriso de Cal parece que vai se esticar até desaparecer do seu rosto. "Incrível!", ele grita, pulando para cima e para baixo de excitação. "Ok, então, primeiro, coloque essa venda..."
+		
+		-
+		
+		~set bg = darkness
+		~set left = none
+		~set speaker = cal
+		
+		A venda é um pouco áspera e tem um cheiro de terra. Você pode sentir as grandes mãos de Cal em seus ombros.
+		
+		"Eu vou te fazer girar, e quando eu soltar, você precisa seguir minhas instruções. Vamos caminhar até a cantina. Tudo bem?"
+		
+		Você acena com a cabeça. Você não consegue ver o sorriso de Cal, mas consegue ouvi-lo em sua voz enquanto ele te gira e conta até dez. "Um, dois, três..."
+	
+		-
+		
+		"Primeiro," diz Cal. "você precisa dar dez passos para frente."
+		
+		Você segue as instruções de Cal da melhor maneira possível, ou dificulta o trabalho dele?
+		
+		** Faça o seu melhor.
+		
+			Você dá dez passos em linha reta, estendendo os braços para manter o equilíbrio. A terra pedregosa entre os canteiros faz um barulho crocante sob seus pés.
+			
+			"Sim!", diz Cal. "Agora, vire para a sua direita e dê quinze passos, até chegar à porta."
+			
+			*** Tente seguir as instruções dele.
+				~if skill_empathy < 10
+			
+				Virar à direita? Quanto ele quer dizer com “direita”?
+				
+				Você vira, mas precisa virar demais ou de menos, porque, após alguns passos, você pode sentir o caminho ceder e dar lugar à terra fértil do jardim.
+				
+				Ops.
+				
+				> momGarden
+				
+			*** Faça certo.
+				~ifd skill_empathy >= 10
+			
+				Você vira para a direita e caminha para frente, contando quinze passos. Quando você para, Cal ri. Você consegue ouvir os passos dele atrás de você.
+				
+				"Eu tinha esquecido o quanto sou maior do que você. Você está, tipo, dois degraus atrás."
+				
+				Você dá mais dois passos, até que suas mãos estendidas toquem o metal quente da porta. Sucesso!
+				
+				-
+				
+				"Incrível!" diz Cal. É impossível não sorrir. Isso é muito divertido!
+				
+				"Agora, pressione o botão da porta que está à direita e continue andando para frente até que eu diga para parar. Vá MUITO devagar, tudo bem?"
+				
+				-
+				
+				Você abre a porta e começa a caminhar. O caminho inclina para baixo e seus pés escorregam um pouco, mesmo que você esteja se movendo o mais devagar possível. A terra de verdade é _completamente_ diferente dos pisos de metal de Stratospheric.
+				
+				"Aqui é _muito_ rochoso", diz Cal, e você pode sentir um desconforto percorrer a parte de trás dos seus braços. "Apenas continue avançando lentamente."
+				
+				**** Você consegue confiar nele?
+				
+					Você tenta seguir as instruções, mas... depois de alguns passos, seu pé bate em uma raiz exposta e você cai para frente, tentando se segurar com as mãos e os joelhos. Ai!
+				
+					-
+					
+					~set bg = colony
+					~set left = cal
+					
+					Você tira a venda dos olhos, e uma onda repentina de lágrimas começa a inundar seus olhos. Cal está ao seu lado em um instante, ajoelhado nas pedras.
+					
+					"Você está bem?", ele pergunta.
+					
+					Você olha para si mesmo. Seus joelhos e mãos estão bastante arranhados, e seu orgulho está ferido... mas, a parte boa é que, além disso, você está bem.
+					
+					-
+					
+					Cal te ajuda a levantar. "Sinto muito, [Name]. Da próxima vez, serei um assistente melhor."
+					
+					Ele pergunta se você prefere tomar um suco de batata na cantina. Você passa o resto da tarde pensando em mais jogos em que não há vencedores nem perdedores.
+					
+				**** Você confia nele.
+					~ifd skill_empathy >= 20
+					
+					Você desce lentamente a encosta em direção ao centro da colônia, conseguindo, de alguma forma, não esbarrar em nada. Cal vibra de alegria.
+
+					"Ok! Agora, vire um pouco para a sua direita e continue andando em frente! Estamos quase chegando."
+			
+					-
+					~set speaker = marz
+					
+					Você avança com cuidado, parando sempre que ouve a voz inconfundível de Marz ecoando pelo pátio.
+					
+					"O que _vocês_, seus idiotas, estão fazendo?"
+					
+					-
+					
+					Cal lhe diz que você está jogando.
+					
+					"Isso é um jogo de verdade?", Marz debocha. "Parece que a [Name] está apenas vagando por aí com um lenço cobrindo os olhos da [seus|a dela|seu]. Não é um pouco velho demais para isso?"
+						
+					***** Talvez ela esteja certa.
+						~set bg = colony
+						~set left = cal
+						~set right = marz
+					
+						Uma sensação de constrangimento queima em seu estômago enquanto você retira a venda dos olhos. Piscando para se acostumar com a claridade repentina, você vê Marz olhando para você com desdém.
+						
+						Marz debocha, jogando suas tranças por cima do ombro. "Eu achava que você fosse mais legal, [Name]. Me avise quando estiver pronto para jogar jogos de _adultos_."
+						
+						[if hog_love_marz = true]
+						
+							Lembranças de quando me apaixonei por Marz, em um momento que parece pertencer a outra vida, vêm à tona em sua mente.
+							
+							Você... consegue mais ou menos entender o que ela quis dizer com isso.
+							
+						[else]
+						
+							Você não tem certeza do que ela quis dizer com isso.
+							
+						[endif]
+						
+						-
+						
+					   
+						~set speaker = cal
+						
+						Você percebe que Cal está atrás de você. "Desculpe, [Name]", ele diz baixinho. "Eu acho que _é_ meio bobo..."
+						
+						Você pergunta se ele prefere tomar um suco de batata da cantina. Você passa a tarde pensando em ideias para criar mais jogos em que não haja vencedores nem perdedores.
+				
+					***** Ignore-a.
+						~ifd skill_bravery >= 20
+						~set speaker = cal
+					
+						Você não diz nada, mesmo sentindo o constrangimento tomar conta do seu rosto. "Nunca é tarde demais para se divertir", diz Cal.
+				
+						Marz _humph_. Você ouve o som dos sapatos dela enquanto ela se afasta, insatisfeita.
+						
+						Você atravessa todo o pátio sem que nada de mais aconteça. Cal te impede e tira a venda dos seus olhos.
+						
+						-
+						~set bg = cafeteria
+						~set left = cal
+						~set hog_calSports_win = true
+						
+						"Conseguimos!" Cal exclama, abrindo os braços. "Nós conseguimos! Bom trabalho, pessoal!"
+						
+						Ele empurra as portas da cafeteria. "Sabe...", ele diz, "você é a primeira pessoa que chegou até o final. Nós formamos uma boa equipe, [Name]."
+						
+						-
+						
+						Vocês celebram a vitória de vocês, pedindo dois copos altos de suco de watato, e passam o resto da tarde pensando em outros jogos em que não haja vencedores nem perdedores.
+					
+		** Faça com que ele se esforce para conseguir.
+		
+			Você dá dez _grandes_ passos, sentindo a lama sob seus sapatos enquanto entra nos canteiros. "[Name]!", Cal grita, "você vai me meter em encrenca!!"
+			
+			Você encolhe os ombros.
+			
+			-
+			
+			"Ok, em seguida, você vai virar um pouco para a direita..."
+			
+			Você precisa virar um pouco mais para a direita.
+			
+			"Não!" Cal exclamou, mas ele definitivamente está rindo agora. "Isso é... vamos lá, [Name]! Eu disse só um pouquinho!"
+			
+			Você inclina a cabeça para o lado, como se estivesse ouvindo, e então abre os braços e gira em círculos, enquanto Cal gargalha.
+			
+			> momGarden
+			
+		** Espere. Você já fez isso antes...
+			~if hog_calSports_win = true
+			
+			Em um sonho! Ou em outra vida... Você sorri para si mesmo.
+			
+			Com as instruções de Cal e sua memória, você consegue chegar até a lanchonete sem nenhum problema!
+			
+			-
+			~set bg = cafeteria
+			~set left = cal
+			~set hog_calSports_win = true
+			
+			"Conseguimos!" Cal exclama, abrindo os braços. "Nós conseguimos! Bom trabalho, pessoal!"
+			
+			Ele empurra as portas da cafeteria. "Sabe...", ele diz, "você é a primeira pessoa que chegou até o final. Nós formamos uma boa equipe, [Name]."
+			
+			-
+			
+			Vocês celebram a vitória de vocês pedindo dois copos de suco de watato e passam o resto da tarde pensando em outros jogos em que não haja vencedores nem perdedores. Cal fica muito impressionado com a forma como vocês parecem saber o que ele está pensando antes mesmo que ele diga.
+			
+			
+		**= momGarden
+			
+			~set bg = garden
+			~set left = mom
+			~set right = cal
+   
+			~set speaker = mom
+   
+			"Calma! [Name]!"
+			
+			Uma voz estridente corta o silêncio do jardim. Oh, não. É sua mãe. "O que aconteceu com você?", ela repreende, enquanto você, envergonhado, tira a venda. "Saia _imediatamente_ dos canteiros, [criança|menina|menino pequeno], ou você estará em _muitos_ problemas."
+			
+			-
+			~set speaker = cal
+   
+			Cal parece muito chateado. "Sinto muito, tia", ele diz, olhando para o chão. "Eu estava tentando ensinar ao [Name] como jogar um novo jogo, mas não consegui fazer isso direito."
+			
+			Você vai deixar que ele assuma a culpa por você?
+			
+			*** Mantenha o silêncio.
+   
+				~set speaker = mom
+   
+				Você fica quieto. Sua mãe respira fundo e sopra com força, demonstrando sua irritação. "É bom se divertir, Cal, mas o jardim é muito especial. Você precisa ter mais cuidado com as coisas importantes."
+	
+				-
+				~set speaker = cal
+																	   
+				Cal acena com a cabeça. "Eu sei, tia. Desculpe. Não haverá mais brincadeiras no jardim."
+				
+	
+					  
+				-
+				~set speaker = mom
+	
+	 
+				Sua mãe esboça um sorriso discreto. "Eu sei, Cal. Você é um bom menino. Um dia, você estará à frente daqui. Que tal vocês dois fazerem uma pausa? Eu limpo por aqui."
+				
+				-
+				
+				~set left = none
+				~set speaker = cal
+										
+				
+				Cal pega sua mão enquanto você caminha rapidamente para fora do jardim. Quando vocês estão suficientemente distantes, ele se vira para você e começa a rir. "Isso foi incrível!", ele exclama. "Nossa, sua mãe é assustadora!"
+				
+			*** Fale!
+			
+				~set skill_Empathy++
+				~set skill_Bravery++
+				~set speaker = mom
+			
+				Você diz para sua mãe que a culpa foi sua.
+				
+				Ela levanta uma sobrancelha ao te encarar. "Eu sei, [Name]. _Você_ foi quem eu peguei pisando nas nabos. Os dois, saiam daqui pelo resto do dia. E não quero mais brincadeiras no jardim!"
+	
+				-
+				~set left = none
+				~set speaker = cal
+	
+				Cal faz um barulho enquanto segura sua mão, e vocês correm para fora do jardim, distanciando-se da sua mãe, que reclama das plantas quebradas. Quando estão suficientemente longe, ele se vira para você e começa a dar risadas.
+				
+				-
+				
+				"Isso foi incrível!" ele grita. "Obrigado, [Name]. Eu realmente quero que sua mãe goste de mim e me deixe ajudar mais nos trabalhos do jardim. É o meu lugar favorito em toda a colônia!"
+		
+	
+=== cal2Mom ==============================================
+	~if chara = cal
+	~if love_cal >= 20
+	~if age <= 13
+	
+	~set bg = garden
+	~set chara = none
+	~set speaker = none
+	
+	"Segure isso na sua cabeça agora, meu amor," você ouve ao entrar no jardim, procurando por Cal. "Isso vai ajudar a diminuir o inchaço."
+	
+	-
+	
+	~set left = tirah
+	~set right = cal
+	~set speaker = tirah
+	
+	Cal está sentado ao lado de sua mãe, Tia Tirah, que está ajoelhada perto dele, segurando uma compressa fria em sua cabeça. Os olhos de Cal estão um pouco inchados. Ele os esfregou e fungou ao me ver me aproximar.
+	
+	"Olá, [Name]", Tirah cumprimenta você com um sorriso amigável, "Não se preocupe; Recalcitrance escorregou de algo em que não deveria estar escalando."
+	
+	-
+	
+	~set speaker = cal
+	
+	"_Mãe_," reclama Cal. "Não foi tão ruim assim."
+	
+	* "Você vai ficar bem?"
+	
+		"Estou bem", Cal tranquiliza. "Só bati a cabeça um pouco."
+		
+		>! continue
+		
+	* "Sim, isso parece algo que ele faria."
+	
+		Cal encolhe os ombros. "Eu já subi antes e não tive problemas", ele diz, sem discordar de você. "Estava escorregadio por causa dos aspersores de irrigação, era só isso."
+		
+		>! continue
+		
+	*= continue
+	
+		"Minha mãe sempre sabe como tornar as coisas melhores", ele diz com um sorriso infantil, "mesmo que eu seja velho o suficiente para cuidar de mim mesmo."
+		
+		-
+		~set speaker = tirah
+		
+		"Meu menino corajoso", diz Tirah, acariciando o cabelo dele. "Obrigado por me atender."
+		
+		Ela olha para você. "Não deixe que ele se exiba por sua causa, [Name]. Apenas atos de bravura realizados no solo, pelo resto do dia."
+		
+		Cal resmunga e enruga o nariz.
+		
+		-
+		// can miss this if you don't get to love 2 by age 14
+		~set card = cal1
+		
+		Tirah ri e o abraça com um abraço grande e maternal, embalando-o suavemente. Apesar dos protestos dele, os olhos de Cal se fecham em felicidade.
+		
+		Ele realmente ama muito a mãe dele.
+	
+
+=== cal3Tammy ==============================================
+	~if chara = cal
+	~if love_cal >= 30
+	~if age <= 13
+	~if !mem_dead_tammy
+	
+	~set bg = garden
+	~set charas = none
+	
+	O jardim parece abandonado, o que é estranho; o Cal _geralmente_ está aqui, cuidando dos animais ou brincando na terra ou pegando coisas para os adultos. Você vê um par de pernas sujas de terra pendurado sobre um equipamento e sobe ao lado do Cal no metal aquecido pelo sol.
+	
+	-
+	
+	~set left = cal 
+	
+	Cal está distraído com algo que tem nas mãos, mas ele levanta a cabeça quando você se senta. "Ah, olá, [Name]!", ele cumprimenta. "Não te ouvi, [amigo|cara ou mina|cara, mano, camarada, sujeito], desculpe."
+	
+	"Olhem o que a Tammy me deu!", ele diz, segurando uma boneca de formato estranho, com cabelo verde e espetado e olhos desalinhados. "Ela é a melhor", ele diz, com orgulho. "É incrível que ela consiga criar coisas a partir do que outras pessoas consideram apenas lixo."
+	
+	Ele se recosta na máquina e levanta a boneca em direção ao céu, permitindo que ela bloqueie a luz do sol do seu rosto. "A Tammy é a minha _melhor_ amiga", ele continua. "Eu sei que nós crescemos juntos, mas, tipo, a Tammy é MUITO especial, sabe?"
+	
+	* "Sim, ela realmente é!"
+	
+		Cal parece satisfeito. "Fico feliz que você pense assim."
+		
+		> calTammyA
+	
+	* "Ela não é um pouco... _sem graça_?"
+	
+		Cal franze a testa. "Isso não é nada gentil, [Name]."
+		
+		> calTammyA
+
+	* "Eu não a conheço muito bem."
+	
+		"Ah!", diz Cal, rindo um pouco. "Sim, acho que ela é meio tímida, se você não tentar conhecê-la."
+		
+		> calTammyA
+	
+	*= calTammyA
+		
+		"Nós costumávamos brincar juntos o tempo todo no Stratospheric. Tipo, _sempre_. Cara, eu lembro... uma vez..."
+		
+		Cal estreita os olhos para o sol e coça o queixo. "Desculpe, eu estava apenas... antes de você chegar, eu estava pensando em como, quando tínhamos cerca de quatro anos, eu prometi a ela que nos casaríamos quando fossemos mais velhos."
+		
+		-
+		
+		"A Anemone vive brincando comigo sobre isso. Ela acha que não tem importância porque éramos apenas crianças, mas eu... continuo pensando nisso, sabe?"
+		
+		Ele olha para a boneca que está em suas mãos. Ela é realmente feia, mas talvez essa seja parte do seu charme.
+		
+		"O que você acha, [Name]?"
+	
+		** "As pessoas mudam."
+			
+			Cal suspira.
+			
+			"Acho que isso é verdade... já se passaram quase oito anos. Talvez a Tammy tenha mudado de ideia... ou talvez ela nem se lembre que eu a pedi! Além disso, eu não sei bem como me sinto em relação a isso."
+			
+			Ele fica em silêncio por alguns segundos, mas então ele ri de forma estranha e bagunça o cabelo, que fica espetado como um dente-de-leão. "Bem, o bom é que seremos melhores amigos para sempre... não importa o que aconteça!"
+			
+			> calTammyB
+			
+		** "Que romântico!"
+			~set mem_tammyConfidence++
+			
+			Cal sorri, e suas bochechas ficam levemente rosadas.
+			
+			"Você acha mesmo? Sério? Isso é... ah, cara, isso é..."
+			
+			-
+			
+			Ele desvia o olhar de você e passa o polegar distraidamente sobre o rosto da boneca, onde a costura foi feita com um pouco mais de cuidado. Quase parece que Tammy queria que a boneca se parecesse com Cal... bem, se você olhar com atenção.
+			
+			"Obrigado, [Name]", diz Cal, em voz baixa. "Isso significa muito. Espero que ela sinta o mesmo."
+			
+			> calTammyB
+			
+		** "_Tammy?!_ Vamos, eu sou muito melhor."
+			~set mem_tammyConfidence--
+			~set mem_flirt_cal
+			
+			Os olhos de Cal se arregalam, e ele se senta mais ereto.
+			
+			"Oi! A Tammy continua sendo minha amiga, mesmo que ela não queira se casar."
+			
+			Ele olha para a boneca e suspira, puxando um fio até que ele se solte entre seus dedos. Ele sopra o fio para longe, em direção à brisa.
+			
+			-
+			
+			"Acho... quero dizer, ela é um pouco... imatura", admite Cal. "E _você_ gosta de patinetes elétricos e outras coisas legais, o que é muito bom... mas a Tammy consegue fazer joias realmente bonitas com todos os tipos de materiais."
+			
+			Ele parece estar dividido.
+			
+			"Além disso, ela tem orelhas bem formadas..."
+			
+			> calTammyB
+		
+	*= calTammyB
+		
+		Você e Cal passam o resto da tarde aproveitando o calor do sol e conversando sobre a vida a bordo da Stratospheric. Ele fica um pouco quieto sempre que o nome de Tammy é mencionado, mas, de resto, é um dia perfeitamente agradável.
+	
+	
+=== cal4SocksNotMet ==============================================
+	~if chara = cal
+	// only if socks is dead, if you haven't met her yet just wait and run cal4Socks later
+	~if age >= 14
+	~if love_cal >= 40
+	~if !story_cal4SocksMet // mutually exclusive
+	// reached love 4 before meeting socks in geoponics
+	~if !story_geoponicsCalPetStart
+	
+	~set bg = garden
+	~set left = cal
+	
+	Você vê Cal indo em direção aos celeiros, que estão localizados na extremidade das fazendas.
+	
+	"Olá, [Name]", ele acena.
+		
+	* "O que está acontecendo?"
+		
+		"Ah, nada..." Cal suspira. "Só estava pensando em... bem..."
+			
+		Ele hesita e arrasta o pé na terra. "Acho que você não pode me colocar em problemas agora, então... sim, tipo... eu costumava ter um animal de estimação. Era como uma... pequena lagarta rosa. Eu a chamei de Socks. Ela vivia em um baú no celeiro. Ninguém sabia."
+		
+		Ele esfregou a parte de trás do braço no rosto. "Mas ela não permaneceu pequena para sempre. Eventualmente, ela cresceu, ficou _muito_ grande, e eu não consegui descobrir o que dar para ela comer, então ela fugiu."
+	
+		-	
+
+		Cal suspira e olha para o céu com um olhar melancólico. "Eu só espero que ela esteja bem, onde quer que esteja."
+	
+	
+=== cal4SocksMet ==============================================
+	~if chara = cal
+	~if age >= 11
+	~if love_cal >= 40
+	~if !story_cal4SocksNotMet // mutually exclusive
+	// socks is around to play with and you know her
+	~if mem_socks
+	// before socks is discovered at age 17+
+	~if !story_geoponicsCalPetDiscovered
+	
+	~set bg = garden
+	~set left = cal
+	
+	Você vê Cal indo em direção aos celeiros, que estão localizados na extremidade das fazendas.
+	
+	"Olá, [Name]", ele acena.
+	
+	* "E aí, tudo bem?"
+		~if age < 14
+		
+		"Estou indo para o celeiro!", diz Cal. "Terminei antes de todo mundo hoje, então avisei que eu ia limpar. Ninguém quer ajudar, então vai ser só eu e o Socks. Você deveria vir!"
+		
+		-
+	
+		~set bg = barn
+		~set right = cal_socks
+		
+		Cal assobia quando você entra no celeiro, e a caixa onde Socks dorme começa a tremer. Ele ri e abre a tampa, pegando Socks nos braços. "Olá, querida!", ele diz, com carinho. "É hora de aproveitar um pouco daquela energia extra durante o dia!"
+		
+		Você e Cal brincam com a Socks por um tempo, correndo atrás dela pelo celeiro. Ela emite sons e bate os pequenos pés no chão, claramente gostando da atenção. 
+		
+		[if mem_quest_socksFood = start]
+			Depois de um tempo, Cal para para recuperar o fôlego. "Ufa!", ele diz. "Ela tem tanta energia... Não sei de onde vem. Com certeza não é por causa do que ela está comendo. Espero que vocês encontrem alguma comida para ela em breve."
+		[end]
+	
+		> playtime
+		
+	* "Olá, como está o Socks?"
+		~if age >= 14
+	
+		Cal pega a sacola que está carregando. "Estou levando um pouco de comida para o Socks", ele diz, olhando ao redor para ter certeza de que ninguém está ouvindo. "Você quer vir comigo?"
+		
+		-
+		
+		~set bg = barn
+		~set right = cal_socks
+		
+		Você entra no celeiro e Sock desce dos vigamentos, exibindo todas as suas muitas patas, tanto em comprimento quanto em estrutura. Ela emite sons alegres quando Cal retira pedras do tamanho de um punho do saco.
+		
+		Ele joga as pedras para ela, e ela as agarra no ar, esmagando-as com suas enormes mandíbulas e transformando-as em uma chuva de cascalho. Você também tenta algumas vezes, observando-a se movimentar alegremente pelo celeiro, emitindo pequenos ruídos.
+	
+		> playtime
+	
+	*= playtime
+		
+		"Tenho um tempinho antes de ter que voltar ao trabalho", diz Cal. "O que devemos fazer?"
+		
+		** "Vamos ensinar um novo truque para o Socks."
+			~set skill_animals++
+			
+			"Ah, sim!" Cal concorda. "Ultimamente, tenho tentado ensiná-la a seguir instruções. Essa é uma ótima ideia."
+			
+			Você gasta cerca de meia hora ensinando a Socks a dar a “patinha”. Existem muitas opções de patas para escolher, e parece que ela gosta de te dar uma diferente a cada vez.
+			
+			É impossível não pensar que trabalhar com ela dessa forma pode ser muito útil no futuro.
+			
+		** "Que tal fazermos uma pausa?"
+			~set skill_empathy++
+			~set skill_stress - 5
+			
+			Cal suspira, com um olhar sonhador. "Você tem razão", ele diz. "Estamos trabalhando demais."
+			
+			[if age > 14]
+				Você se aconchega contra a enorme barriga de Socks. Até mesmo suas escamas são macias, tão pequenas e perfeitas que parecem aveludadas contra sua bochecha enquanto você fecha os olhos e se deixa embalar pelo sono com a respiração dela.
+			[else]
+				Você, Cal e Socks se aconchegam juntos em um cobertor áspero que Cal tira de uma das caixas de armazenamento. Ela se encaixa perfeitamente entre vocês dois, pressionando suas pequenas patas brancas contra sua barriga enquanto se mexe para ficar confortável. Quando todos estão confortáveis, você fecha os olhos para um descanso muito necessário.
+			[end]
+		
+	
+=== cal4SocksAfter ==============================================
+	~if chara = cal
+	~if love_cal >= 40
+	// after socks is discovered at age 17+ and you knew her
+	~if story_geoponicsCalPetDiscovered
+	
+	Você vê Cal se movendo com determinação pelos jardins. Ele para e acena para você. "Olá, [Name]!"
+
+	* "Para onde você está indo?"
+		// Socks is helping the colony with defense
+		~if mem_socksStay
+		
+		Cal pega a sacola que está carregando. "Estou levando comida para a Socks", ele responde. "Quer vir me ver?"
+		
+		Sim, você! Faz um tempo que você não a vê.
+		
+		-
+		
+		~set bg = walls
+		~set left = dillypillar
+		~set right = cal
+		
+		Você e Cal saem, ultrapassando as paredes, até o cercado que eles construíram para a gata Socks. Socks emite um som agudo ao vê-los, esticando seu grande corpo de onde estava enrolada em volta do poste no centro do cercado. Sua coleira e guia tilintam enquanto ela se move em direção a Cal e se enrola nele.
+		
+		"Oi, querida!", Cal canta, enquanto Socks o levanta e o coloca sobre as curvas de seu corpo, que lembra o de uma serpente. "Você está com fome?"
+		
+		-
+		
+		As meias emitem sons alegres quando Cal começa a retirar pedras do tamanho da cabeça de sua sacola. Ele as arremessa para ela, e ela as agarra no ar, esmagando-as com suas enormes mandíbulas em uma chuva de cascalho. Você também faz algumas vezes, com Cal em suas costas, enquanto ela se move e brinca em seu cercado, perseguindo as pedras.
+		
+		"Uau", Cal ri, segurando a franja. "Calma! Está muito mais baixo do que antes!"
+		
+		** "Ela parece feliz aqui."
+		
+			> happy
+			
+		** "É correto mantê-la amarrada dessa forma?"
+			= happy
+		
+			Cal escorrega das costas de Socks e fica de pé, com a bochecha pressionada contra o peito dela. "Eu não sei", ele murmura, acariciando suas escamas. Ela ronrona, um som grave que você pode sentir no seu corpo. "É melhor do que deixá-la ser morta, eu acho, mas... é meio errado que estamos fazendo com que ela lute contra _outros_ animais..."
+			
+			Ele suspira. "Sinceramente, não sei o que pensar."
+		
+	* "O que você está fazendo?"
+		// You and Cal released Socks into the wild
+		~if mem_socksRelease
+		
+		Cal coça a nuca e ri, de forma um pouco estranha. "Hum, eu estava pensando em passar um tempo no celeiro. Às vezes, eu gosto de ir lá e simplesmente... ficar sentado. Isso me lembra de quando o Socks era pequeno."
+		
+		-
+		
+		Cal suspira e olha para o céu com um olhar melancólico. "Eu só espero que ela esteja bem, onde quer que esteja."
+		
+		** "Tenho certeza de que ela está se saindo muito bem."
+		
+			> great
+			
+		** "Nada vai atrapalhar ela."
+			= great
+		
+			"Sim," diz Cal, "você provavelmente está certo. Ela é uma criatura enorme... ela consegue se cuidar sozinha. Provavelmente já tem milhares de metros de comprimento e está devorando montanhas inteiras agora."
+		
+	* "O que você está fazendo?"
+		// You let Rhett and Lum kill Socks
+		~if mem_socksDead
+		
+		Cal se levanta, endireitando a postura, e larga o tronco que estava arrastando na terra. Ele limpa as mãos na calça. "Eu vou ficar com isso", ele diz. "Ninguém estava usando de qualquer forma, e... pertencia ao Socks."
+		
+		Ele gesticula para a outra extremidade do porta-malas. "Você pode me ajudar?"
+		
+		-
+		
+		~set bg = otherQuarters
+		~set left = cal
+		
+		Você e Cal conseguem colocar o robusto baú de madeira no quarto de Cal sem muita dificuldade.
+		
+		Cal senta na tampa e passa os dedos pelas inúmeras marcas de mordidas que a gatinha Socks deixou ali quando era filhote. "Pelo menos, agora ela não vai ser reciclada", ele murmura. "Assim, sempre terei algo para me lembrar dela."
+		
+		** "Sinto muito, Cal."
+		
+			Você senta-se no porta-malas e envolve seus braços nos ombros de Cal. Ele solta um suspiro profundo e úmido, como se estivesse apenas esperando permissão para chorar, e libera toda a emoção.
+			
+			Você o deixou chorar em seu ombro, desejando que as coisas pudessem ter acontecido de forma diferente.
+			
+		** "Foi o melhor que podia acontecer."
+			~set love_cal--
+		
+			"Para quem?", diz Cal, limpando os olhos. "Para nós? Porque não era o melhor para o Socks."
+			
+			Ele se vira para longe de você. "Por favor, me deixe em paz, [Name]."
+			
+	
+=== cal5Pacifist ==============================================
+	~if chara = cal
+	~if love_cal >= 50
+	// chara age for card art
+	~if age >= 14 // age 14+
+	~if age >= 14
+	
+	~set bg = garden
+	~set left = cal
+	
+	Cal acena para você ao entrar no jardim, apoiado em sua pá. "Olá, [Name]", ele chama, mas seus olhos parecem estar fixos em outro lugar, no caminho, onde Anemone está dando uma surra impressionante em um manequim de treinamento. Seus gritos de batalha ecoam por toda a colônia, fazendo Cal se contorcer de dor.
+	
+	-
+	
+	"Ela tem estado muito dedicada ultimamente, hein", ele diz. Ele coça o rosto, espalhando sujeira na bochecha. "Ontem, ela me perguntou se eu queria treinar com ela. Ela disse que seria bom para o _autodefesa_."
+	
+	Cal sorri tristemente ao recordar. "Eu disse a ela que não quero lutar. Nem com ela, nem com um manequim de treinamento, e nem com nada neste planeta. De verdade."
+	
+	-
+	
+	"Eu nunca a vi tão brava comigo. Ela me chamou de bebê e me disse que eu só vou acabar forçando todo mundo a me proteger porque eu sou... _fraca_, ou indefesa, ou o que quer que seja."
+	
+	Ele parece estar contrariado e enfia a pá no chão algumas vezes. "Eu simplesmente não acho que seja certo lutar com _ninguém_, especialmente com os alienígenas. Eles estavam aqui primeiro", ele diz. "O que você acha, [Name]?"
+	
+	* "Lutar é como nós sobrevivemos!"
+		~set love_cal--
+		
+		Você diz a ele que os dois sequer estariam aqui se seus ancestrais não tivessem lutado!
+		
+		Cal faz uma expressão de desgosto. "Isso é terrível! Pense em quantas pessoas estariam aqui hoje se não tivéssemos tantas guerras idiotas na Terra. Sim, nós _vencemos_, mas pense em toda a arte incrível que eles poderiam ter criado, ou nos conhecimentos científicos que poderiam ter adquirido... nós nunca, jamais, nunca vamos ver isso. Simplesmente... desapareceu."
+		
+		Ele suspira e se inclina para frente. "Em uma luta, todos perdem. Até mesmo o vencedor. Eu simplesmente não acho que nada vale a pena isso."
+
+		> calPacifistA
+	
+	* "Às vezes, você não tem escolha."
+	
+		"Nossa, você está falando como um adulto", resmunga Cal. "Eles sempre nos dizem para considerar os dois lados de um argumento, mas eu _tentei_, e simplesmente..."
+		
+		Ele encolhe os ombros. "Eu acho que, se você precisa machucar alguém para conseguir o que quer, você não merece ter isso."
+		
+		> calPacifistA
+		
+	* "A violência _nunca_ é a resposta."
+		~set love_cal++
+		
+		Cal parece aliviado. "Fico feliz que você também pense assim", ele diz. "Todo mundo vive me dizendo para considerar os dois lados da questão, como se achassem que, por eu ser jovem, ainda não tenho uma opinião formada."
+		
+		Ele encolhe os ombros. "Eu acho que, se você precisa machucar alguém para conseguir o que quer, você não merece ter isso."
+		
+		> calPacifistB
+		
+	*= calPacifistA
+	
+		** "Mas e se a sua vida depender disso?"
+			"Como isso pode ser justo? A vida _deles_ também depende disso", rebate Cal. "Você não pode simplesmente decidir que _você_ tem o direito de viver e eles não."
+			
+			>>>
+		
+		** "Mas e se seus entes queridos estiverem em perigo?"
+			"Quer dizer, isso é assustador, mas você não deveria colocar seus entes queridos em situações onde eles possam estar em perigo, para começar."
+		
+			>>>
+		
+		** "Mas e se você estiver com muita fome?"
+			Cal faz uma expressão de desaprovação e cruza os braços. "...Quer dizer, isso é, de certa forma, culpa sua. Não é justo matar algo simplesmente porque você não pensou nas consequências."
+			
+			>>>
+		
+		** "Mas e se eles te atacarem primeiro?"
+			Cal levanta os braços em sinal de desgosto. "Se algo te ataca primeiro, provavelmente você fez algo errado! Talvez você não devesse continuar indo a lugares onde as coisas querem te atacar!"
+			
+			>>>
+			
+		** "Sim... Entendo o que você está dizendo."
+			~set love_cal++
+			
+			Cal parece aliviado. "Fico feliz que você também pense assim."
+			
+			[if !mem_attack10calNoKill]
+				"Às vezes, eu penso... no _xenomorfo_ que eu tive que matar, na primeira vez que eles atacaram. É claro que eu fico feliz _por estar_ vivo, obviamente, mas... agora... ele está morto."
+			[end]
+			
+			-
+			
+			Seus olhos voltam para [=mem_anemoneNick]. Ela parou de treinar com o manequim e está olhando para os jardins enquanto toma um drink. Nem ela nem Cal acenam um para o outro.
+			
+			[if !mem_attack10calNoKill]
+				"Foi um acidente. Eu não queria matá-lo", continua Cal, em tom baixo. "Simplesmente aconteceu. Gostaria de poder dizer a ele que sinto muito."
+			[end]
+			
+			Cal fecha o punho. "Tem que haver uma maneira de descobrir como viver em paz com todas as coisas incríveis que habitam este planeta", ele diz. "Olha só! Veja essa erva que eu vi crescendo aqui..."
+						
+		** "Você está sendo ingênuo, Cal!"
+			~set var_disagree
+			
+			Você diz a ele que, às vezes, é simplesmente _necessário_ lutar.
+			
+			"Não!", diz Cal. "Não, não, não! A vida de ninguém vale mais do que a de outra pessoa. Não importa se são humanos, alienígenas ou qualquer outra coisa! Todos nós precisamos viver em paz!"
+			
+			-
+			
+			[if !mem_attack10calNoKill]
+				Cal se desespera. "Às vezes, eu penso... no _xenomorfo_ que eu tive que matar, na primeira vez que eles atacaram. É claro que eu fico feliz _por estar_ vivo, obviamente, mas... agora... ele está morto."
+				
+				Seus olhos voltam para Anemone. Ela parou de treinar com o manequim e está olhando para os jardins enquanto toma um gole de sua bebida. Nem ela nem Cal acenam um para o outro.
+			
+				"Foi um acidente. Eu não queria matá-lo", continua Cal, em tom baixo. "Simplesmente aconteceu. Gostaria de poder dizer a ele que sinto muito."
+			[else]
+				Seus olhos voltam para Anemone. Ela parou de treinar com o manequim e está olhando para os jardins enquanto toma um gole de sua bebida. Nem ela nem Cal acenam um para o outro.
+			
+			[end]
+			
+	*= calPacifistB
+	
+			[if !mem_attack10calNoKill]
+				"Às vezes, eu penso... no _xenomorfo_ que eu tive que matar, na primeira vez que eles atacaram. É claro que eu fico feliz _por estar_ vivo, obviamente, mas... agora... ele está morto."
+			[end]
+			
+			Seus olhos voltam para Anemone. Ela parou de treinar com o manequim e está olhando para os jardins enquanto toma um gole de sua bebida. Nem ela nem Cal acenam um para o outro.
+			
+			-
+			
+			[if !mem_attack10calNoKill]
+				"Foi um acidente. Eu não queria matá-lo", ele continua, em tom baixo. "Simplesmente aconteceu. Gostaria de poder dizer a ele que sinto muito."
+			[end]
+			
+			Cal fecha o punho. "Tem que haver uma maneira de descobrir como viver em paz com todas as coisas incríveis que habitam este planeta", ele diz. "Olha só! Veja essa erva que eu vi crescendo aqui..."
+			
+	*= end
+		~set card = cal2
+		// Pacifist, loves animals.
+		~call charafact(cal, more)
+			
+		[if var_disagree]
+			Cal tem convicções muito fortes. É uma das coisas que você mais admira nele, mesmo que nem sempre concorde com elas.
+			
+		[else]
+			Cal tem convicções muito fortes. É uma das coisas que mais se admira nele, mesmo que algumas pessoas discordem delas.
+		[end]
+		
+		-
+		
+		[if var_disagree]
+			Você passa algumas horas acompanhando Cal pelo jardim. Os adultos lhe deram uma área de terra para planejar a próxima época de plantio. É uma grande responsabilidade, mas, em vez de se sentir orgulhoso, você percebe que Cal parece um pouco distraído pela sua conversa. Ele continua olhando na direção de Anemone, mas ela parece determinada a ignorá-lo.
+			
+			Quando você finalmente sai, está tão sujo quanto ele. A sujeira gruda sob as unhas, não importa quantas vezes você lave as mãos.
+			
+		[else]
+			Você passa algumas horas com Cal no jardim, enquanto ele mostra a área que está preparando para a próxima época de plantio. Os adultos estão começando a confiar cada vez mais nele para planejar as coisas, e ele demonstra muito orgulho disso. Quando vocês finalmente vão embora, você está tão sujo quanto ele, mas se sente muito mais leve.
+		[end]
+		
+	
+=== cal6HoverboardBroken ==============================================
+	~if chara = cal
+	~if age >= 15
+	~if love_cal >= 60
+	
+	~set bg = geoponics
+	
+	~set mem_calHoverboardBroke
+	
+	Você tinha planos de encontrar Cal hoje, mas quando você chega na cúpula de agricultura vertical, percebe que está _alarmantemente_ escuro lá dentro.
+	
+	-
+	
+	~set bg = garden
+	~set right = cal
+	~set left = instance
+	
+	Você tateia no meio da iluminação de emergência vermelha, até que todas as luzes se acendem com o barulho forte de _ka-chunk_ de um disjuntor sendo acionado. Você pisca diante da luz repentina e intensa, até que as figuras de Cal e do Engenheiro-Chefe Instance se tornam nítidas em sua visão.
+	
+	-
+	
+	"Absolutamente, não mais isso, rapaz," repreende Instance, enquanto Cal segura seu patinete elétrico nos braços. "A rede elétrica não é um brinquedo para você."
+	
+	"Entendo, tia", diz Cal. "Sinto muito."
+	
+	Enquanto ela passa por você, Instance murmura para si mesma: "Sinceramente, tudo isso por causa de um brinquedo..."
+	
+	-
+	
+	~set left = none
+	
+	"Olá, [broto|cara ou mina|cara, mano, camarada, sujeito]", diz Cal, cumprimentando você. "Desculpe, eu pretendia te encontrar depois do trabalho, mas..."
+	
+	Ele olha para o seu patinete elétrico. "Meu patinete não ligava, e eu achei que talvez a bateria estivesse descarregada. Mas quando eu o conectei na tomada, ele começou a soltar faíscas... e então, toda a rede elétrica parou de funcionar."
+	
+	-
+	
+	Os ombros de Cal caem. "Eu ia pedir para a Dra. Instance dar uma olhada, mas ela me disse que não tem tempo para consertar um brinquedo bobo."
+	
+	* "Não importa como, mas eu sei como resolver isso."
+		~if hog_calHoverboardFixed = true
+		
+		[if skill_engineering >= 25]
+			Cal olha para você com um olhar crítico. "Sério? Acho que você _realmente_ é muito bom em consertar as coisas..."
+		[else]
+			Cal olha para você com um olhar crítico. "Sério? Eu não sabia que você era bom em consertar coisas..."
+		[end]
+		
+		-
+		~set card = fixing
+		
+		As lembranças de ter consertado a prancha flutuante de Cal em outra vida guiam suas mãos enquanto você a abre e começa a trabalhar. Mais rápido do que antes, você entrega a prancha flutuante consertada para Cal. Ela flutua, exatamente como você se lembra.
+
+		"Radical!" grita Cal, e então cobre a boca com as mãos. "Quer dizer, isso é simplesmente incrível, [Name]! Muito obrigado!"
+
+		-
+		
+		Para celebrar, a Cal oferece a você a oportunidade de fazer a primeira volta na pista. Desta vez, você consegue completar uma volta tranquila dentro da cúpula de agricultura vertical, enquanto a Cal torce por você.
+	
+	* "Deixe-me dar uma olhada..."
+		~ifd skill_engineering >= 25
+		
+		"Bem... tudo bem", diz Cal, lentamente, entregando a prancha flutuante que não funciona. "Acho que você é muito bom em consertar coisas."
+		
+		-
+		
+		Você abre o hoverboard e examina seus componentes internos por um tempo. 
+		
+		** ...
+			~if skill_engineering >= 50
+			> calHoverboardBrokenA
+			
+		** ...
+			~if skill_engineering < 50
+			> calHoverboardBrokenB
+		
+	* "Sinto muito, Cal. Que situação ruim."
+	
+		"Sim..." Cal suspira. "É que..."
+		
+		Cal esfrega os olhos. "Nós só temos algumas coisas que restaram da época em que éramos crianças, sabe? Tudo o mais... está quebrado, perdido ou... morto."
+		
+		> calHoverboardBrokenEnd
+	
+	* "É apenas um brinquedo quebrado e inútil. Supere isso."
+	
+		~set love_cal--
+		
+		Cal faz uma careta para você, limpando os olhos. "Não é _burrice_", ele insiste. "Nós... nós só temos algumas coisas que restaram de quando éramos crianças! Tudo o mais está... está quebrado! Ou sumiu! Ou _morto!!_"
+
+		Ah, parece que toquei em um ponto sensível.
+		
+		> calHoverboardBrokenEnd
+	
+	*= calHoverboardBrokenA 
+	
+		~set love_cal++
+		~set !mem_calHoverboardBroke
+		~set hog_calHoverboardFixed
+		~set card = fixing
+	
+		Após cerca de vinte minutos, você acha que entendeu como funciona. Você reconecta os fios para que a energia não passe mais pelo capacitor queimado, coloca um pedaço de fita adesiva ali e fecha a carcaça.
+		
+		-
+		
+		Cal pega o _hoverboard_ e, com cuidado, aciona o interruptor. E voilà: ele flutua! Ele _paira,_ inclusive.
+		
+		"Radical!" grita Cal, e então cobre a boca com as mãos. "Quer dizer, isso é simplesmente incrível, [Name]! Muito obrigado!"
+		
+		-
+		
+		Para celebrar, a Cal oferece a você a chance de ser o primeiro a experimentar a prancha. Uau! Ela balança como um animal selvagem sob seus pés, e a Cal te segura quando você quase cai. "Cuidado", ele ri. "O primeiro passo é bem complicado!"
+		
+		
+	*= calHoverboardBrokenB
+	
+		~set love_cal++
+	
+		Depois de cerca de vinte minutos tentando resolver o problema sem sucesso, você precisa admitir que não consegue. Você tem, aproximadamente, 75% de certeza do que está quebrado, e 0% de certeza de como consertar. Na verdade, você acha que pode ter piorado a situação ao tentar. Ops.
+	
+		-
+	
+		Você devolve o hoverboard para Cal, que o segura tristemente em seus braços. "Obrigado por tentar, [Name]. Eu realmente aprecio isso."
+		
+		> calHoverboardBrokenEnd
+		
+	*= calHoverboardBrokenEnd
+	
+		Sempre é um pouco triste quando uma tecnologia antiga precisa ser descontinuada, mas parece que Cal está lidando com isso de forma mais difícil do que a maioria. Ele abraça o patinete elétrico contra o peito e se despede, sem esperar para ouvir seus votos de despedida.
+	
+	
+=== cal7WarDraft ==============================================
+	~if chara = cal
+	// beginning of year 17
+	~if mem_war
+	~if love_cal >= 70
+	~if age >= 17
+	
+	~set bg = garden
+	~set left = cal_angry
+	
+	Você está procurando por Cal quando o ouve, do outro lado da cúpula de hidroponia.
+	
+	"Pela última vez, me deixe em paz!"
+	
+	Hum. Não parece bom.
+	
+	-
+	
+	~set right = vace
+	~set midright = rhett
+	~set speaker = rhett
+	
+	Você se aproxima e vê Cal de frente para Rhett e Vace. Eles o encurralaram, e sua linguagem corporal transmite calma e tranquilidade, enquanto Cal está tão irritado que quase está tremendo.
+	
+	"Cal, por favor, nos ouça", diz Rhett, abrindo os braços. "Não estamos aqui para recrutá-lo à força. Não posso obrigá-lo a entrar no exército. Tudo o que estou dizendo é que preciso de jovens como você, leais, fortes e competentes, na linha de frente."
+
+	Rhett sorri. "Você é um bom garoto, Cal. Eu admiro sua paixão pela paz e sua dedicação em lutar por ela. É por isso que estou aqui, _pedindo_ sua ajuda para proteger a colônia."
+		
+	-
+	
+	~set speaker = cal
+	
+	"Proteger a colônia?!" Cal cospe. "Que mentira! Vocês não estão _protegendo_ nada... estão apenas assassinando animais indefesos em seus lares! É repugnante!"
+	
+	-
+	
+	~set speaker = vace
+	
+	"Ei!" ele rebate, avançando um passo e levantando o punho. "Mostre um pouco de respeito!"
+	
+	-
+	~set speaker = cal
+	
+	Cal se posiciona, como se estivesse pronto para receber o golpe. "Para quem?", ele pergunta, com a voz firme. "Para psicopatas como você?"
+	
+	-
+	~set speaker = rhett
+	
+	Vace rosna e parece que vai atacar, mas Rhett o segura com uma mão levantada. Vace se aproxima de Rhett, lançando olhares furiosos para Cal.
+	
+	"Eu percebo que você precisa de um pouco mais de tempo", diz Rhett. "Eu só queria que você soubesse que minha porta está sempre aberta, caso..."
+	
+	-
+	
+	~setif !mem_dead_mom ? midleft = mom
+	~setif !mem_dead_mom ? speaker = mom : speaker = cal
+	
+	[if !mem_dead_mom]
+		"Eles estão te incomodando, Cal?"
+		
+		Sua mãe aparece atrás de você, e sua presença sufoca o momento, como um cobertor sobre uma fogueira. "Preciso que você entre," ela diz a Cal, e então se vira para Rhett. "As pessoas que trabalham aqui estão muito ocupadas alimentando seus soldados para terem tempo de ouvir suas histórias de guerra, Rhett. Não se preocupe," ela acrescenta, batendo na sua perna protética. "Ele ouve muitas histórias de guerra comigo."
+	[else]
+		[if mem_socksDead]
+			"Você pode simplesmente ir embora com isso", Cal pragueja, interrompendo Rhett. Rhett parece surpreso. "Você _matou_ meu _animal de estimação_. Por que eu _iria_ trabalhar sob suas ordens?"
+		[else]
+			"Deixe-me falar", diz Cal, interrompendo Rhett. Rhett parece surpreso. "Não estou interessado. Nunca serei."
+		[end]
+	[end]
+	
+	-
+	
+	~set speaker = rhett
+	
+	[if !mem_dead_mom]
+		Rhett recua. "Você está certa, Flulu", ele diz, tentando amenizar a situação. "Eu tomei muito tempo do jovem Cal."
+	[end]
+	
+	Parece que Vace está prestes a começar a reclamar de novo, mas Rhett fala antes que ele possa: "Só peço que você tenha isso em mente, Cal. Quando você quiser conversar, terei prazer em discutir suas opções."
+		
+	[if love_vace >= 50]
+		Com isso, eles partem. Vace acena com a cabeça para você enquanto passam.
+	[else]
+		Com isso, eles partem. Vace lança um olhar de reprovação em sua direção enquanto passam.
+	[end]
+	
+	-
+	~set charas = none
+	~set left = cal_upset
+	
+	Cal senta-se pesadamente em cima do saco de fertilizante que ele provavelmente estava carregando antes que Vace e Rhett o encurralassem. "Isso não é a primeira vez", ele murmura, com o rosto nas mãos. "Eles estão _realmente_ determinados a me fazer participar das expedições de caça. Eu disse a eles que não quero matar nada, e Rhett disse: 'Tudo bem, você pode simplesmente nos dizer _como_ matá-los'."
+	
+	Ele levanta a cabeça, visivelmente irritado. "Como se isso fosse melhor!"
+	
+	* "Não precisamos defender a colônia?"
+		~set left = cal_angry
+	
+		"Contra o quê?", rebate Cal. "Um bando de animais inocentes...? Aqueles que _nós_ expulsamos quando chegamos aqui e começamos a construir em tudo? Como se _eles_ fossem os culpados nessa história?"
+		
+		> continue
+		
+	* "Eu queria que eles te deixassem em paz."
+		~set left = cal_angry
+		
+		"Eu também..." Cal suspira. "Eles têm uma ideia completamente distorcida do que significa _servir à colônia_. Por exemplo, quem eles acham que planta a comida deles? Fantasmas?"
+		
+		> continue
+			
+	*= continue
+	
+		Cal puxa um fio solto na sacola onde está sentado. "Cara, essa guerra inteira é incrivelmente estúpida", ele murmura. "O Lum e seu povo invadem aqui e acham que mandam, só porque têm bombas e armas, e _ninguém_ para para pensar que, talvez, _nós_ sejamos, na verdade, a espécie invasora, aqui."
+		
+		** "Nós também temos o direito de viver aqui."
+		
+			Cal parece pensativo. "É mesmo?", ele pergunta. "Eu sei, eu sei, me escutem, mas, falando filosoficamente? Será que _realmente_ temos o direito de viver aqui?"
+			
+			"O que nos dá o direito? É apenas o fato de que nós _existimos_ que nos dá o direito de _continuar_ vivendo? O que acontece se a nossa existência prejudica, ou até mesmo destrói outra espécie? Onde estamos, moralmente, em relação a isso?"
+			
+			*** "Vocês prefeririam que morrêssemos?"
+			
+				"Não, claro que não", diz Cal. "Eu não quero _morrer_. Mas, precisamos encontrar um meio-termo, certo? Para que não seja só uma questão de matar ou ser morto?"
+				
+				"Se pudéssemos encontrar uma maneira de viver em harmonia com a natureza... isso seria o melhor. Se não conseguirmos fazer isso, então, sim, talvez seja hora de refletirmos sobre o que estamos fazendo aqui e se estamos de acordo com isso. Se a nossa presença aqui está destruindo o planeta, precisamos mudar _agora_."
+				
+			*** "Eles são apenas animais, Cal."
+			
+				Cal bate os dedos. "Então você concorda, certo? Apenas _o fato de estar vivo_ não significa que outras coisas precisam respeitar seu direito de viver, certo? Isso significa que nenhuma espécie tem um direito inerente de existir, especialmente às custas do direito à vida de outra?"
+				
+				"Se nós temos o direito de viver aqui, então eles também têm", conclui Cal. "E, se eles não têm, nós também não. Não pode ser uma coisa para nós e outra para eles."
+				
+		** "Mas, o que podemos fazer a respeito?"
+		
+			"Não sei, cara! Eu sou apenas um agricultor!" diz Cal. "Mas até eu sei que deve existir uma maneira melhor do que _isto_!"
+			
+			Ele passa as mãos no cabelo. " _Tem_ que haver uma maneira de viver em harmonia com a natureza."
+			
+			*** "Eles nos atacaram primeiro!"
+			
+				"Certo, mas, será que _realmente_ fizeram isso?", pergunta Cal. "Pensem nisso do ponto de vista de um animal nativo: nós atravessamos o buraco de minhoca e caímos aqui, e a primeira coisa que fazemos é começar a derrubar árvores e desviar a água para irrigar nossos campos. Nós caçamos animais. Nós competimos com eles."
+				
+				"Nós simplesmente aparecemos e nos instalamos bem no meio da cadeia alimentar", continua Cal. "E nem sequer pensamos por um segundo no caos que isso causaria no ecossistema. Não é, de certa forma, uma espécie de agressão?"
+			
+			*** "Você está certo. Só precisamos encontrá-lo."
+				= harmony
+				~set left = cal
+			
+				"Fico feliz que você concorde", diz Cal.
+				
+				"Eu sinto que simplesmente aparecemos e nos instalamos no meio da cadeia alimentar", continua Cal. "E nem sequer pensamos por um segundo no caos que isso causaria no ecossistema. Nós _devemos_ a este planeta fazer o nosso melhor para tentar compreendê-lo."
+				
+				[if love_sym >= 50]
+					Cal olha para as paredes. "Talvez a resposta esteja lá fora", ele diz, em voz baixa. "Vocês fazem muitas expedições, certo? Vocês poderiam ficar atentos a... a resposta para tudo?"
+				[end]
+			
+		** "Precisamos viver em harmonia com a natureza."
+		
+			> harmony
+			
+	*= end
+		~set left = cal_sad
+	
+		Os ombros de Cal se curvam em um suspiro, e ele se levanta. "Cara, eu queria poder ainda conversar sobre essas coisas com a Anemone", ele diz, colocando novamente o saco de fertilizante sobre seus ombros largos. É fácil entender por que Rhett queria tanto que ele entrasse nas forças de defesa.
+		
+		"Sinto falta dela", admite Cal. "Sinto falta de como éramos tão próximos quando éramos crianças." Ele balança a cabeça. "Mas agora ela se tornou uma defensora ferrenha da supremacia humana, e... simplesmente não consigo lidar com isso, sabe?"
+	
+		
+=== cal8Poly ==============================================
+	~if chara = cal
+	~if age >= 15
+	~if love_cal >= 80
+	~if !mem_calTammyDate
+	
+	~set bg = garden
+	~set left = cal
+	
+	Você está conversando informalmente com Cal, à sombra da cúpula de hidroponia, quando ele se inclina e acena para alguém que está atrás de você. "Perk! Ei! Por aqui!"
+	
+	-
+	
+	Perk se aproxima de vocês. Ele é um homem de compleição forte, com tatuagens que cobrem seus braços, dando a impressão de que ele é feito de mármore. Ele estende um conjunto de recipientes empilhados, envoltos em uma faixa. "Olá, vocês dois! Eu e Ceph estávamos testando algumas receitas e acabamos fazendo muita coisa. Pensei em trazer um pouco de almoço para vocês!"
+	
+	Cal pega as marmitas e abre a primeira. "Dahl de lentilha!", ele exclama, inspirando profundamente. "Impossível!"
+	
+	-
+	
+	[if mem_flirt_cal = true]
+	
+		Perk parece orgulhoso. "Arroz está no segundo, e algo doce no terceiro. Achei que você poderia fazer um piquenique romântico ou algo assim", diz ele, dando um soco de leve no ombro de Cal.
+		
+		Cal engasga e suas orelhas ficam rosadas. "Perk!"
+		
+		"Estou só brincando", Perk ri, e lança um olhar significativo para você. 
+		
+	[else]
+	
+		Perk parece orgulhoso. "Tem arroz no segundo prato, e um docinho no terceiro. Você merece, considerando o quanto tem se esforçado aqui. Coma bastante, [Name], tem comida de sobra."
+		
+	[endif]
+	
+	-
+	
+	O Perk deixa vocês decidirem como dividir o que sobrou, e o Cal vai direto para a sobremesa. "Ter quatro pais é a melhor coisa", ele murmura, com a boca cheia de um bolo agridoce.
+	
+	A mãe de Cal, Tia Tirah, está em um relacionamento com outros três colonos. Perk é o membro mais recente da família dele, mas mesmo assim, eles estão juntos há _um tempo_. Cal sempre esteve cercado de muito amor em casa.
+	
+	-
+	
+	Cal engole a comida. "Sabe, às vezes me pergunto se eu gostaria de namorar tantas pessoas, como a minha mãe," ele reflete. "Encontrar _uma_ pessoa que queira namorar com você já é difícil o suficiente! Cara, minhas mãos estão suando só de pensar nisso."
+	
+	[if mem_flirt_cal = true]
+		Ele está olhando para você enquanto diz isso? É difícil dizer.
+	[endif]
+	
+	-
+	
+	"Além disso", continua Cal. "Funciona bem para a minha mãe, mas eu meio que sinto... que, se eu encontrar alguém, eu quero apenas... estar com essa pessoa, sabe? Eu quero dedicar toda a minha energia para fazê-la feliz."
+	
+	* "Você _já_ me faz feliz."
+		~set mem_flirt_cal = true
+		
+		Os olhos de Cal se arregalam, e ele coça a parte de trás do pescoço. "Eu não quis dizer isso, mas... também não quis dizer o contrário, certo?"
+		
+		Ele solta uma risadinha e desvia o olhar, incapaz de encarar você.
+	
+	* "Uma pessoa especial, não é? Tipo a Tammy?"
+		~if !mem_dead_tammy
+		
+		[if mem_calTammyDate]
+			"Quer dizer... sim," ele sorri. "Claro. Eu gosto muito dela."
+			
+		[else]
+			Cal cora e olha ao redor, como se, ao mencionar o nome dela, você pudesse evocar a presença dela. "[Name]!", ele sibila, e coça a nuca.
+			
+			"Quer dizer... sim," ele admite, em voz baixa. "Claro. Eu gosto muito dela."
+			
+			[if mem_tammyConfidence <= 1]
+				Ele cruza os braços sobre os joelhos e parece pensativo. "Eu só... não tenho certeza se ela sente o mesmo por mim, é tudo."
+			[endif]
+		
+		[end]
+	
+	* "Não critique antes de experimentar."
+		[if mem_date_Marz = true]
+			"O quê, como você e a _Marz_?", pergunta Cal, incrédulo. "De jeito nenhum, [amigo|cara ou mina|cara, mano, camarada, sujeito]. Isso _definitivamente_ não é para mim."
+			
+		[else if mem_date_Rex = true]
+			"Sério, como o Rex faz?", diz Cal, pensativo. "Imagino que funcione para ele, mantendo tudo informal. Mas isso não é para mim."
+			
+		[else]
+			Cal encolhe os ombros.
+			
+			"Cara, eu estou _literalmente_ perto disso todos os dias? Tenho quase certeza de que saberia se é para mim ou não."
+			
+		[endif]
+		
+	*= end
+	
+		O dal é doce e aromático, e fica ainda mais saboroso por ser preparado e entregue com carinho. Vocês dois comem até se satisfazerem, e Cal se despede para voltar ao trabalho.
+		
+		
+=== cal9Muscles ==============================================
+	~if chara = cal
+	~if love_cal >= 90
+	// age 17+
+	~if age >= 17
+
+	~set bg = geoponics
+
+	O ambiente da estufa de geopotencial é quente e úmido, fazendo com que suas roupas grudem na pele enquanto você procura por Cal. Eventualmente, você o vê, de costas para você, enquanto ele coloca sacos de fertilizante em um carrinho de mão.
+
+	-
+
+	~set left = cal
+
+	Você o chama quando se aproxima, e ele se vira para você com um sorriso radiante. "[Name]!", ele o cumprimenta. "Eu estava esperando te ver hoje!"
+
+	-
+
+	Ao abrir a boca para responder, você ouve um _estalido_ e um chiado vindos de perto. "Cuidado, [broto|cara ou mina|cara, mano, camarada, sujeito]!", diz Cal, colocando-se entre você e o que você percebe, tarde demais, ser um aspersor de umidade.
+
+	Cal ri enquanto é atingido por uma nuvem de névoa. Por um instante perfeito, ele parece ter sido contornado por milhares de arco-íris.
+
+	-
+
+	"Ah, que pena!" Cal reclama, sorrindo enquanto sacode o cabelo e o joga de volta sobre o ombro. "Eu deveria ter deixado você fazer isso, mas suas roupas teriam ficado molhadas."
+	
+	Ele se endireita ao sentir seu olhar percorrer seu corpo. Ele... bem, ele realmente amadureceu, é isso. Diante de seus olhos, uma gota de água desce corajosamente da parte superior do seu peito, percorrendo os músculos ondulados de seu abdômen, até desaparecer na camisa amarrada em sua cintura.
+
+	-
+
+	Cal inclina a cabeça, e seu sorriso se torna um pouco provocador. Ele flexiona o bíceps, mostrando-o para você.
+
+	"Te peguei olhando!"
+
+	* "Claro que sim! Você se _viu_?"
+		~set mem_flirt_cal
+
+		O rosto de Cal fica completamente vermelho enquanto ele ri e abandona a pose. "Ah, meu Deus, [Name]", ele diz, abaixando a cabeça. É quase impossível perceber o sorriso que ele tenta esconder. "Você não pode simplesmente _dizer_ coisas assim!"
+
+		Ele chuta a terra, esfregando a parte de trás do pescoço, visivelmente envergonhado. "Eu... hum," ele começa, e então ri novamente. Seu sorriso se suaviza. "Eu... gosto do seu cabelo? É realmente... bonito."
+		
+		Você realmente o pegou de surpresa, mas ele parece não se importar.
+
+		-
+		~call charafact(cal, enhancement)
+
+		Cal se aproxima. "Posso te contar um segredo?", ele pergunta. "Eu _não_ estou realmente sentindo muito calor aqui. Meu sistema de ajuste de temperatura faz com que eu esteja sempre na temperatura ideal. Eu nem sequer suei!"
+
+		"Eu simplesmente gosto de tirar a camisa. Sabe, não é só brigando e brincando de guerra que se consegue um corpo em forma, não é?"
+
+		Ah, você sabe. Você sabe _muito_ bem.
+		
+		> continue
+
+	* "Cara, você está me cegando! Coloque uma camisa!"
+		~set mem_flirt_cal = false
+		~call charafact(cal, enhancement)
+
+		Cal abaixa o braço e solta uma risada. "Você tem sorte que eu mantenho a minha calça, _cara_. Você sabe como eu nunca fico nem muito quente, nem muito frio... isso é um aprimoramento genético, certo? Então, por que se preocupar com roupas? Elas só atrapalham."
+		
+		Cal lhe lança um sorriso malicioso. [if mem_dead_Tammy] "Além disso, dizem que as garotas gostam disso." [else] "Além disso, isso faz a Tammy corar. Ela é tão fofa quando faz isso." [endif]
+		
+		> continue
+
+	* Por favor, tire sua própria camisa também.
+
+		Cal ri e, brincando, cobre os olhos enquanto você tira a camisa. Você a enrola no dedo e a joga em direção ao rosto dele.
+		
+		-
+		~call charafact(cal, enhancement)
+
+		"Eca!" Cal reclama, jogando sua camisa de volta para você. "Pessoas normais ficam tão suadas! Como você consegue suportar estar _molhado_ o tempo todo!"
+
+		Cal coloca as mãos nos quadris e te olha com um sorriso convencido. "Eu sempre estou na temperatura ideal, graças à minha melhoria. Nem preciso suar. Você deveria experimentar um dia, _cara_. Venha para o meu nível."
+		
+		> continue
+		
+	*= continue
+
+		[if skill_toughness >= 50] 
+			Você passa uma tarde agradável ajudando Cal a entregar sacos de fertilizante em todos os cantos da área de hidroponia. 
+		[else] 
+			Você passa uma tarde agradável observando Cal, e ocasionalmente fazendo comentários, enquanto ele transporta sacos de fertilizante para todos os cantos da área de hidroponia.
+		[endif]
+		
+		Quando o trabalho está feito, ele lhe dá um tapinha nas costas. _Ufa_, ele é tão forte quanto aparenta.
+		
+		-
+	
+		Enquanto você sai do laboratório de hidroponia, Cal começa a falar animadamente sobre seus planos para o resto da semana. O ar relativamente mais fresco e seco de Vertumna te atinge como um choque, mas, claro, Cal parece completamente indiferente a tudo isso.
+
+		"Quem chegar primeiro à cantina?", ele provoca, antes de começar a correr pelo caminho. Você grita e corre atrás dele, causando um alvoroço que faz alguns adultos balançarem a cabeça com carinho enquanto vocês dois correm lado a lado pela colônia.
+	
+	
+=== cal10Ultimate ==============================================
+	~if chara = cal
+	~if love_cal >= 100
+	~if age >= 17
+	
+	~set bg = otherQuarters
+	~set left = tirah
+	~set right = cal
+	~set speaker = cal
+	
+	Você foi convidado para a casa de Cal, para o que ele descreve como “uma festa de verdade, para adultos”. Ao chegar, a tia Tirah lhe dá um abraço caloroso e o convida a entrar, mostrando o espaço da sala, que Cal decorou com pequenas luzes cintilantes e muitos cobertores.
+
+	-
+	~set speaker = tirah
+	
+	Você senta-se à mesa, em frente a Cal, e Tirah serve um copo de vinho de cogumelos para vocês dois. Ela deixa a garrafa aberta sobre a mesa. "Vocês podem terminar essa garrafa se quiserem", ela diz, "é um vinho de boa qualidade, uma das primeiras produções do seu pai, com o código [Name]."
+	
+	"Um pouco forte demais", ela pisca o olho.
+	
+	-
+	~set left = tirah_happy
+	
+	"Vou ficar até mais tarde", diz Tirah, beijando a cabeça de Cal. "Liguem para a Holo se precisarem de alguma coisa, mas vocês dois não fiquem acordados esperando por mim, tudo bem?"
+	
+	Uau, a tia Tirah é _muito legal_.
+	
+	-
+	~set charas = none
+	~set right = cal
+ 
+	[if mem_dead_Tammy = false]
+		Cal sorri para você enquanto você começa a jantar. "Estou feliz que você pôde vir", ele diz. "Isso não é muito o estilo da Tammy, e o Rex... bom, ele é completamente descontrolado, sabe?"
+	[else]
+		Cal sorri para você enquanto você começa a jantar. "Fico feliz que você pôde vir", ele diz. "Pensei em convidar o Rex, mas ele é muito agitado, sabe?"
+	[endif]
+	
+	[if mem_bff = cal]
+		"Além disso", ele continua, "você é minha melhor amiga, lembra? Não consigo pensar em ninguém com quem eu preferiria estar."
+	[else]
+		"Além disso", ele continua, "você é um dos meus melhores amigos em toda a colônia. Não consigo pensar em ninguém com quem eu preferiria estar."
+	[end]
+	
+	-
+	
+	~set card = cal3
+	
+	Cal coloca o garfo de lado e olha para você com sinceridade. "Estou muito feliz por você ser meu amigo, [Name]. Estou muito orgulhoso de tudo o que você fez. Às vezes, penso... que eu realmente te amo, como pessoa, sabe?"
+	
+	Ele abaixa o olhar, ficando repentinamente tímido. "Desculpe, eu sei que é muita coisa. Eu estou... muito grato por você."
+	
+	-
+	
+	Você e Cal compartilham um jantar maravilhoso e terminam a garrafa de vinho.
+	
+	Depois, você se acomoda em uma grande pilha de cobertores para se deitar e observar as estrelas através da grande claraboia na sala de estar.
+	
+	-
+	
+	~set bg = darkness
+	~set left = cal
+	
+	"...e _é_ por isso que eu acho que deveríamos domesticar mais unicórnios! Faz todo o sentido!" Cal termina, e você ri. Ele está certo; quem _não_ gostaria de montar em um unicórnio? Você _merece_ um unicórnio!
+	
+	Você tem rido muito! Tudo é tão engraçado, e também tão bonito? As estrelas parecem estar nadando em um grande oceano escuro, e as pequenas luzes cintilantes que o Cal colocou parecem estrelas que você pode tocar. Você estende a mão para pegar uma delas e falha de forma hilária, e o Cal ri de você.
+	
+	O Cal está quentinho e aconchegante ao seu lado, e as mantas são tão macias. Tudo é maravilhoso.
+	
+	* ...
+		// you're dating someone or have never flirted with him
+		~if !mem_flirt_Cal || mem_relationship = monogamous
+		
+		Vocês conversam durante todo o resto da noite, compartilhando seus pensamentos sobre tudo e sobre nada. É muito bom poder compartilhar essa intimidade simples com um bom amigo.
+		
+		-
+
+		Eventualmente, vocês dois estão bocejando tanto que não conseguem mais conversar. Cal coloca um cobertor sobre vocês, envolvendo-os em conforto e calor.
+			
+		"Estou tão feliz que somos amigos", Cal murmura. Ele parece sonolento, e você percebe que seus próprios olhos também estão pesando. Ao adormecer, a única coisa que você sente é amor.
+		
+		> calUltimateEnd
+		
+	* ...
+		// flirted with him and not in a monogamous relationship
+		~if mem_flirt_Cal && mem_relationship != monogamous
+
+		De repente, você tem a sensação de que a única coisa que poderia tornar essa situação melhor seria se você estivesse beijando o Cal. Haha, imagine se vocês tivessem trocado o primeiro beijo sob a luz da lua...?? Hahaha, estou apenas brincando...
+		
+		_...a menos que??_
+		
+		Você vai tentar conquistar o Cal?
+	
+		** Sim! Agora é a hora.
+		
+			> calUltimateMove
+			
+		** Não... é melhor que sejamos apenas amigos.
+			~set mem_flirt_cal = false
+		
+			Você e Cal ficarão mais felizes como amigos. [if mem_calTammyDate] Você pode ver que ele só tem olhos para a Tammy, de qualquer forma. [endif]
+			
+			Você se deita novamente, e Cal coloca o braço sob sua cabeça. Ele puxa um cobertor sobre vocês dois, envolvendo vocês em conforto e calor.
+			
+			"Estou tão feliz que somos amigos", Cal murmura. Ele parece sonolento, e você percebe que seus próprios olhos também estão pesando. Ao adormecer, a única coisa que você sente é amor.
+			
+			> calUltimateEnd
+	
+		**= calUltimateMove
+		
+			Você se levanta, apoiando-se em um cotovelo, e se inclina sobre Cal. Ele pisca para você, lentamente e com confiança, sem demonstrar qualquer sinal de alarme, mesmo quando você coloca sua mão suavemente em seu peito musculoso.
+			
+			"Nossa, isso é muito bom", ele diz. "Tudo parece tão bom, sabe?"
+			
+			Você sabe.
+			
+			-
+			
+			Você reúne toda a coragem para deslizar a mão pelo peito de Cal e em direção ao seu pescoço, parando para apoiar a mão no queixo dele. A barba rala dele causa uma leve irritação na sua palma.
+			
+			_Agora_, há uma pergunta nos olhos de Cal. "O que está acontecendo, [Name]?"
+			
+			Como você responderia?
+			
+			-
+			
+			*** Simplesmente plante uma semente nele!
+				~if !mem_calTammyDate
+				~set var_calKiss
+			
+				Antes que você possa sequer hesitar, você se aproxima e pressiona seus lábios contra os de Cal. Ele fica tenso por alguns segundos, que parecem uma eternidade, antes de relaxar e permitir que você o beije à vontade. Ele tem gosto de fumaça.
+				
+				Quando você se afasta, ele coloca as mãos nos seus ombros. Seus olhos procuram os seus.
+				
+				"[Name], isso foi... eu..."
+			
+				// no page break before more conditional page breaks
+				>! calUltimateMoveB
+			
+			*** Simplesmente plante uma semente nele!
+				~if mem_calTammyDate
+				
+				~set var_calKiss
+			
+				Antes que você possa sequer hesitar, você se aproxima e pressiona seus lábios contra os de Cal. Ele fica tenso sob você por alguns segundos que parecem uma eternidade, e então te empurra para longe, com força suficiente para machucar.
+				
+				Ele limpa a boca com o dorso da mão e olha para você, visivelmente surpreso.
+				
+				"[Name]... _Não!_"
+				
+				// no page break before more conditional page breaks
+				>! calUltimateMoveB
+			
+			*** Diga a ele que você realmente quer beijá-lo.
+			
+				Os olhos de Cal se arregalam. "Ah... é mesmo?", ele exclama, quase sem fôlego. Um rubor intenso se espalha pelo seu rosto, descendo quase até o peito.
+				
+				"[Name]... Eu..."
+			
+				// no page break before more conditional page breaks
+				>! calUltimateMoveB
+			
+			*** Apareça atraente e espere que ele perceba o sinal.
+				~set var_alluring
+			
+				Cal sorri. "Por que essa sua cara, cara? Deita de novo, você está atrapalhando a vista das estrelas."
+				
+								 
+				[if mem_calTammyDate]
+					Ah... isso é... hum. Talvez seja o melhor assim? Afinal, Cal e Tammy _estão_ namorando!
+				[else]
+					Ah... isso é... hum. Talvez seja o melhor assim? Vocês dois _estão_ bem desgastados.
+				[endif]														  
+					 
+				
+				Você quer tentar novamente?
+				
+				// back up to try again and hide this option
+				>>>
+				
+			*** Não, estou bem, obrigado.
+				~if var_alluring
+			
+				Você se deita novamente, e Cal coloca o braço sob sua cabeça. Ele puxa um cobertor sobre vocês dois, envolvendo vocês em uma sensação de conforto tão completa que a dor do constrangimento desaparece rapidamente.
+				
+				"Estou tão feliz que somos amigos", Cal murmura no seu cabelo. Ele parece sonolento, e você percebe que seus próprios olhos também estão pesando. Talvez você tenha perdido a oportunidade com Cal, mas, ao adormecer, tudo o que você sente é amor.
+				
+				> calUltimateEnd
+	
+		**= calUltimateMoveB
+			// only one conditional page break shown
+		
+			*** ...
+				~if mem_calTammyDate
+				
+				"Eu _nunca_ faria isso", consegue dizer Cal, finalmente. Seus olhos piscam rapidamente, como se ele estivesse contendo as lágrimas. "Vocês sabem o quanto eu amo a Tammy."
+
+				Ah. Bem, obviamente. O bom humor é destruído, e você fica apenas com culpa e constrangimento. Isso deve estar evidente na sua expressão, porque Cal balança a cabeça e suspira.
+				
+				"Você está só um pouco alterado, tudo bem? A mamãe me disse que poderíamos sentir algumas coisas estranhas. Eu sei que você não sente isso mesmo por mim, certo?"
+				
+				**** "Mas eu sim!"
+					"Ah. [Name]..." Cal olha para você com pena. "Que pena..."
+				
+					Ele respira fundo. "Eu não quero que as coisas fiquem estranhas entre nós... mas eu estou com a Tammy, e isso não vai mudar. Eu nunca poderia esquecer o quanto eu a amo, nem por um segundo. Eu não quero ninguém mais."
+					
+					Ele percebe a expressão de tristeza em seus olhos e, após uma longa pausa, lhe dedica um sorriso discreto.
+					
+					-
+					
+					"Tudo bem, _talvez_ em outra vida eu pudesse me imaginar envolvida romanticamente com você. Mas nunca conte isso para a Tammy."
+					
+					-
+					
+					Cal te acompanha de volta aos seus aposentos, mantendo uma distância um pouco estranha. Quando você chega lá, sente-se um pouco menos como o maior vilão do mundo. Você se desculpa e diz a Cal que acha que talvez _tenha_ sido o vinho, afinal.
+					
+					Se a amizade é o melhor que você pode esperar de Cal, você não quer estragar isso.
+					
+				**** "Não, o vinho só me deixou meio tonta."
+					Cal bagunça o cabelo de você. "Cara, você fica muito bobo quando está sob o efeito de alguma coisa. Quase me enganou por um momento."
+					
+					"Acho que é melhor irmos para a cama. Eu te acompanho de volta aos seus alojamentos." Ele ri. "Se você _consegue_ andar, claro."
+					
+					Você está feliz por saber que as coisas não serão estranhas entre vocês. Seja o que for que poderia ter acontecido, talvez em outra vida, você está contente por ter o Cal como amigo nesta.
+				
+			*** ...
+				~if mem_dead_Tammy
+				
+				Cal desvia o olhar. "Faz muito tempo que eu me disse que nunca conseguiria ficar com ninguém. Não depois da Tammy... depois do que aconteceu com ela..."
+				
+				Ele engole em seco. "Desculpe. Isso aconteceu há muito tempo. Eu era apenas um garoto ingênuo, muito jovem para realmente entender o que era o amor. Eu só me sinto culpado..."
+				
+				-
+				
+				Cal limpa os olhos e olha para as estrelas. "Ela gostaria que nós fôssemos felizes, certo?"
+				
+				Você espera em silêncio enquanto Cal se esforça. Eventualmente, ele sorri para você, um sorriso hesitante e doce. "Você me faz tão feliz, [Name]."
+				
+				> calKiss
+				
+			*** ...
+				~if !mem_dead_Tammy
+				~if !mem_calTammyDate
+					
+				Cal cobre o rosto vermelho com as duas mãos. "Oh, não... Eu gosto muito de vocês dois..."
+				
+				Você espera em silêncio enquanto Cal luta com seus sentimentos conflitantes. Eventualmente, ele passa as mãos no rosto e emite um som de angústia.
+				
+				-
+				~call cheevo(love_prevent_cal_tammy)
+				
+				[if mem_calTammyDateNever]
+					// you confessed to him or told him to back off
+					"Argh, estou sendo um completo idiota!", ele diz, "Eu gosto _de você_, [Name]. Eu não sei por que estou tão obcecado por uma promessa tola que fiz com a Tammy quando tínhamos quatro anos."
+				[else]
+					// you lowered her confidence
+					"Ah, droga, estou sendo um idiota completo!", ele diz. "Eu gosto _de você_, [Name]. Não sei por que estou tão obcecado por uma promessa tola que fiz com a Tammy quando éramos crianças. Ela obviamente nunca sentiu o mesmo."
+				[end]
+				
+				"E... você me faz tão feliz, [Name]. Eu quero estar com _você_."
+				
+				> calKiss
+			
+		**= calKiss
+			~set mem_date_cal
+			~set hog_love_cal
+			~set mem_relationship = monogamous
+   
+			[if var_calKiss = true]
+				Você se aproxima novamente, e desta vez, Cal está preparado. Ele envolve seu rosto com as mãos enquanto seus lábios se encontram, ajustando seus rostos de forma perfeita.
+			[else]
+				Você se inclina para beijar Cal, e ele inspira surpreso antes de relaxar e permitir que você o beije à vontade. Ele tem gosto de fumaça.
+			[endif]													   
+			
+			Cal beija da mesma forma que faz tudo o mais: com carinho, sinceridade e paciência. Ele passa o polegar na sua maçã do rosto enquanto você se afasta para respirar. "Nossa", ele murmura, "você é tão... bonita, [Name]. Fico muito feliz que você também goste de mim."
+			
+			-
+			
+			Vocês se beijam até sentir que seus olhos estão pesando, e vocês inevitavelmente bocejam um para o outro. Vocês se deitam um ao lado do outro, e Cal coloca o braço sob sua cabeça. Ele puxa um cobertor sobre vocês dois, envolvendo-os em conforto e calor.
+				
+			À medida que você se entrega ao sono, tudo o que você sente é amor.
+		
+			> calUltimateEnd
+		
+	*= calUltimateEnd
+	
+		~set bg = darkness
+		
+		[if mem_date_cal]
+			Você dorme profundamente nos fortes braços de Cal.
+		[else]
+			Vocês dois dormem profundamente.
+		[end]
+		
+		-
+		
+		~set bg = otherQuarters
+		~set left = cal
+	
+		A manhã chega de forma abrupta, inundando o quarto através do claraboia e atingindo diretamente seu rosto. Você resmunga e vira a cabeça, buscando se aconchegar em algo macio que exala um aroma adormecido e doce.
+		
+		Oh! É o Cal, e seu rosto está pressionado contra a pele macia da axila dele. O braço dele está enrolado em volta de seus ombros, protegendo-a, e suas pernas estão entrelaçadas sob as cobertas.
+		
+		-
+		
+		Cal se mexe por baixo de você e abre seus olhos vermelhos, semicerrando-os sob a luz implacável do nascer do sol. "Ah, droga", ele murmura, lutando para permanecer adormecido. "Isso é demais."
+		
+		[if mem_date_cal]
+			
+			É quase possível perceber o momento em que ele se lembra do que aconteceu entre vocês duas na noite passada. Seus lábios se curvam em um sorriso tímido enquanto ele se inclina e o beija.
+		
+			"Uau...", ele diz, com admiração. "Estou muito feliz por poder fazer isso agora."
+			
+		[else]
+		
+			Ele ri enquanto você se afasta dele, grudada por causa da saliva e do suor. "Que nojo, cara", ele diz, e você dá um tapa no ombro dele.
+			
+		[endif]
+		
+		-
+		
+		Logo, a mãe dele aparece na sala. "Oi, crianças!", ela diz, com um tom animado. "Prontos para o café da manhã?"
+		
+		O café da manhã parece incrível! Você nunca esteve tão animado com a perspectiva de tomar café da manhã na vida.
+		
+		-
+
+		[if mem_date_cal]
+			Você compartilha um café da manhã de miúdos de porco assados e ovos com Cal, sua mãe e seus três companheiros. Cal pega sua mão por baixo da mesa, e ele fica corado enquanto todos os quatro pais, carinhosamente, brincam com vocês dois por finalmente oficializarem o relacionamento. Mesmo com o resto da colônia em caos, você sente, de alguma forma, que está curado, tendo aproveitado a noite para se deixar envolver pelo amor deles.
+		[else]
+			Você compartilha um café da manhã de miúdos de porco assados e ovos com Cal, sua mãe e seus três companheiros. Mesmo com o caos que reina no restante da colônia, você sente-se, de certa forma, renovado, tendo aproveitado a noite para se deixar envolver pelo amor deles.
+		[endif]
+		
+	
+/******************************************************************************* }*/
+/** Cal - Low Priority ***********************************************************/
+/******************************************************************************* {*/
+		
+=== calRepeat ==============================================
+	~if chara = low_cal
+	~if repeat
+	
+	~set left = cal
+	
+	[if season == glow]
+		// newship only
+		[if random!]
+			Cal está no meio do jardim, observando a escuridão que o envolve e o brilho estranho que emana das florestas de fungos próximas. "Eu nunca imaginei que as plantas pudessem ser assim", ele sussurra. "É incrível."
+			
+		[else]
+			Cal estende a mão e acaricia uma das plantas nativas do jardim, e a luz que reflete em seu rosto demonstra sua admiração. "Quando chegamos aqui, nem sabíamos que isso era possível. O que _mais_ nós não sabemos sobre este lugar?"
+			
+		[else]
+			Cal parece preocupado quando você entra nos jardins. "Você ouviu isso?", ele pergunta, inclinando a cabeça para o lado. "Normalmente, todos os animais fazem mais barulho do que isso. Estou me perguntando o que está acontecendo."
+			
+		[else if mem_socks]
+			Cal está escondido no galpão, tentando acalmar Socks. "Shhh, shhh, está tudo bem, menina!", ele diz, acariciando a cabeça dela. "Eu sei, o Glow te faz sentir estranha. Vai passar logo, vai ficar tudo bem."
+			
+			Ele lhe dedica um sorriso pequeno e corajoso. "Ela sempre sabe quando coisas ruins vão acontecer. Isso me deixa preocupado."
+			
+		[else if age >= 17]
+			Cal está à beira do jardim, olhando para a nova parede reconstruída. "Todo mundo diz que os soldados vão nos proteger desta vez", ele diz, pensativo, "mas não consigo deixar de pensar que isso só vai deixar os alienígenas ainda mais furiosos. Talvez tudo fique bem desta vez, mas e no ano que vem? Ou no ano seguinte?"
+			
+			Ele coça o queixo com a parte de trás da mão. "Este é o planeta deles", ele continua. "Se não conseguirmos descobrir como nos comportar de forma adequada, eles não vão parar até que nós desapareçamos."
+		[end]
+		
+	[else if age == 10]
+	
+		[if mem_dead_tammy]
+		
+			[if random!]
+				Cal está rabiscando distraidamente um graveto na terra, parecendo desinteressado na sua presença até você se aproximar. "Ah, olá, [Name]", ele diz, forçando um sorriso sem muita convicção. "Desculpe, não estou muito disposto a jogar hoje."
+			
+			[else]
+				A mãe de Cal, Tirah, está sentada ao lado dele, encostada na cerca improvisada que cerca os jardins. Cal parece completamente desolado, e Tirah acaricia suas costas em um gesto de conforto.
+				
+				Ele te vê e tenta esboçar um sorriso corajoso, mas que não alcança seus olhos. "Olá, [Name]. É bom te ver."
+				
+			[else if season == dust]
+				Cal olha para o céu, protegendo os olhos com a mão. "Estou me perguntando quando vai chover de novo", ele diz. "O calor não me incomoda, mas, com o tempo, as plantas vão começar a sofrer."
+				
+			[end]
+		
+		[else]
+	
+			[if random!]
+				"Você já tentou ficar em pé na lama?", pergunta Cal. "É a melhor e mais incrível sensação que eu _já_ senti na vida."
+				
+				Você olha para baixo e, como suspeitava, os pés de Cal estão descalços e cobertos de lama.
+				
+				"A sujeira e a grama também parecem legais", ele continua. "Às vezes as pedras machucam, mas a minha mãe diz que vou criar calos. Vocês deveriam experimentar!"
+				
+			[else]
+				"Os sóis... eles estão tão quentes!"
+				
+				Cal levanta o rosto em direção ao céu, com os olhos fechados.
+				
+				"Bem, o azul é apenas um pouco quente", ele continua, "mas o amarelo é como um aquecedor! No céu! As luzes de crescimento da Strato eram fortes, mas nunca tão quentes quanto isso. É muito bom."
+				
+			[else]
+				Cal está agachado ao lado de uma grande poça, observando seu reflexo. "É simplesmente incrível, não acha?"
+				
+				"No Strato, só podíamos tomar banhos muito curtos, e tínhamos que reutilizar a mesma água várias vezes", ele continua. "Mas aqui, a água simplesmente cai do céu e fica acumulada em poças. Até existem _lagos_! É algo completamente diferente!"
+				
+				Um robô de irrigação, aparentemente feliz, passa por ali.
+				
+			[else]
+				Cal corre até você, coberto de lama roxa da cabeça aos pés. "Tem tanto espaço! Eu e a Anemone corremos por vinte minutos, e nunca percorremos o mesmo caminho duas vezes!"
+				
+				Ele se inclina para frente, apoiando as mãos nos joelhos, e respira com dificuldade. "Nossa! Ela é muito rápida!"
+			
+			[else if season == dust]
+				Cal olha para o céu, protegendo os olhos com a mão. "Estou me perguntando quando vai chover de novo", ele diz. "O calor não me incomoda, mas, com o tempo, as plantas vão começar a sofrer."
+				
+			[end]
+		
+		[end]
+		
+	[elseif age == 11]
+		
+		[if season = quiet]
+		
+			[if random!]
+				Cal está esfregando as mãos no barril de água, tentando, sem sucesso, remover toda a sujeira debaixo das unhas. Parece uma tarefa impossível; as mãos de Cal provavelmente estão sujas desde que vocês chegaram aqui.
+				
+				"Imbecil..." Cal murmura, "imbecil... argh!" Ele retira as mãos da água e as leva ao rosto, e você ouve-o soluçar: "Por que eles tiveram que...? Não é justo! Nós não fizemos nada a eles!"
+				
+				Ele enxuga os olhos e se assusta ao me ver. "Oh! Desculpe, não te vi por aqui", ele diz. "Eu... estava apenas lavando as mãos."
+				
+			[else if !mem_attack10calNoKill]
+				Cal está encostado na cerca do jardim, observando a colônia. "Aquele ataque foi terrível...", ele diz, em voz baixa. "Eu... fiz algo do qual não me orgulho. E mesmo assim, as pessoas se machucaram."
+			
+				Ele solta um suspiro e esfrega o rosto. "Todos os adultos me dizem que está tudo bem, porque eu tive que fazer isso. Que eu fui corajoso e protegi a colônia. Mas... eu não quero machucar nada. Nem mesmo um... monstro."
+				
+			[end]
+			
+		[else]
+			
+			[if random!]
+				Cal está chutando uma bola contra o poste da cerca do jardim, vibrando quando ela ricocheteia e volta em sua direção. "Desde que chegamos aqui, não pratico muitos esportes", ele diz, pegando a bola e colocando-a sob o braço. "Eu e a Anemone costumávamos jogar bastante, mas, sinceramente, acho que prefiro trabalhar no jardim."
+				
+				Ele sorri para o céu. "Eu simplesmente gosto de fazer coisas que me fazem sentir que estou contribuindo, sabe? Não quero apenas brincar o tempo todo, como a Anemone."
+				
+			[else]
+			
+				Cal está fazendo alguns alongamentos em uma área aberta do jardim. "Um dos namorados da minha mãe está me ensinando yoga!", ele diz, olhando para você de cabeça para baixo. "Eu já consigo fazer a postura da criança e o cachorro olhando para baixo!"
+			
+				Ele se joga de costas. "Mas este é o meu favorito, mesmo assim!"
+				
+			[else]
+				Cal está empurrando um carrinho de mão vazio pelos jardins. "Bi-bi!", ele exclama, "Eu sou um robô de jardinagem! Saiam da minha frente!"
+				
+				Ele para o carro ao seu lado e ri. "E aí, [Name]! Tudo bem?"
+				
+			[else]
+				Cal está ajoelhado na terra, plantando cuidadosamente pedaços de batata. "Quando eu era criança, achava que tudo crescia a partir de pedaços cortados de coisas maiores. Quer dizer, é assim que funciona com as batatas e com as cebolas..."
+				
+				Ele se senta nos calcanhares, com uma expressão engraçada no rosto. "Acho que nunca parei para pensar em como os _bebês_ são feitos, não é?"
+			
+			[else if season == wet]
+				Cal está parado sob a proteção do galpão do jardim, colocando suas botas e capa de chuva. "Eu adoro quando chove aqui!", ele exclama. "Tudo fica lamacento e escorregadio, e ninguém diz 'Cal! Por que você está tão sujo! Vá tomar um banho!'"
+			
+			[else if season == dust]
+				Você encontra Cal se cobrindo generosamente com protetor solar. "O calor não me incomoda, mas a luz do sol, sim! Minha mãe quer que eu use isso porque, pelo que entendi, o sol da Terra era tão forte que costumava deixar as pessoas doentes."
+				
+				Ele ri. "Não é ridículo? O sol, te deixando doente?"
+		
+			[end]
+			
+		[end]
+		
+	[elseif age == 12]
+	
+		[if random!]
+			O som de marteladas ecoa pelo jardim, e você encontra Cal ajudando sua mãe a construir uma fileira de canteiros elevados.
+			
+			"Acontece que algumas plantas que crescem bem em outras partes do mundo não se adaptam tão bem aqui, então vamos ver se isso ajuda", ele diz, fazendo uma pausa para esfregar o rosto. Sua mãe tenta conter uma risada ao ver a mancha de sujeira que ficou em suas bochechas.
+			
+			"Minha mãe diz que em breve teremos que nos preocupar com os níveis de nitrogênio", ele continua, "mas, esperançosamente, até lá estaremos consumindo apenas plantas que crescem aqui."
+			
+		[else]
+			Cal está sentado na cerca do jardim, com os pés encaixados nas ripas, enquanto digita em sua tela holográfica. "A escola fica muito mais interessante quando você consegue realmente ver como ela é importante", ele diz. "Minha mãe diz que posso fazer coisas mais importantes na fazenda se eu aprender sobre rotação de culturas e outras coisas."
+			
+			Ele franze a testa ao olhar para a tela holográfica. "Tem mais matemática do que eu imaginava."
+			
+		[else]
+			Cal reuniu uma coleção interessante de recipientes de plástico e metal e os montou para criar o que se assemelha a um conjunto de bateria, e o barulho que ele faz ao tocá-los ecoa por todo o jardim.
+			
+			Quando ele te vê, ele gira a baqueta do tambor e te dá um sorriso travesso. "O quê? Eles iam ser reciclados em nanoescala de qualquer jeito!"
+			
+		[else]
+			Cal está deitado na vegetação rasteira, na borda do jardim, olhando para o céu. Ele pisca para você enquanto sua sombra passa por cima dele. "Ei, [Name]", ele diz, sorrindo e segurando um pedaço de grama entre os dentes. "Você já parou para apreciar este lugar? Temos céu, nuvens, chuva, vento... depois de crescer em Strato, tudo isso parece bem mágico."
+			
+		[else if season != wet]
+			Cal está parado no meio do jardim, regando as plantações com uma mangueira. Enquanto você observa, ele se abaixa e bebe diretamente do bico da mangueira.
+			
+			"Ah, olá", ele diz, levantando-se e limpando a boca com a parte de trás da mão. "Tudo bem?"
+			
+		[else if season == wet && !mem_dead_tammy]
+			Cal, assim como várias crianças da creche, está se divertindo nas poças de lama que cobrem o jardim nesta época do ano. Tammy observa de perto, protegida pela cobertura de um guarda-chuva.
+			
+			"Ei, [Name]!" Cal chama, falando diretamente para você. Ele está coberto de lama, quase até o peito. "Venha brincar com a gente!"
+		
+		[end]
+		
+	[elseif age == 13]
+		
+		[if random!]
+			Cal levanta a cabeça do trabalho de plantio. "O que foi, [Name]?", ele pergunta. "Quer ajudar? Tenho muitas sementes para plantar."
+			
+		[else if !mem_dead_tammy]
+			Cal e Tammy estão caminhando pelo jardim, lado a lado. De vez em quando, Cal para e aponta algo, enquanto Tammy sorri com carinho.
+			
+			Eles te veem se aproximando e param de andar, afastando-se um pouco uns dos outros. Cal acena para você. "E aí, [Name]! Tudo bem?"
+			
+		[else]
+			Cal está cavando algo no jardim, formando uma pequena pilha organizada de vegetais em seu carrinho de mão. "Ei, [Name]", ele diz, tirando as luvas e passando a mão no cabelo. "Tudo bem por aí?"
+			
+		[else if season != pollen]
+			Cal respira profundamente e solta todo o ar em um longo suspiro. "Eu adoro o cheiro do ar daqui", ele diz. "Não é tão _limpo_ quanto o Strato, mas é... _refrescante_, se você entende o que eu quero dizer? Cheira a terra, composto, esterco e plantas em crescimento, e quando eu inspiro, é simplesmente..."
+			
+			Ele respira fundo novamente. "Isso só me lembra que tudo aqui está vivo e é importante."
+			
+		[else if season == pollen]
+			Os olhos de Cal se estreitam quando ele te vê se aproximando, e ele tira a máscara do rosto. "Eu fico o tempo todo ao ar livre", ele diz, "e odeio quando meu peito fica tenso e com coceira nessa época do ano. A máscara ajuda um pouco, acho? Minha mãe imprime muitas delas para usar na enfermaria. Você deveria pegar uma, com tudo que você corre por aí."
+			
+		[else if mem_quest_shimmer == start]
+			"Algumas pessoas sentem coriza durante a época da polinização", diz Cal. "Minha mãe diz que isso acontece porque o nariz interpreta o pólen como algo irritante, e então começa a produzir muco em grande quantidade para se limpar."
+		[end]
+		
+	[elseif age == 14]
+	
+		[if random!]
+			Cal passa por você empurrando um carrinho de mão vazio. "Ei, [Name]!", ele grita. "Entre, vamos plantar!"
+		
+		[else]
+			Você vê Cal ajoelhado na terra, cavando e desenterrando raízes, com uma expressão de preocupação. "Eles estão tão pequenos este ano...", ele diz, segurando uma das raízes e examinando-a. "Talvez não haja nutrientes suficientes no solo. Será que estamos fazendo algo errado?"
+			
+		[else]
+			Cal está parado no jardim, observando um par de dorbsmoths voando acima. "Eles são os _piores_", diz ele, franzindo a testa. "Temos que encontrar um lugar melhor para colocar o grão, porque eles entram _em todo lugar_. Você ficaria surpreso com o tipo de buraco pelo qual eles conseguem passar."
+			
+		[else]
+			Cal chuta uma bola de esportes sem muita vontade. "Isso é coisa de criança", ele diz, e eventualmente chuta a bola para o jardim. "Esportes são, basicamente, jogos de guerra para crianças, sabe? Tem vencedores e perdedores, e a gente pensa que _nosso_ time é o melhor, e que todos os outros são ruins."
+			
+			Ele encolhe os ombros. "Eu simplesmente gosto de fazer coisas importantes, é tudo."
+			
+		[else if mem_starve && !mem_dead_tammy]
+			Você vê Tammy com Cal no jardim. Ela entrega a ele uma marmita cuidadosamente embalada para o almoço, e você observa como eles se encaram de forma desconcertante, sem dizer nada por alguns segundos. Eventualmente, Tammy cora e se afasta rapidamente.
+			
+			Cal se aproxima de você, piscando surpreso ao te ver. "O-olá, [Name]", ele diz, claramente sem saber se deveria ou não esconder a caixa com a comida. "Hum, então, não é roubada", ele diz, segurando-a com as mãos. "A Tammy sempre se certifica de que todos recebam o que precisam, é só isso."
+			
+		[else if mem_starve]
+			Cal levanta o olhar para você, de onde está trabalhando para remover pragas de algumas plantações. "Ei, [Name]!", ele diz, esticando os braços acima da cabeça.
+			
+			Você pode ouvir o estômago dele roncando. Cal ri timidamente e acaricia a barriga. "Desculpe, acho que estou com um pouco de fome. Sou um garoto que está crescendo, sabe?"
+			
+		[else if mem_socks]
+			Você encontra Cal no galpão de jardinagem, dividindo seu almoço com Socks.
+			
+			"Aqui, querida, coma", ele diz, alimentando-a com pequenos pedaços de tripa de cordeiro que ele mesmo oferece. Ela emite sons e se enrola em seu braço, agitando suas pequenas patas dianteiras.
+			
+			Ele te vê e se assusta, mas relaxa quando percebe que é apenas você. "Normalmente, ela come apenas um pouco da colheita", ele confessa, um pouco envergonhado. "Mas, com todos observando a comida tão de perto... eu não queria que ela se metesse em problemas."
+	
+		[else if !mem_dead_tammy]
+			Você avista Cal e Tammy no jardim. Tammy está sentada na cerca, com Cal encostado nela. Eles parecem estar em uma conversa profunda, e você observa enquanto Cal levanta a mão e empurra uma mecha do cabelo rosa de Tammy para trás da orelha dela.
+			
+			Cal te vê e sorri, o que faz com que Tammy olhe para você e fique corada. "Oi, [Name]," diz Cal, "tudo bem? Você precisa de alguma coisa?"
+			
+		[else if mem_dead_mom]
+			Você encontra Cal no galpão de jardinagem. Ele está pendurando uma guirlanda de flores Vertumnan no gancho onde sua mãe costumava guardar suas roupas de trabalho.
+			
+			"Eu sei que ela é a _sua_ mãe, mas eu também sinto muito a falta dela", diz Cal, com a voz embargada. Ele segura sua mão e aperta-a. "Ela me ensinou tanto, e... eu simplesmente odeio que ela se foi. Ela se esforçou mais do que qualquer um. Nós não estaríamos aqui sem ela."
+		
+		[end]
+		
+	[elseif age == 15]
+		
+		[if random!]
+		
+			Cal parece estar exausto. "Ei, [Name]", ele diz, encostando-se em uma palete de materiais de construção que foram recuperados da região da Heliopause. "O que está acontecendo? Não tenho muito tempo, preciso levar isso para a área de geopotônica, e depois precisamos plantar as mudas."
+			
+		[else]
+			Você passa por um grupo de soldados da Heliopause que estão saindo do jardim. Um deles o observa com desdém, mas o restante ignora você.
+			
+			Dentro de casa, Cal está com uma expressão carrancuda enquanto prepara uma canteira para plantar. Sua expressão suaviza um pouco quando ele te vê, mas não muito. "E aí, [Name]", ele diz. "Você viu aqueles caras? Eles estão sempre por aqui, tentando arrumar confusão comigo. Acho que o líder deles é aquele garoto falador, o Vace?"
+			
+			Ele apoia um braço em seu ancinho. "Tanto faz. A piada é sobre eles, eu não vou jogar seus jogos de soldadinhos."
+			
+		[else]
+			Cal está tirando uma soneca, esticado sobre uma palete de sacos de fertilizante. Alguém o cobriu com um cobertor de juta áspero. Você está prestes a deixá-lo sozinho, mas ele acorda, pisca e boceja para você.
+			
+			"E aí, [Name]," ele diz, esfregando os olhos. "Desculpe, estava apenas tirando uma soneca. Estamos todos trabalhando para colocar a geoplonia em funcionamento novamente. Precisa de mim para alguma coisa?"
+			
+		[else]
+			
+			Cal está arremessando um pequeno saco de feijão para o alto, tentando evitar que ele toque o chão. Ele não está tendo muito sucesso. "O garoto novo, o 'menino do cachorro', o Rex, me ensinou a jogar isso", ele diz, gemendo enquanto o saco de feijão atinge o chão novamente. "É muito mais difícil do que parece!"
+			
+		[else]
+			Você vê Cal sentado na terra, com uma expressão de descontentamento, puxando a grama. Ele está entrelaçando a grama para fazer uma pulseira. 
+			
+			"Às vezes, ajuda se eu estiver fazendo algo com as mãos", ele diz, em tom baixo. "Se começo a sentir medo ou ansiedade, eu simplesmente respiro fundo e tento me reconectar com a natureza."
+			
+		[end]
+		
+	[elseif age == 16]
+		
+		[if random!]
+			Você avista Cal entre o rebanho de _floatcows_, empurrando-as suavemente para poder ordenhar aquelas que parecem flutuar mais baixo do que as outras. "Ei, [Name]!", ele diz, alcançando por baixo de uma vaca e espremendo um jato de leite azul em seu balde. "Você já tomou suco de _moojuice_ direto da torneira? É algo incrível, deixa eu te contar."
+			
+		[else if !mem_attack10calNoKill]
+			"Não entendo", diz Cal, apoiando-se na cerca e olhando para onde os dois podem ver os soldados circulando pela base. "Matar aquele alienígena quando eu era criança foi a coisa mais horrível que já fiz, e aqueles caras tratam isso como se... não fosse nada demais. Eles _querem_ fazer isso."
+			
+			Ele fecha os punhos. "Eles são _assassinos_, mas ninguém se importa."
+			
+		[else]
+			Cal está na porta do celeiro, colocando um par de luvas elásticas. "A égua Palomina está parindo", ele explica. "Preciso entrar para verificar se está tudo bem. Você precisa de mim?"
+			
+		[else if season != wet]
+			"Ei, atenção!"
+			
+			Você mal consegue encontrar um lugar para se proteger enquanto a água jorra sobre sua cabeça. Você olha ao redor e vê Cal, que acena timidamente, segurando uma mangueira de jardim na outra mão. Ele está cercado por crianças que gritam e o incentivam a ligar a mangueira novamente.
+			
+			"Desculpe!" ele exclama. "Acho que perdi o controle!"
+			
+		[else if mem_calTammyDate]
+			Você procura por Cal em todos os lugares, mas não consegue encontrá-lo. Estava prestes a desistir quando ouve um som estranho vindo do galpão de jardinagem, seguido pelo riso alegre de Tammy.
+			
+			Você bate na porta, que estava ligeiramente entreaberta, e chega a tempo de ver Cal se afastar de Tammy, que está sentada na bancada de trabalho. Tammy solta uma risadinha nervosa e ajeita a saia, enquanto Cal coça a nuca.
+			
+			"A-ah, [Name]," Cal gagueja, "Eu estava apenas mostrando para a Tammy... isto." Ele pega uma das ferramentas de jardinagem e a exibe para você.
+			
+			Tammy fica vermelha e puxa a orelha, murmurando “_mmhmm!_”
+		
+		[else if !mem_dead_mom]
+			Você vê sua mãe conversando com Cal, mostrando diversos locais para entregar os suprimentos necessários para a preparação do plantio. Cal está prestando muita atenção, quase com reverência, enquanto ela explica os ciclos de cultivo para os próximos cinco anos e como isso afetará a nutrição do solo e a produtividade.
+			
+			Sua mãe faz contato visual com você e acena com a cabeça, e Cal se vira para te ver. "E aí, [Name]!", ele grita. "Tudo bem? Precisa de alguma coisa?"
+		[end]
+		
+	[elseif age == 17]
+	
+		[if random!]
+			Cal está cavando no jardim com uma paixão ainda maior do que o normal. "Idiotas... soldados... canalhas", ele murmura, jogando ervas daninhas em uma pilha crescente. "Eles acham que são tão importantes. Bem, vocês sabem, é mais difícil _cultivar_ algo do que é _destruir_. Mas eles não saberiam disso."
+			
+			Ele suspira e se joga de volta na terra. "Só existe uma guerra contra a natureza porque nós a estamos constantemente irritando", ele diz, gesticulando para o monte de ervas daninhas. "Somos uma espécie invasora... literalmente! Precisamos descobrir nosso lugar nesse ecossistema, cara."
+			
+		[else]
+			Cal levanta o olhar da área de cultivo hidropônico, onde está fazendo algo relacionado à ciência com a água. "Ah, olá, [Name]", ele diz. "Só um segundo. Estou verificando os níveis de oxigênio nos vasos. Se houver oxigênio em excesso, a quantidade de bactérias aeróbicas também aumenta."
+			
+			Ele solta uma risadinha. "Pareço o Tang, não é? Tem muita ciência envolvida nessa tecnologia de geopotencial. Com certeza, é o futuro!"
+			
+		[else]
+			Cal está fazendo uma pausa, abrigado sob a cúpula da estufa hidropônica. Ao se aproximar, você o vê jogando migalhas do seu almoço em uma área de vegetação rasteira não limpa, e, ao chegar mais perto, você reconhece o brilho característico dos quatro olhos de um Hopeye.
+			
+			"Shhh," diz Cal, colocando o dedo nos lábios. "Essa aqui tem um pequeno grupo de filhotes de coelho por perto. Estou quase conquistando a confiança dela, para que ela me mostre o caminho de volta para o ninho, e então poderei levar os filhotes para fora, para longe das paredes."
+			
+		[else]
+			Cal está segurando uma compressa fria no rosto. "Olá, [Name]", ele diz, acenando timidamente.
+			
+			"Não se preocupe", ele disse, apontando para o machucado inchado em sua bochecha. "É meio estranho como eu e o Rex somos tão desajeitados perto das crianças do Helio, não é?"
+			
+			Ele lhe lança um olhar significativo.
+			
+		[else if !mem_rex_monogamy]
+			Cal e Rex estão relaxando no gazebo do jardim. É possível ouvir suas risadas ecoando pelo jardim muito antes de você mesmo os ver.
+			
+			"Ei, [Name]!" Cal chama a sua atenção, e Rex levanta a mão em um gesto animado. "O Rex me pediu ajuda para enterrar um osso no jardim, mas quando chegamos aqui, ele disse que provavelmente esqueceu o osso no quarto dele! Conseguem acreditar?"
+			
+			Rex lança um olhar de impaciência e revira os olhos.
+			
+		[else if season == dust]
+			Cal está trabalhando arduamente no jardim, mesmo sob o sol escaldante. Seus ombros estão bronzeados em um tom marrom caramelado, e as linhas de bronzeado se destacam por baixo das alças da sua regata.
+			
+			"Ah", ele diz, enquanto destampa sua cantimplora e toma um longo gole. "É difícil lembrar de se manter hidratado quando você não sente o calor!"
+			
+		[else if mem_tammyPregnant && mem_calTammyDate]
+			"Então...", diz Cal, enterrando a pá no chão e apoiando-se no cabo. Ele esfrega o nariz com a parte de trás da mão. "A Tammy está grávida, e..."
+			
+			Ele olha para o chão, sorrindo suavemente. "É... meio que um segredo, mas... acho que pode ser meu, e não uma das amostras da Terra. Não conte para ninguém, tudo bem?"
+		
+		[else if mem_tammyPregnant && !mem_calTammyDate]
+			"Então...", diz Cal, enterrando a pá no chão e apoiando-se no cabo. Ele esfrega o nariz com a parte de trás da mão. "A Tammy está grávida, então?"
+			
+			Ele olha para o chão com um sorriso de arrependimento. "Sabe, eu sempre pensei que ela e eu... bem, você sabe. Mas acho que nunca aconteceu. Talvez ela não estivesse tão interessada em mim quanto eu pensava."
+		[end]
+			
+	[elseif age == 18]
+	
+		[if random!]
+			Cal acena para você do jardim, depois se levanta. É quase reconfortante ver que, apesar de tudo, ele continua sendo o mesmo Cal de sempre, que gosta de brincar na lama.
+			
+			"Ei, [Name]!", ele te chama. "O que está acontecendo?"
+			
+		[else]
+			Cal bate nas suas costas. "[Name]! Que bom te ver! Você veio para ver os novos híbridos geneticamente modificados? Tang está usando tecnologias muito avançadas com estes. Aparentemente, eles vão produzir quatro vezes mais frutos, e a casca também será comestível!"
+			
+		[else]
+			Cal está praticando uma postura de yoga invertida bastante avançada, equilibrando-se sobre as mãos com as pernas dobradas e os joelhos apoiados sobre os cotovelos. Sua respiração é longa e constante.
+			
+			"Olha isso", ele diz, estendendo lentamente uma perna para trás, de modo que ela fique completamente vertical no ar. "Essa é chamada de 'pose do corvo', mas acho que é mais como uma 'flutuação de vaca'. Entendeu? Porque é como se eu estivesse flutuando? Uma 'flutuação de corvo'?"
+			
+		[else]
+			Cal está carregando um saco enorme de fertilizante, e os músculos de seus braços estão saltando enquanto ele cambaleia. "Nngh... ei, [Name]", ele resmunga, deixando o saco aos pés dele. "Uau! Queria ver um soldado fazer isso!"
+			
+		[else if mem_dizzyweed]
+			Cal está sentado no gazebo do jardim, mastigando alguma erva alucinógena. "Ah, olá, [Name]", ele diz, com uma voz lenta e melosa, ao te ver. Ele te convida para sentar com ele e, em seguida, oferece a você um pedaço. "Veio aqui para se conectar com a natureza?"
+			
+			Ele solta uma risadinha ao ouvir a própria piada.
+		
+		[else if mem_dead_tammy]
+			"Você alguma vez pensa na Tammy?", pergunta Cal, enquanto vocês dois se apoiam na cerca e observam as sombras se espalharem pelo caminho do jardim. Ele toma um gole longo da sua garrafa de água e suspira. "Não sei, não quero ser pessimista, cara, mas... é tão triste, sabe? Já se passaram, o quê, sete anos?"
+			
+			Ele passa a mão no cabelo. "Todos nós somos pessoas completamente diferentes de como éramos antes. Fico me perguntando que tipo de pessoa ela teria se tornado."
+			
+		[else if season != wet]
+			Cal está sentado de pernas cruzadas em cima do galpão de jardinagem, com o rosto voltado para o sol. Ele abre um olho quando percebe que você está o observando.
+			
+			"Eu gosto de dedicar um pouco de tempo todos os dias para me conectar com o planeta", ele diz, sorrindo para você. "Acho que é importante refletir sobre o porquê de estarmos aqui e o que estamos fazendo, sabe?"
+			
+		[else if mem_date_cal]
+			Ao se aproximar, você vê Cal em uma conversa animada com outro jardineiro. No entanto, assim que ele te vê, ele se afasta da conversa e te abraça com força. "[Name]!", ele exclama, te levantando do chão. "Como você sabia que eu estava pensando em você?"
+			
+			Ele te coloca no chão e te dá um beijinho na ponta do nariz – um “tchan”!
+			
+		[else if mem_TammyBaby && mem_calTammyDate]
+			Cal está descascando as cascas fibrosas de algum vegetal Vertumnano, o bebê Echinacea da Tammy dormindo enrolado contra o seu peito. "Há muito o que fazer por aqui, mesmo que eu não esteja carregando coisas pesadas ou, er, _coisas_ pelo jardim", ele diz, fazendo uma pausa para acariciar a cabeça macia dela.
+			
+			Echinacea boceja e empurra seu punho pequeno contra o olho, e Cal sorri.
+			
+		[else if mem_TammyBaby && mem_calTammyDate && !mem_dead_mom]
+			Cal e sua mãe estão conversando em frente a uma tela holográfica que exibe os planos para as próximas rotações de culturas. Sua mãe está segurando uma planta de Echinacea no peito e, de vez em quando, olha para baixo para fazer caretas engraçadas.
+			
+			Cal vê você se aproximando e acena. "Olá, [Name]! Sua mãe estava me contando que, na Terra, não era comum que os pais passassem muito tempo com seus filhos."
+			
+			Ele pega a Echinacea que estava com sua mãe e a segura, girando-a rapidamente antes de colocá-la no seu quadril. "Que desperdício, não é?"
+		
+		[end]
+		
+	[elseif age == 19]
+
+		[if random!]
+			Cal está sentado na cerca do jardim, com os pés entre as ripas, equilibrando um recipiente com batatas cortadas no colo. "Ei, [Name]!", ele chama. "Está na hora de uma pausa? Venha para cá, me ajude a terminar isso."
+			
+			Ele espeta um pedaço de watato no garfo e o 'conduz' em direção à sua boca. "Bip, bip! Abra para um lembrete oportuno de que nos tornamos parte do ecossistema deste planeta e temos que lidar com as consequências!"
+		
+		[else]
+			Cal acena para você do jardim, depois se levanta. É quase reconfortante ver que, apesar de tudo, ele continua sendo o mesmo Cal de sempre, que gosta de brincar na lama.
+			
+			"Ei, [Name]!", ele te chama. "O que está acontecendo?"
+			
+		[else]
+			Você vê Cal quase dormindo em pé, apoiado em sua enxada. Ao se aproximar, ele desperta de repente. "Ah... olá, [Name]!", ele diz, esfregando os olhos com o antebraço. "Estava apenas tirando um cochilo. Manter a colônia alimentada é um trabalho em tempo integral, e ainda dá mais trabalho."
+			
+		[else]
+			Você encontra Cal atrás da casinha de jardinagem, ajoelhado e olhando por baixo de uma lona que cobre um antigo regador. Ele faz um gesto para que você se cale e se aproxime para ver o que está embaixo da lona.
+			
+			Lá, na penumbra empoeirada, seis filhotes de coelho, cada um com quatro olhos, piscam para você, de forma estranhamente dessincronizada. "Faz um tempo que não vejo a mãe deles", diz Cal. "Não quero tocá-los, caso ela ainda esteja por perto e sinta meu cheiro neles, mas..."
+			
+			Ele suspira. "Provavelmente, um daqueles soldados desajeitados a pegou."
+			
+		[else]
+			Cal está parado no meio do jardim, observando os muros com um olhar crítico. "Já se passaram quase nove anos desde que chegamos aqui, e ainda não entendemos tudo", ele diz, e então suspira.
+			
+			"Eu tentei, [Name], eu realmente tentei. Ainda acredito que há esperança de paz com os alienígenas. Só gostaria que outras pessoas pensassem da mesma forma."
+		
+		[else if mem_dizzyweed]
+			Cal está sentado no gazebo do jardim, mastigando alguma erva alucinógena. "Ah, olá, [Name]", ele diz, com uma voz lenta e melosa, ao te ver. Ele te convida para sentar com ele e, em seguida, oferece a você um pedaço. "Veio aqui para se conectar com a natureza?"
+			
+			Ele solta uma risadinha ao ouvir a própria piada.
+			
+		[else if mem_date_cal]
+			Cal está meticulosamente registrando as colheitas desta temporada no inventário agrícola da colônia, e uma expressão de preocupação marca seu rosto, geralmente sereno. Ao vê-lo, ele sorri aliviado. "[Name]", ele diz, estendendo a mão e segurando a sua. Ele te puxa para um beijo incrivelmente terno.
+			
+			"Sempre que te vejo, me sinto melhor", ele disse, pressionando a testa contra a sua.
+			
+		[else if mem_calTammyDate]
+			Cal está caminhando calmamente pelo jardim, de mãos dadas com Echinacea, a filha de Tammy. "O que é isso?", ele pergunta, apontando para uma mariposa que passa voando. "Você consegue dizer 'dorbs-moth'? Doo-orbs, maa-awth..."
+			
+			Echinacea faz um barulho que parece _bawp, bawp, bawp_ e Cal vivas. "Isso mesmo! Quem é a garotinha esperta do papai?"
+			
+			Ele levanta a cabeça e vê você observando, e fica vermelho de vergonha. "Hum, quer dizer, oi, [Name]", ele gagueja. "O que está acontecendo?"
+			
+		[else if mem_calTammyDate]
+			Cal e Tammy estão fazendo uma pausa no jardim, observando a Echinacea brincar por perto, enquanto Cal devora seu almoço. Ele deixa a colher cair e se recosta, acariciando a barriga com um suspiro satisfeito. "Uau!", ele exclama. "Obrigado, querida. Eu precisava disso."
+			
+			Ele beija-a na bochecha e ela sorri, e então ambos percebem que você está olhando. "Ei, [Name]!", exclama Cal. "É hora do almoço para você também?"
+			
+		[end]
+		
+		
+	[else]
+	
+		Cal se levanta da máquina em que estava trabalhando e lhe dedica um sorriso amigável. "Olá, [Name]. Tudo bem?"
+	
+	[end]
+	
+	* "Eu encontrei algo que você pode gostar!"
+		~if mem_foundCollectible
+		~ifd call_canGift(cal)
+		~call preventSeenSkip
+		// assigns love and unlocks like/dislike charafacts
+		~call chooseGift(cal)
+		
+		**= card_whiteFlower
+			"Uau, uau!" Cal exclama, pegando a flor com cuidado. "Essa é uma das espécies que sua mãe trouxe da Terra, certo? Deve ter exigido muitos cuidados para que ela crescesse."
+			
+			"Será que eu realmente posso ter isso? Obrigado, [Name]."
+		
+		**= card_fruit
+			[if call_charaBirthday(cal)]
+				"Nossa, que delícia!" exclama Cal. "Obrigado pelo presente de aniversário, [Name]! Você sabe que eu adoro comer!"
+			[else]
+				"Comida!" Cal pega a fruta das suas mãos e, então, se lembra da educação. Ele te abraça fortemente. "Obrigado, [Name], estou famintíssimo! Como você sabia?"
+			[end]
+			
+		**= card_egg
+			~call charafact(anemone, likes_egg)
+			[if call_charaBirthday(cal)]
+				"Nossa, um ovo alienígena?! E no meu aniversário, ainda! Você é demais!" Cal exclama. "Será que conseguimos fazer com que ele ecloda...? Muito obrigado, [Name]!"
+			[else]
+				"Será que é um ovo alienígena?!" Cal exclama. "Uau... será que tem alguma coisa dentro? Se ainda estiver quente, talvez possamos fazer com que ele ecloda!"
+			[end]
+							
+			Ele pega o objeto e o examina cuidadosamente. "A Anemone vive falando que quer comer um ovo alienígena enorme", ele diz. "Se este não estiver fertilizado, eu vou dar para ela."
+				
+		// there is nothing cal hates
+				
+		**= card_cake
+			// cal REALLY likes cake (bonus love minus stress)
+			~set love_cal++
+			~set skill_stress - 5
+			
+			[if call_charaBirthday(cal)]
+				Cal engasga. "Minha comida favorita... e ainda no meu aniversário!"
+			[else]
+				Os olhos de Cal se arregalam. "Nossa, [Name], essa é a minha coisa favorita de _todo o planeta!_"
+			[end]
+			
+			Ele estende a mão em direção ao bolo e inspira profundamente o aroma doce e agradável, enquanto seus olhos se fecham em puro prazer. "Uau, [Name]", ele diz, "você é realmente a melhor das melhores."
+			
+			"Aqui! Você também pode pegar um pedaço. Deixe a cobertura derreter na sua boca e deixe que todas as suas preocupações desapareçam junto com ela."
+			
+		**= card_default
+			[if call_charaBirthday(cal)]
+				Cal aceita o presente com um sorriso sincero. "Obrigado por se lembrar do meu aniversário, [Name]!"
+			[else]
+				"Que legal!" Cal exclama, pegando o presente e olhando para ele com curiosidade. "Não sei o que vou fazer com isso, mas adorei! Muito obrigado!"
+			[end]
+			
+	* "Quer ouvir uma curiosidade divertida sobre a natureza?"
+		~ifd skill_biology >= 20
+		~if mem_calUnlock == 0 && !mem_newShip
+		~set mem_calUnlock = 1
+		~set card = counting // Hopeye Facts
+		
+		Recentemente, você ouviu as crianças aprendendo a contar usando os “hopeyes”.
+		
+		Os Hopeyes têm UMA pata!
+		E ainda tem DUAS garas!
+		E TRÊS estômagos!
+		E QUATRO olhos!
+		
+		-
+		~set left = cal_happy
+		~set love_cal++
+		~set skill_biology++
+		
+		"E se você vir CINCO deles juntos, isso é um bom presságio!" Cal ri, completando a frase mnemônica com você.
+		
+		"Espera... como eles descobriram que as ovelhas têm três estômagos?! Eu não quero saber."
+		
+	* "Quer ouvir uma curiosidade divertida sobre a natureza?"
+		~ifd skill_biology >= 40
+		~if mem_calUnlock == 1 || mem_calUnlock == 0 && mem_newShip
+		~set mem_calUnlock = 2
+		~set card = embarrassingLesson
+		
+		Você conta para ele sobre a vez em que a Tang trouxe um _inseto_ para a aula de biologia, e ele ficou assustado e soltou o _cheiro_ mais _horrível_ e _fedorento_ que você já tinha sentido, e todo mundo pensou que a Tang tinha _arrotado_.
+		
+		-
+
+		Então, o Professor Hal teve que limpar _todo_ o cômodo, e levou _semanas_ para eliminar o cheiro dos sofás de grãos de espuma, e era algo muito desagradável.
+		
+		Mas também é interessante como um inseto tão pequeno pode fazer com que um grupo inteiro de crianças saia correndo.
+		
+		-
+		~set left = cal_happy
+		~set love_cal++
+		~set skill_biology++
+		
+		Cal ri. "Eu me lembro disso, [Name]! Só que, da forma como eu ouvi, não era o Tang, era _você_!"
+			
+	* "No que você está trabalhando?"
+		~ifd skill_biology >= 80
+		~if mem_calUnlock == 2
+		~set mem_calUnlock = 3
+		// get another card even if you already have one
+		~set card = radPlant
+		
+		Cal parece um pouco abatido. "Bem, eu encontrei uma flor muito bonita crescendo no jardim... Nunca tinha visto nada parecido antes..."
+		
+		[if mem_analyzedRadPlant]
+			Você dá uma olhada nisso...
+
+			...espere, você já viu essas antes! É uma Planta Rad! Você ensina ao Cal como fechar as pétalas para que elas não sejam perigosas.
+		[else if mem_collectedRadPlant]
+			Você dá uma olhada nisso...
+
+			...espere, você já viu isso antes! É uma planta da Rad!
+		[else]
+			Você olha para aquilo e, logo em seguida, começa a se sentir mal.
+			
+			...espere. Será que essa planta é... _radioativa?_
+		[end]
+		
+		-
+		~setif !mem_analyzedRadPlant ? mem_collectedRadPlant = true
+		~set skill_biology++
+		~set love_cal++
+		
+		[if mem_analyzedRadPlant]
+			"Uau, muito obrigado!" diz Cal. "Já me sinto melhor! Você é um gênio da botânica, [Name]!"
+			
+			Mesmo assim, você o envia para a enfermaria para receber tratamento para a síndrome da radiação.
+		[else]
+			"O quê... é radioativo?!" Cal diz, recuando rapidamente. "Que bom que você sabia disso! O que vamos fazer?"
+			
+			Você não tem certeza, mas se você estudar isso no laboratório de Geopônica, talvez consiga descobrir como neutralizar a radiação!
+		[end]
+		
+	* "Vamos sair daqui."
+		~if mem_date_cal
+		~if !story_date_cal || story_date_cal > 6
+		~if season != glow
+		~set mem_flirt_cal // for the icon
+		~call preventSeenSkip
+		~call story(date_cal)
+		
+	* "Eu acho que deveríamos terminar."
+		~if mem_date_cal
+		
+		Cal pisca para você. "O quê... mesmo?", ele diz, surpreso. "Quer dizer, tudo bem, mas... por quê?"
+		
+		Ele levanta as mãos. "Espere, não. Na verdade, não me diga. Eu não quero saber. Só... podemos continuar sendo amigos, certo? Não foi nada que eu fiz?"
+
+		** "Estou brincando!"
+			Cal parece estar chocado. "Isso era para ser uma _piada_?"
+		
+		** "Claro que ainda podemos ser amigos."
+			~set !mem_date_cal
+			~set mem_relationship = single
+			
+			Ele sorri, aliviado, mas ainda um pouco triste.
+			
+			"Certo", ele diz suavemente, abaixando a cabeça. "Sinto muito que não tenha dado certo. Eu realmente gostei de ser seu namorado."
+		
+	* Concluído.
+	
+		

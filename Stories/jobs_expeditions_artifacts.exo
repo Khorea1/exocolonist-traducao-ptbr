@@ -1,0 +1,4118 @@
+
+/******************************************************************************* }*/
+/** Artifacts (Dust) - Quests *******************************************************/
+/******************************************************************************* {*/
+
+=== artifactsDysRunaway ==============================================
+	~if job == artifacts
+	~if mapspot = high_boss
+	// ~if mem_dysLeft 	// dys is 'dead' and missing from the colony
+	// dys is 'dead' and missing from the colony
+	~if mem_dead_dys
+	~if mem_met_sym && !mem_dead_sym
+	// even if dys hates you since this is how you become a gardener too
+	// you should need at least ONE of them to like you
+	~if love_dys >= 80 || love_sym >= 80
+	// at high Dys love, he WILL have left you a note to come find him
+	// if you are not dating Sym or Dys by now, they will reveal they are dating
+	~if age >= 19
+	
+	// if you didn't know that dys knows about sym before, you do now
+	~set story_dysSym
+	
+	~set sprite = fog
+	
+	// set dys back to alive for this event so we can show him
+	~set mem_dead_dys = false
+	~set hog_dys_alive
+	
+	~set bg = ridge
+
+	[if season == wet]
+		Você vê fumaça no horizonte. É a estação chuvosa; qualquer fumaça que venha da floresta certamente terá uma origem artificial. Talvez seja outro colono que precise de ajuda? Você se aproxima para verificar.
+	[else]
+		Você vê fumaça no horizonte. Preocupado que possa ser o início de um incêndio florestal, você se aproxima para verificar.
+	[end]
+	
+	Ao chegar à origem da fumaça, você se depara com algo inesperado:
+	
+	-
+	
+	~set left = dys
+	
+	Dys levanta o olhar para você, vindo da fogueira onde está assando uma pequena criatura em um espeto. Não faz muito tempo que você o viu pela última vez, mas ele parece... mais robusto, de alguma forma. Completamente à vontade.
+	
+	Ele montou um acampamento pequeno, mas organizado, aqui; ele deve ter trazido muitas dessas coisas quando fugiu.
+	
+	-
+	
+	Ele o observa em silêncio por alguns segundos, como se estivesse avaliando suas intenções, antes de se levantar.
+	
+	[if mem_dysBombLab]
+		[if mem_date_dys]
+			"[Name]", ele diz, com carinho, envolvendo você em seus braços. Ele olha profundamente em seus olhos. "Eu te disse para não vir me procurar, mas... fico feliz que você tenha vindo."
+		[else]
+			"Olá, [Name]", ele diz, com cautela. "O que você quer?"
+		[end]
+	[else]
+		[if mem_date_dys]
+			"[Name]", ele diz, com carinho, abraçando você. Ele olha profundamente nos seus olhos. "Estou muito feliz que você tenha vindo. Eu estava esperando por você."
+		[elseif love_dys >= 80]
+			"[Name]", ele diz, com um sorriso caloroso, dando-lhe um abraço surpreendentemente afetuoso. "Estou muito feliz que você tenha vindo. Eu estava esperando por você."
+		[else]
+			"Olá, [Name]", ele diz, com cautela. "O que você quer?"
+		[end]
+	[end]
+	
+	* "O que você está fazendo aqui?"
+	
+		"Vivendo", responde Dys, com um leve sorriso. "Pela primeira vez em... provavelmente, toda a minha vida."
+		
+		> continue
+		
+	* "Você está bem?"
+	
+		"Claro, claro", ele responde, com um leve sorriso. "Eu sei como viver da terra."
+		
+		> continue
+		
+	* "Seu idiota! Que droga?!"
+	
+		Dys levanta as mãos em um gesto conciliatório. "Posso explicar", ele diz. "Mas provavelmente você não vai gostar da explicação."
+		
+		> continue
+		
+	*= continue
+	
+		~set right = sym
+		
+		"Ah. [Name] está aqui", você ouve vindo de trás, e se vira para ver Sym observando você da sombra da floresta. Ele se aproxima da luz da fogueira, alto e quase etéreo, vestindo suas roupas humanas desgastadas.
+		
+		[if !mem_date_dys && !mem_date_sym]
+			Sym coloca a mão no ombro de Dys, e Dys cobre a mão dele com a sua. "Você pode dizer a verdade para o [eles|a dela|ele], meu querido", diz Sym. "O que foi feito, foi feito."
+		[else]
+			"Você pode dizer a [eles|a dela|ele] a verdade agora", ele diz. "O que foi feito, foi feito."
+		[end]
+		
+		** "Espera... você e a Sym? O que está acontecendo?"
+			// you have to go through this if not dating either; this is the only block for their relationship and the only place the mem is set
+			~if !mem_date_dys && !mem_date_sym
+			~set mem_dysSymDate
+			~set speaker = dys
+			
+			Dys olha por cima do ombro para Sym, depois volta a olhar para você. Há um desafio em seus olhos. "Sim," ele diz. "Eu e a Sym."
+			
+			"Ele entende como é... ser diferente de todos os outros."
+			
+			*** "Estou feliz por você."
+				~set love_dys++
+				
+				"Obrigado", responde Dys. Ele parece aliviado, e é possível ver como a felicidade começa a transparecer em sua expressão, que geralmente é sombria. "Mas... acho que devo lhe dar uma explicação..."
+				
+				> explain
+				
+			*** "Bem... desde que você esteja feliz."
+			
+				"Nós somos", responde Dys. Ele aperta a mão de Sym. "Mas... suponho que devo lhe dar uma explicação..."
+				
+				> explain
+		
+		** "O que está acontecendo?"
+			// if either or both of these are true they won't be dating
+			~if mem_date_dys or mem_date_sym
+			
+			> explain
+			
+	*= explain
+		~set speaker = dys
+		
+		[if mem_dysKnowPlan] // he told you he was going to become a Gardener in lookoutDysBomb or dysBomb already
+			[if story_sym8Overseer]
+				"Está acontecendo", diz Dys. "Como eu disse... os Jardineiros vão me transformar em um deles. Da mesma forma que eles conseguem transferir cópias de seus cérebros para corpos físicos... eles podem fazer o contrário. Eles vão me integrar à Rede."
+			[else]
+				"Está acontecendo", diz Dys. "Como eu disse... os Jardineiros vão me transformar em um deles. Eles vão tirar a minha consciência e... transferi-la para essa grande inteligência artificial fúngica que eles chamam de Array."
+			[end]
+		[else] // he hasn't told you about becoming a Gardener yet
+			[if story_sym8Overseer]
+				Dys respira fundo. "Eu vou me tornar um Jardineiro", ele diz, sem rodeios. "Assim como eles podem transferir cópias de seus cérebros para corpos físicos... eles podem fazer o contrário. Eles vão me integrar à Rede."
+			[else]
+				Dys respira fundo. "Eu vou me tornar um Jardineiro", ele diz, sem rodeios. "Eles vão tirar a minha consciência e... transferi-la para essa grande inteligência artificial fúngica que eles chamam de Array."
+			[end]
+		[end]
+		
+		"Estar perto da Sym... me faz perceber o que eu estava perdendo", ele continua. "Vocês conhecem as antigas histórias da Terra sobre crianças trocadas, certo? Tipo... eu nunca me senti parte da colônia. E, eventualmente, percebi... que eu nunca me senti realmente parte de ser um _humano_."
+		
+		"Não ter medo da morte e da dor, como todo mundo, como _todas_ as outras criaturas vivas... isso mudou quem eu sou. _O que_ eu sou."
+		
+		-
+		
+		~set speaker = sym
+		
+		[if mem_dysBombLab]
+			"Devo dizer a vocês, essa não foi minha ideia", acrescenta Sym. "Nem isso, nem o atentado ao seu laboratório. Isso não fazia parte do plano deles."
+			
+			Ele franze a testa e levanta uma sobrancelha ao me encarar. "No entanto, pelo que Dys me contou sobre o plano dos seus cientistas para eliminar toda a vida neste planeta... devo dizer que concordo com a decisão dele. O que vocês estavam _pensando?_"
+		[else]
+			"Devo dizer a vocês que essa não foi minha ideia", acrescenta Sym. "Nem isso, nem a explosão. Sinto muito pelo que Dys foi forçado a fazer à sua colônia, e pela tragédia que se seguiu. Isso nunca deveria ter acontecido."
+		[end]
+			
+		-
+		
+		~set speaker = dys
+		
+		[if mem_dysBombLab]
+			"Eu não podia permitir que Tang prosseguisse com o vírus", insiste Dys. "Eu não tinha tempo... Eu precisava tomar uma decisão. A Noctilucent e os outros Jardineiros queriam que eu explodisse a colônia durante o próximo ataque, então..."
+			
+			Dys dá de ombros. "Eu apenas acelerei o cronograma deles. E agora, eu também posso ser um Jardineiro."
+		[else]
+			"Ninguém me forçou a fazer isso", insiste Dys. "A Noctilucent e os outros Jardineiros me fizeram uma proposta: explodir a colônia durante o próximo ataque, e eles me permitiriam me tornar um Jardineiro, como eles. Eu achei que era justo."
+		[end]
+		
+		[if mem_dysSymDate]
+			Ele sorri para Sym. "E eu poderei ficar com a Sym. Para sempre."
+		[end]
+		
+		-
+		
+		"Não me arrependo do que fiz", continua Dys, virando-se. "Se vocês vieram aqui para me trazer de volta... esqueçam. Como a Sym disse, o que foi feito, foi feito. Eu não vou voltar."
+		
+		"Meu futuro está com os Gardeners", ele diz. "Eles precisam de mim. Eles _querem_ que eu esteja aqui. Posso oferecer a eles uma perspectiva humana, sabe? Apesar de todos os defeitos que os humanos têm, somos bem bons em encontrar novas maneiras de fazer as coisas. Posso ensiná-los como mudar as coisas para torná-las melhores."
+		
+		Com isso, Dys retorna para a fogueira. Sym acena para você e depois se junta a Dys.
+		
+		** Converse com a Sym primeiro.
+			> sym
+			
+		** Converse com a Dys primeiro.
+			> dys
+		
+	* = sym
+		~set charas = none
+		~set left = sym
+		
+		[if var_talkedToSym]
+			[if love_sym >= 80]
+				"Hum...", Sym murmura, levantando o olhar da fogueira. "Vocês já chegaram a uma decisão?"
+			[else]
+				O Sym ignora você.
+			[end]
+		[else]
+			[if mem_date_sym]
+				Você se senta e Sym pega sua mão. "Eu sei que foi uma surpresa, meu amor", ele diz, "mas não podemos mudar esse acordo que Dys fez com Noctilucent. E pode até ser... benéfico. Os Jardineiros correm o risco de estagnar. Nossa resposta lenta à ameaça humana é prova de que poderíamos usar sua inteligência. E talvez ele possa atuar como uma ponte entre nós."
+			[else]
+				Você senta-se ao lado de Sym. "Foi uma surpresa para mim também", ele diz, "mas não podemos mudar o acordo que Dys fez com Noctilucent. E pode até ser... benéfico. Os Jardineiros correm o risco de estagnar. Nossa resposta lenta à ameaça humana é prova de que poderíamos usar sua inteligência. E talvez ele possa atuar como uma ponte entre nós."
+			[end]
+			
+			[if love_sym >= 80]
+				[if mem_dysSymDate]
+					"Dys é o ser mais solitário que já conheci", diz Sym. "Sinto sua tristeza em mim como uma ferida palpável. Ele despertou algo em mim que eu não sabia que existia, uma parte que clamava por ele em resposta." Sym olha para Dys, que parece não estar ouvindo. "Você não quer que ele seja feliz?"
+				[else]
+					"Dys é o ser mais solitário que já conheci", diz Sym. "Sinceramente, acho que essa pode ser a decisão certa para ele. Não querem que ele seja feliz?"
+				[end]
+				
+			[else]
+				[if mem_dysSymDate]
+					"Dys é o ser mais solitário que já conheci", diz Sym. "Sinto sua tristeza em mim como uma ferida palpável. Ele despertou algo em mim que eu não sabia que existia, uma parte que anseia por ele em troca." Sym olha para Dys, que parece não estar ouvindo. "Ele merece ser feliz. Vocês não podem mudar de ideia."
+				[else]
+					"Dys é o ser mais solitário que já conheci", diz Sym. "Sinceramente, acho que essa pode ser a decisão certa para ele. Ele merece ser feliz. Não há como me convencer do contrário."
+				[end]
+			[end]
+				
+		[end]
+				
+		** "Por favor, ele pertence à sua família humana."
+			~ifd love_sym >= 80
+			
+			Sym olha profundamente nos seus olhos. "Ele é realmente importante para você, não é?", ele murmura, tocando a ponta dos dedos no lábio inferior, pensativo. "É algo que sempre admirei em vocês. Vocês vivem de forma tão intensa, tão apaixonada, e a profundidade dos seus sentimentos um pelo outro é fascinante."
+
+			"Dys," diz Sym, com gentileza, "[Name] está correto... você é jovem demais para deixar seu povo, e ainda tem muito a aprender com os humanos durante o tempo que lhe resta."
+
+			-
+			
+			~set speaker = dys
+			
+			Os olhos de Dys começam a marejar. "Você vai acreditar no [eles|a dela|ele] em vez de mim?", ele diz, cerrando os punhos. "Mas eu... eu trabalhei tanto para isso! Eu... eu fiz coisas terríveis! Eu não posso voltar atrás!"
+			
+			-
+			
+			~set speaker = sym
+			
+			[if mem_dysSymDate]
+				Sym atravessa para o outro lado do fogo e pega Dys em seus braços, enquanto Dys começa a chorar. "Shhh, meu amor", ele diz, com voz suave. "De todos, você deveria entender a natureza transitória do pensamento humano."
+				
+				Ele beija Dys na testa. "Eu estarei esperando por você aqui. Isso, eu prometo."
+			[else]
+				Sym balança a cabeça. "Dys... você, de todos, deveria entender a natureza transitória do pensamento humano. Talvez você deva considerar que conviver com as consequências de suas ações é uma lição que você precisa aprender antes de estar pronto para se tornar um Jardineiro."
+			[end]
+			
+			> home
+			
+		** "Mas eu também quero ser um Jardineiro!"
+			~set var_support
+			~set mem_becomeGardener
+			~if story_sym8Overseer // it can't JUST be L8, you have to have met the Overseer
+
+			[if mem_date_sym]
+				"Você está com ciúmes, meu amorzinho?", Sym pergunta, passando o dedo pela ponte do seu nariz. "Isso é muito fofo."
+			[end]
+
+			Ele ri da sua expressão de surpresa. "Quem disse que você não pode?", ele diz. "A Dys já preparou o terreno para isso, e os Jardineiros são pessoas que pensam em grande escala, quase a ponto de serem ingênuas. A maioria deles nem sequer reconhece sua espécie como indivíduos, então eles não saberão a diferença."
+						
+			Seus olhos parecem brilhar. "E quanto aos Noctilucent... bem. Eu tenho meus métodos para lidar com eles. Eles me devem por terem mexido com meus humanos."
+			
+			-
+			
+			"No entanto, você precisa ter certeza," ele continua. "Você será... _diferente_ após passar pela metamorfose. Coisas que parecem importantes para você agora perderão a importância em sua mente, abrindo espaço para a consciência do planeta e de tudo o que vive aqui. Você verá seus amigos, sua família, seu futuro... até mesmo a própria espécie humana... como o que eles realmente são: insignificantes momentos em um universo indiferente."
+			
+			Ele sorri com compreensão. "Nada vai mudar. Apenas a sua percepção sobre isso. Você deve dedicar todo o tempo que precisar para ter certeza."
+			
+			> transform
+			
+		** "Eu apoio a decisão de Dys."
+			~set var_support
+		
+			Sym acena com a cabeça. "Então, estamos de acordo."
+			
+			> transform
+			
+		** "Deixe-me falar com o Dys..."
+			// can go back and forth between them repeatedly
+			~set var_talkedToSym
+			> dys
+			
+	* = dys
+		~set charas = none
+		~set left = dys
+		~set right = sym
+		~set speaker = dys
+	
+		[if var_talkedToDys]
+			Dys praticamente ignora você enquanto vira o pedaço de carne no espeto sobre o fogo. "Por que você ainda está aqui?"
+		[else]
+			[if mem_date_dys]
+				Dys faz um gesto para que você se sente ao lado dele. "Fico muito feliz que você me encontrou aqui", ele diz, segurando sua mão. "Eu sei... sei que o que eu fiz é difícil de aceitar, mas..."
+				
+				Ele envolve seu rosto com a mão. "Não percebe? A humanidade está condenada aqui. Eu apenas acelerei um pouco o fim."
+				
+				Dys observa seu rosto. "Espere... por que você está me olhando assim?"
+			[else if love_dys >= 80]
+				Dys faz um gesto para que você se sente ao lado dele. "Estou realmente feliz que você me encontrou aqui", ele diz. "Eu sei... sei que o que eu fiz é difícil de aceitar, mas... você não vê? A humanidade está condenada aqui. Eu apenas acelerei um pouco o fim."
+				
+				Dys observa seu rosto. "Espere... por que você está me olhando assim?"
+			[else]
+				"Você veio aqui para me repreender?", pergunta Dys. "Para me levar para casa e me colocar em julgamento? Você não pode mudar o que eu fiz."
+				
+				Ele fixa o olhar nas chamas. "A humanidade está condenada aqui... Eu apenas acelerei um pouco o fim. Não é melhor assim? Por que você sequer se dá ao trabalho de falar comigo?"
+			[end]
+		[end]
+	
+		** "Porque você precisa voltar para casa."
+			
+			O rosto de Dys se contorce em desgosto. "O quê? Não!", ele diz. "Por que eu faria isso?! Eu finalmente _escapei_!"
+			
+			*** "Porque eu preciso da minha melhor amiga, Dys!"
+				~if love_dys >= 90
+			
+				Dys parece que quer discutir mais, mas, após alguns momentos de tensão, seus ombros caem. "Tudo bem", ele diz, com a voz carregada de resignação. "Eu... acho que vou tentar de novo. Por você."
+				
+				> home
+				
+			*** "Porque a colônia precisa de você!"
+				~if love_dys < 90 && !mem_date_dys
+				~set var_oppose
+			
+				Dys balança a cabeça. "Sinto muito, [Name]. Eu já fui longe demais para realmente voltar para a colônia. Eles nunca mais me aceitarão... e, para ser honesto? Eu não quero ser aceito. Eu terminei de ser humano. Estou feliz aqui."
+				
+				Ele olha para Sym, que finge não estar ouvindo. "Realmente feliz", ele repete, em voz baixa.
+				
+				> transform
+				
+			*** "Não seria suficiente que eu te ame?"
+				~if mem_date_dys
+			
+				O que quer que Dys estivesse prestes a dizer, as palavras morreram em sua boca, e seus olhos se fixaram em seus lábios.
+					
+				Dys agar as lapelas do seu casaco, pressionando seus lábios. É um gesto grosseiro e desesperado, e Dys faz um som como se _ele_ fosse o surpreendido pelo beijo. Ele repete o som quando você passa a língua pelos lábios dele, abrindo a boca para morder e saborear um ao outro.
+				
+				-
+				
+				Você para para recuperar o fôlego, o peito subindo e descendo. "Sinto muito", diz Dys. "É que... simplesmente não é possível. É aqui que eu pertenço. Por favor, entenda."
+				
+				>! dysProposal
+				
+			*** "Porque eu estou apaixonado por você, seu distraído!"
+				~if mem_flirt_dys
+				~if mem_relationship != monogamous
+				~set mem_date_dys = true
+				~set hog_love_dys
+				~set mem_relationship = monogamous
+				
+				Dys derruba a comida no fogo e olha para você. "V-você... o que você disse?", ele gagueja. "Eu... espere, você é...?"
+				
+				Ele se levanta. "E você não... Eu não acredito em você! Como _ousa_ você! Como _ousa_ você vir até mim agora," ele cospe, gesticulando para a região selvagem ao seu redor, "depois de tudo que eu passei, pensando que estava sozinho! Que ninguém me amava!"
+				
+				**** "Desculpe. Estou aqui agora."
+				
+					A expressão de Dys se suaviza. "Você é...", ele diz, em voz baixa. Seus punhos relaxam, e ele olha para você como se quisesse chorar. "Eu esperei tanto por você, [Name]..."
+					
+					> dysKiss
+				
+				**** "Você não é a pessoa mais fácil de amar..."
+				
+					Dys parece desanimar diante de seus olhos. Sua expressão suaviza, como se estivesse prestes a chorar. "Eu sei", ele responde, em voz baixa. "Sou um idiota de verdade. Sempre fui. Mas... nunca realmente pensei que teria uma chance com você, [Name]."
+					
+					> dysKiss
+					
+				**** "Claramente, a Sym faz! Isso são duas, seu idiota!"
+					~if mem_dysSymDate
+					~set speaker = sym
+				
+					Dys fica desanimado e se vira para olhar para Sym, com uma expressão de conflito. Sym apenas ri.
+					
+					"Ah, por favor," ele diz, gesticulando com as mãos para vocês dois. "Por favor, continuem!"
+					
+					> dysKiss
+					
+		** "Porque... Simplesmente _não dá_!"
+			~set var_oppose
+			
+			"Quem diz isso?", responde Dys. "Você? Sem querer ofender, [Name], mas quem se importa com o que você pensa? Você vai morrer em, digamos, sessenta anos? Se tiver _sorte_?"
+			
+			Ele resmunga e cutuca a fogueira com um graveto. "Me odeiem pelo tempo que ainda resta. Não me importo."
+			
+			> transform
+					
+		** "Porque vou sentir sua falta."
+			~set var_support
+			
+			[if love_dys >= 70]
+				"Eu também vou sentir sua falta", murmura Dys, cutucando o fogo com um graveto. "Você provavelmente é a única pessoa que eu vou sentir falta."
+			[else]
+				"Eu não sei por quê", murmura Dys, cutucando o fogo com um graveto. "Não é como se fôssemos amigos."
+			[end]
+			
+			-
+			
+			~set speaker = sym
+			
+			Sym pigarreia. "Bem... _Tecnicamente,_" ele diz, "Dys se tornará parte do próprio planeta, assim como eu. Vocês fazem parte do ecossistema, e, portanto... tudo o que vocês são estará dentro do domínio de Dys."
+						
+			Ele sorri. "E quando sua forma física se extinguir e você devolver tudo o que tomou do planeta, vocês estarão juntos, para sempre."
+			
+			> transform
+			
+		** "Deixe-me falar com a Sym..."
+			// can go back and forth between them repeatedly
+			~set var_talkedToDys
+			> sym
+			
+	*= dysKiss
+		~set speaker = dys
+	
+		Os olhos de Dys se fixam em sua boca, e você tem alguns momentos emocionantes para pensar no que isso significa, antes de começar o beijo. Ou melhor, antes de _ser_ beijada.
+		
+		Dys agar as lapelas do seu casaco, pressionando seus lábios. É um gesto grosseiro e desesperado, e Dys faz um som como se _ele_ fosse o surpreendido pelo beijo. Ele repete o som quando você passa a língua pelos lábios dele, abrindo a boca para morder e saborear um ao outro.
+		
+		-
+		
+		~set speaker = sym
+		
+		Vocês fazem uma pausa para recuperar o fôlego, com os peitos ofegantes, e simplesmente se encaram.
+		
+		"Oh!", diz Sym, fazendo vocês dois se assustarem. Vocês quase haviam esquecido que ele estava ali. "Vocês, jovens, são tão _incrivelmente_ imprevisíveis!", ele exclama, juntando as mãos no peito com entusiasmo. "Como é ter um desejo sexual natural? Sinceramente, não consigo imaginar."
+		
+		> dysProposal
+		
+	*= dysProposal
+		~set speaker = dys
+		
+		Dys limpa a boca com a manga e fixa o olhar em você, com os olhos arregalados. "Venha comigo", ele diz, de repente. "Venha ser um Jardineiro comigo."
+		
+		** "Espera... e você e a Sym?"
+			~if mem_dysSymDate
+			~set speaker = sym
+			
+			Dys olha para Sym, que retribui o olhar com uma expressão vazia antes de se assustar, percebendo que vocês esperam que ele dê sua opinião. "Oh! Não, isso é maravilhoso", ele diz. "O relacionamento monogâmico é algo que eu não consigo compreender. Quando se passa um tempo sendo uma flor polinizada por centenas de amigos próximos, isso muda a forma como se sente em relação à infidelidade."
+			
+			Ele gesticula amplamente em direção a vocês dois. "Não me deixem atrapalhar."
+			
+			>>>
+		
+		** "Eu não posso. Estou aqui para te levar para casa."
+			~set speaker = dys
+		
+			Dys parece querer discutir, e seus lábios vermelhos, marcados por beijos, se movem em silêncio por alguns momentos antes de seus ombros caírem.
+			
+			"Eu... tudo bem", ele diz. "Vou tentar. Por você."
+			
+			> home
+		
+		** "Se isso significa estar com você... tudo bem."
+			~set speaker = dys
+			~set var_support
+			~set mem_becomeGardener
+		
+			Dys parece que estava prestes a continuar a discussão, mas sua aceitação o interrompe. "O quê... mesmo?"
+			
+			Ele olha para Sym. "Será que o [eles|ela|ele] consegue fazer isso?"
+			
+			-
+			
+			~set speaker = sym
+			
+			Sym pondera a questão. "Bem... seguindo a proposta da Noctilucent... não", ele diz, com cuidado. "Mas os Jardineiros são pessoas que pensam em grande escala, quase a ponto de serem ingênuos. A maioria deles nem sequer reconhece sua espécie como indivíduos, então eles não saberão a diferença."
+			
+			Seus olhos parecem brilhar. "E quanto aos Noctilucent... bem, eu tenho meus métodos para lidar com eles."
+			
+			> transform
+			
+		** "Eu não posso ficar com você se você estiver com a Sym."
+			~if mem_dysSymDate
+			~set speaker = sym
+			~set !mem_dysSymDate
+			
+			O rosto de Dys se contorce, mas Sym apenas encolhe os ombros. "Eu aceito", ele diz, simplesmente.
+		
+			Dys se vira para discutir, mas Sym levanta as mãos em um gesto de apaziguamento. "Não é que eu não te ame", ele garante a Dys, "é que sou capaz de te amar, independentemente das limitações que a [Name] impôs a esse amor."
+			
+			Sym lhe dedica um sorriso discreto. "Sem querer ofender, [Name], mas eu sou eterna. Posso esperar por você. Dys _irá_ retornar para mim, seja por sua própria escolha, quando ele se tornar um Jardineiro, ou quando sua essência retornar ao planeta e ficar sob meus cuidados. Não guardo ressentimento pela sua inveja."
+			
+			Dys olha para você, com um olhar de esperança.
+			
+			>>>
+			
+		** "Eu não posso. Mas... eu apoio a sua decisão."
+			~set speaker = dys
+			~set var_support
+		
+			Os olhos de Dys se enchem de lágrimas. "V-você realmente faz isso?", ele pergunta. "Mas... nós não poderemos ficar juntos."
+			
+			-
+			
+			~set speaker = sym
+			
+			Sym pigarreia. "Bem... _Tecnicamente_, " ele diz, "você se tornará parte do próprio planeta, assim como eu. [Name] faz parte do ecossistema, e, portanto... tudo o que for [eles são|ela é|ele é ] estará sob sua jurisdição."
+			
+			Ele sorri. "E quando a forma física de [seus|a dela|seu] se extinguir e [eles retornam|ela retorna|ele retorna] tudo o que [eles|ela|ele] tirou do planeta, vocês estarão juntos, para sempre. Não consigo imaginar nada _mais_ romântico."
+			
+			-
+			
+			~set speaker = dys
+			
+			Você enxuga as lágrimas de Dys, e ele sorri também: um sorriso triste, mas com um pequeno lampejo de esperança. "Eu vou esperar por você", ele promete. "Fique o tempo que precisar."
+			
+			> transform
+	
+	*= home
+		~set !mem_dysLeft
+		~set mem_dysReturn
+		~set speaker = sym
+	
+		Dys enxuga os olhos, e Sym observa com carinho. "Isso não é um adeus, jovem", diz Sym. "Você faz parte deste planeta, e, portanto, sempre fará parte de mim. Seja qual for a forma que eu assumir, onde quer que eu esteja neste planeta, estaremos conectados... como é toda a vida."
+		
+		Ele sorri, transmitindo encorajamento. "Ser humano é algo precioso", ele continua, em tom suave. "Quando você tiver aprendido tudo o que há para aprender sobre a condição humana e estiver pronto para devolver tudo o que retirou do planeta, eu estarei aqui. Para sempre. Há todo o tempo do universo."
+		
+		Com um último olhar para Sym, Dys se vira e retorna com você para a base da expedição.
+		
+		-
+
+		~set bg = ridge
+		~set right = dys
+		~set speaker = dys
+		
+		Dys permanece em silêncio enquanto você retorna, respondendo apenas de forma mecânica aos seus pedidos de ajuda para se orientar e atravessar a região selvagem. Quando vocês estão perto dos veículos da expedição, ele para abruptamente.
+		
+		[if mem_wallGoBoom]
+			"Eu... não acho que consigo voltar", ele diz, com os olhos arregalados. A cor sumiu do seu rosto. "Eu... eu _plantei uma bomba_, [Name]. Provavelmente, pessoas morreram por minha causa! Eu não consigo fazer isso!"
+		[else]
+			// if you saw him in lookoutDysBomb and you turned him in
+			"Eu... não acho que consigo voltar", ele diz, com os olhos arregalados. A cor sumiu do seu rosto. "Você... você disse às pessoas que eu ia _colocar uma bomba_, [Name]. Eu não posso fazer isso!"
+		[end]		
+		
+		** "Espere, você _está com medo?_"
+		
+			"Sim!" Dys grita, cerrando os punhos. "Estou _aterrorizado!_ Voltar e ser odiado por todos... é pior do que morrer!"
+			
+			>>>
+			
+		** "Estarei ao seu lado em cada etapa do processo."
+		
+			Dys respira fundo, e depois novamente. "Tudo bem", ele diz. "Tudo bem. Acho que sim. Posso sempre fugir de novo, certo?"
+			
+			-
+			
+			~set bg = expeditionsReturn_day
+			~set left = utopia
+			~set right = dys
+			
+			É muito cedo para voltar, então apenas Utopia está acampada na base. Quando ela te vê sair da mata com Dys, ela deixa cair sua prancheta e grita.
+			
+			"Dys!! Nossa, que bom, você está a salvo!"
+			
+			Ela se aproxima rapidamente, correndo, e abraça Dys com força, envolvendo-o em um abraço apertado. "Eu não acredito", ela exclama, com a voz embargada pelas lágrimas.
+			
+			-
+			
+			Dys parece estar chocada com a reação dela, e suas mãos se contraem ao lado do corpo, como se ela não soubesse onde colocá-las.
+			
+			[if mem_wallGoBoom]
+				Utopia segura Dys pelos ombros, lançando-lhe um olhar significativo. "Todo mundo pensou que você tinha morrido na explosão", ela diz. "Mas já faz tanto tempo... você deve ter se ferido, ou sido levado por animais!"
+			[else]
+				Utopia segura Dys pelos ombros, encarando-o com intensidade. "Todo mundo pensou que você devia ter se machucado quando fugiu, querido", ela diz.
+			[end]
+			
+			Ela olha para você. "Certo?", ela confirma, com veemência. "[Name] te encontrou cuidando de seus ferimentos e te trouxe de volta. É um verdadeiro milagre. Não fazemos _perguntas_ sobre milagres."
+			
+			-
+			
+			~set speaker = dys
+			
+			"Sim, sim," gagueja Dys. "Isso mesmo. É o que aconteceu."
+			
+			-
+			
+			~set speaker = utopia
+			// dys stays alive and reappears in the colony
+			~set mem_dysLeft = false
+			
+			"Vamos te alimentar e cuidar dos seus ferimentos, tudo bem?" Utopia disse, colocando o braço em volta dos ombros de Dys e o conduzindo até a tenda de atendimento. "Tenho certeza de que vocês dois têm uma história interessante que eu quero ouvir com atenção."
+			
+			Você os segue para dentro da tenda, sentindo-se grato e um pouco surpreso por ter encontrado um aliado em Utopia.
+			
+			*** Volte para casa.
+				~call goHome()
+			
+	*= transform
+		~set mem_quest_dysTransform = start
+		~set speaker = sym
+		
+		"Então, existe apenas um problema", diz Sym. "O processo, veja bem, não é realizado há milhares de anos. Vamos precisar de algumas matérias-primas para reparar a interface."
+
+		-
+		
+		~set speaker = dys
+		
+		"Você está brincando?", diz Dys. "Eu fiz _tudo_ o que vocês me pediram, e agora tenho que fazer mais?"
+		
+		-
+		
+		~set speaker = sym
+		
+		Sym parece arrependido. "Bem... é melhor eu te contar isso agora, do que você descobrir durante o processo de transferência, quando seu corpo já terá sido transformado em uma pasta líquida de proteínas e resíduos, certo?"
+		
+		[if mem_dysSymDate]
+			Dys faz uma careta, e Sym continua: "É uma _metamorfose_, meu amor. Não é nada bonito."
+		[else]
+			Dys faz uma careta, e Sym continua: "É uma _metamorfose_, pequena. Não é nada bonito."
+		[end]
+		
+		-
+		
+		"De qualquer forma, precisaremos de três fontes de energia do Domínio Convergente e de três conjuntos de cristais. Somente então o processo poderá começar."
+		
+		** "Fontes de energia?"
+		
+			"Sim", responde Sym. "São dispositivos pequenos e luminosos. É possível que você já os tenha encontrado ao explorar as ruínas do Domínio Convergente."
+			
+			>>>
+			
+		** "Agrupamentos de cristais?"
+		
+			"A vida em Vertumna assume muitas formas," Sym me diz, "inclusive formas cristalinas. As conchas que eles deixam para trás são tanto belas quanto úteis, sendo um componente fundamental da tecnologia de Domínio Convergente."
+			
+			"Você encontrará esses cristais espalhados pelas Planícies Monótonas e pelas Colinas Ocidentais."
+			
+			>>>
+		
+		** "Já os tenho!"
+			~ifd call_hasCard(crystal,3)
+			~ifd call_hasCard(device,3)
+			
+			// dys stays alive and you're punted to his next event
+			~set mem_dysTransformShortcut
+			~call story(artifactsQuestDysTransform)
+			
+		** "Eu vou conseguir isso assim que possível!"
+			
+			Sym acena com a cabeça. "Nós estaremos aqui", ele diz. "Tome todo o tempo que precisar."
+			
+			Ele e Dys voltam a se virar para a fogueira.
+		
+			// dys is dead again and stays out here
+			~set mem_dead_dys = Ran away to join the Gardeners.
+			> snippet_doneboss
+			
+		** "Isso está errado, eu me recuso a ajudar."
+			~if !var_support
+			~set speaker = dys
+			
+			"Que bom que não preciso da sua ajuda", responde Dys, irritada. "Eu consigo fazer isso sozinha, assim como sempre fiz."
+			
+			-
+			
+			~set speaker = sym
+			
+			Sym é um pouco mais diplomática. "Nós estaremos aqui, caso você mude de ideia."
+			
+			// dys is dead again and stays out here
+			~set mem_dead_dys = Ran away to join the Gardeners.
+			> snippet_doneboss
+
+	
+=== artifactsQuestDysTransform ==============================================
+	~if job == artifacts
+	~if mapspot = high_start
+	// started in artifacts mission where you find runaway Dys
+	~if mem_quest_dysTransform = start
+	~if !mem_dead_sym
+	~if repeat
+	
+	// probably can't show dys on the sprite because he's dead
+	~set sprite = fog
+	
+	// set dys back to alive for this event so we can show him
+	~set mem_dead_dys = false
+	
+	~set bg = ridge
+	~set right = sym
+	~set left = dys
+	
+	[if mem_dysTransformShortcut]
+		// you just gave the 3 whatevers to sym in the first event and jumped here
+		
+		Sym parece surpresa. "Oh! Que conveniente! E você simplesmente... carrega eles com você?"
+		
+		Você acena com a cabeça, e Sym levanta as sobrancelhas, mas não faz mais nenhum comentário. "Então, posso levá-la agora mesmo! Por favor, venha por aqui..."
+
+	[else if mem_becomeGardener]
+		Dys parece impaciente, e um pouco como se precisasse de um banho e de uma barba. "Vocês já têm tudo o que precisamos para a nossa transformação?"
+		
+	[else]
+		Dys parece impaciente, e um pouco como se precisasse de um banho e de uma barba. "Vocês já têm os ingredientes para a minha transformação?"
+	[end]
+	
+	* "Eu aceito!"
+		~if !mem_dysTransformShortcut
+		~ifd call_hasCard(crystal,3)
+		~ifd call_hasCard(device,3)
+		
+		Você entrega os cristais e as fontes de energia para Sym, que os recebe com reverência.
+		
+		"Tudo bem, então? Estamos de acordo?", diz Dys. "Podemos _ir_ agora?"
+		
+		> cave
+	
+	* "Isso é uma ideia ruim, Dys."
+		~if !mem_dysTransformShortcut
+		
+		"Eu não pedi a sua opinião", responde Dys, irritada. "Se você não vai ajudar, então me deixe em paz."
+		
+		>>>
+	
+	* "Eu ainda estou procurando."
+		~if !mem_dysTransformShortcut
+		
+		"O que você está esperando?", pergunta Dys, irritado. "Ah, claro, sem problemas, não é como se eu fosse um fugitivo da humanidade ou algo assim."
+		
+		Ele se vira novamente para a fogueira. "Quanto mais você demora, mais perigo eu corro. Não volte a menos que esteja realmente pronto para ajudar."
+		
+		** "Onde posso encontrá-los, novamente?"
+			~set speaker = sym
+			
+			"Provavelmente, você poderá encontrar fontes de energia antigas e aglomerados de cristais entre as ruínas do Domínio Convergente", responde Sym. "Verifique nas encostas a oeste."
+			
+		** "Nossa, tudo bem."
+		
+			O sistema Dys ignora você.
+		
+	* "Eu nunca vou te ajudar."
+		~if !mem_dysTransformShortcut
+		~if !first
+		~set mem_quest_dysTransform = false
+		
+		A expressão de Dys nem se altera. "Que bom que não preciso da sua ajuda", ele murmura. "Estou feliz que mais uma pessoa possa me trair antes que eu desapareça para sempre."
+		
+		Ele cutuca a fogueira com um graveto. "Adeus, [Name]. Eu diria que foi bom te conhecer, mas, ao contrário de você, eu não sou um mentiroso."
+		
+	* Siga a Sym.
+		~if mem_dysTransformShortcut
+		
+		> cave
+		
+	*= cave
+		~set bg = cave_array
+		~set charas = none
+		
+		[if !story_sym8Overseer]
+			Você, Dys e Sym desfazem o acampamento e seguem para a mata, com Sym na frente. Vocês caminham por cerca de meia hora, até que Sym pede que você o siga para uma formação natural de raízes. O espaço é muito estreito e estranhamente quente, como se estivessem entrando na cavidade de algum animal.
+			
+			Você entra em uma caverna que parece ter sido formada naturalmente, embora um zumbido estranho emane de um conjunto de painéis de controle que aparentam ser muito antigos. Depósitos minerais, provenientes da umidade que escorre pelas paredes, incorporaram alguns deles à rocha. Um recipiente brilhante ocupa o restante do espaço na caverna.
+		[else]
+			Você, Dys e Sym desfazem o acampamento e seguem para a mata, com Sym na frente. Vocês caminham por cerca de meia hora, até que Sym se esgueira entre as raízes de uma árvore enorme e os guia para um dos esconderijos subterrâneos dos Jardineiros. O lugar se parece muito com a caverna do Supervisor, com seu tanque brilhante cheio de uma substância misteriosa.
+		[end]
+			
+		Dys parece surpresa com o ambiente úmido e gotejante.
+		
+		-
+		~set left = dys
+		~set right = sym
+		~set speaker = sym
+
+		Sym apenas sorri. "O que você esperava?", ele pergunta. "Superfícies brilhantes e assépticas? Luzes ofuscantes? Equipamentos médicos aterrorizantes?"
+		
+		Ele gesticula em direção ao recipiente com o líquido que emite um brilho bioluminescente. "Somos uma empresa que utiliza apenas produtos orgânicos, infelizmente. Podemos começar?"
+		
+		** "Nós faremos."
+			~ifd call_hasCard(crystal,3)
+			~ifd call_hasCard(device,3)
+			
+			~call loseCard(crystal, 3)
+			~call loseCard(device, 3)
+			
+			~set mem_quest_dysTransform = false
+			~set love_dys++
+			
+			~set speaker = dys
+			
+			Dys avança. "Estou pronto", ele diz. "O que devo fazer?"
+			
+			-
+			
+			~set speaker = sym
+			
+			Sym gesticula em direção à piscina. "Simplesmente mergulhe no gel e respire normalmente. Ele é biocompatível com o seu sistema respiratório. Não é necessário tirar a roupa; suas roupas serão dissolvidas junto com o seu corpo."
+			
+			[if mem_dysSymDate]
+				Dys avança, mas Sym o impede, colocando a mão em seu peito. "Meu amor, peço que você considere isso com muita atenção antes de ultrapassar o ponto de não retorno. Uma vez que você se deitar naquela piscina, sua vida como um ser orgânico terá terminado. Não há pressa. Eu sou eterna, assim como nosso amor... não importa a forma que você assuma."
+			[else]
+				Dys avança, mas Sym o impede, colocando a mão em seu peito. "Preciso ter certeza de que você considerou todas as implicações antes de tomar uma decisão irreversível. Uma vez que você se deite naquela piscina, sua vida como um ser orgânico chegará ao fim."
+			[end]
+			
+			-
+			
+			~set speaker = dys
+			
+			[if mem_dysSymDate]
+				Dys coloca a mão sobre a de Sym. "Estou pronto", ele responde, em tom suave. "Não quero esperar."
+			[else]
+				Dys afasta a mão de Sym. "Não me importo com isso", ele diz. "Eu nunca mais voltarei a ser humano. Estou pronto para abandonar este corpo ridículo e me tornar aquilo que sempre fui destinado a ser."
+			[end]
+			
+			-
+			~set speaker = sym
+			
+			"Não se preocupe", diz Sym. "O processo leva apenas aproximadamente três semanas. Ele estará de volta antes que você perceba."
+			
+			Sym sorri e inclina a cabeça. "No entanto, você pode não reconhecê-lo de imediato", ele continua. "Seu corpo será transformado em líquido e seu DNA será combinado com o DNA ancestral do Domínio Convergente, uma simulação do qual será codificada no Array para traduzir seus padrões cerebrais. Sua consciência será submetida a simulações de dezenas de milhares de memórias coletivas, e sua matéria orgânica será reciclada."
+			
+			-
+
+			Ele acena com a mão. "Na verdade, o processo é complicado, e... fisicamente...? " Ele estremece. "É repugnante de se assistir. Felizmente, ele estará inconsciente durante todo o processo. Bem, não exatamente _dormindo_, mais como um estado de... enfim. O importante é que vocês o verão novamente, mas não nessa forma."
+			
+			*** "Adeus, Dys."
+				> byeDys
+			
+		** "Hum, repensando... não hoje."
+			
+			Dys e Sym olham para você, ambos perplexos.
+			
+			"Que droga!", exclama Dys. "Eu achei que você ia ajudar!"
+			
+			-
+			~call preventDoneCancel()
+			~set speaker = sym
+			
+			Sym coloca a mão no ombro de Dys. "Não importa", ele diz, com calma. "Temos toda a eternidade. Podemos retornar quando o [Name] estiver pronto para se despedir."
+			
+	*= byeDys
+		~set mem_dys_transform
+		~set bg = pinup_dys
+		
+		~set speaker = dys
+		
+		[if mem_date_dys]
+			[if mem_becomeGardener]
+				Dys observa o recipiente brilhante, depois se vira e te abraça pela última vez em sua forma humana. "Não importa o que aconteça, eu te encontrarei do outro lado", ele diz. "E-eu te amo, [Name]. Obrigado por estar aqui comigo."
+			[else]
+				Dys observa o recipiente brilhante, depois se vira e te abraça pela última vez em sua forma humana. "Não importa o que aconteça, eu vou te encontrar de novo", ele promete. "De qualquer forma. Você sempre fará parte de mim."
+			[end]
+		[else if love_dys >= 70]
+			[if mem_becomeGardener]
+				Dys olha para o recipiente brilhante, depois se vira e lhe dá um abraço apertado. "Não importa o que aconteça, eu te encontrarei do outro lado", ele diz. "Obrigado por ser meu amigo."
+			[else]
+				Dys olha para o recipiente brilhante, depois se vira e te abraça com força. "Não importa o que aconteça, eu vou te encontrar de novo", ele promete. "Eu sempre serei seu amigo."
+			[end]
+		[else]
+			[if mem_becomeGardener]
+				Dys olha para o recipiente brilhante e, em seguida, olha por cima do ombro para você, usando seus próprios olhos humanos pela última vez. "Acho que nos veremos do outro lado", ele diz.
+			[else]
+				Dys olha para o recipiente brilhante, depois olha por cima do ombro para te encarar com seus próprios olhos humanos pela última vez. "Bem, obrigado por tudo, acho", ele diz. "Não vou sentir falta disso."
+			[end]
+		[end]
+		
+		-
+		
+		Ele mergulha no tanque sem hesitar. Você observa sua imagem se refratando através da substância luminosa, e sua expressão determinada vacila por um momento enquanto ela preenche seus pulmões. Sua última respiração borbulha e lentamente se dissolve na superfície da piscina.
+
+		-
+		
+		Uma expressão serena toma conta dele, e ele move os lábios como se estivesse falando algo que você não consegue entender, enquanto seus olhos se fecham.
+		
+		** "E agora, o que faremos?"
+			// no chance to transform as well
+			~if love_sym < 80 and !mem_becomeGardener
+			~set bg = cave_array
+			~set left = sym
+		
+			"Ah, nada," responde Sym, olhando para a piscina com uma expressão agradável. "A única coisa que podemos fazer é esperar que a interface faça o que tem que ser feito."
+			
+			Ele sorri. "Ele ficará bem. Provavelmente. E da próxima vez que você o vir, ele será um Jardineiro."
+		
+			*** "Provavelmente?"
+				Sym encolhe os ombros. "O futuro é desconhecido para mim. Talvez o seu povo aniquile toda a vida no planeta antes que ele apareça. Quem pode dizer?"
+				
+				> continue
+				
+			*** "Certo."
+				> continue
+			
+		** "E agora, o que faremos?"
+			// you could have hit L8 between then and now
+			~if love_sym >= 80 or mem_becomeGardener
+			~set bg = cave_array
+			~set left = sym
+		
+			[if mem_becomeGardener]
+				Sym gesticula em direção à piscina. "Parece que é a sua vez."
+			[elseif mem_date_sym]
+				"Ah, nada," responde Sym, olhando para a piscina com uma expressão agradável. "Esperamos que a interface faça o que tem que ser feito."
+			
+				Ele se volta para você e segura suas mãos, olhando para você com um sorriso carinhoso. "A menos que... você também gostaria de passar pela metamorfose? Seria uma honra assimilar sua consciência à minha, meu amor."
+			[else]
+				"Ah, nada," responde Sym, olhando para a piscina com uma expressão agradável. "A única coisa que podemos fazer é esperar que a interface faça o seu trabalho."
+			
+				Ele se volta para você com um sorriso. "A menos que... você também gostaria de passar pela metamorfose? Afinal, você consertou a interface, e você se mostrou um amigo para mim. Seria uma honra assimilar sua consciência à minha."
+			[end]
+			
+			*** "Como é?"
+			
+				Sym dá de ombros. "Bem, é como ter seu cérebro liquefeito e então sugado digitalmente para um computador, eu suponho", ele responde. "Mas não dói, se é isso que você quer dizer."
+				
+				O sorriso dele desaparece e ele te olha fixamente.
+				
+				"Sua perspectiva mudará se você se tornar um Jardineiro. Alguns aspectos da sua consciência – os produtos químicos e hormônios no seu cérebro – serão diferentes, e mudarão novamente caso você escolha assumir uma forma física. Suas memórias permanecerão, mas algumas das emoções associadas a elas podem se perder."
+				
+				-
+				
+				"Para alguns Jardineiros, pode ser difícil separar a identidade pessoal da identidade do planeta", continua Sym. "Você sentirá um forte desejo de nutrir e proteger o ecossistema a todo custo. Na verdade, você pode não ter uma identidade pessoal por um tempo. Os Jardineiros priorizam a totalidade da criação em vez de uma única criatura orgânica, uma visão de mundo amoral que, segundo eu aprendi, causa muita luta interna nos seres humanos."
+
+				"Não faça isso a menos que você tenha certeza de que é o que você quer", ele disse, olhando para o rosto adormecido de Dys. "Dys tinha certeza."
+				
+				>>>
+		
+			*** "Estou pronto para me tornar um jardineiro."
+			
+				Sym acena com a cabeça e pega sua mão, ajudando você a entrar na piscina. "Tenha bons sonhos, pequeno ser," ele diz. "Foi o maior privilégio de todos os meus muitos dias poder te trazer até este momento."
+				
+				Você afunda na substância viscosa, e seu toque frio cobre seus olhos e nariz. Lembrando das instruções de Sym, você se força a manter a calma e respira fundo. O frio penetra em seu peito, denso e persistente, mas você não sente dor.
+				
+				-
+				~set bg = starfield
+				
+				É como se estivesse adormecendo, ou seja... é como se não estivesse sentindo absolutamente nada. Você está consciente de estar acordado, e então, de repente, você não está mais.
+				
+				O pensamento consciente escapa de você como um balão perdido, desaparecendo no céu. Você não percebe sua partida.
+				
+				**** Fim.
+					~call endGame(joinGardeners)
+				
+			*** "Ah, _NÃO_, de jeito nenhum."
+				
+				[if mem_becomeGardener]
+					Sym sorri. "Eu entendo que você mudou de ideia", ele diz, batendo nas suas costas. "Não se preocupe com Dys. Quando sua consciência reaparecer na Matriz, ele estará além de se importar com a sua escolha."
+				[elseif mem_date_sym]
+					Sym solta uma risada. "Concordo, minha pequena. Seu tempo entre os humanos está longe de terminar."
+					
+					Ele envolve seu rosto com a mão e beija sua testa. "Se você mudar de ideia quando seu corpo físico começar a falhar, basta vir até mim."
+				[else]
+					Sym sorri. "Não tem problema", ele diz, batendo nas suas costas. "Não é para todos. Além disso, tenho certeza de que você tem um trabalho muito importante a fazer entre os humanos."
+				[end]
+				
+				> continue
+			
+			*** "Tudo bem, eu gosto do meu corpo."
+				
+				[if mem_flirt_sym]
+					"Hum," Sym murmura. "Que coincidência, eu também gosto do seu corpo."
+				[end]
+				
+				Ele solta uma risada. "Não tem problema", ele diz, batendo nas suas costas. "Não é para todos. Além disso, tenho certeza de que você tem um trabalho muito importante a fazer entre os humanos."
+				
+				> continue
+		
+	*=continue
+		
+		Sym está a poucos passos da piscina. "Quanto a mim, acredito que vou manter essa forma por um tempo ainda," ele diz. "Existem algumas vantagens nisso, especialmente enquanto os humanos travam guerras no planeta."
+		
+		Ele ri, balançando a cabeça. "Quando tudo isso acabar, acho que vou passar um tempo como um líquen", murmura para si mesmo enquanto sai da caverna. "Será uma mudança agradável."
+		
+	*= end
+		// dys is back to dead, whether he joined them, you put it off, or ended the game
+		~call preventDoneCancel()
+		~set mem_dead_dys = Ran away to join the Gardeners.
+
+		
+=== artifactsDysTransformed ==============================================
+	~if job == artifacts
+	~if mapspot = high_miniboss
+	~if mem_dys_transform
+	~if story_artifactsQuestDysTransform >= 3
+	~if !mem_dead_sym
+	
+	// can't be sym he's already elsewhere on this map
+	~set sprite = fog
+	
+	~set bg = ridge
+	
+	Você está caminhando por uma região selvagem quando ouve vozes.
+	
+	Não, espere... uma voz. Será que é a Sym?
+	
+	-
+	~set bg = ridge_close
+	~set left = sym
+
+	Sym olha para você do galho retorcido de uma grande árvore. "[Name]!", ele exclama, e desce graciosamente até o chão para ficar ao seu lado. "É bom te ver. Dys e eu estávamos falando de você há pouco."
+	
+	Você olha ao redor; Dys não está à vista.
+	
+	Sym sorri e coloca a mão no tronco da árvore. "Peço desculpas. Eu disse que vocês não o reconheceriam."
+	
+	* "Esta árvore... é uma espécie de _Dys_?"
+	
+		"Mais ou menos", responde Sym. "Na medida em que Dys está, de alguma forma, presente neste momento. Sua consciência está conectada àquela da árvore; ele não é _a_ árvore, propriamente, mas sim..."
+		
+		Ele faz uma pausa e inclina a cabeça, soltando uma risada condescendente. "Bem, sabe, é bastante complicado explicar para alguém cujas experiências se baseiam na ideia de ser um único ser orgânico. Não leve isso para o lado pessoal."
+		
+		> continue
+		
+	* "Ah. Olá, Dys. Não te vi por aqui."
+	
+		"Eu garanto, ele não se importa", responde Sym. "A consciência dele está intrinsecamente ligada àquela árvore; não é que ele _seja_ a árvore, propriamente, mas sim..."
+		
+		Ele faz uma pausa e inclina a cabeça, soltando uma risada condescendente. "Bem, sabe, é bastante complicado explicar para alguém cujas experiências se baseiam na ideia de ser um único ser orgânico. Não leve isso para o lado pessoal."
+		
+		> continue
+		
+	*= continue
+	
+		[if mem_dysSymDate]
+			Sym apoia a testa na árvore, com um sorriso sereno. "Eu não sabia que era possível sentir _saudade_ de alguém", ele murmura. "Considerando a minha longa vida, o que são algumas semanas? Mas me sinto aliviado por ele existir novamente no mundo. Será que isso é amor?"
+			
+			Não há outra resposta além do som do vento soprando entre as folhas.
+		[end]
+		
+		Sym olha para a copa das árvores acima, com o rosto iluminado pela admiração. "Sua metamorfose está completa, mas sua existência como um Guardião apenas começou", ele diz. "De que maneiras ele mudará quem somos nós? Estou ansioso para descobrir. Não sinto essa empolgação há muito tempo."
+			
+		** "Ele está feliz assim?"
+		
+			O sorriso calmo de Sym se manifesta em um leve tremor nos cantos da boca. "A felicidade é uma emoção humana", ele diz. "O propósito de Dys é cumprido com esse papel, e ele não precisa de mais nada. Acho que isso é o mais próximo da felicidade que até mesmo um ser humano poderia esperar."
+			
+			>>>
+			
+		** "Eu quero me despedir."
+			
+			Você se aproxima da árvore e coloca as mãos sobre ela. Assim como tudo neste planeta, ela é quente e vibrante ao toque, emitindo uma espécie de energia vital.
+			
+			-
+			
+			[if mem_date_dys]
+				É difícil explicar o porquê, mas você _sabe_, instantaneamente, que não precisa de palavras para expressar a profundidade dos seus sentimentos por Dys. Apenas saber que ele está por perto, de alguma forma, traz uma sensação de calma. À sua maneira, Dys finalmente encontrou a paz.
+			
+				Com o tempo, você retornará ao planeta e se reunirá com Dys do outro lado. Enquanto isso, você poderá guardar a lembrança deste momento perfeito.
+			[else]
+				É difícil explicar o porquê, mas você _sabe_, instantaneamente, que não precisa de palavras para se comunicar com Dys. Você sente uma sensação de calma e sabe que, à sua maneira, Dys finalmente encontrou a paz.
+			[end]
+			
+
+=== artifactsSocks ==============================================
+	~if job = artifacts
+	~if mapspot = high_miniboss
+	~if mem_socksRelease
+	
+	~set sprite = creature
+	
+	~set bg = ridge
+	
+	Você está caminhando por uma trilha estreita, agarrada à lateral de um abismo, quando ouve um barulho de estrondo e sente o chão começar a tremer. Pequenas pedras caem pela encosta, e você se prepara para... o que quer que seja.
+	
+	-
+		
+	~set mem_xeno_dillypillar++
+	~set midleft = dillypillar
+	
+	Um rosto de dragão, familiar, emerge do abismo. Seria... o antigo animal de estimação de Cal, o Socks?
+	
+	Ela emite um som alegre e suave ao reconhecê-lo, e esfrega seu focinho curto em sua barriga. É como ser atingido por uma pedra grande e amigável. Você se estica o máximo que consegue e:
+	
+	* Acaricie-a no focinho.
+		> continue
+	
+	* Coce atrás das antenas dela.
+		> continue
+	
+	*= continue
+		~set skill_animals++
+		
+		Socks emite um som suave e vibrante que percorre todo o seu corpo, e então a coloca delicadamente de volta no caminho. Você pode ouvir o som distante da buzina de um dos enormes e antigos “dillypillars”, e Socks responde com um chamado e parte em sua direção. Você a observa desaparecer na névoa quente das montanhas distantes.
+		
+		Ela parecia feliz e saudável. Você deve anotar para avisar o Cal quando chegar em casa.
+		
+	
+/******************************************************************************* }*/
+/** Artifacts (Dust) - Start *******************************************************/
+/******************************************************************************* {*/
+
+=== artifactsStart ==============================================
+	~if job = artifacts
+	~if mapspot = start
+	
+	~set sprite = utopia
+	
+	~set bg = ridge_alt
+	
+	A única maneira de chegar às Montanhas de Luta é por meio de um planador: uma combinação de veículo, pipa e _pura_ adrenalina.
+	
+	Você aterrissa na encosta rochosa e irregular da “crista” mais próxima e quase perde o equilíbrio ao olhar para a encosta íngreme que desce em direção à bacia abaixo. Você está _muito_ alto.
+	
+	-
+	~set bg = ridge
+	~set left = utopia
+	~setif !mem_dead_dys ? right = dys
+	~set speaker = utopia
+	
+	[if mem_dead_dys]
+		Utopia se aproxima e te estabiliza. "Cuidado, [Name]", ela diz. "Preciso que você mantenha a calma por aqui. Não gosto nem um pouco da ideia de te enviar sozinho, mas estamos utilizando nossos recursos de forma muito limitada enquanto investigamos as ruínas do Domínio Convergente."
+	
+	[else]
+		Dys e Utopia se aproximam. "Ufa!", exclama Utopia. "Você pilotou aquele planador como um profissional, Dys! E você também, [Name]!"
+		
+		Ela olha para baixo, pela encosta da colina. "Muito mais emocionante do que os pântanos, não é? Quero que vocês dois fiquem juntos por aqui, é perigoso nessas ruínas antigas do Domínio Convergente."
+	[end]
+	
+	-
+	= what
+	
+	Domínio convergente? Ruínas??
+	
+	Você olha ao redor. A paisagem é como nada que você já viu antes. O solo seco e rachado dá lugar a penhascos íngremes, e a vegetação escassa que existe aqui é frágil e espinhosa. Você pode sentir o ar seco absorvendo a umidade dos seus lábios.
+	
+	Espere... o que é isso, afinal?
+	
+	* "Será que há algo cristalino lá embaixo?"
+		~if !var_sparkle
+		~set var_sparkle
+		
+		"Ah, aqueles?", diz Utopia, apontando para uma formação de cristais tão densamente compactada no desfiladeiro que parece um rio cintilante. Mais depósitos de cristais decoram as encostas. "Eles estão por toda parte. Tenham cuidado com eles; não tenho certeza se são de origem animal, vegetal ou mineral."
+		
+		Ela aponta para a distância. "Lá, bem longe, existe uma grande ilha cheia deles, como um glaciar. Cobre toda a região. Pode estar relacionada ao Domínio Convergente, mas ainda não temos certeza."
+		
+		** "Ah, tudo bem."
+			~if var_sparkle & var_structure & var_device
+			> continue
+			
+		** "Ah, tudo bem."
+			~if !var_sparkle || !var_structure || !var_device
+			
+			Hum, e o que é isso...?
+
+			>> what
+	
+	* "Estruturas de pedra à distância?"
+		~if !var_structure
+		~set var_structure
+		
+		"Bem, _existem_ construções aqui", diz Utopia. "Pelo menos, vestígios delas. Talvez com dez, vinte mil anos de idade? Certamente, nós não as construímos..."
+		
+		[if !mem_dead_dys]
+			Dys se anima com a perspectiva de realizar _pesquisas arqueológicas sobre civilizações extraterrestres_.
+		[end]
+		
+		[if mem_ancientAliens] // Rhett names them in huntUltimateStart
+			"Você está aqui por causa de Rhett, então já sabe: aquelas são ruínas da Convergência." Ela diz. "Você vai querer dar uma olhada nelas."
+		[else]
+			"Nós os examinamos, mas não de forma completa. Estávamos principalmente tentando entender quem viveu ali e por que eles não estão mais presentes. Com base em alguns símbolos, começamos a chamá-los de “Domínio Convergente”."
+		[end]
+		
+		-
+		
+		~set mem_ancientAliens
+		
+		"Não importa quem eles eram, eles construíram coisas para durar", admira Utopia. "Não se trata apenas de pontas de flecha e pinturas rupestres... há uma arquitetura de verdade. Até mesmo _máquinas_."
+		
+		** "Espera, o quê?! Me conte mais!"
+		
+			"Queria ter mais para contar a vocês!", diz Utopia. "A maioria das coisas que encontramos apenas levanta novas perguntas. As estruturas parecem mais orgânicas do que qualquer outra coisa, então isso significa que a tecnologia genética deles era extremamente avançada?"
+			
+			"Quanto a este lugar, achamos que era uma espécie de rede solar para eles", ela disse, franzindo a testa ao olhar para os dois sóis. "Visto de cima, você pode ver essas grandes trepadeiras que se estendem pelos vales, como se fossem linhas de energia. E quase não há vegetação por aqui, como se eles tivessem absorvido toda a energia, transformando o local em um deserto."
+			
+			-
+			
+			"Mas para que eles usavam essa energia?", ela pergunta. "E se existiu uma civilização tão grande e tão avançada em Vertumna, por que não conseguimos encontrar mais vestígios dela? Onde estão as cidades? Para que serviam aqueles dispositivos que emitiam vibrações?"
+			
+			"E o que _aconteceu_ com todos eles?"
+			
+			Ela está certa, essa é uma quantidade grande de perguntas. Talvez você possa ajudar a encontrar algumas respostas.
+			
+			>>>
+	
+		** "Ah, tudo bem."
+			~if var_sparkle & var_structure & var_device
+			> continue
+			
+		** "Ah, tudo bem."
+			~if !var_sparkle || !var_structure || !var_device
+			
+			E isso...
+
+			>> what
+	
+	* "Tem alguma coisa brilhante no chão?"
+		~if !var_device
+		~set var_device
+		
+		~set card = device
+		
+		Você aponta para ele. Utopia o empurra com o pé. "Não faço ideia", ela diz.
+		
+		Você desenterra o objeto. Ele emite uma luz vibrante e está quente ao toque.
+		
+		-
+		
+		"Espere um pouco", diz Utopia. "Não comece a pegar coisas aleatoriamente, [Name]! Pode ser radioativo, sabe?"
+		
+		-
+		
+		Utopia passa seu cristal holográfico sobre o objeto e, em seguida, verifica sua interface.
+		
+		"Hum. Apenas um pouco", ela conclui. "Não importa o que seja, parece _muito_ antigo. Como, milhares de anos. Estamos encontrando dispositivos brilhantes por toda esta região, mas não temos ideia para que servem. Guarde esse, talvez você consiga descobrir."
+	
+		** "Ah, tudo bem."
+			~if var_sparkle & var_structure & var_device
+			> continue
+			
+		** "Ah, tudo bem."
+			~if !var_sparkle || !var_structure || !var_device
+			
+			E o que é isso...?
+
+			>> what
+	
+	* "Que narizinho fofo você tem no seu rostinho adorável!"
+		~if !var_sparkle || !var_structure || !var_device
+		~set mem_flirt_utopia
+		~set left = utopia_angry
+		
+		Utopia estreita os olhos e fixa o olhar em você, como se estivesse te encarando.
+		
+		-
+		~set left = utopia
+		
+		Então, ela abre um sorriso.
+		
+		"Eu não sei o que você está tramando, [Name]", ela enfatiza sua sotaque, "mas você não vai receber nenhum tratamento especial da minha parte, só por tentar me agradar. Você terá que trabalhar tanto quanto o resto dos topógrafos aqui."
+		
+		"Agora, vai lá, garoto, e tenta não cair de um penhasco!"
+		
+	*= continue
+		~set right = none
+		
+		"De qualquer forma, essas ruínas são o principal que precisamos que vocês investiguem enquanto estiverem aqui", diz Utopia. "Mas fiquem atentos a qualquer outra coisa estranha."
+	
+		Utopia sacode a poeira das mãos. "Bem, meu trabalho por aqui está feito. Vocês estão todos prontos. Tentem não cair de um penhasco!"
+		
+		[if !mem_dead_dys]
+			Dys também volta para o seu planador. Como de costume, ele vai “explorar à frente” e se encontrar com vocês mais tarde.
+		[end]
+	
+	
+=== artifactsDysMonitoring ==============================================
+	~if job = artifacts
+	~if mapspot = start
+	~if !mem_dead_dys
+	// you share knowledge of sym and min love level 3
+	~if story_dysSym
+	// months after talking to utopia
+	~if story_artifactsStart >= 5
+	// too late once you get into the bosses because it'd be a pain to if statement what you both know
+	~if !story_artifactsBoss2Array
+	
+	~set sprite = dys
+	
+	~set bg = ridge_close
+	~set left = dys
+	
+	~set mem_ancientAliens
+	
+	Você estava prestes a iniciar o voo com seus planadores quando Dys o interrompe. "Na verdade", ele diz, olhando ao redor com cautela, "quero mostrar a vocês um lugar que encontrei quando estava explorando a área."
+	
+	Você levanta os olhos do seu mapa holográfico. "Não está em nenhum mapa... ainda", ele diz. "É algo especial. Quero mostrar para você, porque acho que você é a única pessoa na colônia que entenderá o que isso significa."
+	
+	-
+	~set bg = ridge
+	
+	Você e Dys partem, esperando conseguir algumas horas antes que os rastreadores em seus dispositivos holográficos enviem um sinal para Utopia, informando que vocês não estão onde disseram estar. Após uma curta caminhada fora do mapa, Dys o leva até uma porta circular embutida na lateral de um penhasco.
+	
+	A porta é de um preto brilhante e feita de um material que parece ser uma mistura de osso e pedra, como a maior parte da arquitetura do Domínio Convergente que você já viu. Diferentemente das ruínas, este lugar parece... bem, não é _novo_, mas definitivamente está bem conservado.
+	
+	-
+	~set left = dys
+	
+	Dys toca a ponta dos dedos no centro da porta, e ela se abre como uma íris, revelando costuras antes invisíveis que se dobram umas sobre as outras, produzindo um som semelhante ao de pedras se esfregando.
+	
+	No interior, há um túnel irregular e liso que lembra, de forma desagradável, _os intestinos_. Parece que você _mal_ conseguiria entrar ali, de joelhos e com as mãos. Uma brisa inesperadamente fresca bagunça seus cabelos.
+	
+	* Mergulhe de cabeça.
+		~ifd skill_bravery >= 30
+		~set love_dys++
+		> cave
+	
+	* Deixe que a Dys comece primeiro.
+		> cave
+		
+	* "De jeito nenhum."
+		
+		Dys observa o túnel, que parece ter características biológicas, e encolhe os ombros. "Acho que a gente se acostuma", ele diz, e se espreguiça para entrar no canal.
+		
+		Sozinho naquela paisagem desolada e ventosa, você pensa que talvez seja melhor segui-lo.
+		
+		> cave
+	
+	*= cave
+		~set bg = cave_array
+		~set skill_bravery++
+		
+		Vocês se arrastam e avançam lentamente pelo túnel até chegar ao ponto onde a caverna se abre, a cerca de dez ou quinze metros de distância. Vocês se encontram em uma caverna que parece ser tanto natural quanto artificial, uma mistura curiosa de formações rochosas que lembram organismos vivos, cristais e cogumelos luminescentes em uma explosão de cores iridescentes, semelhantes a manchas de óleo. Alguns deles parecem que poderiam ser controles para uma antiga arma biológica. 
+
+		[if story_sym8Overseer]
+			Como a toca do Supervisor.
+		[else if mem_huntFacilityWon]
+			Como aquela instalação de clonagem nos pântanos.
+		[end]
+		
+		-
+		
+		A sua visão do interior da caverna é obstruída por pilares de estalagmites que se formam em camadas. Tudo está escuro, exceto pelo brilho fantasmagórico; você está usando seus dispositivos holográficos como lanternas.
+		
+		Mas... _é climatizado_. Ar fresco e agradável está soprando pelas saídas no chão.
+		
+		-
+		= what
+		~set left = dys
+		
+		"Ainda não descobri para que serve este lugar", diz Dys, tocando em um cogumelo com a ponta do dedo. O cogumelo libera uma nuvem de esporos brilhantes, e ele espirra.
+		
+		Você se espalha para tentar entender este lugar. Tipo, o que diabos é isso...?
+		
+		** Sinais de alerta?
+			~if !var_writing
+			~set var_writing
+			~set charas = none
+			
+			Há uma grande placa de cristal facetado embutida na parede, com inscrições gravadas em relevo – provavelmente escrita do “Domínio Convergente”, e talvez um tipo de mapa? Existem linhas que conectam os símbolos.
+			
+			Você passa a mão sobre isso, mas não consegue entender o que é.
+			
+			*** E se eu fizesse _isto_...?
+				~if var_writing & var_console & var_device
+				> continue
+				
+			*** Hum...
+				~if !var_writing || !var_console || !var_device
+				
+				Bem, o que é isso, afinal...?
+				
+				>> what
+			
+		** Algo que se parece a um console?
+			~if !var_console
+			~set var_console
+			
+			Se for uma tela, estará completamente escura – como quando o _Congruence_ não está ativo. Diferentemente da estrutura colorida e decorada do _Congruence_, isso transmite uma sensação decididamente de _tecnologia alienígena_. Você mexe, tocando em coisas aleatoriamente...
+
+			"Não faça isso!", sibilou Dys, mas nada aconteceu.
+			
+			*** E se eu fizesse _isto_...?
+				~if var_writing & var_console & var_device
+				> continue
+				
+			*** Hum...
+				~if !var_writing || !var_console || !var_device
+				
+				Hum, e sobre isso...
+				
+				>> what
+		
+		** Algo brilhante no chão?
+			~if !var_device
+			~set var_device
+			~set charas = none
+			
+			~set card = device
+			
+			Você pega mais um objeto estranhamente quente e brilhante… _o que quer que seja_.
+			
+			*** E se eu fizesse _isto_...?
+				~if var_writing & var_console & var_device
+				> continue
+				
+			*** Hum...
+				~if !var_writing || !var_console || !var_device
+				
+				E isso aí...
+				
+				>> what
+		
+	*= continue
+		~set bg = expeditionsReturn_day
+		~set effect = dream
+	
+		Dys emite um som de choque ao perceber que a _realidade_ da caverna desaparece, e você se encontra de volta no depósito.
+		
+		Não... não é como voltar. Não completamente. Ainda se pode sentir a brisa fresca e úmida da caverna nas bochechas, ainda se pode sentir o cheiro característico dos cogumelos. Mas tudo o mais é exatamente como se esperaria, tão real que parece que se pode tocar. Você sente... uma sensação de _presença_, como se pudesse sentir a pressão dos seus pés – quatro pés? – no chão.
+
+		-
+		
+		~set right = utopia
+		~set speaker = dys
+		
+		Utopia caminha _através_ de Dys, reaparecendo do outro lado para conversar com um dos outros topógrafos. Dys passa a mão pela imagem dela, surpreso.
+		
+		"Será... será que eles estão nos _espiando_?", ele sussurra. A imagem de Utopia parece não ouvi-lo.
+		
+		-
+		
+		~set bg = cave_array
+		~set left = dys
+		~set skill_reasoning++
+		
+		Você tira as mãos dos controles, e a caverna reaparece. Dys pisca para você, surpreso com a escuridão repentina. "O que diabos foi isso?", ele pergunta.
+		
+		"Era como se estivéssemos realmente lá. Como se estivéssemos vendo através dos olhos de algum tipo de animal! Era como se _fôssemos_ o próprio animal!"
+		
+		** "Será que os jardineiros estão nos espionando?!"
+		
+			"A Sym diz que eles têm olhos em todos os lugares", diz Dys. "Eu não sabia que ele queria dizer _literalmente_..."
+
+			"Não podemos permitir que Utopia saiba disso", ele continua. "Temos que guardar os segredos de Sym."
+			
+			> continue2
+		
+		** "Temos que contar para a Utopia!"
+			~set left = dys_angry // blush or rage
+		
+			[if age < 17]
+				"Nós não podemos!", exclama Dys. "Temos que guardar os segredos de Sym, ou ele não vai mais querer ficar com a gente!"
+			[else]
+				"Não!" Dys se vira para você, com os olhos faiscando. "Nós _precisamos_ guardar os segredos de Sym. A vida dele pode depender disso. Se você não estiver do meu lado nessa questão, farei tudo o que estiver ao meu alcance para impedir você."
+				
+				Você hesita, e então acena com a cabeça. Ele está certo.
+			[end]
+			
+			> continue2
+			
+		** "Não podemos contar para ninguém."
+		
+			Dys acena com a cabeça, solenemente. "Podemos perguntar ao Sym sobre este lugar mais tarde", ele diz. "Temos que guardar os segredos dele."
+			
+			> continue2
+			
+	*= continue2
+		~set charas = none
+		
+		Você concorda em manter a existência desta estação de monitoramento em segredo.
+	
+	
+/******************************************************************************* }*/
+/** Artifacts - Bottleneck *******************************************************/
+/******************************************************************************* {*/
+
+=== artifactsTimeAnomaly ==========================================
+	~if job = artifacts
+	~if mapspot = bottleneck
+	~if repeat
+	// plays twice and whatever you do the first time happens again
+	~if mem_timeAnomaly != done
+	
+	~set sprite = fog
+	
+	~set bg = ridge_alt
+	~set effect = heatHaze // don't show characters with this effect
+	
+	Há um brilho estranho, como de calor, na trilha à frente. Curiosamente, ele não desaparece à medida que você se aproxima.
+	
+	O efeito de miragem é muito forte. O ar refratado faz parecer que há uma piscina de água no chão e plantas balançando ao redor, mas algo está... _estranho_ nessa ilusão. Você não consegue identificar o motivo.
+	
+	* Investigar.
+		~call battle(perception_16)
+		
+	*= win
+		~set skill_perception++
+		
+		Quanto mais rápido você se move, mais rapidamente a miragem se dissipa. Você se aproxima com cautela. 
+		
+		[if !mem_timeAnomaly]
+			À medida que você observa, percebe o que está errado com a miragem: é impossível! As plantas do outro lado da névoa são _diferentes_. Não apenas distorcidas pelas camadas de ar, mas também maiores e mais antigas! E é um horário diferente do dia: noite, não manhã.
+		[else]
+			À medida que você observa, percebe o que está errado com a miragem: é impossível! As plantas do outro lado da névoa são _diferentes_. Não apenas distorcidas pelas camadas de ar, mas também menores e mais jovens. E ali é de manhã, não de noite.
+			
+			Isso me parece familiar...
+		[end]
+		
+		Então, você verá o _[eles|a dela|ele]_.
+	
+		-
+		
+		[if !mem_timeAnomaly]
+			É... você! Através do calor que distorce o ar, você vê a si mesmo ao longe, caminhando em sua direção.
+			
+			Você se move para a borda da miragem e espreita por trás dela, mas [Eles não são|Ela não está|ele não é] _está ali_. Você só consegue ver [eles|a dela|ele] através do calor, como se fosse uma espécie de porta. Ou um espelho.
+		[else if mem_timeAnomaly = yell]
+			É... você! Você está gritando “_olá!_” e acenando com os braços, pulando para cima e para baixo.
+		
+		[else if mem_timeAnomaly = jump]
+			É... você! E [eles são|ela é|ele é] correndo em sua direção! Então [eles|ela|ele] de repente [desaparecer|desaparece|desaparece], desaparecendo quando [eles acertaram|ela bate|ele bate] a miragem.
+		
+		[else if mem_timeAnomaly = watch]
+			É... você! [Eles simplesmente param e ficam olhando|Ela simplesmente para e olha|Ele simplesmente para e olha] está falando com você.
+			
+		[end]
+		
+		** Chamado!
+			~if !mem_timeAnomaly
+			~set mem_timeAnomaly = yell
+			~set effect = none
+			
+			Você grita _ei, você!_ e agita os braços, pulando para cima e para baixo. A figura olha para você com curiosidade. _Você_ – definitivamente, 100% você – está olhando para você como um espelho.
+			
+			Seu movimento parece perturbar a miragem, que se desfaz e desaparece diante de você. Atrás dela, está a manhã normal, e você está novamente sozinho.
+			
+			Estranho.
+		
+		** Pule através da miragem.
+			~if !mem_timeAnomaly
+			~set mem_timeAnomaly = jump
+			~set effect = none
+			
+			Você dá um impulso e salta através da miragem de calor. Para sua surpresa, você se encontra do outro lado, sozinho, e tudo parece muito normal.
+			
+			Você se vira e percebe que o calor intenso desapareceu.
+			
+			-
+			
+			Você _quase_ tem certeza de que ainda está no mesmo lugar de onde começou. Ainda é manhã.
+			
+			Estranho.
+		
+		** Apenas observe.
+			~if !mem_timeAnomaly
+			~set mem_timeAnomaly = watch
+			~set skill_reasoning++
+			
+			Você simplesmente observa a figura – aquela pessoa que parece e se move exatamente como você.
+			
+			Então, vocês dois se aproximam lentamente e com cuidado da miragem, e, como reflexos em um espelho, vocês dois levantam um braço – o seu direito e o braço esquerdo de [seus|a dela|seu] – e os tocam juntos.
+			
+			-
+			~set effect = none
+			
+			Então, o outro “você” diz algo, mas você não consegue ouvir; você só consegue ver os lábios se moverem. Isso é importante? Uma mensagem do outro “você”? Você está desesperado para saber! Mas a ilusão desaparece.
+	
+		** Isso é loucura.
+			~if mem_timeAnomaly = yell or mem_timeAnomaly = jump
+			~set mem_timeAnomaly = done
+			~set card = weird
+			~set effect = none
+			
+			A miragem se desfaz e desaparece antes que você possa fazer qualquer coisa, a não ser apenas observá-la. Era realmente você, de antes!
+			
+			Que estranho!
+			
+		** Isso é loucura.
+			~if mem_timeAnomaly = watch
+			~set mem_timeAnomaly = done
+			~set card = weird
+			~set skill_reasoning++
+			
+			Você simplesmente observa a figura – aquela pessoa que parece e se move exatamente como você.
+			
+			Então, vocês dois se aproximam lentamente e com cuidado da miragem, e, como reflexos em um espelho, vocês dois levantam um braço – o seu esquerdo e o da [seus|a dela|seu] direito – e tocam um no outro.
+			
+			-
+			
+			Você se lembra disso de antes: ver a si mesmo dizendo algo. Você pensou que devia ser importante, como um tipo de aviso, mas agora que chegou a hora de falar, tudo o que vem à sua mente é...
+			
+			-
+			~set effect = none
+			
+			Você se pergunta: _o que um “unisaur” come no café da manhã?_
+			
+			Seu reflexo o observa, confuso, e a miragem se desfaz.
+			
+			Você solta uma risada baixinho. _Não importa o que ele quer!_
+		
+	*= lose
+		~set skill_bravery++
+		
+		Você avança corajosamente em direção a ele, mas o efeito se dissipa. Hum!
+	
+	* Encontre outra maneira de contornar isso.
+		~call keep
+		
+
+=== artifactsGravity ==========================================
+	~if job = artifacts
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = fog
+	
+	~set bg = ridge
+	
+	Você está caminhando ao longo de uma crista quando seu pé faz com que algumas pedras rolem pela encosta. Você espera ouvir o barulho familiar enquanto elas caem no abismo, mas percebe... que está tudo em silêncio. Apenas o vento.
+	
+	Você olha para baixo, na encosta. Não está caindo nada...?
+	
+	Espere! As pedras que você moveu com o pé estão... flutuando!
+	
+	-
+	
+	Você dá um passo à frente e percebe... você se sente mais leve, também. Como se tivesse tirado suas roupas de montanha.
+	
+	Você dá mais um passo à frente. É difícil manter o pé no chão.
+	
+	Com mais um pequeno impulso, você percebe que é possível tirar _ambos_ os pés do chão. Você está flutuando! Você move o pé e deixa o impulso te levar para frente alguns metros, sentindo-se cada vez mais livre da gravidade à medida que avança.
+	
+	-
+	
+	A crista é estreita, com uma inclinação acentuada em ambos os lados. Não há como contornar esse estranho campo de antigravidade, e se você sair dele, poderá cair no abismo.
+	
+	* Avante!
+		~call battle(bravery_16)
+	
+	*= win
+		~set skill_stress - 20
+		~set skill_engineering++
+		
+		Você se move para frente, permitindo que você suba cada vez mais alto, até que consiga nadar e girar no ar com facilidade. Uau! Incrível! Você está completamente sem peso!
+		
+		Você flutua sobre uma rocha brilhante e irregular, que se projeta da crista da montanha. Ao passar por cima dela, você sente a gravidade começar suavemente a te envolver novamente, puxando você para baixo.
+		
+		-
+		
+		Seus pés tocam o chão novamente do outro lado, e suas pernas imediatamente fraquejam. Que sensação!
+		
+		Você marca a localização no seu mapa para que outros topógrafos possam encontrá-la.
+	
+	*= lose
+		~set skill_stress + 5
+		
+		Você dá alguns passos para frente e sente a gravidade te libertar de sua força. Imediatamente, seu corpo fica rígido, tomado pelo medo instintivo. Não! Impossível! Não estávamos feitos para flutuar!
+		
+		Você despenca de volta para o chão, quase escapando do campo de antigravidade e caindo pela crista da montanha. Você se recompõe e leva alguns minutos para se acalmar. Quase foi!
+		
+		** Encontre outra maneira de contornar isso.
+			~call keep
+	
+	* Encontre outra maneira de contornar isso.
+		~call keep
+	
+	
+=== artifactsPaved ==========================================
+	~if job = artifacts
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = fog
+	
+	~set bg = ridge
+	
+	Você se depara com uma área particularmente plana: um vasto campo de obsidiana.
+	
+	Bem, “obsidiana” é a única palavra que me vem à mente, mas você nunca viu obsidiana tão _brilhante_. É como se um arco-íris estivesse preso sob sua superfície preta e lustrosa. É como se todo o chão aqui fosse de ônix negro polido.
+	
+	-
+	
+	O campo reflete a luz do sol em certos ângulos, causando um brilho momentâneo que pode até mesmo ofuscar. Ele parece escorregadio e brilhante.
+	
+	* Passe direto por ali de skate.
+		~call battle(bravery_16)
+		
+	*= win
+		~set skill_stress + 5
+		
+		Você tira os sapatos e caminha pelos cômodos com os pés encalçados nas meias. Você escorrega e se machuca um pouco...
+		
+		-
+		~set skill_stress - 10
+		
+		...mas divirtam-se muito! Uau!
+		
+		** Aproveite a sua visita para aprender um pouco sobre ciência.
+			= science
+			~if !mem_artifactsPavedScience
+			~set mem_artifactsPavedScience
+			
+			~set skill_engineering++
+			
+			Você encontra uma área que é um pouco diferente e faz algumas medições. Você confirma que o material _não_ é natural. Ele deve ter sido criado pelo Domínio Convergente, porque é feito do mesmo material usado para construir os dispositivos de impacto. Sílica, misturada com alguns elementos orgânicos em pequenas quantidades.
+			
+			Ao observar as estrias nas falésias próximas, você determina que toda essa _região_ costumava ser coberta por uma espessa camada dessa rocha escura e vítrea. Na maioria dos lugares, agora há uma camada de solo sobre ela, mas, se você cavar fundo o suficiente, provavelmente encontrará essa camada em todos os lugares. É como se todo o local tivesse sido coberto de vidro.
+			
+			-
+			~set skill_reasoning++
+			
+			Não é surpresa que haja tão poucas plantas aqui!
+			
+			A área do Domínio Convergente deve ter sido pavimentada para impedir o crescimento de plantas. Exceto pelos cristais, que parecem brotar alegremente do pavimento de obsidiana.
+			
+		** Aproveite o momento.
+			~set skill_bravery++
+			~set skill_stress - 5
+			
+			Uau! Não caia da beira do precipício!
+		
+	*= lose
+		~set skill_stress + 5
+		
+		Você cai e se machuca, e então fica com muito medo de continuar. A distância até o outro lado é grande.
+	
+		** Encontre outra maneira de contornar isso.
+			~call keep
+	
+	* Caminhe com cuidado ao redor das bordas.
+		~if !mem_artifactsPavedScience
+		~ifd skill_perception >= 40
+		> science
+	
+	* Caminhe com cuidado ao redor das bordas.
+		~if mem_artifactsPavedScience
+		~ifd skill_perception >= 40
+		
+		Você pode seguir adiante sem qualquer problema.
+	
+	* Encontre outra maneira de contornar isso.
+		~call keep
+	
+	
+=== artifactsSpyBug ==========================================
+	~if job = artifacts
+	~if mapspot = bottleneck
+	~if repeat
+	~if !mem_dead_dys
+	
+	~set sprite = fog
+	
+	~set bg = ridge_close
+	
+	As moscas aqui são _horríveis_! Elas aparecem com o calor do dia e ficam zumbindo incessantemente ao seu redor. Elas não picam, mas... parecem querer algo de você. Talvez a água ou o sal do seu suor.
+	
+	Você espera que elas não estejam botando ovos...
+	
+	-
+	~set left = dys_sad // cringe or eyes down
+	
+	Dys chama as mais irritantes de _moscas-vara_, porque são como pedaços flexíveis com um monte de asas. Elas se agrupam em nuvens ao redor do seu rosto, não importa o quanto você tente espantá-las. Ele diz que elas o lembram de Marz.
+	
+	Mas existem outros também, como aquele que é apenas um grande olho com algumas pequenas asas. Eles emitem um zumbido alto e sempre estão fora de alcance quando você tenta espantá-los.
+	
+	-
+	
+	Hoje, seu maior incômodo é uma dessas moscas. Havia muitas delas antes, mas apenas uma persistiu. Ela tem estado te seguindo, _olhando fixamente_ para você durante toda a manhã. Você e Dys têm tentado espantar a mosca há uma hora, mas ela é muito rápida e difícil de pegar.
+	
+	Finalmente, Dys desistiu e simplesmente continua avançando. Até mesmo cai em sua cabeça, mas ele não se importa.
+	
+	* Afaste essa mosca!
+		~call battle(perception_16)
+		
+	*= win
+		~set skill_animals++
+		~set charas = none
+	
+		A mosca-olho tem aproximadamente o tamanho de uma íris humana e é formada por anéis concêntricos de cores do arco-íris: preto, amarelo, verde, azul e roxo. Ao observá-la, você sente que está sendo observado de volta. Você se pergunta se esses anéis têm alguma relação com a refração da luz.
+		
+		Você permitiu que ele caísse no seu braço...
+		
+		-
+		~set skill_combat++
+		~set effect = screenShake
+		
+		Então, você ataca! Haha! Entendi! Acertou em cheio!!
+		
+		-
+		~setif story_artifactsDysMonitoring ? left = dys_sad
+		~setif story_artifactsDysMonitoring ? speaker = dys
+		
+		Dez minutos depois, uma nova mosca começará a segui-lo.
+		
+		[if story_artifactsDysMonitoring]
+			"É melhor desistir", murmura Dys. "Provavelmente é uma das criaturas espiãs do Jardineiro – lembra, da estação de monitoramento?"
+			
+			Ah, sim. Bem, você preferia que eles tivessem escolhido uma opção menos irritante.
+		[end]
+	
+	*= lose
+		~set skill_stress + 5
+		~setif story_artifactsDysMonitoring ? speaker = dys
+		
+		Você se frustra ao tentar espantar a mosca, mas ela sempre é mais rápida do que você.
+		
+		[if story_artifactsDysMonitoring]
+			"É melhor desistir", murmura Dys. "Provavelmente é uma das criaturas espiãs do Jardineiro – lembra, da estação de monitoramento?"
+			
+			Ah, sim. Bem, você preferia que eles tivessem escolhido uma opção menos irritante.
+		[end]
+	
+	* Mantenha a calma e deixe acontecer.
+		~set skill_animals++
+		~set charas = none
+		
+		Utilizando a força do Dys, você encontra uma sensação de paz interior e simplesmente ignora o zumbido constante.
+
+	
+=== artifactsSpaceBeacon ==========================================
+	~if job = artifacts
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = alienBuilding
+	
+	~set bg = ridge
+	~setif !mem_dead_dys ? left = dys
+	
+	Você encontra seu caminho bloqueado por uma parede enorme – não, um _pilar_ oco, tombado e deitado de lado na areia.
+	
+	É absolutamente enorme. Estende-se para a sua esquerda e direita por pelo menos um quilômetro em cada direção, embora em alguns pontos esteja tão deteriorado que provavelmente seria possível escalá-lo.
+	
+	* Confira.
+		~call battle(engineering_16)
+		
+	*= win
+		~set mem_artifactsSpaceBeaconWin++
+		~set skill_engineering++
+		~set skill_kudos + 5
+		
+		[if mem_artifactsSpaceBeaconWin > 1]
+			Você encontra mais fragmentos de textos e informações sobre a tecnologia da Convergent Domain. Você registra tudo para levar de volta para Utopia.
+			
+		[else]
+			[if !mem_dead_dys]
+				Dys parece estar _radiante_ enquanto você a segue até a base da coluna: uma grande pirâmide quase completamente soterrada pela areia.
+				
+			[else]
+				Você segue o pilar até sua base: uma grande pirâmide, quase completamente soterrada pela areia.
+			[end]
+			
+			Você remove um pouco da areia e percebe que a pirâmide está gravada em todos os lados com imagens de... bem, _buracos de minhoca_, você pensa.
+			
+			Este pilar deve ter se estendido, em algum momento, até o céu. Talvez fosse um tipo de observatório, um edifício sagrado, ou simplesmente um monumento dedicado ao buraco de minhoca.
+			
+			Misterioso!
+		
+		[end]
+	
+	*= lose
+	
+		Você caminha e caminha, mas se cansa antes de chegar ao fim. Em determinado momento, a parte visível da estrutura é completamente coberta por uma duna de areia, e você decide não prosseguir.
+	
+	* Ignore e siga em frente.
+		// just end
+	
+	
+=== artifactsGhostFish ==========================================
+	~if job = artifacts
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = creature
+	
+	~set bg = ridge_close
+	
+	~set mem_xeno_airsquid++
+	
+	Você não explorou as partes mais profundas das encostas, onde os cristais crescem em abundância e o ar é pesado e viciado. Já é muito quente nas encostas, mas nos desfiladeiros, você pode ver o calor distorcendo o ar, quase como se fosse uma névoa constante. Utopia diz que o ar é tão denso e imóvel que você nem consegue usar seu planador por lá.
+	
+	Pelo menos uma coisa persiste na névoa. Em um determinado dia, durante uma pausa para o almoço, você pode ver lampejos prateados que aparecem e desaparecem na névoa, como reflexos de luz em um lago.
+	
+	-
+	
+	Ao abrir sua lancheira, os reflexos prateados emergem da névoa e começam a envolvê-lo. São animais – criaturas quase transparentes, sem olhos, com aproximadamente o comprimento do seu braço, e que possuem tentáculos de vários metros de comprimento. Seus lamentos melancólicos são mágicos e estranhos. Você os pesquisa em seu dispositivo holográfico.
+	
+	Oh, filhotes de “airsquid”!
+	
+	* Espere. As águas-vivas são predadores.
+		~call battle(perception_16)
+		
+	*= win
+		Você se esconde atrás de algumas raízes e permanece completamente imóvel enquanto as criaturas estranhas flutuam ao seu redor e passam por você. Parece que elas não estão procurando comida... provavelmente estão indo para algum lugar.
+		
+		** ...
+			~if mem_met_sym || mem_dead_sym
+			~set skill_animals++
+			
+			Os adultos da espécie Airsquid são predadores solitários, mas esses indivíduos jovens formam grandes grupos e se movem juntos de forma coordenada, como cardumes de peixes. Depois de se afastarem a uma distância segura, você pode fazer algumas anotações sobre o comportamento social deles.
+			
+			A coisa mais estranha é a _quantidade_ – centenas desses seres. Mas os cefalópodes aéreos adultos são criaturas muito raras, mais frequentemente ouvidos do que vistos. Deve ser uma vida difícil se tão poucos deles chegam à idade adulta.
+	
+		** ...
+			// thrust you into it if you still haven't met sym yet
+			~if !mem_met_sym && !mem_dead_sym
+			
+			... Até que, de repente, eles mudam de direção e se concentram na sua localização. Você se vê cercado por pequenos cefalópodes marinhos curiosos, cujos tentáculos começam a se mover pelo chão, procurando por você.
+			
+			> bolt
+	
+	*= lose
+		Você não consegue se esconder e estremece quando um tentáculo passa por cima de você. Seu dono para e emite um som curioso. O restante do grupo também para, e seus tentáculos começam a se mover pelo chão, procurando por você.
+		
+		-
+		= bolt
+		~set skill_stress + 10
+		
+		Você não vai ser devorado hoje!
+		
+		Você deixa sua lancheira e corre, sem prestar atenção ao barulho que faz ao pisar nas pedras que caem pelas laterais do abismo.
+		
+		-
+		~set mem_symSaved++
+		~setif mem_symSaved == 1 ? card = stranger
+		~setif mem_symSaved == 2 ? card = stranger2
+		~setif mem_symSaved >= 3 ? card = stranger3
+		
+		[if mem_met_sym && !mem_dead_sym]
+			Você passa por uma figura conhecida: Sym. Você pode ouvir sua risada musical enquanto continua correndo.
+			
+			Ele os distrai imitando o som que os adultos da espécie “airsquid” emitem. As pequenas criaturas se lembram para onde estavam indo e continuam seu caminho.
+		[else]
+			Enquanto você corre, você tem a _certeza_ de que passou por alguém. Mas... de onde ele surgiu? Você acha que ouve um som baixo e gutural vindo de trás de você.
+		[end]
+		
+		Quando você perceber que as criaturas voadoras pararam de persegui-lo, ele já terá desaparecido.
+
+			
+=== artifactsLocusts ==============================================
+	~if job = artifacts
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = creature
+	
+	~set bg = ridge_close
+	
+	~set mem_xeno_locust++
+	
+	Uma pequena e bela cigarra pousa no seu braço. Ela lava calmamente o rosto com as patas dianteiras e vibra as asas, como se estivesse se refrescando.
+	
+	Oh, coitadinho, está completamente sozinho.
+	
+	* Faça amizade com ele!
+		~call battle(perception_16)
+		
+	*= win
+		~set skill_animals++
+	
+		Você pode pesquisar sobre ele no seu dispositivo holográfico. É um “Maskwing”, um nome que se deve ao fato de que, quando assustado, ele abre completamente suas asas e as move para frente, fazendo com que ele se pareça com uma quimera de aparência ameaçadora. Assustador!
+		
+		... mas o que é ainda mais assustador é a quantidade que eles conseguem comer. Geralmente, eles se alimentam de matéria vegetal, mas não hesitam em consumir tecido, madeira, cabelo ou até mesmo pele. Eles aparecem em áreas empoeiradas e em lugares quentes, como as Montanhas.
+		
+		-
+		
+		Você percebe algo no canto do seu olho e levanta o olhar, afastando-se um pouco do seu novo amigo.
+		
+		Ah... hum.
+		
+		-
+		
+		À distância, você vê uma névoa pairando sobre o chão. São as gafanhotos! Cada uma delas é maior que o seu punho, e esses insetos podem consumir uma quantidade de alimento equivalente ao seu próprio peso em menos de uma hora. Existem milhões delas por lá. E elas chegarão aqui em breve.
+		
+		Seu companheiro de equipe decola para se juntar aos seus amigos, e você precisa ir também! Felizmente, você consegue chegar a tempo ao seu planador.
+		
+		> continue
+	
+	*= lose
+		~set skill_animals++
+	
+		É muito fofo! Você o empurra com o dedo e ele abre suas asas e as move para frente, fazendo parecer uma _mantícora_ com uma expressão assustadora. _Assustador_!
+		
+		Você está tão ocupado brincando com seu novo amigo que não percebe quando a família dele aparece. Uma multidão deles, milhões, o cerca completamente. Ele decola para se juntar a eles.
+		
+		-
+		~set skill_stress + 10
+		
+		Você fica preso e cercado por aquelas criaturas famintas. Seu dispositivo holográfico informa que elas estão atrás de plantas, mas elas não hesitarão em te atacar para verificar se você também é uma! Você cobre a cabeça com as mãos e corre em direção aos planadores, embora seja muito perigoso voar nessa tempestade de gafanhotos.
+		
+		Você acaba se escondendo embaixo do seu planador por algumas horas, enquanto eles passam por ali.
+		
+		> continue
+		
+	*= continue
+	
+		Mais tarde, durante a semana, você retorna a este local. A vegetação que existia aqui foi completamente removida. As únicas coisas que permanecem são os cristais, que brilham sob a luz do sol.
+	
+	* Ir em frente
+	
+		Que bom, porque um enorme enxame delas está vindo do horizonte!
+		
+		Você precisa sair de lá antes que eles cheguem, e quando você voltar mais tarde na semana, todo o local terá sido desprovido de vegetação. As únicas coisas que permanecerão são os cristais, brilhando sob a luz do sol.
+		
+	
+=== artifactsFloatcows ==========================================
+	~if job = artifacts
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = pond
+	
+	~set bg = ridge
+	
+	O sol se esconde atrás de uma nuvem, e você sente algumas gotas de chuva. Elas caem sobre o chão seco e quente ao seu redor, proporcionando um pequeno alívio do calor do dia.
+	
+	Então você percebe...
+	
+	Não se vê uma única nuvem no céu à frente. E quase _nunca_ chove nas regiões montanhosas do oeste – as plantas daqui dependem do orvalho noturno para obter umidade.
+	
+	* Consultar.
+		~set midleft = floatcow
+		
+		Um rebanho de “vacas flutuantes” paira no céu, como balões de ar quente, movendo-se para o oeste impulsionadas pelos ventos predominantes. Você já viu essas criaturas sendo ordenhadas nas fazendas da colônia.
+			
+		Durante a época de migração, seus sacos de hélio se expandem, tornando-os mais leves que o ar, o que lhes permite viajar longas distâncias com segurança. Vocês também já ouviram sobre o que eles usam como lastro...
+		
+		-
+		
+		~set mem_xeno_floatcow++
+		~set skill_stress + 10
+		~set skill_animals++
+		
+		Na verdade, aquilo não era chuva, era urina de vaca flutuante!
+		
+		Você tenta desviar de mais uma chuva, mas ela cai sobre você, molhando sua cabeça e ombros.
+		
+		Que nojo. Pelo menos, o calor faz com que evapore rapidamente.
+	
+	* Simplesmente corra!
+	
+		Você corre para se proteger, cobrindo a cabeça com as mãos. Você nem se importa com o que está lá em cima... você só sabe que aquilo _não_ era chuva!
+	
+	
+=== artifactsThirsty ==========================================
+	~if job = artifacts
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = dirt
+	
+	~set bg = ridge
+	~set effect = heatHaze
+	
+	Você está ficando com sede.
+
+	Você procura sua cantina reserva, mas ela sumiu! De alguma forma, você a perdeu desde a manhã, e você não tem mais água para beber.
+
+	-
+	~set skill_stress + 10
+	
+	Os sóis estão altos e quentes no céu, fazendo com que o chão pareça tremer devido ao calor intenso. Sua boca está seca, muito seca, e sua cabeça já começa a doer.
+	
+	Você está bem longe da base... conseguiria voltar, mas isso encerraria a expedição. Você teria que voltar para casa.
+
+	* Retorne à colônia.
+		~set skill_rebellion--
+		
+		Não arrisque desidratação! Tenho quase certeza de que há um aviso sobre isso no escritório de expedições.
+		
+		** Volte para casa.
+			~call goHome()
+		
+	* Ligue para Dys para obter ajuda.
+		~if !mem_dead_dys
+		~if love_dys < 70
+		~set love_dys++
+		~set left = dys
+		~set effect = none
+		
+		Dys resmunga, mas em cerca de vinte minutos, você o vê com seu planador, vindo em sua direção, sobre as encostas. Ele oferece a você sua cantil reserva.
+		
+		"_Alguns_ de nós vieram preparados", ele brinca.
+		
+		Vocês continuam a pesquisa juntos durante o resto da tarde, e ambos sentem alívio quando a temperatura finalmente diminui.
+		
+	* Aguente firme
+		~set skill_toughness++
+		~set skill_stress + 20
+
+		Ah... que sede... e por que minha cabeça dói _tanto_...? É difícil pensar em qualquer outra coisa além de como estou com sede.
+		
+		Você está começando a pensar em desistir, quando, de repente, seu pé afunda na terra seca e rachada que está sob você. Ele afunda até o joelho, e está... molhado.
+		
+		> watato
+	
+	* Pesquisar por água.
+		~call battle(perception_16)
+		
+		**= win
+			~set skill_stress - 10
+			~set skill_perception++
+		
+			Não há água potável por perto, mas, durante sua busca, você encontra sua cantina perdida!
+			
+			Nossa, que sorte!
+		
+		**= lose
+			~set skill_stress + 20
+			~set skill_perception++
+	
+			Você não consegue encontrar nenhuma fonte de água potável. Estava quase desistindo quando, de repente, seu pé afunda na terra seca e rachada que está sob você. Ele afunda até o joelho, e está... molhado.
+		
+			> watato
+	
+	*= watato
+	
+		É uma curiosidade! Depois de desequilibrar-se e limpar o suco roxo do seu sapato, você se aproxima e observa a estrutura subterrânea. Ela se assemelha a uma melancia gigante, com apenas uma pequena parte visível acima do solo, enquanto o restante armazena o líquido de segurança, protegendo-o das intempéries.
+		
+		Você decide que está com tanta sede que vai beber isso, mesmo que seu pé tenha estado dentro.
+		
+		-
+		~set skill_stress - 10
+
+		Ah, isso é exatamente o que eu precisava!
+	
+	
+=== artifactsDillypillarRide ==============================================
+	~if job = artifacts
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = creature
+	
+	~set bg = ridge_alt
+	
+	~set mem_xeno_dillypillar++
+	~set hog_dillypillarRidges
+	
+	[if mem_socks && story_surveyQuestSocks]
+		As larvas adultas da espécie _dillypillars_ são como trens enormes e lentos. Se uma delas cruzar o seu caminho, prepare-se para esperar.
+	[else if mem_socks]
+		De vez em quando, você encontra criaturas absolutamente _enormes_ aqui: como serpentes-dragões gigantes, com milhares de patas e escamas brilhantes. Elas lembram um pouco o animal de estimação de Cal, o Socks, mas em uma escala muito maior do que você jamais viu. Elas são tão grandes que, se uma delas cruzar seu caminho, você terá que esperar.
+	[else]
+		De vez em quando, você pode encontrar criaturas absolutamente _enormes_ aqui: como serpentes-dragões gigantes, com milhares de patas e escamas brilhantes. Elas são tão grandes que, se uma delas cruzar seu caminho, você terá que esperar.
+	[end]
+	
+	-
+	
+	...que é exatamente o que você está fazendo.
+	
+	O dragão colossal tem se movido lentamente por essa crista há pelo menos meia hora, com seu corpo desaparecendo na miragem causada pelo calor dos abismos em ambos os lados. Seus pés se movem lentamente sobre o solo rachado, produzindo sons suaves e espalhando pedras pelo caminho.
+	
+	* Aguarde pacientemente.
+		~set skill_stress + 5
+		
+		Você fica esperando por um tempo _imensamente longo_ para que aquilo passe, sentindo que está envelhecendo a cada minuto.
+		
+		Ah, que horror! Você odeia ficar preso no trânsito!
+		
+	* Suba em suas costas!
+		~ifd skill_bravery >= 30
+		~set skill_animals++
+		
+		A criatura está se movendo _lentamente_ o suficiente para que você possa subir, utilizando suas grandes e macias espículas como pontos de apoio.
+		
+		Vai levar horas para chegar a algum lugar interessante, mas de cima, em suas costas, a vista é mais ampla. Além disso, existem outras criaturas por aqui! Você subiu bem ao lado de um grupo de mariposas “dorbs”, com suas cabeças escondidas sob as asas, como se estivessem dormindo. E em outra direção, parece até que há um “bushbub”! Ou, melhor dizendo, parece um monte de pedras e alguns galhos.
+		
+		** Desça pelo outro lado.
+		
+			É muito simples. Você está livre e a salvo, do outro lado do trem que transporta passageiros.
+			
+		** Importune as mariposas dorbsmoths.
+			~set skill_stress - 5
+			
+			Você se aproxima do grupo de mariposas dorbsmoths, agitando os braços e os pés de forma descontrolada. Elas se levantam em uma nuvem de poeira, com suas asas macias batendo no seu rosto enquanto voam para longe, agitadas.
+			
+			Você espirra, mas nada mais acontece. Você desce pelo outro lado e continua seu caminho.
+			
+		** Espere e veja para onde isso vai.
+			~set skill_stress + 5
+		
+			Centímetro por centímetro, o gigante avança para o abismo. Você sente o ar ficar mais denso e menos agradável, até que a _intensidade_ do calor e da seca fazem você se sentir genuinamente preocupado com sua segurança.
+			
+			Você sobe pelas costas da criatura, segmento por segmento, até chegar novamente ao topo da crista, e então desce do outro lado. Ufa! Que susto.
+	
+	* Volte e procure outro caminho.
+		~call keep
+		
+	
+=== artifactsHeat ==============================================
+	~if job = artifacts
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = fog
+	
+	~set bg = ridge_close
+	~set effect = heatHaze
+	
+	Você está caminhando quando, de repente, é atingido por uma forte rajada de vento quente.
+	
+	[if !mem_artifactsHeatForward]
+		
+		Não, tipo... um vento _extremamente_ quente. Quente a ponto de ser perigoso. As encostas já estão muito secas, mas de repente você sente como se estivesse preso dentro de um reator nuclear. A sua pele resseca e seus lábios começam a rachar. Seus olhos parecem lixa.
+	
+	[else]
+		Você já se deparou com esse tipo de anomalia térmica antes, e da última vez _não_ foi nada confortável.
+	
+	[end]
+	
+	* Avance.
+		~if mem_artifactsHeatForward
+		
+		Oh, não, você não vai cair _naquela_ armadilha de novo! Esse calor definitivamente não é natural, então deve ter uma origem.
+		
+		Em vez de cair na armadilha novamente, você envia seu drone de reconhecimento para coletar dados. E ele encontra a fonte! Um emissor cristalino, do tamanho de uma bola esportiva, escondido em uma pequena fenda. Quando você o destrói, ele não se estilhaça como um cristal... parece quase que poderia ser de origem orgânica.
+		
+		-
+		~set skill_kudos - 5
+		
+		Infelizmente, quando o pequeno drone finalmente retorna para você, o calor já terá derretido e fundido suas asas ao corpo, e ele mal conseguirá permanecer no ar.
+		
+		Parece que está quebrado... ops!
+	
+	* Avance.
+		~if !mem_artifactsHeatForward
+		~set mem_artifactsHeatForward
+		
+		Você espera conseguir atravessar essa aura escaldante, mas o vento continua ficando cada vez mais quente! Você tenta voltar, mas percebe que já é tarde demais.
+		
+		Você está tão sedento... sua visão está embaçando... você sente um zumbido na cabeça... você desmaia.
+		
+		-
+		
+		~set bg = darkness
+		~set card = hotSun
+		~set skill_stress + 30
+		
+		Ops.
+		
+		-
+		
+		~set bg = ridge_close
+		~setif mem_met_sym && !mem_dead_sym ? left = sym
+		~set mem_symSaved++
+		~setif mem_symSaved == 1 ? card = stranger
+		~setif mem_symSaved == 2 ? card = stranger2
+		~setif mem_symSaved >= 3 ? card = stranger3
+		
+		[if mem_met_sym && !mem_dead_sym]
+			Você acorda a cem metros além da anomalia, com Sym ao seu lado.
+			
+			"Armadilhas de forno", ele diz, espremendo suco frio de uma planta espinhosa na sua testa. "O Domínio Convergente as usava para caçar por aqui, há muitos e muitos anos. Matava e cozinhava a comida ao mesmo tempo, muito conveniente. São antigas, mas algumas ainda funcionam – assim como eu."
+			
+			Ele oferece o restante do suco da planta. Você está tão desidratado que pode ser o melhor suco que você já provou. Você agradece a ele pela ajuda e faz uma nota mental para evitar esses lugares a partir de agora.
+		[else]
+			Você acorda a cerca de cem metros após a estranha anomalia, que parece ter desaparecido enquanto você estava inconsciente.
+			
+			O que aconteceu? Alguém te salvou? Por que eles foram embora?
+		[end]
+		
+	* Encontre a fonte.
+		~ifd skill_perception >= 50
+		~set skill_engineering++
+		
+		Você faz medições precisas à distância, triangula os dados e descobre a origem do vento: um emissor de cristal, do tamanho de uma bola esportiva, de cor vermelha, escondido em uma pequena fenda. Quando você o destrói, ele não se estilhaça como o cristal... quase parece que poderia ser de origem orgânica.
+
+		Seria uma espécie de barreira de proteção? Mais um mistério estranho relacionado a essas formações rochosas.
+		
+	* Dê meia volta e encontre outro caminho.
+		~call keep
+	
+
+=== artifactsBridge ==============================================
+	~if job = artifacts
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = dirt
+	
+	~set bg = ridge
+	
+	Uma estreita faixa de terra, sujeita a desmoronamentos, desce abruptamente para ambos os lados. Você chuta uma pedra para fora, mas não consegue ouvir o som dela atingindo o fundo.
+	
+	Você atravessa?
+	
+	* Atravesse a ponte com muita, muita cautela.
+		~ifd skill_perception >= 30
+		~set card = highestHeight
+		
+		Você se move lentamente sobre ele, examinando as rachaduras e procurando os pontos mais estáveis.
+		
+		Você acidentalmente empurra algumas pedrinhas extras para a borda, e pensa: _melhor elas do que eu_.
+		
+	* Atravesse a ponte.
+		
+		Você está na metade do caminho quando uma parte começa a... se desintegrar, e então uma enorme fenda se abre à sua frente, e toda a estrutura começa a desmoronar!
+		
+		A sua percepção do tempo se alonga à medida que você se aventura no abismo.
+		
+		-
+		~set effect = dream
+		
+		Sua vida passa diante de seus olhos.
+		
+		-
+		
+		Então, várias _outras_ vidas, estranhamente semelhantes, passam diante de seus olhos.
+		
+		-
+		
+		Você está quase certa de que vai morrer...
+		
+		-
+		
+		...e também que essa era uma fenda _muito_ profunda.
+		
+		-
+		
+		Você está quase no ponto mais baixo. Sim. Vamos começar:
+		
+		-
+		~set bg = ridge_close
+		
+		UAU! – _puff!_
+		
+		_Puf?_
+		
+		Você é arremessado de volta ao ar, e seu estômago se revira com a súbita inversão da gravidade. O que... ah, um conjunto de cogumelos “poofshrooms”! Essas bolas gigantes, semelhantes a trampolins, te lançam pelo ar e te pegam novamente, invertendo e diminuindo sua descida.
+		
+		-
+		~set skill_stress + 20
+		
+		Seu corpo está dolorido por todo lado devido ao impacto, mas pelo menos você está vivo!
+		
+		Você ativa um sinal de emergência, e eventualmente alguém vai resgatá-lo e levá-lo de volta para a colônia.
+		
+		** Volte para casa.
+			~call goHome()
+		
+	* Volte.
+		~call keep
+	
+		
+=== artifactsRadioactive ==============================================
+	~if job = artifacts
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = plant
+	
+	~set bg = ridge
+	
+	O caminho à frente está bloqueado por um campo de trepadeiras e espinheiros. Eles estão florindo, com flores enormes e vibrantes, balançando sob o calor intenso.
+	
+	Você poderia tentar ultrapassá-los, mas o seu dispositivo de comunicação emite um sinal de alerta.
+	
+	Atenção: Alerta de radiação!
+	
+	-
+	
+	Essas flores parecem ser extremamente radioativas... muito mais radioativas do que a proteção que o seu traje oferece.
+	
+	[if mem_analyzedRadPlant]
+		Felizmente, você analisou essas plantas radioativas e sabe como atravessá-las com segurança!
+	[else]
+		Você _poderia_ conseguir passar, se não se importar de sentir os efeitos da radiação até poder se desintoxicar em uma unidade médica. Bem, _se_ a radiação não o matar diretamente... a radiação é imprevisível.
+	[end]
+	
+	* Neutralizar a radiação.
+		~if mem_analyzedRadPlant
+		
+		Que bom que você estudou essa planta antes e conhece seus truques! Você a toca exatamente da maneira certa, e as flores radioativas se fecham.
+		
+		Você consegue passar para o outro lado, ileso.
+		
+	* Pegue uma amostra.
+		~if !mem_collectedRadPlant
+		~if !mem_analyzedRadPlant
+		~set mem_collectedRadPlant
+		~setif !call_hasCard(radPlant) ? card = radPlant
+		
+		Você pode obter uma amostra para estudar mais tarde no aplicativo Geoponics.
+		
+		>>>
+		
+	* Empurre
+		~set skill_stress + 20
+		~set status = injured
+		
+		Uma hora depois, você percebe seu erro quando os sintomas da doença causada pela radiação começam a aparecer.
+		
+		_Que nojo._ Você ficará doente por dias depois disso e precisará de tratamento de radioterapia quando retornar.
+		
+	* Vire-se.
+		~call keep
+
+	
+/******************************************************************************* }*/
+/** Artifacts - Miniboss *************************************************************/
+/******************************************************************************* {*/
+	
+=== artifactsDysDare ==============================================
+	~if job = artifacts
+	~if mapspot = miniboss
+	~if love_dys >= 30
+	~if !mem_dead_dys
+	
+	~set sprite = dys
+	
+	~set bg = ridge
+	~set left = dys
+	
+	Dys é uma pessoa completamente diferente quando está fora das muralhas da colônia; sem pessoas constantemente tentando corrigir seu comportamento antissocial, ele parece ter florescido e se tornado alguém que é _realmente_ confiante. Quanto mais tempo você passa com ele aqui, mais você vislumbra o _verdadeiro_ Dys.
+	
+	"Aposto que você não consegue fazer isso!", ele diz, pulando de uma enorme rocha e fazendo um movimento de cambalhota no final. "Espera, não! Aposto que você não consegue fazer isso de olhos fechados! Eu consigo!"
+	
+	-
+	
+	Você e Dys se divertem, desafiando um ao outro a fazer coisas cada vez mais perigosas. Dys não tem medo de nada.
+	
+	Você acha que vê algo em um dos platôs acima de você. A encosta é coberta por trepadeiras que facilitam a escalada.
+	
+	* Desafie o Dys a subir até lá!
+		~set love_dys++
+		~set left = dys
+		
+		Dys sobe a encosta com facilidade. Ele se vira no topo e diz: "Agora é a sua vez!"
+		
+		> continue
+
+	* Desafie o Dare a correr até o próximo ponto de controle!
+		~set left = dys
+	
+		Você já está à frente antes mesmo de ele terminar a frase, e Dys grita "não é justo!" enquanto você o deixa para trás.
+		
+		Vocês dois seguem em frente e continuam o dia.
+		
+	* Desafie-o a beijar você nos lábios!
+		~set var_kiss
+		~set mem_flirt_dys
+		~set left = dys_angry // blush or wild hair
+		
+		Dys empalidece. "O quê?! Não, não, não, isso não é a mesma coisa!", ele exclama. "Você está trapaceando!!"
+		
+		Uau, você pode ter descoberto a única coisa que o Dys _tem_ medo!
+		
+		Ele insiste para que você escolha um desafio _de verdade_.
+		
+		>>>
+		
+	*= continue
+	
+		Bem, você o desafiou, então você tem que cumprir o que prometeu.
+	
+		As trepadeiras são escorregadias e perigosas – e algumas delas até estão _vivas_, contorcendo-se quando você as segura. Você pode perder a pegada no ponto mais alto e escorregar, começando a cair...
+
+		-
+		~set effect = screenShake
+
+		Mas o Dys te conquista!
+		
+		-
+		~set skill_bravery++
+		~set bg = ridge_close
+		~set left = dys
+		
+		"Te peguei!" Dys exclama, puxando você para cima, para longe da borda.
+		
+		Seu coração está acelerado e você está todo suado de medo. Mas você conseguiu!
+		
+		Dys parece tão calmo e sereno, mesmo depois de ter escalado aquela parede perigosa e ter te salvado de uma queda longa. Por que ele nunca parece estar com medo?
+		
+		-
+		
+		O planalto está deserto, mas oferece uma vista espetacular das colinas rochosas. Você e Dys fazem uma pausa e observam as sombras se movendo lentamente pela paisagem árida e acidentada.
+		
+		"Isso é a vida," diz Dys. "Sem escola, sem fofocas, sem valentões, ninguém me dizendo o que fazer ou o que pensar..."
+
+		-
+		
+		~call charafact(dys, enhancement)
+		
+		Ele apoia o cotovelo no joelho e estreita os olhos para observar o sol. "Mesmo com as minhas modificações, na colônia eu sempre me sinto como um covarde... mas talvez o problema não seja eu. Talvez seja todo mundo, sabe?"
+		
+		"Eu não tenho medo de nada do que é comum. Monstros, se machucar... até mesmo morrer. Afinal, quem se importa?", ele continua. "Mas os humanos sempre encontram maneiras de controlar as pessoas através do medo."
+		
+		"Bem... eles não podem me controlar."
+		
+		** "Eu nunca mais vou te chamar de covarde!"
+			~set love_dys++
+			
+			Talvez você não estivesse vivo neste momento se não fosse pela coragem e pela rapidez de raciocínio dele!
+			
+			"Não foi _tão_ longa a queda", ele diz, mas dá para perceber que ele fica um pouco satisfeito por você também entender.
+			
+		** "O medo, embora, nos mantém seguros."
+		
+			"O medo _você_ mantém seguro", observa Dys. "Eu preciso usar meu cérebro para decidir, por conta própria, quais riscos valem a pena correr."
+			
+			"Você poderia ter me arrastado para a beira do precipício com você, mas eu não permiti que algo tão bobo como _ter medo de altura_ me impedisse de te salvar."
+			
+			Você não menciona que a falta de medo foi o que te meteu em problemas desde o início.
+		
+		** "E então, sobre aquele beijo..."
+			~if var_kiss
+			
+			Dys ri, constrangida, e começa a descer novamente pela lateral do penhasco. "Primeiro, vocês terão que me pegar!"
+	
+	
+=== artifactsDysSym ==============================================
+	~if job = artifacts
+	~if mapspot = miniboss
+	~if mem_met_sym && !mem_dead_sym
+	// done at least one boss and found the wormhole observatory
+	~if mem_artifactsBossDone > 0
+	
+	~set sprite = fog
+	
+	~set bg = ridge_close
+	~setif !mem_dead_dys ? right = dys
+	
+	[if !mem_dead_dys]
+		Você e Dys estão examinando um dos edifícios em ruínas daqui, um cubo de pedra de cor preta intensa que agora se transformou em escombros e está coberto por grandes raízes retorcidas e aglomerados de cristais brilhantes.
+	[else]
+		Você está examinando um dos edifícios em ruínas que existem aqui. Trata-se de um cubo de pedra de cor totalmente preta, que agora está reduzido a escombros e coberto por grandes raízes retorcidas e aglomerados de cristais brilhantes.
+	[end]
+	
+	-
+	~set left = sym
+	
+	[if !mem_dead_dys]
+		"Olá, pequenos seres curiosos", diz Sym com um sorriso, aparecendo por trás. "Como está a pesquisa arqueológica? Vocês estão se divertindo desvendando os segredos do planeta?"
+
+		Você e Dys trocam olhares cautelosos ao perceberem o tom de Sym, mas Sym apenas ri. "Convenci os outros a me permitirem guiá-los em direção à verdade", ele diz, sentando-se de forma impecável em uma rocha de obsidiana que combina com seu longo cabelo, brilhante como óleo. "Não é uma armadilha."
+	[else]
+		"Olá, pequeno ser curioso", diz Sym, com um sorriso, aparecendo por trás. "Como está indo a pesquisa arqueológica? Você está se divertindo desenterrando os segredos do planeta?"
+
+		Ele solta uma risada. "Bem, você está com sorte. Convenci os outros a me permitirem te guiar em direção à verdade", ele diz, sentando-se cuidadosamente em uma rocha de obsidiana que combina com seu longo cabelo, brilhante como óleo. "Não é uma armadilha."
+	[end]
+	
+	-
+	
+	[if !mem_dead_dys]
+		Dys está inquieto ao seu lado, com uma expressão indecifrável no rosto.
+	[end]
+	
+	"Então?", diz Sym. "Você tem alguma pergunta para mim?"
+	
+	* "Por que não existem mais ruínas?"
+		~set var_ruins
+		~set left = sym
+	
+		"Bem, faz um tempo", diz Sym. "Vinte mil anos é muito tempo para consertar uma bagunça. Trabalhamos bastante."
+		
+		Ele olha ao redor, para a poeira e as ruínas. "Existem apenas alguns lugares na superfície do planeta onde ainda é possível ver a influência do Domínio Convergente, mas antigamente ele abrangia quase _tudo_."
+		
+		-
+		
+		"Grande parte de sua tecnologia era orgânica. Especificamente, de origem fúngica. Portanto, você não encontrará nenhuma estrutura de cama ou utensílios de cozinha; tudo isso se desintegrou há muito tempo, ou se desenvolveu de forma descontrolada, transformando-se em algo novo."
+		
+		Ele sorri. "'_Un-Earth_'", ele repete. "Olha, estou começando a falar como você."
+		
+		-
+		
+		Ele acaricia as ruínas de obsidiana brilhante. "Mesmo isso já foi vivo. Cresce como um coral: uma forma de vida fúngica baseada em silício, geneticamente modificada para assumir qualquer forma necessária. Agora está extinta. Restam apenas os vestígios."
+		
+		>>>
+		
+	* "Você é o _Domínio_ Convergente?"
+		~if !story_sym8Overseer
+		~set var_areyou
+		~set mem_knowGardenersCreated
+		~set left = sym_happy
+		
+		Sym ri. "Não, de forma alguma", ele diz. "O Domínio Convergente está extinto. Como vocês podem ver, eu ainda estou aqui."
+		
+		"Os Jardineiros são a única parte do Domínio Convergente que ainda existe hoje. Mas nós não somos eles", ele continua. "Nós éramos suas ferramentas, encarregados de proteger o ecossistema do planeta."
+		
+		-
+		
+		"E agora nós somos... algo a mais."
+		
+		>>>
+		
+	*Eles _produziram_ esses cristais?
+		~if var_ruins || mem_convergerCrystals
+		~set var_crystals
+		~set mem_convergerCrystals
+		~set left = sym
+	
+		"Sim!", diz Sym. Ele parece satisfeito. "São uma espécie baseada em silicone que se replica sozinha e que se comporta muito como um fungo. Eles estão conectados abaixo do solo em uma vasta rede."
+		
+		"Eles eram os coletores solares da Região Convergente, e por um tempo, foram as únicas formas de vida presentes em grande parte da superfície do planeta."
+		
+		-
+		
+		"É difícil de imaginar, não é? Sem árvores, sem cogumelos – nem mesmo essas montanhas. Apenas campos intermináveis de cristais afiados e um solo de obsidiana lisa. Absorvendo toda essa energia e armazenando-a sob a superfície." Sym inclina a cabeça, com um sorriso enigmático. "Para que eles poderiam ter usado tudo isso?"
+		
+		-
+		
+		"E então, tivemos os terremotos", acrescenta Sym. "Isso, sem dúvida... mudou muitas coisas."
+		
+		>>>
+	
+	* "Eles viviam no subsolo?"
+		~set var_underground
+		~set mem_knowLiveUnderground
+		~set left = sym
+	
+		"Sim, em grande parte", afirma Sym. "No entanto, como podem ver, havia algumas instalações acima do solo, como esta."
+		
+		"Quase todos eles eram o que você consideraria _agorafóbicos_", ele acrescenta. "E tinham _pouquíssimo_ contato com o mundo físico. Mas eles adoravam observar o planeta através dos olhos de suas criaturas!"
+		
+		-
+		
+		"Às vezes, eles visitavam a superfície, adotando formas mais adequadas a ela... embora esse processo fosse frequentemente doloroso."
+		
+		[if !mem_dead_dys]
+			Dys lança um olhar significativo em sua direção, um olhar que você não consegue decifrar.
+		[end]
+		
+		>>>
+		
+	* "Como eles eram?"
+		~if var_underground
+		~set left = sym
+		
+		"Como minhocas", responde Sym, de forma simples. "Como os humanos se parecem?"
+
+		>>>
+		
+	* "Você _destruiu_ o Domínio Convergente?"
+		~if var_crystals || var_areyou
+		~set left = sym_happy
+		
+		"Bem," Sym sorri com seu sorriso característico, e seus olhos brilham com um segredo. "Acho que já fizemos perguntas suficientes para hoje."
+		
+		Ele se levanta e sacode a poeira da roupa. "Quem pode dizer exatamente o que aconteceu com eles? Os terremotos que formaram essas elevações sacudiram o planeta naquela época. Mas talvez tenha sido a própria ganância e arrogância que os destruíram."
+	
+		> done
+		
+	* "Obrigado(a), estou bem."
+		= done
+		~set left = sym
+		~setif !mem_dead_dys ? speaker = dys
+		
+		[if !mem_dead_dys]
+			Sym começa a ir embora, mas Dys surge no caminho dele. "Espere!", ele exclama. "Eu tenho uma pergunta!"
+			
+			Sym inclina a cabeça, esperando.
+			
+			"Como eu... como é que alguém poderia se tornar um Jardineiro?", gagueja Dys. "É possível?"
+		[else]
+			"Você tem visto seus colegas humanos, os 'Dys', ultimamente?", ele pergunta, inclinando a cabeça de forma estranha para um lado.
+		
+		[end]
+		
+		-
+		
+		~set speaker = sym_happy
+		
+		[if !mem_dead_dys]
+			Sym observa Dys por um longo tempo.
+			
+			"Vou ter que pensar sobre isso", responde Sym, lentamente. Em seguida, ele se retira, movendo-se silenciosamente na areia.
+		[else]
+			Ele te observa por um longo tempo, e então solta outra risada. "Até logo, [Name]. Talvez mais cedo do que você imagina!"
+		
+		[end]
+		
+	
+=== artifactsEarthquake ==========================================
+	~if job = artifacts
+	~if mapspot = miniboss
+	~if repeat
+	
+	~set sprite = utopia
+	
+	~set bg = ridge
+	
+	A empresa Utopia enviou uma equipe de geólogos para examinar de perto o terreno peculiar dessa região. Você os encontra trabalhando, e a Utopia o convida para se aproximar.
+	
+	-
+	~set left = utopia
+	
+	"[Name]!", ela diz, chamando a atenção de todos para você. "[Name], venha cá. Todos, a [Name] está trabalhando nesta área há algum tempo, e tenho certeza de que a [eles têm|ela é|ele é] tem muitas informações sobre o que existe aqui."
+	
+	Os geólogos se viram gentilmente em sua direção e escutam.
+	
+	-
+	
+	"Aqui está o que temos até agora", diz Utopia, falando diretamente com você. "Julgando pela forma como as camadas de sedimentação estão fragmentadas, este lugar costumava ser bem plano, antes de ter ocorrido uma _quantidade enorme_ de atividade sísmica, que rachou o terreno e levantou essas enormes elevações."
+	
+	"Podemos datar os terremotos com base no período em que muitas dessas ruínas foram construídas", ela acrescenta. "Estamos pesquisando, mas ainda não encontramos nada que tenha sido construído após esses eventos. Parece que foi o fim da antiga Região Convergente."
+	
+	-
+	= findings
+	
+	"Essas camadas fragmentadas são as mesmas em todo o planeta. _Algo_ certamente aconteceu, há cerca de vinte mil anos."
+		
+	* Compartilhe suas descobertas sobre a camada de obsidiana.
+		~if once_ever
+		~if mem_artifactsPavedScience
+		~set skill_kudos + 20
+		
+		Você explica que, abaixo da areia, existe uma camada espessa de obsidiana, um material cristalino de sílica escura que o Domínio Convergente utilizou. Utopia acena com a cabeça. "Exatamente, você pode ver isso nas linhas, certo? É um dos principais marcos na linha do tempo geológica."
+		
+		"A obsidiana e os terremotos estão ambos associados a vulcões, mas... não há vulcões aqui. Nem sequer uma falha geológica!" Utopia diz, limpando a testa. "Isso simplesmente não é _natural_..."
+		
+		>>>
+		
+	* Compartilhe suas descobertas sobre os cristais.
+		~if once_ever
+		~if mem_convergerCrystals
+		~set skill_kudos + 20
+		
+		Os cristais absorvem a energia do sol e a transferem para o subsolo... e se essa energia fosse liberada repentinamente?
+		
+		A Utopia observa, curiosa, enquanto os geólogos analisam os dados. Seria uma quantidade enorme de energia, mas se toda essa região fosse uma grande bateria solar... essa quantidade de energia – a energia de _dois sóis_ – certamente poderia causar terremotos de magnitude suficiente para devastar o terreno.
+		
+		>>>
+		
+	* Compartilhe suas descobertas sobre o “Gardener's Array”.
+		~if once_ever
+		~if mem_councilKnowsGardeners
+		~if mem_array
+		~set skill_engineering++
+		
+		Utopia acena com a cabeça. "Isso pode estar relacionado a essas ruínas", ela diz.
+		
+		"Talvez algo tenha dado errado com este _array_, e ele tenha sobrecarregado todos os cristais solares. Aquele nível de desastre catastrófico _é_ o tipo de coisa que pode levar ao fim de uma civilização..."
+		
+		>> findings
+	
+	* Compartilhe suas descobertas sobre o projeto “Gardeners' Array”.
+		~if once_ever
+		// either friends with sym or learned in an artifacts boss event
+		~if !mem_councilKnowsGardeners
+		~if mem_array
+		~set skill_kudos + 20
+		~set skill_engineering++
+		
+		"O que foi isso?", pergunta Utopia. "Nunca ouvi falar disso", ela diz, e os geólogos trocam olhares semelhantes.
+		
+		Você explica que o Domínio Convergente possuía uma enorme rede de computadores, e que parte dela ainda está em funcionamento! Ela era utilizada para estudar e manter o planeta. E pode até ser... _perigosa_!
+		
+		-
+		
+		Utopia parece não estar convencida. "Eu não sou de descartar teorias, mas isso parece bastante improvável, [Name]. Tudo o que vimos foram _ruínas_."
+		
+		Ela estreita os olhos e reflete sobre o assunto. "Bem, se isso for verdade, talvez algo tenha dado errado com esse sistema, e ele tenha sobrecarregado todos os cristais solares. Um desastre de tal magnitude _poderia_ ser o tipo de coisa que levaria uma civilização à ruína..."	
+		
+		** "Um deles fala, e o nome dele é Sym!"
+			~if mem_met_sym
+			
+			// you see this coming
+			~set mem_delusions++
+			~set card = delusions
+			
+			[if mem_dead_sym]
+				Ou o nome _dele era_ Sym...
+			[end]
+			
+			"_Ah,_" diz Utopia, com um tom de reprovação, como se lembrasse que você é o famoso [Name], aquele que tem sonhos estranhos. "Querido, esses alienígenas estão mortos há milênios", ela diz, com doçura. "Eles são como os dinossauros. Estão extintos."
+			
+			-
+			
+			"Alguma parte de sua _tecnologia_ pode ainda estar funcionando, mas eles já desapareceram há muito tempo", ela diz. "Eu sei como a imaginação pode voar alto, mas já existem mistérios reais o suficiente aqui, sem precisarmos criar os nossos próprios."
+			
+			[if mem_dead_mom && mem_dead_dad]
+				Ela bate no seu ombro. "Seus pais não gostariam que eu continuasse te agradando, que descansem em paz. Desculpe, garoto."
+			[elseif mem_dead_dad]
+				Ela bate no seu ombro. "Sua mãe não gostaria de ver eu ficar te agradando mais. Desculpe, garoto."
+			[elseif mem_dead_mom]
+				Ela bate no seu ombro. "Seu pai não gostaria de me ver te agradando mais. Desculpe, garoto."
+			[else]
+				Ela bate no seu ombro. "Seus pais não gostariam que eu continuasse te agradando. Desculpe, garoto."
+			[end]
+			
+			>> findings
+			
+		** Não mencione a Sym.
+			~if mem_met_sym
+			>> findings
+			
+		** Ajude-os a trabalhar.
+			~if !mem_met_sym
+			// last question anyway, just get out of here
+			> helpwork
+	
+	* Ajude-os a trabalhar.
+		=helpwork
+		~set skill_engineering++
+		~set charas = none
+		
+		Você configurou um sistema de drones para medir as camadas de sedimentos ao longo da encosta, e aprendeu algumas coisas sobre rochas.
+		
+	
+=== artifactsHappyRock ==========================================
+	~if job = artifacts
+	~if mapspot = miniboss
+	~if repeat
+	
+	~set sprite = dirt
+	
+	~set bg = ridge
+	~setif !first && !mem_dead_dys ? left = dys
+	
+	[if first]
+		Você está escalando um enorme platô rochoso quando, de repente, é tomado por uma sensação incrível de... paz.
+	
+		Você nunca sentiu nada parecido. Literalmente, você se sente _mais leve_, como se todos os seus problemas tivessem desaparecido. A sensação é mais intensa quando você toca na superfície rochosa, e você percebe... que a energia está emanando _da rocha_.
+	
+	[elseif !mem_dead_dys]
+		Você se depara novamente com a rocha serena, e sente todos os seus problemas se dissiparem.
+		
+		O Dys também está relaxando aqui, quase sem prestar atenção enquanto você se esforça para subir na superfície plana. Não há problema em fazer uma pequena pausa, também.
+		
+	[else]
+		Você se depara novamente com a rocha serena, e sente todos os seus problemas se dissiparem.
+
+	
+	[end]
+	
+	* E aqui está o Dys!
+		~if first && !mem_dead_dys
+		~set left = dys
+		
+		Dys está tomando sol no topo da rocha, vestindo apenas a camisa. Ele levanta a cabeça ao ver sua sombra sobre ele. "Ah", ele diz, lentamente. "Você também encontrou, então, não é?"
+		
+		[if mem_happyRock]
+			Ah, deve ser este o lugar sobre o qual o Dys te falou – o lugar favorito dele no planeta, a rocha que o faz sentir feliz. Agora você entende como ele se sente!
+			
+			Ele protege os olhos do sol enquanto olha para você. "Eu não contei para ninguém sobre este lugar", ele diz. "Bem... exceto para você."
+		[else]	
+			Ele protege os olhos do sol enquanto olha para você. "Você sente isso, certo? Aquela sensação... de simplesmente estar _feliz_ aqui? É por isso que eu não contei para ninguém sobre este lugar", ele diz. 
+		[end]
+	
+		-
+		
+		"É assim que eles te pegam, sabe?", ele disse. "Uma vez que eles descobrem que você ama algo, eles podem usar isso para te controlar."
+		
+		** "Quem são eles?"
+		
+			Dys gesticula de forma descontraída. "Sabe... as pessoas, o mundo, a vida", ele diz. "Eu gosto deste lugar porque... me dá a sensação de que... não sou apenas... uma peça em uma máquina, sabe?"
+			
+			>! secret
+			
+		** "Paranoico, é mesmo?"
+		
+			Dys simplesmente encolhe os ombros. "Você não entenderia. Você sempre faz o que lhe dizem."
+			
+			>! secret
+			
+		** "Isso é profundo."
+		
+			Dys encolhe os ombros. Parece que ele não se importa se você está ou não zombando dele. Deve ser o poder do rock.
+			
+			>! secret
+			
+		**= secret
+		
+			"Você vai guardar isso em segredo, certo?", pergunta Dys. "Não quero que este lugar seja escavado e estudado. Isso estragaria tudo."
+			
+			Ele faz uma expressão de descontentamento. "As pessoas sempre estragam as coisas. Principalmente os pesquisadores. Existem algumas coisas que não precisam ser compreendidas."
+			
+			*** "Eu prometo que guardarei o seu pedaço de pedra sem valor em segredo."
+				> continueDys
+			
+			*** "Você precisa confiar nas pessoas, Dys!"
+				~set skill_rebellion--
+				> continueDys
+			
+			*** "Tudo bem, isso é um segredo nosso."
+				> continueDys
+					
+		**= continueDys
+			~set skill_engineering++
+		
+			Você _realmente_ faz algumas medições, só... porque. Todos os dados são importantes. Você anota a localização, mas altera as coordenadas para que qualquer pessoa que eles enviarem depois se perca.
+			
+			Você se pergunta se a rocha é natural. Os animais parecem gostar muito dela; enquanto você está coletando dados, observa um grupo de mariposas “dorbsmoth” se aquecendo na rocha, assim como o Dys.
+			
+			-
+			~set skill_stress - 20
+		
+			Então, você se deita na rocha ao lado de Dys, permitindo que a estranha magia o preencha com uma sensação incrível de paz, amor e união com o universo.
+			
+	* Fique um pouco mais.
+		~if !first || mem_dead_dys
+		~set skill_stress - 20
+		
+		[if mem_dead_dys]
+			Você se deita na rocha, permitindo que a estranha magia o preencha com uma sensação incrível de paz, amor e união com o universo.
+		[else]
+			Você se deita na rocha ao lado de Dys, permitindo que a estranha magia o preencha com uma sensação incrível de paz, amor e união com o universo.
+		[end]
+	
+	
+=== artifactsCrystals ==========================================
+	~if job = artifacts
+	~if mapspot = miniboss
+	~if repeat
+	
+	~set sprite = dirt
+	
+	~set bg = ridge_close
+	
+	[if mem_dead_dys]
+		A Utopia enviou você para estudar uma das grandes formações cristalinas.
+	[else]
+		A Utopia enviou você e Dys para estudar uma das grandes formações cristalinas.
+	[end]
+	
+	-
+	~setif !mem_dead_dys ? left = dys
+	
+	[if mem_convergerCrystals]
+		De perto, é possível perceber que estes são painéis solares da Convergent Domain. Eles têm um design angular e são rígidos ao toque, mas possuem uma certa maciez e calor que podem ser um pouco estranhos. Eles emitem um zumbido.
+	[else]
+		Ao observá-los de perto, é impossível não sentir que eles estão... _vivos_, de alguma forma. Eles têm formas angulares e são duros ao toque, mas possuem uma espécie de maciez e calor que pode ser um pouco estranho. Eles emitem um zumbido.
+		
+		[if !mem_dead_dys]
+			Dys cutuca com o dedo. "Estranho... parece que eles estão respirando."
+		[end]
+	[end]
+	
+	* Dê uma olhada nesses painéis solares de design incomum...
+		~if mem_convergerCrystals
+		~set skill_engineering++
+		~set skill_kudos + 5
+		~set charas = none
+		
+		Que combinação fascinante de biologia e engenharia. É realmente notável!
+		
+		Você realiza medições e coleta dados para a colônia Utopia, tomando cuidado para não danificar nenhum deles. Talvez, um dia, a colônia consiga descobrir como aproveitar a eletricidade gerada por esses dispositivos.
+	
+	* Estude-os.
+		~if !mem_convergerCrystals
+		~call battle(perception_16)
+		
+	*= win
+	
+		Você percebe que eles emitem o som mais alto ao meio-dia, sob a luz direta do sol. Os poucos cristais que se formaram em áreas sombreadas são menos vibrantes do que os demais.
+		
+		[if !mem_dead_dys]
+			"Eles se parecem um pouco com a tecnologia do Domínio Convergente, não é?" diz Dys. "Como, a obsidiana orgânica, ou os cristais incrustados nas ruínas."
+		[else]
+			Eles lembram a tecnologia Convergent Domain.
+		[end]
+		
+		** Tente bloquear a luz do sol que atinge o cristal.
+			~set skill_biology++
+		
+			Com um palpite, você cobre um deles com algumas samambaias. Depois de uma hora, ele para de vibrar! Algo profundo dentro dele entrou em estado de dormência. O cristal se torna transparente, como os que estavam naturalmente obscurecidos.
+			
+			Quando você remove as folhas, a cor da planta retorna.
+			
+			[if !mem_dead_dys]
+				"Ah, então é como a fotossíntese!", exclama Dys. "Mas... não é uma planta, certo?"
+			[end]
+			
+			>>>
+		
+		** Tente arrancar uma.
+		
+			Eles realmente têm raízes, e são _muito_ resistentes. Se você cavar ao redor da base de uma planta, poderá expor as raízes e vê-las. Elas são feitas do mesmo material de vidro, mas são ásperas e opacas. E estão _quentes_, muito mais quentes do que o solo ao redor.
+			
+			As raízes se estendem muito mais fundo do que você consegue cavar. Não será possível remover uma delas sem danificá-la.
+			
+			>>>
+		
+		** Tente quebrar um.
+			~set charas = none
+		
+			Você move um dos cristais, como se fosse um dente solto. Movimenta, movimenta, movimenta...
+			
+			-
+			
+			~set effect = screenShake
+			~set skill_stress + 30
+			
+			BOOM!
+			
+			-
+			
+			Você é arremessado pela explosão. Quando a poeira baixa – e você se livra dos fragmentos de cristal quente – você percebe que alguns dos cristais próximos também explodiram.
+			
+			Eles estão conectados subterraneamente?
+			
+			-
+			~setif !mem_dead_dys ? left = dys
+			
+			[if !mem_dead_dys]
+				"Sim! Eu reconheço uma rede micorrízica quando a vejo!" exclama Dys. "Elas estão vivas, como fungos, mas também são meio artificiais, como os edifícios do Domínio Convergente!"
+				
+				"Aposto que eles eram usados para coletar energia da luz solar! Como se fossem painéis solares vivos! Imagino se eles estiveram crescendo selvagens durante todo esse tempo, ou se ainda estão fornecendo energia para alguma coisa..."
+				
+				Ele para. "Espere, você está bem, [Name]?"
+				
+			[else]
+				Há tanta _energia_ nessas coisas, é como se uma bateria tivesse explodido. Você se pergunta se elas absorvem energia do sol ou do calor geotérmico... talvez, se fossem coletadas, elas pudessem ser usadas para alimentar equipamentos na colônia...
+
+				...ah, provavelmente foi para isso que o Domínio Convergente os utilizou! Esses cristais são como painéis solares vivos!
+			[end]
+			
+			-
+			~set skill_kudos + 10
+			~set skill_engineering++
+			~set mem_convergerCrystals
+			
+			Você se sacode a poeira e começa a anotar com entusiasmo em seu caderno de pesquisa. Esta é uma descoberta científica importante!
+			
+		** Deixem-nos em paz.
+			~set skill_kudos + 5
+		
+			Você faz mais algumas medições e calcula a distância entre os conjuntos de cristais, além de contar o número de cristais em cada conjunto. Esperamos que todos esses dados sejam úteis para a Utopia.
+		
+	*= lose
+		Hum... parece que são apenas algumas pedras brilhantes, pelo que posso ver.
+		
+		[if !mem_dead_dys]
+			Dys não está convencida da sua conclusão. "Ah, não! Nada por aqui é apenas uma pedra _brilhante_!"
+			
+			Você concorda com ele, mas nenhum de vocês consegue descobrir qual é a real utilidade deles.
+		[end]
+		
+		-
+		~set skill_kudos + 5
+		
+		Você faz algumas medições e calcula a distância entre os conjuntos de cristais, além de contar o número de cristais em cada conjunto. Esperamos que todos esses dados sejam úteis para a Utopia.
+	
+	
+=== artifactsDillypillar ==============================================
+	~if job = artifacts
+	~if mapspot = miniboss
+	~if repeat
+	
+	~set sprite = creature
+	~set bg = ridge_alt
+	
+	~set mem_xeno_dillypillar++
+	~set hog_dillypillarRidges
+	
+	[if mem_socks && story_surveyQuestSocks]
+		Você tem a oportunidade de testemunhar uma visão espetacular: uma larva completamente desenvolvida, localizada bem ao fundo, com suas milhares de patas e um corpo que se estende por quilômetros, serpenteando dentro e fora da névoa que cobre o fundo desse abismo.
+	[else if mem_socks]
+		Você tem a oportunidade de testemunhar uma visão espetacular: uma criatura incrivelmente longa, que lembra uma lagarta-dragão, localizada muito distante. Suas milhares de patas e um corpo que se estende por quilômetros serpenteiam dentro e fora da névoa no fundo desse abismo. A criatura lembra um pouco o animal de estimação de Cal, o Socks, mas em uma escala muito maior do que você jamais viu antes.
+	[else]
+		Você tem a oportunidade de testemunhar uma visão espetacular: uma criatura incrivelmente longa, que lembra uma lagarta-dragão, localizada a uma grande distância. Suas milhares de patas e seu corpo cintilante, que se estende por quilômetros, serpenteiam dentro e fora da névoa que cobre o fundo desse abismo. 
+	[end]
+	
+	Você só precisa assistir. É aterrorizante – é como um trem!
+	
+	* Maravilhe-se com isso
+		~set skill_stress - 5
+		~set skill_animals++
+	
+		Você sente alívio por estar tão longe dali. Você nem consegue imaginar o que aconteceria se alguém decidisse atravessar a colônia.
+		
+		Que criatura magnífica.
+	
+	* Faça algumas medições.
+		~set skill_kudos + 2
+		~set skill_animals++
+	
+		Está tão distante, mas você registra as coordenadas de sua trajetória e grava um vídeo para a Utopia.
+	
+
+=== artifactsBounceWeasel ==============================================
+	~if job = artifacts
+	~if mapspot = miniboss
+	~if repeat
+	
+	~set sprite = creature
+	
+	~set bg = ridge
+	
+	~set mem_xeno_bounceweasel++
+	~set mem_bounceweaselRecording
+	
+	[if mem_xeno_bounceweasel == 1] // this is the first time 
+		Você investiga um barulho estranho... um chiado, e eventualmente o segue até a sua origem: um enxame ondulante de criaturas elegantes está reunido na encosta acima de você!
+	[else]
+		Você investiga um barulho estranho... um chiado, e eventualmente o segue até a sua origem: um enorme grupo de “bounceweasels” está reunido na encosta acima de você!
+	[end]
+	
+	Você observa enquanto eles jogam seus pequenos corpos para fora da borda, caindo rapidamente e desaparecendo de vista. Eles gritam e emitem sons agudos de excitação.
+	
+	Ok... _estranho_...
+	
+	* Aproxime-se para investigar.
+		~ifd skill_perception >= 10
+		~set skill_stress + 5
+		~set card = bounceWeasels
+		~set bg = ridge_close
+		~set left = bounceWeasel
+		
+		Você desce a encosta com cuidado, e no fundo, encontra um segundo grupo de doninhas, que, por um milagre, não sofreram nenhum dano.
+		
+		Enquanto você os observa, um deles pousa na sua cabeça e, emitindo um som agudo de indignação, vai se juntar ao restante de seus semelhantes. Ai!
+		
+		-
+		~set skill_animals++
+		~set mem_xeno_dorbsmoth++
+		
+		Você ouve o bater de asas e olha para cima. Uma colônia inteira de mariposas “dorbsmoth”, de cor rosa e laranja, está presa à rocha acima, quase camuflada. À medida que os guinchos das doninhas acima atingem um ponto máximo, as mariposas “dorbsmoth” decolam inquietas do penhasco e voam ao redor.
+		
+		-
+
+		Você observa enquanto uma das pequenas criaturas se joga da borda do penhasco e cai diretamente nas costas de uma mariposa “dorbs”, fazendo com que ambas despencam em direção ao fundo.
+		
+		Enquanto a grande mariposa bate violentamente no chão, causando sua morte, a doninha encolhe o corpo e se afasta ilesa, antes de retornar para se alimentar de sua presa.
+		
+		[if mem_xeno_bounceweasel == 1]
+			Oooooh. _Doninhas_ saltadoras!
+		[end]
+		
+		-
+		
+		Você grava o barulho estridente no seu dispositivo holográfico. Que barulho!
+	
+	* Filme de longe.
+		~set mem_xeno_bounceweasel--
+		
+		[if mem_xeno_bounceweasel == 0] // it will still be 1+  if you saw surveyQuestFarming or have figured out what they're doing
+			Com a voz de um narrador de documentário sobre a vida selvagem, você observa que, provavelmente, esses animais estão se eliminando para que o restante do grupo tenha mais chances de sobreviver. Ou talvez eles estejam migrando e se perderam, e agora estão todos se precipitando para uma morte certa.
+			
+			Que tragédia...
+		[else]
+			Com a voz de um narrador de documentário sobre a vida selvagem, você observa que os “saltadores” (bounceweasels) provavelmente estão se extinguindo para que o restante de seu grupo tenha mais chances de sobrevivência. Ou talvez eles estejam migrando e se perderam, e agora estão todos caindo para uma morte certa.
+			
+			Que tragédia...
+		[end]
+		
+		-
+		~set skill_creativity++
+		
+		Você está inventando tudo isso... mas parece bom!
+		
+		De qualquer forma, você consegue uma ótima gravação dos gritos horríveis que os animais emitem ao saltarem do penhasco. Semelhantes a miniaturas de gritos de guerra, eles causam arrepios na sua espinha. Você fica feliz em poder gravar tudo de tão longe daqui.
+	
+	* Deixe-os.
+		// end
+	
+	
+/******************************************************************************* }*/
+/** Artifacts - Boss *******************************************************/
+/******************************************************************************* {*/
+	
+// 4 dust bosses in order, each with a puzzle you must solve and can repeat next time
+=== artifactsBoss1Cave ==============================================
+	~if job = artifacts
+	~if mapspot = high_boss
+	~if mem_artifactsBossDone < 1
+	~if repeat
+
+	~set sprite = cave
+	
+	~set bg = ridge
+	
+	[if first]
+		A Expeditions tem coletado dados de energia nessa área, rastreando as linhas de energia invisíveis, como a que foi gerada pelo equipamento que o trouxe até aqui.
+		
+		Eles o guiaram até esta caverna, um ponto central de poder na convergência de muitas linhas. Você pode sentir que a... _energia_ é diferente aqui, como um zumbido quase imperceptível que causa um arrepio na nuca. Como se algo estivesse observando você.
+	[else]
+		Você está de volta à caverna do Domínio Convergente, que ainda emana uma energia estranha.
+	
+	[end]
+	
+	-
+	
+	~setif !mem_dead_dys ? midright = dys
+	~set right = utopia
+	~set speaker = utopia
+	
+	[if first]
+		"É provável que este tenha sido um lugar importante para o Domínio Convergente", diz Utopia, apoiando-se em seu planador. "Enviei equipes para lá, mas o espaço interno é muito restrito."
+		
+		[if !mem_dead_dys]
+			"Espero que você e o Dys tenham mais sorte ao tentar entrar ali", ela continua. "Talvez as cavernas internas se abram novamente, e, se isso acontecer, façam muitas medições e me informem os resultados."
+		[else]
+			"Espero que você tenha mais sorte ao tentar entrar", ela continua. "Talvez as cavernas internas se abram novamente, e, se isso acontecer, faça muitas medições e me relate os resultados."
+		[end]
+	[else]
+		"Espero que vocês não tenham perdido seus equipamentos de exploração de cavernas da última vez, [Name]. Vocês vão precisar deles nessas cavernas."
+	
+		Você a garante que ainda o tem.
+	[end]
+
+	-
+	~setif !mem_dead_dys ? speaker = dys
+	
+	[if !mem_dead_dys]
+		Dys está vibrando ao seu lado, quase na mesma frequência das estranhas flutuações de energia. "Isso é sério", ele sussurra, principalmente para si mesmo.
+	[end]
+	
+	[if mem_met_sym && !mem_dead_sym]
+		É difícil se livrar da sensação de estar sendo observado. Na verdade, você tem _certeza_... sim, com certeza. Lá está ele. Você pode ver a figura misteriosa de Sym, lá em cima, observando você de uma encosta próxima. Ele levanta a mão em sinal de cumprimento quando percebe que você está olhando.
+	[end]
+	
+	Utopia acena com a cabeça e deixa você continuar. Qual é o plano?
+	
+	* Converse com a Sym primeiro.
+		~if mem_met_sym && !mem_dead_sym
+		~if once_ever
+		~set charas = none
+		~set left = sym_happy
+		
+		[if mem_dead_dys]
+			Certifique-se de que a nave Utopia esteja completamente destruída antes de acionar seu planador e ir conversar com Sym. Ele parece muito feliz quando você aterrissa ao lado dele.
+		[elseif story_dysSym]
+			Certifique-se de que a Utopia esteja bem longe de você antes de você e Dys prepararem seus planadores e irem conversar com Sym. Ele parece muito feliz quando você aterrissa ao lado dele.
+		[else]
+			Certifique-se de que Utopia esteja segura antes de acionar seu planador e ir conversar com Sym, avisando a Dys que você vai fazer uma rápida exploração da área. Sym parece muito feliz quando você pousa ao lado dele.
+		[end]
+		
+		"Você está ficando _mais perto_," ele diz, com um tom quase infantil. "Quente, muito quente!"
+		
+		-
+		~set left = sym
+		
+		Ele apoia o peso nas mãos e move os pés para fora da borda. "Não deveria contar nada a você", ele confidencia, "mas é tão _interessante_ ver você descobrir as coisas. Humanos! Tão curiosos e tão _inteligentes_."
+		
+		[if mem_dead_dys]
+			Você não consegue tirar nada dele. Você resmunga e volta lentamente para a entrada da caverna.
+		[elseif story_dysSym]
+			Dys gagueja e fica vermelho. Parece que você não está conseguindo nada da Sym. Você resmunga e volta para a entrada da caverna.
+		[else]
+			Você não está obtendo nada de útil dele. Você retorna a Dys, informando que tudo parece estar em ordem.
+		[end]
+		
+		>>>
+	
+	* Prepare seus equipamentos de espeleologia.
+		~if once_ever
+		~set charas = none
+
+		[if mem_dead_dys]
+			Você recebe uma lanterna de cabeça, e um pequeno drone com uma câmera e um refletor, um aparelho que zune e voa ao seu redor, e que, _às vezes_, ilumina o que você deseja observar.
+			
+			É “inteligente”, o que significa que não apenas fará o que você pede, mas também poderá adaptar-se às suas necessidades.
+		[else]
+			Você recebe lanternas de cabeça e um pequeno drone com uma câmera e um refletor, um aparelho que zune e voa ao redor de suas cabeças e, _às vezes_, ilumina o que você deseja observar.
+			
+			É “inteligente”, o que significa que não vai simplesmente fazer o que você quer. O personagem Dys demonstra irritação ao lidar com isso.
+		[end]
+		
+		-
+		~set skill_perception++
+		
+		A Utopia também deixou para você um cinto antigravidade, com um aviso para ter _extrema_ cautela ao explorar as cavernas. Ele torna você mais leve, facilitando a escalada, e também reduzirá o impacto caso você caia.
+		
+		>>>
+		
+	* Entre na caverna!
+		~set bg = cave
+		~set charas = none
+		
+		A estreita entrada leva a um cômodo maior, que os animais claramente usaram como abrigo. É enorme, com cogumelos luminescentes nas paredes e pilhas de ossos em algumas fendas. Em alguns lugares, as paredes são feitas de obsidiana iridescente do Domínio Convergente, como se este tivesse sido, em tempos remotos, um grande salão.
+		
+		Você pode sentir uma brisa fresca vindo de _algum lugar_, mas será difícil encontrá-la no escuro.
+		
+		** Tente encontrar uma maneira de ir mais fundo.
+			~ifd skill_perception >= 30
+			~call battle(perception_19)
+			
+	*= win
+		~set skill_bravery++
+		~set mem_artifactsBossDone = 1
+		~set mem_ancientAliens // should already be set? just in case
+		~setif !mem_dead_dys ? left = dys
+		
+		[if mem_dead_dys]
+			Você pode identificar a direção da brisa jogando um pouco de areia fina no ar e observando para onde a poeira se move. É uma fresta _muito_ estreita. Que bom que você é tão pequeno! Você se espreme por ela e precisa se arrastar de bruços por cerca de dez metros, empurrando seus equipamentos à frente.
+		
+			É... _bastante_ desconfortável. Mas você consegue manter a calma.
+			
+		[else]
+			Você pode identificar a direção da brisa jogando um pouco de areia no ar e observando para onde a poeira se move. É uma fresta _muito_ estreita. Que bom que você e Dys são tão pequenos! Vocês precisam se espremer para passar e, em seguida, terão que se arrastar por cerca de dez metros, com a barriga no chão, empurrando seus equipamentos à frente.
+			
+			É desconfortável, mas o entusiasmo de Dys te cativa e te faz querer continuar.
+		[end]
+		
+		-
+		~set skill_perception++
+		
+		Além da fenda, há menos sinais de animais. As paredes são de obsidiana lisa, que parece ter sido “cultivada” e possui uma aparência semelhante a uma camada de óleo derretido, com tons iridescentes.
+		
+		Existem glifos profundamente entalhados nas paredes em diversos pontos. Seriam indicações de cômodos...? Ou talvez nomes de ruas, você se pergunta? E também existem outros tipos de nichos e cavidades, formados na própria rocha, cheios de protuberâncias estranhas, tudo muito antigo, desgastado e inexplicável hoje em dia.
+		
+		-
+		
+		[if !mem_knowLiveUnderground]
+			Parece... acolhedor. Você começa a perceber que o Domínio Convergente deve ter existido no subsolo! É por isso que existem tão poucas ruínas na superfície.
+		[else]
+			Como a Sym já informou, é evidente que o Domínio Convergente existia no subsolo. Este lugar é como uma cidade em si mesma.
+		[end]
+		
+		Ao seguir o complexo de cavernas, fica evidente que este era um caminho muito utilizado. Os corredores que se ramificam para outras áreas estão agora bloqueados, como se um grande terremoto tivesse abalado toda esta região. Apenas este caminho principal permanece desobstruído... é uma coincidência improvável.
+		
+		-
+		
+		~set mem_knowLiveUnderground
+		
+		O chão da caverna inclina-se para baixo, como um escorregador, e é bastante escorregadio.
+		
+		** Preste atenção ao seu posicionamento.
+			~ifd skill_perception >= 40
+			
+			> winContinue
+			
+		** Você escorrega...
+			~set skill_stress + 10
+			~setif !mem_dead_dys ? left = dys_angry // blush or ruffled
+			
+			[if mem_dead_dys]
+				Você perde o equilíbrio e escorrega pelo canal. Mal consegue apoiar os pés em uma seção estreita e se agarra para não cair ainda mais, mas é uma luta difícil, com as pontas dos dedos e dos pés em contato com as paredes do canal pelo resto do percurso, tentando não escorregar novamente.
+			[else]
+				Você perde o equilíbrio, agarra-se a Dys, mas só consegue arrastá-lo junto enquanto desliza pelo túnel. Você mal consegue apoiar os pés em uma seção estreita e se estabiliza para não cair mais, embora você e Dys tenham que se mover... de forma _muito próxima_ para seguir adiante sem escorregar novamente.
+			[end]
+			
+			> winContinue
+			
+	*= winContinue
+		~set skill_stress + 10
+		
+		Você segue o sistema de cavernas para baixo, para baixo, para baixo... até o que _deve_ ser o fundo dos penhascos. Você precisa descer uma parede de três andares na última seção, e está grato pelo seu cinto antigravidade, que torna a tarefa mais fácil. No entanto, você ainda está cansado!
+		
+		Você pode ver uma luz fraca lá embaixo – será que é luz do dia?!
+		
+		-
+		~set bg = ruins
+		
+		Você emerge em um vale escondido, completamente cercado por penhascos imponentes. Você realmente desceu _todo esse caminho_?
+			
+		Você está cercado pelas ruínas das construções do Domínio Convergente, que estão em um estado muito melhor de conservação do que as estruturas expostas na superfície. Aqui, o ambiente é completamente calmo e silencioso, como o próprio espaço.
+		
+		-
+		~setif !mem_dead_dys ? right = dys
+		
+		[if !mem_dead_dys]
+			"O que _era_ isso?" Dys sussurra, com reverência. "Algum tipo de... instalação de convergência?"
+		[else]
+			O que _era_ isso? Não parece uma cidade, mais como... algum tipo de instalação ou estação.
+		[end]
+		
+		
+		E isso parece tão familiar. Você _lembra_ deste lugar dos seus sonhos, e sente uma forte sensação de importância que é um pouco perturbadora. Algo de grande significado aconteceu com você aqui – ou _acontecerá_ com você, um dia.
+		
+		Você explora um pouco, e então liga para Utopia e informa suas coordenadas.
+		
+		-
+		
+		~set left = utopia
+		
+		[if mem_dead_dys]
+			Ela desce em sua asa-delta, e há uma extra amarrada atrás para você. Você fica feliz por não ter que subir de volta todo o caminho.
+		
+			Ela assobia. "Excelente descoberta, [Name]! Este local não apareceu em nenhuma de nossas varreduras aéreas. Demorou um tempo para eu encontrar um caminho."
+		[else]
+			Ela desce em sua asa-delta, com algumas extras para você e para o Dys, que estão presos atrás dela. Você fica feliz por não ter que subir de volta todo o caminho.
+		
+			Ela assobia. "Que descoberta incrível, crianças! Este lugar não apareceu em nenhuma de nossas varreduras aéreas. Demorou um tempo para eu encontrar um caminho."
+		[end]
+		
+		-
+		
+		~set skill_kudos + 5
+		
+		"Você parece exausto", ela diz. "Eu vou ficar por aqui para fazer algumas medições, mas você pode voltar para a base e descansar. Não se preocupe, nós não vamos seguir em frente sem você."
+		
+		> snippet_doneboss
+		
+	*= lose
+		~set skill_stress + 5
+		~call keep
+		~set bg = ridge
+		
+		Você não consegue encontrar um caminho para se aprofundar. Os túneis se estendem por toda a área próxima à superfície, e ao seguir um deles aleatoriamente, você se perde e acaba saindo do lado de fora, a cerca de 500 metros de distância.
+		
+		Mas você simplesmente _sabe_ que há algo _importante_ aqui embaixo.
+			
+		** Deixe isso para depois.
+			// can go right back down
+			~call keep
+			
+	* Deixe isso para depois.
+		~call keep
+	
+// 4 bosses in order, each with a puzzle you must solve and can repeat next time
+=== artifactsBoss2Array ==============================================
+	~if job = artifacts
+	~if mapspot = high_boss
+	// not the same day you did the last challenge
+	~if story_artifactsBoss1Cave >= 1
+	~if mem_artifactsBossDone == 1
+	~if repeat
+	
+	// return to the wormhole observatory and discover the Array
+	// needed for destroy-gardeners ending if you don't befriend and betray Sym
+	
+	~set sprite = alienBuilding
+	
+	~set bg = ruins
+	~setif !mem_dead_dys ? left = dys
+	
+	[if first]
+		A Utopia autorizou que você explore as ruínas no vale secreto. Nossa, que lugar incrível!
+		
+		[if !mem_dead_dys]
+			Dys também pensa assim. "Pelo menos não tivemos que descer de novo", ele murmura, mas é possível perceber que ele está animado.
+		[end]
+		
+		As construções estão dispostas em uma formação espiral ao redor de um ponto central. Elas são feitas de uma obsidiana que lembra petróleo, algo que se assemelha a ossos fossilizados, e possuem partes danificadas onde outros materiais orgânicos se deterioraram ao longo do tempo. Tudo está coberto por trepadeiras e enterrado em areias movediças.
+	
+	[else]
+		Você desliza de volta para observar as instalações do Complexo Convergente.
+	
+	[end]
+	
+	-
+	=where
+	
+	Você segue as “avenidas”, que se ramificam como raios, até se aproximar do centro do vale, onde se ergue um grande edifício em forma de pirâmide, cercado por estruturas vibratórias e uma variedade de outros edifícios menores.
+	
+	* Confira a pirâmide.
+	
+		Você caminha ao redor de toda a enorme pirâmide, mas não consegue encontrar nenhuma entrada. Ela está completamente selada.
+		
+		[if !mem_dead_dys]
+			Ela pulsa com significado e ocupa um lugar enorme em suas memórias. Você sente uma tontura só de estar perto dela, mas Dys parece não sentir nada. Quando ele insiste para que você desista e investigue outra coisa, você não reclama.
+		[else]
+			Ela pulsa com significado e se destaca enormemente em suas memórias oníricas. Você sente uma tontura só de estar perto dela, então sente um certo alívio quando percebe que não consegue encontrar uma maneira de entrar.
+		[end]
+		
+		>>>
+	
+	* Dê uma olhada nos “thumpers”.
+	
+		Os quatro pilares estão cuidadosamente alinhados, formando um quadrado com amplas áreas entre eles e a pirâmide no centro. Um deles está quase completamente reduzido a escombros. Nenhum deles está mais em funcionamento.
+		
+		>>>
+	
+	* Investigue os outros edifícios.
+	
+		Pequenas estruturas piramidais, em estado mais deteriorado, estão espalhadas pela região, e sua finalidade é desconhecida. Também existem dezenas de pequenos obeliscos, com cerca de dois metros de largura e um design circular em um dos lados. Você se aproxima de um desses obeliscos, escolhido aleatoriamente, na borda do vale.
+		
+		[if story_artifactsDysMonitoring]
+			Como a porta na estação de monitoramento de Dys! Vocês sabem o que fazer: aproximem-se bem do círculo e toquem nele, e a porta com sensor de íris se abrirá.
+		[else]
+			Você se apoia em uma das estruturas circulares, e a íris se abre, revelando mecanismos que se movem lentamente, como se fossem a porta automática mais enferrujada do mundo.
+		[end]
+		
+		-
+		
+		Agora você está olhando através de uma grande porta redonda para um pequeno cômodo sem características marcantes. É bem pequeno. Completamente sem detalhes. Totalmente escuro. Muito assustador.
+		
+		Mas você consegue ouvir um zumbido fraco – ele ainda está ligado?
+		
+		** Entre com coragem.
+			~ifd skill_bravery >= 30
+			~call battle(bravery_19)
+			
+			***= lose
+				~set skill_stress + 5
+				
+				Não, não... É muito assustador! Você mudou de ideia? Não vou entrar ali. Pelo menos, não _agora_.
+				
+				[if mem_dead_dys]
+					Dys começa a entrar, mas você agarra o braço dele. “Não!” E se for um quarto para... para... desintegrar lixo! Você _nunca_ se perdoaria se o deixasse entrar e ele fosse desintegrado bem na sua frente.
+					
+					Ele parece irritado. "Calma, [Name]. Provavelmente é um elevador ou algo assim. Eles vivem no subsolo, certo? Espere um minuto, e então vamos entrar."
+				[end]
+				
+				> where
+			
+		** Não.
+			> where
+	
+	* Deixe isso para depois.
+		~call keep
+	
+	*= win
+		[if mem_dead_dys]
+			Você entra.
+		[else]
+			Você entra, e Dys fica logo atrás.
+		[end]
+		
+		De repente, a íris se fecha, o chão se move, e você começa a descer. Um elevador!
+		
+		-
+		~set bg = cave_array
+		
+		O elevador range e faz barulho como se não fosse usado há, literalmente, milhares de anos. Ele não se move muito, então para abruptamente e a abertura se revela, mostrando um grande cômodo com paredes de obsidiana.
+		
+		Como todos os espaços do Domínio Convergente, este lugar se assemelha mais a uma caverna do que a um cômodo, com estalactites por toda parte e grandes massas irregulares de fungos. É difícil não se perguntar se o material de obsidiana com o qual foi construído derrete com o tempo, escorrendo e pingando em uma velocidade extremamente lenta.
+		
+		-
+		
+		[if story_artifactsDysMonitoring]
+			Existem painéis de controle em todas as paredes, como se fosse uma sala de controle, exatamente como na estação de monitoramento que Dys encontrou.
+		[else]
+			Existem painéis de controle em todas as paredes, como se fosse uma espécie de sala de controle, talvez.
+		[end]
+		
+		A maior parte está velha, escura e coberta por uma espessa camada de poeira, exceto por um aparelho que possui duas estranhas estruturas ósseas e salientes.
+			
+		** Pegue as duas hastes de conexão.
+			~if story_sym8Overseer or story_artifactsDysMonitoring
+			> activate
+		
+		** Toque em objetos aleatoriamente.
+			= activate
+			// alternate way to find the array without befriending Sym
+			// see story_sym8Overseer
+			~set mem_array
+			~set mem_artifactsBossDone = 2
+			
+			[if story_sym8Overseer or story_artifactsDysMonitoring]
+				Você está começando a entender como funcionam essas interfaces do Domínio Convergente. Basta segurar essas duas peças que parecem palitos e...
+				
+			[else]
+				Você cutuca as coisas e pega gravetos aleatoriamente, até que, de repente...
+			[end]
+			
+			-
+			~set effect = dream
+			
+			Você deixa de ser _você mesmo_.
+		
+			Você é, como... uma representação visual, auditiva e, de forma estranha, _tátil_ de algo _imensamente grande_. Você tem a _sensação_ de estar em um espaço amplo e complexo – não, como se você _fosse_ o próprio espaço. Um espaço digital, como um sistema de computador. É como se você tivesse sido sugado para dentro de uma representação 3D da holonet, e você pudesse ver arquivos, processos e _mundos_ inteiros de dados, mas em formatos estranhos que se comunicam com você mais através de sensações do que de lógica.
+			
+			-
+			~set effect = none
+			
+			Você solta as alavancas e a sala de controle volta ao normal.
+			
+			-
+			~set effect = dream
+			
+			Você os pega novamente e uma sensação de _compreensão_ preenche sua mente. É algo que não parece muito diferente das suas experiências de déjà vu, como se memórias estivessem sendo inseridas em sua mente, e de repente você simplesmente sabe como usar essa interface.
+			
+			Basta pensar para onde você quer ir ou o que você quer saber, e pronto, você já está lá.
+			
+			-
+			~set skill_engineering++
+			
+			[if story_sym8Overseer]
+				O pedido de Sym para que você não interagisse com a Matriz sem a presença dele ecoa em sua mente, mas você já está perdendo essa parte de si mesmo. Você se depara com a rede de segurança digital do Domínio Convergente e é imediatamente reconhecido e autorizado a entrar, onde existem as verdadeiras consciências dos Jardineiros, e de onde eles monitoram e mantêm o ecossistema do planeta.
+				
+				Esta interface oferece acesso a uma visão geral do sistema. A abrangência é impressionante. Com certeza, existem _milhares_ de inteligências artificiais Gardener dentro dele!
+			[else]
+				A palavra “Array” me vem à mente. Uma rede de computadores que hospeda milhões de pontos de dados, informações sobre cada parte do planeta, desde as condições climáticas até as características do solo e de cada criatura individual.
+				
+				Não se trata apenas de computadores, mas de... entidades que parecem ter _inteligência_, e também de consciências digitais e artificiais, como a inteligência artificial da sua nave, chamada Congruência. Elas estão processando todos esses dados e acionando subrotinas para realizar pequenas alterações na superfície do planeta.
+			[end]
+			
+			-
+			~set effect = screenShakeDream
+			
+			Então, uma voz poderosa invade seu cérebro e elimina tudo o mais, comunicando-se mais através de pensamentos abstratos do que de palavras, mas de forma _alta_:
+			
+			"_O que você está fazendo no Console 5 do Observatório de Buracos de Minhoca? Que criatura intrometida..._"
+			
+			Então, uma explosão na sua cabeça, e você é arremessado para trás, para fora do sistema. Também deve ter ocorrido uma explosão nas suas mãos, que agora estão chamuscadas. O console está destruído e inoperante.
+			
+			-
+			~set skill_stress + 10
+			~set effect = none
+			
+			[if story_sym8Overseer]
+				Você está abalado. O Supervisor provavelmente não gostou que você estivesse investigando aquilo.
+				
+			[else if mem_met_sym && !mem_dead_sym && love_sym >= 20]
+				Você está perturbado. _Algo_ não gostou que você estivesse investigando aquilo.
+				
+				Não importa o que seja o _Array_, e não importa o que _vive_ nele, tem estado a observá-lo, provavelmente desde que ele chegou. Você tem a sensação de que Sym tem algo a ver com isso. Ou ele está aliado ao _Array_, ou ele faz parte dele. Mas, conhecendo Sym, ele não vai lhe contar nada até estar pronto.
+			
+			[else]
+				Você está perturbado. _Algo_ não gostou que você estivesse investigando aquilo.
+				
+				E, independentemente do que seja o _Array_, qualquer coisa que _exista_ nele tem estado observando você. Provavelmente desde que você chegou.
+			[end]
+			
+			-
+			~setif !mem_dead_dys ? left = dys
+			
+			[if !mem_dead_dys]
+				Você conta para Dys sobre o Array e a voz que dizia “_Observatório de Buracos de Minhoca_”.
+				
+				Ele olha ao redor, impressionado. "A Convergent Domain realmente aprontou todas", ele diz.
+			[else]
+				Você reflete sobre a voz que disse “_Observatório de Buraco de Minhoca_” e olha ao redor. Então, isso tem alguma relação com o buraco de minhoca? O Domínio Convergente era realmente muito avançado.
+			[end]
+			
+			[if !story_sym8Overseer]
+				Agora você já sabe sobre o “Array” e como acessá-lo. Isso pode ser muito útil caso ele represente um perigo para a sua colônia...
+			[end]
+			
+			-
+			
+			Você decide que é hora de parar – seus braços estão formigando e fracos por causa do choque elétrico, e seu coração ainda está batendo muito rápido – mas você voltará!
+			
+			> snippet_doneboss
+			
+		** Deixe isso para depois.
+			~call keep
+		
+		
+// 4 bosses in order, each with a puzzle you must solve and can repeat next time
+=== artifactsBoss3Pyramid ==============================================
+	~if job = artifacts
+	~if mapspot = high_boss
+	~if story_artifactsBoss2Array >= 1
+	~if mem_artifactsBossDone == 2
+	~if repeat
+	
+	// enter the wormhole observatory pyramid and have a vision
+	// necessary for the glow timelord ending. difficult and long.
+	
+	~set sprite = alienBuilding
+	
+	~set bg = ruins
+	~setif !mem_dead_dys ? left = dys
+	
+	[if !first && !mem_dead_dys]
+		Você retorna com Dys para a pirâmide no observatório de buracos de minhoca em ruínas. Aquele edifício que causa _dor de cabeça_.
+		
+	[else if !first]
+		Você retorna sozinho para a pirâmide no observatório de buraco de minhoca destruído. Aquele _local_ que causa _dor de cabeça_.
+		
+	[else if !mem_dead_dys]
+		Você e Dys estão explorando novamente o observatório do buraco de minhoca, que está em ruínas. Tudo parece tão... familiar. Você já sonhou com este lugar muitas vezes, e é como se estivesse apenas se lembrando de tudo agora.
+		
+		Desta vez, as memórias oníricas te dominam. Você vagueia como se estivesse em transe, percorrendo caminhos familiares.
+		
+		Você levanta a cabeça e vê o buraco de minhoca, que aparece como uma mancha tênue no céu. O momento é perfeito para observá-lo.
+	
+	[else]
+		Você está explorando novamente o observatório do buraco de minhoca, que está em ruínas. Tudo parece tão... familiar. Você já sonhou com este lugar muitas vezes, e é como se estivesse apenas se lembrando de tudo agora.
+		
+		Desta vez, as memórias oníricas te dominam. Você vagueia como se estivesse em transe, percorrendo caminhos familiares.
+		
+		Você levanta a cabeça e vê o buraco de minhoca, que aparece como uma mancha tênue no céu. O momento é perfeito para observá-lo.
+	[end]
+	
+	-
+	
+	[if !first && !mem_dead_dys]
+		"De novo isso?", pergunta Dys, hesitante. "Você tem certeza de que quer entrar ali?"
+		
+	[else if !first]
+		Você tem certeza de que deseja tentar novamente?
+		
+	[else if !mem_dead_dys]
+		Dys tenta acompanhar. "Para onde você está indo?", ele pergunta, irritado. Você não responde, está tentando se concentrar em encontrar o local...
+	
+	[else]
+		Você se concentra em encontrar o local...
+	[end]
+	
+	-
+	
+	Você se aproxima da grande pirâmide localizada no centro do complexo. Ao lado dela, encontra-se um dos elevadores menores, um pequeno monólito com uma porta circular.
+	
+	Este é _o lugar_. Sua cabeça late por causa disso. Mesmo estando do lado de fora, você sabe que há algo ali dentro.
+	
+	[if !first && !mem_dead_dys]
+		"[Name]? Este prédio... está te _prejudicando_?" Dys pergunta ao ver você massageando a têmpora.
+	[end]
+	
+	* Encontre uma maneira de entrar.
+		> wayIn
+		
+	* Sair.
+		// forced to at least go through the first obstacle (rad plants)
+		Não. Você _precisa_ se aproximar primeiro.
+		
+		>! wayIn
+		
+	*= wayIn
+		// room 0 - elevator
+		
+		Você procura um daqueles elevadores monumentais perto da pirâmide e o encontra, mas ele está coberto por cipós e espinheiros, com flores muito grandes por toda parte. Você poderia tentar passar por eles, mas...
+		
+		-
+		
+		[if !mem_dead_dys]
+			Dys te impede e mostra a leitura de um contador Geiger em seu dispositivo holográfico. Essas flores parecem ser radioativas. Seu traje não o protegerá por muito tempo.
+		[else]
+			Seu dispositivo Holopalm emite um sinal sonoro, e você realiza uma varredura em uma das flores para confirmar – hum, ela é radioativa. E muito.
+		[end]
+		
+		** Neutralizar a radiação.
+			~if mem_analyzedRadPlant
+			
+			Passe adiante, sem problemas. Que bom que você estudou essa planta antes e conhece seus truques. Toque-a com cuidado, e as flores radioativas se fecharão. Elas se abrirão para permitir que você passe.
+			
+			> enter
+			
+		** Pegue uma amostra.
+			~if !mem_collectedRadPlant
+			~if !mem_analyzedRadPlant
+			~set mem_collectedRadPlant
+			~setif !call_hasCard(radPlant) ? card = radPlant
+			
+			Você consegue pegar uma amostra que poderá estudar mais tarde na disciplina de Geopônica.
+			
+			>>>
+			
+		** Empurre
+			~set skill_stress + 30
+			~set var_radiation
+			
+			Logo você perceberá seu erro, pois os sintomas da doença por radiação começarão a aparecer. Apenas passar por perto dessas flores lhe proporcionou uma dose _alta_ de radiação. Você ficará doente por dias e precisará de tratamento contra radiação quando retornar.
+			
+			Mas, por enquanto, você continua, impulsionado irresistivelmente para frente por algo que ressoa em sua mente...
+	
+			> enter
+		
+	* = enter
+		~set bg = cave
+		// room 1 - antechamber
+		
+		Você entra no elevador – felizmente, ainda funcionando – e desce abaixo do nível do solo. Ele se abre para uma espécie de sala de antecâmara, com uma saída em uma extremidade, que leva ao coração da pirâmide.
+		
+		Existem glifos esculpidos em painéis de cristal nas paredes, símbolos que se assemelham a um buraco de minhoca.
+		
+		-
+		~set skill_stress + 10
+		~setif !mem_dead_dys ? left = dys
+		
+		[if var_radiation]
+			Você começa a se mover pelo cômodo. Quanto mais você avança, mais sua cabeça começa a girar. Você precisa parar. Você sente que pode desmaiar... e não é apenas por causa da radiação. Há algo aqui embaixo, uma grande quantidade de energia, e isso está causando uma dor de cabeça.
+		[else]
+			Você começa a atravessar o cômodo. Quanto mais você avança, mais a sua cabeça começa a girar. Você precisa parar. Você sente que pode desmaiar...
+		[end]
+		
+		Você balança a cabeça, tentando se concentrar. Espere. Talvez isso _seja_ uma má ideia...
+				
+		** Continue.
+			~ifd skill_stress < 100
+			> room1Continue
+			
+		** Sair.
+			> leave
+			
+	*= room1Continue
+		A névoa aos poucos se dissipa de seus olhos. Sua cabeça ainda dói, mas você consegue pensar novamente.
+		
+		[if !mem_dead_dys]
+			Dys parece preocupado, a ponto de se aproximar para te ajudar a se equilibrar. "Você está bem?"
+		[end]
+		
+		** Tente explicar isso para o Dys.
+			~if !mem_dead_dys
+			
+			É difícil expressar em palavras; você simplesmente diz: “_minha cabeça dói._”
+			
+			"Obviamente", ele diz. Mas não, é mais do que isso. Você está vendo coisas. É como se fosse uma sequência de imagens, e também como um sonho... mas você sente que algo extremamente importante está por vir, e você precisa ver.
+			
+			"Hum, talvez seja melhor a gente ir embora", diz Dys, nervosamente. "Você não parece estar bem..."
+			
+			>>>
+			
+		** Continue.
+			> room2
+		
+		** Sair.
+			> leave
+			
+	*= room2
+		// room 2 - hallway down
+		~set skill_stress + 10
+		~set effect = dream
+		
+		Após a antecâmara, há um corredor longo que desce em declive. As coisas ao seu redor começam a parecer estranhas, como se duas realidades ligeiramente diferentes estivessem se sobrepondo.
+		
+		[if !mem_dead_dys]
+			O rosto de Dys está começando a aparecer e desaparecer.
+		[end]
+		
+		Você sente uma forte onda de tontura e náusea. As coisas parecem se mover em câmera lenta, mas também muito rápido. Você se inclina e...
+		
+		** Aguente firme
+			~ifd skill_stress < 100
+			~ifd skill_toughness >= 50
+			> room2Continue
+		
+		** Concentre-se, a mente pode superar tudo.
+			~ifd skill_stress < 100
+			~ifd skill_reasoning >= 50
+			> room2Continue
+			
+		** Pane elétrica.
+			> blackout
+			
+	*= room2Continue
+		~set bg = cave_array
+		~set effect = dream
+
+		Continue.
+		
+		No final do corredor, há mais painéis de cristal nas paredes, muitos com suas faces quebradas. Ou será que estão intactos? As paredes desmoronaram e raízes se espalham por tudo... mas, ao mesmo tempo, elas permanecem firmes.
+
+		A cada piscada, a sala parece se inverter e flutuar entre as duas realidades.
+		
+		-
+		
+		Apesar de tudo, você sente uma necessidade absoluta de continuar. O que _acontece_ neste lugar?
+	
+		[if !mem_dead_dys]
+			Dys está presente, mas ao mesmo tempo, parece distante. A parte dele que está consciente parece preocupada. "Precisamos ir embora, agora", ele diz. "Este lugar está te fazendo mal."
+		[end]
+		
+		No final do corredor, há uma porta com um sistema de reconhecimento de íris. Você tem certeza de que deseja prosseguir?
+		
+		** Mais um quarto.
+			> room3
+	
+		** Sair.
+			> leave
+	
+	*= room3
+		// room3 - chair (total 70 stress or 40 without radplant)
+		~set skill_stress + 20
+		~set bg = cave
+		~set effect = dream
+		~set speaker = dys
+		
+		Você atravessa a porta e entra em uma grande câmara quadrada com teto inclinado. Sua percepção deste lugar, das vibrações, indica que você deve estar diretamente sob a grande pirâmide na superfície. O chão e até mesmo o ar aqui vibram com energia.
+		
+		[if !mem_dead_dys]
+			"Eca, até eu consigo sentir isso agora", resmunga Dys atrás de você, esfregando a cabeça.
+		[end]
+		
+		-
+		~set charas = none
+		
+		A sala está vazia, exceto por uma plataforma elevada no centro, que se assemelha tentadoramente a uma cama. O que é conveniente, porque você _definitivamente_ vai desmaiar desta vez.
+		
+		Você desaba na plataforma e é tomado por uma enxaqueca espetacular. Parece que sua cabeça vai explodir.
+		
+		** Suportar a dor
+			~ifd skill_stress < 100
+			~ifd skill_toughness >= 50
+			~call battle(toughness_19, vision, blackout)
+			
+			> vision
+		
+		** Concentre-se na dor.
+			~ifd skill_stress < 100
+			~ifd skill_reasoning >= 50
+			~call battle(reasoning_19, vision, blackout)
+			
+			> vision
+		
+		** Pane elétrica.
+			> blackout
+		
+	*= vision
+		~set bg = starfield
+		~set effect = dream
+		~set skill_bravery++
+		~set skill_empathy++
+		~set skill_reasoning++
+		~set skill_engineering++
+		~set skill_perception++
+		~set hog_timelordVision  // recalibrate wormhole for intro ending
+		
+		Você mergulha em uma espécie de sonho lúcido, uma sucessão de visões sobre visões.
+		
+		Dys é sua amante, ou Marz, ou Tammy – você é um menino e uma menina, ou ambos e nenhum dos dois – jovem e velho – um fazendeiro, um caçador, um político – você está morto, e você está vivo, e você nunca nasceu. O tempo se desfaz diante de você, uma tapeçaria infinita que se desintegra em todos os lugares que você olha.
+		
+		É tudo _muito_ estranho.
+		
+		-
+		
+		Você percebe a teia de possibilidades e compreende o que o tempo realmente é: tudo acontece simultaneamente, e nada disso acontecerá de fato; é apenas uma questão de pura coincidência que qualquer possibilidade se manifeste, e não uma verdade intrínseca do universo ou do destino.
+		
+		É apenas um vislumbre – provavelmente dura apenas um segundo – mas um vislumbre de uma eternidade que é difícil de compreender.
+		
+		-
+		~set effect = none
+		
+		Então, você vê o buraco de minhoca, enorme em um céu estrelado. Você olha para baixo e se vê em um planalto, olhando para cima. Você reconhece o lugar, um penhasco de árvores retorcidas não muito longe da colônia, iluminado pela bioluminescência da estação “Glow”. Esse _você_ parece expectante, como se estivesse esperando por algo grandioso, algo que mudará _tudo_.
+		
+		A visão é nítida e você sente... um senso de controle, de uma forma que não sentia desde que começou a ter essas visões. Você sabe que precisa ir até lá.
+	
+		-
+	
+		~set effect = fadeToBlack
+		~set bg = cave
+		~set mem_artifactsBossDone = 3
+		~set skill_stress - 25
+		~set card = headache
+		
+		Você acorda se sentindo revigorado. Sua dor de cabeça desapareceu.
+		
+		Você ainda está um pouco tonta, mas a sensação de que o ambiente estava girando passou, e tudo voltou a ser como antes, uma única realidade. As vibrações cessaram.
+		
+		-
+		~setif !mem_dead_dys ? left = dys
+		
+		[if !mem_dead_dys]
+			O rosto de Dys preenche sua visão. "[Name]!", ele exclama. "[Name]! Você está bem?"
+		[else]
+			Você não tem ninguém com quem compartilhar esse evento bizarro. Será que Utopia e os outros sequer acreditarão em você?
+		[end]
+		
+		** Conte ao Dys o que você viu.
+			~if !mem_dead_dys
+			
+			Ele ouve com admiração, e depois com desânimo, enquanto você descreve suas visões. "Por que eu não percebi isso...", ele suspira. "Eu também estive aqui... Quero saber de tudo!"
+			
+			*** Inclua os detalhes mais interessantes.
+				~set love_dys++
+				~set mem_flirt_dys
+				
+				Você diz a Dys que teve visões de você e dele... em momentos íntimos. O rosto dele fica vermelho.
+				
+				[if mem_date_dys]
+					"Você... _viu_ isso?", ele gagueja. "U-uau..."
+					
+					Ele segura sua mão.
+				[else]
+					"O quê? O que foi isso?", ele exclama, com a voz estrangulada. "Quer dizer... sem... sem minhas roupas? Ah... hum..."
+					
+					Ele desvia o olhar, envergonhado.
+				[end]
+				
+				>>>
+			
+			*** Conte a ele sobre seus sonhos.
+				~if hog_numLives // for the hog icon
+				
+				Você conta para Dys sobre como você não apenas viu todas aquelas visões... mas que você acredita que elas são _reais_. Você as viveu – ou, pelo menos, algumas delas. Elas são tão reais quanto a vida que você está vivendo agora.
+				
+				Ele ouve atentamente e, em seguida, acena com a cabeça. "Eu acredito em você", ele diz, simplesmente. Você o olha, chocada, mas ele apenas estende a mão e coloca a palma sobre a sua. "Eu sei como é quando as pessoas não acreditam. Não vou fazer isso com você."
+				
+				Você ainda não sabe o que tudo isso significa, mas está um passo mais perto de descobrir.
+				
+				> finish
+			
+			*** Concentre-se apenas na parte científica disso.
+				~set skill_reasoning++
+				
+				Você mal compreende as palavras que saem da sua própria boca – palavras como _ressonância_, _contínuo_ e _reinterpretações paradoxais_.
+				
+				"Você está falando como o Tangent", diz Dys, e, pela primeira vez, isso não soa como um insulto.
+				
+				> finish
+		
+		** Não conte para o Dys.
+			~if !mem_dead_dys
+			~set love_dys--
+			
+			Você balança a cabeça. "O quê?!" Dys exclama. "Ah, _por favor_! Eu estive aqui durante todo o tempo!"
+			
+			Ele se afasta, e seus passos ecoam de forma estranha no pequeno cômodo.
+			
+			> finish
+		
+		** Saia daqui.
+			> finish
+		
+	*= finish
+		~set bg = ruins
+	
+		Você sente que acabou de receber uma espécie de... _profecia mega_, mas foi tudo demais de uma vez e muito difícil de entender. 
+		
+		Será que o Domínio Convergente conseguiria processar esse tipo de informação? Seria capaz de recordar vidas passadas, como você? É para isso que este local, este “observatório”, foi projetado?
+		
+		-
+		~set mem_job_exploreGlow = true
+		
+		A única coisa que você lembra com clareza das visões é a imagem de si mesmo durante a estação do “Glow”, parado no topo daquela encosta rochosa, logo fora da colônia.
+		
+		Esperando por _algo_.
+		
+		> snippet_doneboss
+		
+	*=leave
+		~call keep
+		~set bg = ruins
+		~setif !mem_dead_dys ? left = dys
+		
+		[if !mem_dead_dys]
+			Dys teve que praticamente te arrastar para fora de lá, pois a força da _aquela coisa_ era muito grande.
+			
+			Quando você retorna ao ponto de lançamento do planador e consegue pensar com clareza novamente, você se sente bem de novo e se pergunta o que aconteceu. Dys também se sente assim. Ele decide ir com você, em vez de explorar sozinho.
+		[else]
+			Você mal se lembra de ter saído de lá ou de ter retornado ao ponto de lançamento do planador, mas, assim que você se afasta o suficiente da _coisa_, sua mente volta a funcionar.
+			
+			Talvez você deva voltar aqui outro dia... ou talvez não.
+		[end]
+		
+		> snippet_doneboss
+	
+	*= blackout
+		~set effect = fadeToBlack
+		~set bg = expeditionsReturn
+		~set right = utopia
+		~setif !mem_dead_dys ? left = dys
+		~set status = injured
+		
+		Você perde a consciência.
+		
+		[if !mem_dead_dys]
+			Quando você acorda, está de volta ao local de coleta. Dys deve ter te tirado de lá e pedido ajuda.
+		[else]
+			Quando você acorda, está de volta ao local de coleta. Você não sabe como chegou até ali.
+			
+			Utopia disse que ela simplesmente se virou e, de repente, você estava ali, deitado no chão do depósito.
+		[end]
+		
+		Sua dor de cabeça desapareceu, e um exame médico não revelou nada de _errado_ em você, mas você se sente completamente fraco e exausto.
+		
+		** Volte para casa.
+			~call goHome()
+		
+		
+// last boss repeats forever and is boring, you get an info tidbit the first few times
+=== artifactsBoss4Repeat ==============================================
+	~if job = artifacts
+	~if mapspot = high_boss
+	~if story_artifactsBoss3Pyramid >= 1
+	~if !story_artifactsBoss4Repeat || story_artifactsBoss4Repeat >= 1
+	~if mem_artifactsBossDone == 3
+	~if repeat
+	
+	~set sprite = alienBuilding
+	
+	~set bg = ruins
+	~setif !mem_dead_dys ? left = dys
+	
+	~set mem_artifactsBossDone++
+	
+	[if !mem_dead_dys]
+		Você está de volta ao observatório do buraco de minhoca, acompanhado de Dys, apenas para explorar. Quem sabe o que você poderá encontrar?
+	[else]
+		Você está de volta ao observatório do buraco de minhoca, apenas para dar uma olhada. Quem sabe o que você pode encontrar?
+	[end]
+	
+	* Explore aleatoriamente.
+		~if first
+		
+		Você tenta usar todos os elevadores, com muita coragem. Alguns estão quebrados. Um deles fica preso por uma hora, e você pensa que vai morrer ali dentro, mas então, de repente, volta a funcionar.
+		
+		Então, você encontra o orbe solar.
+		
+		-
+		~set bg = cave_array
+		~setif !mem_dead_dys ? left = dys
+		
+		É um quarto deslumbrante, localizado sob uma das pirâmides menores. A luz que emana do seu dispositivo holográfico reflete nos cristais, criando um arco-íris de cores que ilumina as paredes e o teto, formando constelações familiares.
+		
+		Há uma enorme placa de cristal embutida na parede, com gravuras profundas – provavelmente escrita do Domínio Convergente, e talvez um tipo de mapa? No centro, há uma representação clara de um buraco de minhoca. Linhas se estendem do buraco de minhoca para outros pontos no mapa, e há muitos outros símbolos que você não consegue decifrar.
+		
+		O cristal está fragmentado em pedaços, como se pudesse se mover, mas permanece imóvel e escuro, e provavelmente está assim há milhares de anos.
+		
+		-
+		
+		Você passa as mãos pela superfície do painel, procurando uma maneira de ligá-lo. Seus dedos encontram uma fenda.
+
+		[if call_hasCard(device)]
+			[if story_artifactsDysMonitoring]
+				Você revira suas bolsas em busca de... ah, sim! É isso! O dispositivo que você pegou na estação de monitoramento, com a ajuda de Dys. É exatamente o que precisamos.
+			[else]
+				Após uma análise mais detalhada, parece que este objeto corresponde a um dos artefatos que você coletou durante suas pesquisas.
+			[end]
+		[else]
+			[if !mem_dead_dys]
+				"Espere", diz Dys, "isso parece familiar". Ele tira um artefato de cristal brilhante das costas. "Podemos tentar usar isso?"
+			[else]
+				Você procura insistentemente pelo cômodo, tentando encontrar algo que se encaixe naquele compartimento peculiar. Eventualmente, você encontra um pequeno dispositivo de cristal jogado no chão – você quase não o notou, pensando que era um dos que estavam fixados na parede.
+			[end]
+		[end]
+		
+		Você encaixa o dispositivo luminoso na fenda.
+		
+		-
+		
+		Os painéis de cristal na parede ganham vida, e os símbolos gravados neles começam a brilhar. Eles começam a se mover de uma maneira estranhamente orgânica, como se estivessem derretendo em água e deslizando pela superfície, reorganizando-se. Não se trata apenas de escrita; a própria superfície do painel se eleva e abaixa, como se fosse braile.
+		
+		Os símbolos pulsam e brilham com a mesma tonalidade roxo-rosa vibrante do dispositivo, e você percebe que ele deve ser uma fonte de energia. Uma bateria de domínio convergente.
+		
+		-
+		~set skill_engineering++
+		
+		 É como... um modelo do sistema solar? Para o buraco de minhoca? Isso deve ser um dos exemplos mais bem preservados da tecnologia do Domínio Convergente que vocês encontraram até agora! E um excelente exemplo da escrita deles.
+		 
+		 [if story_sym8Overseer]
+			É incrível pensar que os “Gardeners” são mais uma peça de tecnologia antiga, assim como este lugar.
+		[end]
+		
+		-
+		
+		Você está começando a decifrar os símbolos da língua do Convergidor. 
+
+		Você pode reconhecer os símbolos de Vertumna, do buraco de minhoca e de Converger, e verbos básicos como _ser_ e _ir_, e um que parece significar _dobrar_ ou _torcer_, que é usado em todos os lugares.
+		
+		Começa a ficar mais fácil. Você pensa que sua breve conexão com o Array deixou algumas palavras do vocabulário do Converger em seu subconsciente.
+		
+		-
+		~set skill_engineering++
+		~set skill_kudos + 10
+		
+		É muita informação para processar, e já está ficando tarde. É melhor trazer todas as suas gravações e deixar que a Congruence e o restante da equipe de arqueologia as analisem um pouco. Eles ficarão muito felizes!
+	
+	* Retorne ao orbe celestial.
+		~if !first
+		~set bg = cave_array
+
+		Você observa algumas coisas pelo caminho e acaba retornando ao orrery. Você ainda está bastante apreensivo em relação à pirâmide principal, pois ela começou a funcionar novamente, e você está começando a sentir uma leve dor de cabeça ao se aproximar dela.
+		
+		-
+		
+		Você ativa o orrery e continua a estudar os glifos. Os painéis de cristal se reorganizam, e você descobre que pode pressionar partes deles para fazê-los se mover, com os painéis deslizando e os símbolos se dissolvendo e se reformando de uma maneira estranha.
+		
+		Você pode pensar que isso é uma espécie de monitor de computador com sistema Braille adaptado para pessoas com deficiência visual, ou talvez uma lousa digital. Talvez você esteja lendo registros de 20.000 anos atrás, deixados pelos pesquisadores que trabalharam neste observatório de buraco de minhoca.
+		
+		-
+		~set skill_engineering++
+		~set skill_kudos + 10
+		
+		[if mem_artifactsBossDone == 4]
+		
+			Ao examinar os símbolos, você consegue perceber que o buraco de minhoca não leva apenas de volta à Terra, mas a muitos mundos diferentes. Existem diagramas que mostram todos eles, e dados coletados de milhares de planetas, alguns habitáveis e outros não.
+			
+			O Domínio Convergente deve ter sido um povo ávido por colonizar... ou talvez você esteja testemunhando seus últimos e desesperados esforços como civilização, tentando encontrar um lugar para escapar da turbulência que ocorre aqui.
+			
+		[else if mem_artifactsBossDone == 5]
+		
+			Ao examinar os símbolos, você começa a entender melhor o buraco de minhoca. Ele não apenas cria uma fenda no espaço, mas também no tempo e em outras dimensões, causando uma série de resultados e efeitos imprevisíveis no planeta.
+			
+			Mesmo o Domínio Convergente não tinha certeza do que exatamente fazia, mas parecia que eles não se importavam muito. Eles queriam aproveitar a energia da singularidade no centro do buraco de minhoca para alimentar sua civilização.
+			
+			Eles construíram esses observatórios para extrair energia do buraco de minhoca e amplificá-la. Incorporaram essa energia em sua tecnologia, utilizando-a para alimentar seus dispositivos de impacto e outras máquinas. Os quatro dispositivos de impacto presentes aqui fortalecem as linhas de energia, bombeando essa energia para outros dispositivos de impacto localizados em áreas distantes.
+
+		[else if mem_artifactsBossDone == 6]
+		
+			Você traça a história do Domínio Convergente até sua conclusão inevitável: quando este planeta se tornou inabitável, eles construíram naves e partiram através do buraco de minhoca para algum outro lugar.
+			
+			Talvez eles voltem um dia.
+
+		[else]
+		
+			Você não descobre nada de novo, mas verifica traduções anteriores e faz mais anotações. Nunca se tem muitas anotações.
+
+		[end]

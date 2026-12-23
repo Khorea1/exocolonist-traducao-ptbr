@@ -1,0 +1,2483 @@
+
+=== gameStartIntro ==============================================
+	// can only be called directly
+	~if location = none
+
+	// no jobs available until talking to dad
+
+	~set mem_leader = eudicot
+	~set mem_chiefSurveyor = tonin
+	~set mem_anemoneNick = Anemone
+	~set mem_anneNick = Auntie Seedent
+	~set mem_anneNickShort = Auntie
+	// in case something goes wrong while acquiring a pet
+	~set mem_hopeyeName = Hopeye
+	~set mem_vrikiName = Vriki
+	~set mem_unisaurName = Unisaur
+	~set mem_surveyPhotosynthsName = sunbasker
+
+	// numLives incremented when you die or reach age 20, is 1 on first playthrough, 2 on second
+	~setif hog_numLives == 0 ? hog_numLives = 1
+	// hog_numLives won't increment unless this is true, and will set this to false after
+	// so death-reload-death doesn't increment numLives twice unless you start a new game in between
+	~set hog_lifeStarted = true
+	
+	// don't show cards that were awarded above here
+	//~call clearcards()
+	// don't show any cards during this event the first time you run it
+	//~callif !call_setting(disableTutorialMessages) && !hog_firstBirthday ? hideAllCards()
+	// ~callif hog_numLives <= 1 ? hideAllCards()
+	
+	// ~callif hog_numLives <= 1 ? hideButtonCards() // moved
+	~call hideAllMenus()
+	// never skip forward or show a SkipSeenText checkbox during this event
+	~call preventSeenSkip
+	
+	// you start off knowing some basic facts about some dateables
+	~call charafact(anemone, name)
+	~call charafact(cal, name)
+	~call charafact(tang, name)
+	//~call charafact(dys, name) he keeps this secret
+	~call charafact(marz, name)
+	~call charafact(tammy, name)
+	
+	// starting charas appear on map
+	~set mem_map_anemone
+	~set mem_map_cal
+	~set mem_map_tang
+	~set mem_map_dys
+	~set mem_map_marz
+	~set mem_map_tammy
+	~set mem_map_mom
+	~set mem_map_dad
+	~set mem_map_tonin
+	~set mem_map_utopia
+	
+	// start with almost half a heart for early game kids (but not mem_met)
+	// all love is doubled so +2 means almost half a heart (+4)
+	~set love_anemone + 2
+	~set love_cal +2
+	~set love_tang + 2
+	~set love_dys + 2
+	~set love_marz + 2
+	~set love_tammy + 2
+	
+	// sol always starts with +10 empathy because they aren't a sociopath
+	~set skill_empathy + 10
+	
+	// don't show names or love or skill changes
+	~call clearunlock()
+	~call clearchanges()
+			
+	// shut up main menu music
+	~set effect = silence
+	// shut up panting dog during undo
+	~call stopAllLoopingSounds
+	
+/******************************************************************************* }*/
+/** Epilogue - fire *************************************************************/
+/******************************************************************************* {*/
+
+	// subtle black boxes instead of blue ones
+	~call fancyMode(true)
+	~set bg = starfield
+	// very slowly fade from main menu to starfield
+	~set effect = slowTransition
+	
+	// starts with no text, just Wake Up button in middle of screen after 3 seconds
+	
+	* Acorde.
+		// first life
+		~if hog_numLives <= 1
+		~if !hog_shipDestroyed
+		~setif call_isDebug() ? hog_numLives = 1
+		~call hideButtonCards()
+		~call fancyMode(true)
+		
+		Aviso:
+		
+		Este jogo aborda temas adultos e pode não ser adequado para todos os jogadores.
+		
+		Por favor, consulte os avisos de conteúdo no menu do sistema para uma lista detalhada dos temas e eventos abordados.
+		
+		** Continuar.
+			> introFirstFire
+	
+	* Acorde de Novo.
+		// second plus life
+		~if hog_numLives > 1
+		~if !hog_shipDestroyed
+		~setif call_isDebug() && hog_numLives <= 1 ? hog_numLives = 2
+		~call cheevo(general_second_life)
+		~call fancyMode(true)
+		
+		Aviso:
+		
+		Este jogo aborda temas adultos e pode não ser adequado para todos os jogadores.
+		
+		Por favor, consulte os avisos de conteúdo no menu do sistema para uma lista detalhada dos temas e eventos abordados.
+		
+		** Continuar.
+			// play the fire animation every life not just the first
+			> introFirstFire
+	
+	* Acordar?
+		// secret ending after blowing up the wormhole
+		~if hog_shipDestroyed
+		> introShipDestroyed
+		
+	* DEBUG - Animação de introdução - PRIMEIRA Vida.
+		~if call_isDebug()
+		~set hog_numLives = 1
+		~call hideButtonCards()
+		> introFirstFire
+	
+	* DEBUG - Ignorar animação - PRIMEIRA Vida.
+		~if call_isDebug()
+		~set hog_numLives = 1
+		~call hideButtonCards()
+		> question1
+	
+	* DEBUG - Ignorar animação - SECOND Life.
+		~if call_isDebug()
+		~set hog_numLives = 2
+		> question1
+		
+	* DEBUG - Ir diretamente para a enfermaria.
+		~if call_isDebug()
+		
+		// pick first answers for every question
+		~call setName(null, Solanaceae)
+		~call setGenderAppearance(female)
+		~call setGenderPronouns(female)
+		
+			~set card_hidden = physical0
+			~set card_hidden = mental0
+			~set card_hidden = social0
+			~set card_hidden = physical1
+			~set card_hidden = mental1
+			~set card_hidden = social1
+			
+			~set mem_work_farm + 5
+			~set skill_biology + 5
+			~set card_hidden = introTrowel
+			~set card_hidden = physical1
+	
+			~set mem_introBook = knight
+			~set mem_factionTrad + 10
+			~set skill_creativity + 5
+			~set card_hidden = tradition
+			~set card_hidden = physical1
+			~set card_hidden = mental1
+		
+		~set skill_perception + 10
+		~set mem_perk = eyes
+		~set card = perk_eyes
+		~set card_hidden = physical1
+	
+		~set mem_childfriend = anemone
+		~set mem_met_anemone
+		~set love_anemone + 5
+		~set skill_toughness + 5
+		~set skill_combat + 5
+		~set card_hidden = anemone1
+		~set card_hidden = physical2
+		
+		~set love_anemone++
+		~set skill_rebellion + 5
+		
+		~set skill_stress + 30
+		
+		~set skill_stress - 10
+		~set love_tang++
+		~set card_hidden = toughFace
+		~set card_hidden = physical2
+			
+		~call fancyMode(false)
+		~call showmenu(skills)
+		~call showmenu(toolbar)
+		~call showmenu(portrait)
+		> medbayContinue
+	
+	* DEBUG - Sair da introdução e iniciar a primeira semana.
+		~if call_isDebug()
+		
+		// pick first answers for every question
+		~call setName(null, Solanaceae)
+		~call setGenderAppearance(female)
+		~call setGenderPronouns(female)
+		
+			~set card_hidden = physical0
+			~set card_hidden = mental0
+			~set card_hidden = social0
+			~set card_hidden = physical1
+			~set card_hidden = mental1
+			~set card_hidden = social1
+			
+			~set mem_work_farm + 5
+			~set skill_biology + 5
+			~set card_hidden = introTrowel
+			~set card_hidden = physical1
+	
+			~set mem_introBook = knight
+			~set mem_factionTrad + 10
+			~set skill_creativity + 5
+			~set card_hidden = tradition
+			~set card_hidden = physical1
+			~set card_hidden = mental1
+		
+		~set skill_perception + 10
+		~set mem_perk = eyes
+		~set card = perk_eyes
+		~set card_hidden = physical1
+	
+		~set mem_childfriend = anemone
+		~set mem_met_anemone
+		~set love_anemone + 5
+		~set skill_toughness + 5
+		~set skill_combat + 5
+		~set card_hidden = anemone1
+		~set card_hidden = physical2
+		
+		~set love_anemone++
+		~set skill_rebellion + 5
+		
+		~set skill_stress + 30
+		
+		~set skill_stress - 10
+		~set love_tang++
+		~set card_hidden = toughFace
+		~set card_hidden = physical2
+			
+		> landing
+		
+	* DEBUG - Ignorar tutorial - Social.
+		~if call_isDebug()
+		
+		// pick first answers for every question
+		~call setName(null, Sol)
+		~call setGenderAppearance(male)
+		~call setGenderPronouns(male)
+	
+			~set card_hidden = physical0
+			~set card_hidden = mental0
+			~set card_hidden = social0
+			~set card_hidden = physical1
+			~set card_hidden = mental1
+			~set card_hidden = social1
+				
+			~set mem_work_quarters + 5
+			~set skill_empathy + 5
+			~set card_hidden = introDoll
+			~set card_hidden = social1
+	
+			~set mem_introBook = superhero
+			~set mem_factionLefty + 10
+			~set skill_combat + 5
+			~set card_hidden = idealism
+			~set card_hidden = social1
+			~set card_hidden = physical1
+		
+		~set skill_creativity + 10
+		~set mem_perk = extraFingers
+		~set card = perk_extrafingers
+		~set card_hidden = social1
+	
+		~set mem_childfriend = marz
+		~set mem_met_marz
+		~set love_marz + 5
+		~set skill_persuasion + 5
+		~set skill_organization + 5
+		~set card_hidden = marz1
+		~set card_hidden = social2
+		
+		~set skill_rebellion - 5
+		~set skill_empathy + 5
+		
+		~set skill_stress + 30
+		
+		~set skill_stress - 10
+		~set love_tammy++
+		~set love_marz++
+		~set card_hidden = stressCry
+		~set card_hidden = social2
+			
+		> skipTutorial
+	
+	* DEBUG - Ignorar Tutorial - Mental.
+		~if call_isDebug()
+		
+		// pick first answers for every question
+		~call setName(null, Solane)
+		~call setGenderAppearance(nonbinary)
+		~call setGenderPronouns(nonbinary)
+		
+			~set card_hidden = physical0
+			~set card_hidden = mental0
+			~set card_hidden = social0
+			~set card_hidden = physical1
+			~set card_hidden = mental1
+			~set card_hidden = social1
+			
+			~set mem_work_expeditions + 5
+			~set skill_animals + 5
+			~set card_hidden = introBook
+			~set card_hidden = mental1
+	
+			~set mem_introBook = futuredog
+			~set mem_factionFuturist + 10
+			~set skill_engineering + 5
+			~set card_hidden = futurism
+			~set card_hidden = mental1
+			~set card_hidden = social1
+		
+		~set skill_reasoning + 10
+		~set mem_perk = spongyBrain
+		~set card = perk_spongybrain
+		~set card_hidden = mental1
+		
+		~set mem_childfriend = tang
+		~set mem_met_tang
+		~set love_tang + 5
+		~set skill_reasoning + 5
+		~set skill_engineering + 5
+		~set card_hidden = tang1
+		~set card_hidden = mental2
+		
+		~set skill_bravery + 5
+		~set skill_rebellion + 5
+		
+		~set skill_stress + 30
+		
+		~set skill_stress - 10
+		~set love_cal++
+		~set love_dys++
+		~set love_anemone++
+		~set card_hidden = distraction
+		~set card_hidden = mental2
+			
+		> skipTutorial
+	
+	* DEBUG - Ignorar Tutorial - Físico.
+		~if call_isDebug()
+		
+		// pick first answers for every question
+		~call setName(null, Solanaceae)
+		~call setGenderAppearance(female)
+		~call setGenderPronouns(female)
+		
+			~set card_hidden = physical0
+			~set card_hidden = mental0
+			~set card_hidden = social0
+			~set card_hidden = physical1
+			~set card_hidden = mental1
+			~set card_hidden = social1
+			
+			~set mem_work_farm + 5
+			~set skill_biology + 5
+			~set card_hidden = introTrowel
+			~set card_hidden = physical1
+	
+			~set mem_introBook = knight
+			~set mem_factionTrad + 10
+			~set skill_creativity + 5
+			~set card_hidden = tradition
+			~set card_hidden = physical1
+			~set card_hidden = mental1
+		
+		~set skill_perception + 10
+		~set mem_perk = eyes
+		~set card = perk_eyes
+		~set card_hidden = physical1
+	
+		~set mem_childfriend = anemone
+		~set mem_met_anemone
+		~set love_anemone + 5
+		~set skill_toughness + 5
+		~set skill_combat + 5
+		~set card_hidden = anemone1
+		~set card_hidden = physical2
+		
+		~set love_anemone++
+		~set skill_rebellion + 5
+		
+		~set skill_stress + 30
+		
+		~set skill_stress - 10
+		~set love_tang++
+		~set card_hidden = toughFace
+		~set card_hidden = physical2
+			
+		> skipTutorial
+	
+	*= skipTutorial
+		// skip over talking to dad and first week but skip the week's events
+		~set mem_week1dad
+		
+		// all the starting jobs available immediately
+		~set mem_job_shovel = true
+		~set mem_job_sportsball = true
+		~set mem_job_relaxLounge = true
+		~set mem_job_studyBiology = true
+		~set mem_job_studyWriting = true
+		
+		// dad gives you this on the first week
+		~set card_hidden = sunMedallion
+		
+		// skip the first couple weeks which have limited options
+		~call incrementMonthSilent()
+		~call incrementMonthSilent()
+	
+		> landing
+		
+		
+/******************************************************************************* }*/
+/** First time - Fire *************************************************************/
+/******************************************************************************* {*/
+
+	*= introFirstFire
+		// sync with main_attack19
+		// need when coming back from earth
+		~call fancyMode(true)
+		~set bg = intro
+		// doesn't seem to work if called on the same frame the bg is set? defaults to this clip anyway
+		~call animation(intro1fire)
+		~call delayText(2)
+		
+		Você acorda em meio ao caos. Uma confusão de luz, calor e fumaça...
+		
+		_Fogo!_
+		
+		-
+		
+		Sua cabeça está latejando. Você deve ter batido e desmaiado, mas não tem certeza de como chegou aqui... ou o que está acontecendo em _Vertumna_.
+		
+		Há algo importante que você precisa lembrar...
+		
+		-
+		~call animation(intro2nemmie)
+		~call delayText(2)
+		
+		// waited a bit for main menu music to fade out first
+		// prep the music that will play on the first frame of ship animation (will start muted)
+		// ~call playMusic(intro)
+		
+		Seu estômago se revira enquanto o chão desaba sob seus pés, e então, tudo se desfaz!
+		
+		-
+		
+		Seu corpo está dolorido e seus olhos ardem por causa da fumaça. Uma figura aparece em meio às chamas. É seu amigo!
+		
+		Seu... amigo?
+		
+		Espere... por que você não consegue lembrar o nome dela? Ela está gesticulando e gritando com você, mas tudo o que você ouve é um zumbido nos seus ouvidos.
+		
+		** "O que está acontecendo?"
+		
+			Você tenta falar, mas as palavras saem embaralhadas. Sua garganta se fecha, impedindo a passagem de uma grande quantidade de fumaça, e você sente tontura e confusão.
+		
+			> fireContinue
+			
+		** Saia.
+		
+			Você tenta se levantar, mas uma de suas pernas cede inutilmente sob você. Ela não consegue suportar o seu peso.
+		
+			> fireContinue
+		
+	*= fireContinue
+		~call animation(intro3door)
+		
+		Sua amiga te retira dos escombros. Ela coloca um de seus braços sobre o ombro dela e te arrasta, meio que à força, em direção à porta.
+		
+		-
+		
+		Através dela, você pode ver um crepúsculo profundo e sinistro – um azul escuro e frio, contrastando com o calor da fogueira ao seu redor.
+		
+		_É a estação do brilho..._
+		
+		-
+		~call animation(intro4dog)
+		~call delayText(2)
+		
+		_Olhos brilhantes!_
+		
+		Você balança a cabeça para tentar recuperar a visão. Seria... algum tipo de cachorro, como os da Terra?
+		
+		-
+		~call animation(intro5lunge)
+		~call delayText(4)
+		
+		A criatura uiva e avança!
+		
+		Suas mandíbulas se abrem...
+		
+		// invisible choice will be auto-called when intro5lunge animation completes, prevents closing or clicking through lunge animation
+		** [hidden]
+			> titles
+		
+
+/******************************************************************************* }*/
+/** Ship Destroyed Intro ***************************************************/
+/******************************************************************************* {*/
+
+	*= introShipDestroyed
+		~set bg = earth
+		// back to regular blue boxes
+		~call fancyMode(false)
+		
+		Você nasceu na Terra, no complexo Vertumna.
+		
+		** A boa e velha Terra.
+			= earth
+			~set bg = earth
+			// have to do this at least once before you can undestroy the wormhole
+			~set hog_shipDestroyedIntro
+			
+			Você é uma criança sensata e focada. Talvez um pouco _demais_ sensata, como seu pai diz, enquanto tenta te inspirar com histórias fantásticas de aventura.
+			
+			-
+			
+			Sua infância é tranquila, mas, à medida que você e seus amigos crescem, vocês começam a perceber que a vida fora do complexo é dura e breve para a maioria das pessoas.
+			
+			A guerra nuclear, as mudanças climáticas, a poluição e as extinções em massa tornaram o planeta inabitável muito antes do seu nascimento. Apenas os ricos vivem com conforto – os ricos, e aqueles que vivem em comunidades fechadas como a sua.
+			
+			-
+			
+			Sua instalação é autossuficiente, o que a torna um alvo para refugiados, saqueadores e, à medida que você envelhece, para milícias quase governamentais.
+			
+			Sua mãe é assassinada defendendo a propriedade quando você tem apenas dez anos. Seu pai, um botânico, nunca mais é o mesmo depois disso.
+			
+			-
+			
+			Às vezes, ele fala sobre a possibilidade de deixar a Terra, mas para onde alguém poderia ir?
+			
+			Não existe nada lá fora: nenhum planeta habitável conhecido, nenhum lugar onde seria possível construir um lar. A Lua e Marte são áridos e desabitados, e suas atmosferas são ainda mais tóxicas do que a da Terra.
+			
+			Além disso, só existe... espaço.
+			
+			-
+			
+			Ainda assim, esta noite você está sentada em um barranco gramado e observa as estrelas com um olhar melancólico.
+			
+			[if hog_acceptedEarth]
+				Você se esforçará para fazer o bem, para melhorar a vida das outras pessoas e para reparar este mundo. Talvez, um dia, se muitas pessoas como você trabalharem em direção a esse objetivo, você possa transformar a Terra no paraíso que você imagina que ela poderia ser.
+				
+			[else]
+				Em algum lugar, ao longe, você ouve o som do alarme de ataque, que começa seu chamado melancólico. Você pega seu rifle e se dirige ao ponto de acesso para defender sua base contra ameaças externas.
+			[end]
+			
+			*** Fim.
+				~call endGame(earth)
+		
+		** De novo? Mesmo?
+			~if hog_shipDestroyedIntro
+			
+			~set bg = starfield
+			
+			"Ah... você não gostou desse final para a sua história, não é? Não é épico o suficiente para você?"
+			
+			-
+			~set left = solold
+			
+			Um rosto conhecido segura os fios do destino em suas mãos enrugadas.
+			
+			"Provavelmente não deveríamos ter destruído aquele buraco de minhoca, não é? Sem o buraco de minhoca, nossa aventura termina antes mesmo de começar. Sem viagens espaciais, sem acidentes com buracos de minhoca, sem segredos antigos... seria terrivelmente entediante."
+			
+			"Por outro lado, Vertumna está livre de qualquer interferência humana...", eles suspiram. "Em todas as linhas do tempo."
+			
+			*** "Será que podemos... _desfazer_ o buraco de minhoca?"
+				~set hog_shipDestroyed = false
+				
+				O ancião murmura, e o som dissonante de muitas vozes se funde em uma única melodia.
+
+				"Certo," eles dizem, após alguns momentos de reflexão. "Talvez ainda tenhamos assuntos pendentes em Vertumna."
+				
+				-
+				~set charas = none
+				
+				"Espere, isso pode doer um pouco..."
+				
+				**** Acorde.
+					// back to the original intro animation
+					> introFirstFire
+			
+			*** "Você está certo, a Terra é o nosso lar."
+				~set hog_acceptedEarth
+			
+				O ancião acena com a cabeça.
+				
+				"Então, vamos voltar ao assunto."
+				
+				> earth
+	
+	
+/******************************************************************************* }*/
+/** Title screen ******************************************************************/
+/******************************************************************************* {*/
+
+	*= titles
+		~call clearText
+		// calls RestartUnmuteMusic from the animation timeline once loaded
+		~set bg = intro_titles
+		// make sure that dog stopped panting
+		~call stopAllLoopingSounds
+		
+		// invisible choice will be auto-called when animation completes, prevents closing
+		** [hidden]
+			> question1
+		
+
+/******************************************************************************* }*/
+/** Question 1 - name and gender ********************************************/
+/******************************************************************************* {*/
+
+	*= question1
+		// back to regular blue boxes
+		~call fancyMode(false)
+		// make double sure that dog stopped panting
+		~call stopAllLoopingSounds
+		
+		Você nasceu na Stratosfera, a primeira nave colônia da Terra, em um momento em que ela já havia percorrido metade de sua jornada de vinte anos até um buraco de minhoca na borda do sistema solar.
+		
+		-
+		~set bg = intro_titles
+		~call animation(titles3space)
+		// will use SoundManagerIntro to start it on the right beat
+		// then intro_loop will come in after exactly some seconds
+		// ~call playMusic(intro_bridge)
+		
+		~set midleft = dad
+		~set midright = mom
+		
+		Seus pais são responsáveis pelos jardins hidropônicos, que fornecem ar fresco e vegetais para o navio.
+		
+		Assim como os outros colonos, eles escolheram corajosamente embarcar nessa viagem de ida para o planeta inexplorado Vertumna IV, na esperança de escapar dos problemas da Terra.
+		
+		Eles te criaram da maneira tradicional, unindo seus genes, assim como uniram suas culturas e tradições. Eles te chamam de:
+			
+			** Solanaceae.
+				~call setName(null, Solanaceae)
+				
+				> question1gender
+				
+			** Solana.
+				~call setName(null, Solana)
+				
+				> question1gender
+				
+			** Solane.
+				~call setName(null, Solane)
+				
+				> question1gender
+				
+			** Outra coisa.
+				// prompt for name
+				~call setName(question1gender)
+				
+				*** [hidden]
+					// unused, prevent story from closing
+		
+	*= question1gender
+		// don't show getting these cards either first time or return
+		~set card_hidden = physical0
+		~set card_hidden = mental0
+		~set card_hidden = social0
+		~set card_hidden = physical1
+		~set card_hidden = mental1
+		~set card_hidden = social1
+		
+		// cards will be shown here only on return
+		~call showmenu(intro)
+	
+		~set bg = creche
+		// hack: using both spacer and hidden force a smaller scale Sol
+		~set midright = sol
+		~set left = spacer
+		~set right = hidden
+
+		Você é uma criança cheia de energia e com uma imaginação muito fértil. Às vezes, sua mãe diz que essa imaginação é _demais_.
+		
+		_(Utilize os controles deslizantes à esquerda para escolher os pronomes e a aparência do personagem, que podem ser alterados a qualquer momento.)_
+	
+		** ...
+			~if hog_numLives <= 1
+			// skip early gift and bedtime story, cards awarded by chara choice
+			> question4first
+			
+		** ...
+			~if hog_numLives > 1
+			> question2return
+			
+	
+/******************************************************************************* }*/
+/** Question 2 (Return only) - birthday present *************************************/
+/******************************************************************************* {*/
+
+	*= question2return
+		~call showmenu(portrait)
+		~call showmenu(intro)
+		
+		// sol moves and faces right
+		~set bg = creche
+		~set midright = sol_happy
+		~set left = spacer
+		~set right = hidden
+		
+		Suas primeiras memórias remontam ao seu quarto aniversário. Havia um bolo grande com um efeito holográfico que _parecia_ fogo, mas quando você estendeu a mão para tocá-lo, tudo o que conseguiu pegar foi um punhado de glacê. Que delícia!
+		
+		Seu presente favorito é:
+		
+		** A pá de jardinagem da sua mãe.
+			~set mem_work_farm + 5
+			~set skill_biology + 5
+			~set card = introTrowel
+			~set card_hidden = physical1
+			
+			Você realmente não precisa de pás para a hidroponia, mas um dia você estará em um planeta com terra de verdade!
+			
+			Por enquanto, você pode brincar em um monte de areia de silício limpa e ajudar sua mãe a colher morangos cultivados em hidroponia.
+			
+			> question3return
+			
+		** Um livro sobre animais, presente do seu pai.
+			~set mem_work_expeditions + 5
+			~set skill_animals + 5
+			~set card = introBook
+			~set card_hidden = mental1
+			
+			A melhor parte é o capítulo sobre os dinossauros!
+			
+			A Terra tinha muitos animais, mas não há nenhum a bordo da Stratospheric. Meu pai diz que Vertumna pode ter animais, mas não saberemos até nos aproximarmos.
+			
+			Você segue seu pai pelos jardins, fingindo ser um dinossauro.
+			
+			> question3return
+			
+		** Uma boneca da marca [=mem_anneNick].
+			~set mem_work_quarters + 5
+			~set skill_empathy + 5
+			~set card = introDoll
+			~set card_hidden = social1
+			
+			Você carrega aquela boneca para todos os lugares e a alimenta com uma colherzinha que encontrou na cozinha.
+			
+			[=mem_anneNick] ajuda a cuidar de todas as crianças dos colonos. Sua filha, Anemone, tem a mesma idade que você, mas _ela_ não gosta de bonecas.
+			
+			> question3return
+			
+		** O velho chapéu do Capitão Eudicot.
+			~set mem_work_command + 5
+			~set skill_persuasion + 5
+			~set card = introHat
+			~set card_hidden = social1
+			
+			A capitã é responsável por toda a operação do navio. Ele é muito grande e, além disso, muito antigo.
+			
+			Ela geralmente não tem tempo para conversar com crianças. Seu pai diz que o trabalho dela é muito importante.
+			
+			> question3return
+			
+		** Tablet educativo da Professora Hal.
+			~set mem_work_engineering + 5
+			~set skill_reasoning + 5
+			~set card = introTablet
+			~set card_hidden = mental1
+			
+			Hal trabalha na área da ciência, que é fundamental para o funcionamento do projeto. Além disso, ele também ministra aulas para as crianças mais velhas.
+			
+			O tablet possui alguns jogos que ensinam matemática através de imagens, e também tem muitas letras que você ainda não consegue ler.
+			
+			> question3return
+			
+		** Uma bola esportiva da Security Chief, marca Rhett.
+			~set mem_work_garrison + 5
+			~set skill_toughness + 5
+			~set card = introSportsball
+			~set card_hidden = physical1
+			
+			Você chuta aquela bola pelos corredores o dia todo. Você quer brincar com o Kom e as outras crianças mais velhas, mas o chefe de segurança, Rhett, diz que você deveria esperar alguns anos.
+			
+			Ele parece ser uma pessoa legal. Você não entende por que as crianças mais velhas têm medo dele.
+	
+			> question3return
+
+	
+/******************************************************************************* }*/
+/** Question 3 (Return only) - bedtime story *************************************/
+/******************************************************************************* {*/
+
+	// only on if hog_numLives >= 2
+	*= question3return
+	
+		// temporarily hide sol and intro menu, it will be back
+		~call hidemenu(intro)
+		
+		~set bg = bedroom
+		~set left = dad
+		
+		[if hog_numLives < 3]
+			Desde que você consegue se lembrar, você tem sonhos vívidos todas as noites. Você sonha com estranhos que parecem tão familiares, e com vastos espaços muito diferentes da estratosfera. Às vezes, os sonhos são ruins, e isso te deixa com medo de dormir.
+		[else]
+			Desde que você consegue se lembrar, você tem sonhos vívidos todas as noites. Você sonha com seus amigos, mas eles parecem mais crescidos. Você também sonha com seus pais, mas eles parecem mais sérios. À noite, você explora uma vasta e inexplorada região selvagem sob um céu aberto, apreciando a sensação da chuva em seu rosto.
+			
+			Às vezes, acontece... você sonha com monstros. E, por vezes, esses pesadelos te deixam com medo de dormir.
+		[end]
+		
+		Então, todas as noites, antes de vocês irem para a cama, seu pai conta uma história para vocês.
+		
+		-
+		
+		Você frequentemente pede histórias sobre a Terra, um lugar que você só viu em vídeos holográficos.
+		
+		Seu pai não quer falar sobre isso. "Que tal deixarmos isso para outra hora", ele dirá, ou "talvez quando você for mais velho."
+
+		Ele prefere histórias inventadas. Sua favorita é:
+		
+		** Sir Knight e a Princesa das Saias.
+			~set mem_introBook = knight
+			~set mem_factionTrad + 10
+			~set skill_creativity + 5
+			~set card = tradition
+			~set card_hidden = physical1
+			
+			As coisas eram muito melhores na Terra medieval, quando os homens lutavam contra dragões e as mulheres eram tão belas que unicórnios vinham ajudá-las se elas estivessem em apuros.
+			
+			Tudo estava tão romântico, natural e perfeito. É assim que a gente espera que o Vertumna seja.
+			
+			> question4
+			
+		** Guerreiros da Justiça, Super-Heróis.
+			~set mem_introBook = superhero
+			~set mem_factionLefty + 10
+			~set skill_combat + 5
+			~set card = idealism
+			~set card_hidden = social1
+			
+			Eles lutam pelos mais vulneráveis nas ruas da cidade, e amam a todos, exceto os vilões, que são cruéis e tentam levar todo o dinheiro para si.
+			
+			"Essa também é a minha favorita", diz seu pai.
+			
+			> question4
+			
+		** Futuredog e os Cadetes Espaciais.
+			~set mem_introBook = futuredog
+			~set mem_factionFuturist + 10
+			~set skill_engineering + 5
+			~set card = futurism
+			~set card_hidden = mental1
+			
+			O Futuredog pode se transformar em um feixe de luz que os cadetes podem usar para se locomover. Eles vivem aventuras nos confins do espaço.
+			
+			Mais ou menos como você!
+			
+			> question4
+			
+		** Histórias dos seus sonhos.
+			~if hog_overseer
+			~set mem_delusions++
+			~set skill_bravery + 5
+			~set card = dreamPeople // no delusions in intro
+			~set card_hidden = social2
+			
+			Você sempre foi estranha dessa maneira. Você insiste para que ele lhe conte histórias sobre alienígenas chamados “Jardineiros” e afirma que eles são pessoas reais com quem você já se encontrou.
+			
+			Ou... vamos nos encontrar. Ou algo assim.
+			
+			-
+			
+			Eles vêm dos seus sonhos, mas parecem tão reais! É mais como se fosse uma lembrança...
+			
+			É difícil explicar. Sua família não entende, mas seu pai está feliz em participar de brincadeiras de faz de conta. Juntos, vocês inventam novas aventuras para os Jardineiros todas as noites.
+			
+			> question4
+			
+		** Manuais de Engenharia Naval.
+			~if hog_secondEngineer
+			~set skill_engineering + 5
+			~set mem_factionFuturist + 10
+			~set var_engineeringBooks
+			~set card = engineeringBooks
+			~set card_hidden = mental2
+			
+			Esqueça a ficção – você se sente estranhamente atraído pelos diagramas e equações de um manual que, por acaso, acabou nas prateleiras de livros infantis.
+			
+			Você passa horas tentando decifrar o significado dessas imagens enigmáticas. Seu pai tenta explicá-las da melhor maneira que pode.
+			
+			> question4
+			
+			
+/******************************************************************************* }*/
+/** Question 4 - genetic enhancement *****************************************/
+/******************************************************************************* {*/
+
+	// first time skip questions 2 and 3 and jump right to here
+
+	*= question4first
+		~call showmenu(toolbar)
+		~call showmenu(portrait)
+		~call showmenu(skills)
+		~call showmenu(intro)
+		
+		~set bg = bedroom
+		~set midright = sol_happy
+		~set left = spacer
+		~set right = hidden
+		
+		Você tem sonhos vívidos de coisas que nunca experimentou: terra sob seus pés, céus acima de você, florestas infinitas e animais estranhos.
+
+		Você se pergunta se a Vertumna será assim.
+		
+		> question4
+		
+	// skip to here on return
+	*= question4
+		~call showmenu(toolbar)
+		~call showmenu(portrait)
+		~call showmenu(skills)
+		~call showmenu(intro)
+		
+		~set bg = bedroom
+		~set midright = sol_happy
+		~set left = spacer
+		~set right = hidden
+		
+		Cada criança a bordo da Stratospheric recebe um aprimoramento genético. Por volta dos seis anos, você começa a perceber os primeiros sinais do seu:
+		
+		// mirrored in extraStartingPerk
+
+		** Olhos de águia.
+			~set skill_perception + 10
+			~set mem_perk = eyes
+			~set card = perk_eyes
+			~set card_hidden = physical0
+			
+			Seus olhos possuem tanto DNA de águia quanto de coruja, então você tem uma visão de longo alcance _e_ noturna sobre-humana. 
+			
+			Não só é possível ver o projetor holográfico do fundo da sala de aula, mas você também pode ler as anotações holográficas privadas do Professor Hal! Às vezes, elas contêm a palavra “CONFIDENCIAL”, o que é emocionante, mas você não entende a maioria das palavras difíceis.
+			
+			*** ...
+				~if hog_numLives <= 1
+				As outras crianças acham você um pouco estranho, exceto:
+				>! question5
+			
+			*** ...
+				~if hog_numLives >1
+				As outras crianças acham você um pouco estranho, exceto:
+				>! question5return
+			
+		** Dedos extras.
+			~set skill_creativity + 10
+			~set mem_perk = extraFingers
+			~set card = perk_extrafingers
+			~set card_hidden = social0
+			
+			Você já ouviu dizer que, antigamente, ter um sexto dedo era algo que as pessoas escondiam ou até removiam. Mas a [=mem_anneNick] afirma que alguns dos melhores músicos da Terra possuem o gene que causa dedos extras, assim como você!
+			
+			*** ...
+				~if hog_numLives <= 1
+				Você também é muito habilidosa em trabalhos manuais, o que você faz com sua amiga:
+				>! question5
+			
+			*** ...
+				~if hog_numLives >1
+				Você também é muito habilidosa em trabalhos manuais, o que você faz com sua amiga:
+				>! question5return
+			
+		** Cérebro esponjoso.
+			// award reasoning BEFORE spongyBrain perk
+			~set skill_reasoning + 10
+			~set mem_perk = spongyBrain
+			~set card = perk_spongybrain
+			~set card_hidden = mental0
+			
+			O professor Hal afirma que as crianças aprendem rapidamente porque seus cérebros são como esponjas, mas, com o envelhecimento, as pessoas não conseguem absorver tanta informação nova.
+			
+			Não é para você! Você está sempre aprendendo, e sua curiosidade não tem limites.
+			
+			*** ...
+				~if hog_numLives <= 1
+				As outras crianças têm dificuldade em acompanhar o seu ritmo, mas uma delas tenta:
+				>! question5
+			
+			*** ...
+				~if hog_numLives >1
+				As outras crianças têm dificuldade em acompanhar o seu ritmo, mas uma delas tenta:
+				>! question5return
+			
+		** Força sobre-humana.
+			~set skill_combat + 10
+			~set mem_perk = muscles
+			~set card = perk_muscles
+			~set card_hidden = physical0
+			
+			O tio Tonin diz que é o sonho de qualquer pessoa preguiçosa: comer o que quiser, não fazer nenhum exercício e, mesmo assim, parecer que você passa o dia todo na academia.
+			
+			*** ...
+				~if hog_numLives <= 1
+				Você é incrivelmente forte para a sua idade, mas seja gentil com seu amigo:
+				>! question5
+			
+			*** ...
+				~if hog_numLives >1
+				Você é incrivelmente forte para a sua idade, mas seja gentil com seu amigo:
+				>! question5return
+			
+		** Temperamento calmo.
+			~set skill_empathy + 10
+			~set mem_perk = calm
+			~set card = perk_calm
+			~set card_hidden = social0
+			
+			Nada consegue te abalar. Você raramente se sente frustrado, e não permite que a ansiedade te domine. Você ignora insultos, sempre age com gentileza e nunca precisa ser lembrado de que compartilhar é importante.
+			
+			*** ...
+				~if hog_numLives <= 1
+				Você é especialmente gentil com seu amigo:
+				>! question5
+			
+			*** ...
+				~if hog_numLives >1
+				Você é especialmente gentil com seu amigo:
+				>! question5return
+			
+		** Absolutamente nada.
+			// award Kudos first
+			~set skill_kudos + 30
+			~set mem_perk = nothing
+			// extra vanilla cards instead of special card
+			~set card_hidden = social1
+			~set card_hidden = mental1
+			~set card_hidden = physical1
+			
+			A pureza genética está tão fora de moda na Stratosfera que alguns a consideram uma desvantagem. No entanto, seus pais acreditam que os aprimoramentos são muito invasivos e optam por não realizá-los em você.
+			
+			Na creche infantil, a [=mem_anneNick] elogia e faz elogios por tudo o que você faz bem, como se esperasse que você tivesse dificuldades para acompanhar.
+			
+			*** ...
+				~if hog_numLives <= 1
+				Você pode compartilhar os pontos extras de reconhecimento com seu amigo:
+				>! question5
+			
+			*** ...
+				~if hog_numLives >1
+				Você pode compartilhar os pontos extras de reconhecimento com seu amigo:
+				>! question5return
+			
+/******************************************************************************* }*/
+/** Question 5 - friends ************************************************/
+/******************************************************************************* {*/
+
+	*= question5
+		~call hidemenu(intro)
+		
+		~set bg = creche
+		~set left = anemone
+		~set midleft = cal
+		~set midright = marz
+		~set right = dys
+		
+		// no text, flows through from previous
+		
+		// simple version the first time through with takeback but no sub-event
+		
+		** Anêmona, enérgica e leal.
+			~set mem_childfriend = anemone
+			~set mem_met_anemone // auto-set at story end but need now for CharaInfo card
+			~set love_anemone + 5
+			~set skill_toughness + 10
+			~set skill_combat + 10
+			~set card = anemone1
+			~set card_hidden = physical1
+			
+			~set bg = creche
+			~set left = anemone
+			
+			Anemone é a pessoa mais entusiasmada que você conhece. Uma das suas memórias favoritas é quando ela te ensinou a jogar “sportsball” em gravidade zero depois da aula.
+			
+			Ela nunca _pretende_ causar problemas para você... mas, de alguma forma, vocês sempre acabam se metendo em confusões juntos.
+			
+			*** Sim, Anêmona!
+				> question6
+			
+			*** Espere, isso não está correto...
+				~set love_anemone - 5
+				~call decrementSkillWithBonuses(toughness, -10)
+				~call decrementSkillWithBonuses(combat, -10)
+				~call losecard(anemone1)
+				~call losecard(physical1)
+				~call clearchanges
+				
+				> question5
+			
+		** Cal, forte e gentil.
+			~set mem_childfriend = cal
+			~set mem_met_cal
+			~set love_cal + 5
+			~set skill_biology + 10
+			~set skill_animals + 10
+			~set card = cal1
+			~set card_hidden = physical1
+			
+			~set bg = creche
+			~set left = cal
+			
+			O Cal é uma pessoa adorável, sempre disposto a ajudar ou a participar de uma brincadeira. Ele e a Tammy são inseparáveis, então é quase como ter dois melhores amigos em vez de apenas um.
+			
+			O Cal ensina como cuidar de todas as plantas da sala de aula. Seus pais estão muito orgulhosos de vocês dois.
+			
+			*** Sim, Cal!
+				> question6
+			
+			*** Espere, isso não está correto...
+				~set love_cal - 5
+				~call decrementSkillWithBonuses(biology, -10)
+				~call decrementSkillWithBonuses(animals, -10)
+				~call losecard(cal1)
+				~call losecard(physical1)
+				~call clearchanges
+				
+				> question5
+			
+		** Marz, ousada e confiante.
+			~set mem_childfriend = marz
+			~set mem_met_marz
+			~set love_marz + 5
+			~set skill_persuasion + 10
+			~set skill_organization + 10
+			~set card = marz1
+			~set card_hidden = social1
+			
+			~set bg = creche
+			~set left = marz
+			
+			Marz é uma líder nata. Sempre que vocês estão jogando juntos, ela é quem tem todas as ideias. Ela pode ser um pouco mandona, mas isso faz parte do seu carisma.
+			
+			Ela sempre organiza atividades divertidas para as crianças depois das aulas. Vocês dois são membros fundadores do Clube Secreto de Diversão.
+			
+			*** Sim, Marz!
+				> question6
+			
+			*** Espere, isso não está correto...
+				~set love_marz - 5
+				~call decrementSkillWithBonuses(persuasion, -10)
+				~call decrementSkillWithBonuses(organization, -10)
+				~call losecard(marz1)
+				~call losecard(social1)
+				~call clearchanges
+				
+				> question5
+			
+		** Dys, uma pessoa tranquila e aventureira.
+			~set mem_childfriend = dys
+			~set mem_met_dys
+			~set love_dys + 5
+			~set skill_bravery + 10
+			~set skill_perception + 10
+			~set card = dys1
+			~set card_hidden = mental1
+			
+			~set bg = creche
+			~set left = dys
+			
+			Ao contrário de sua irmã gêmea, Tangent, que é muito dedicada aos estudos, Dys senta-se no fundo da sala de aula e rabisca em seu dispositivo holográfico. Vocês criam laços enquanto fazem piadas sobre os diagramas estranhos nos livros didáticos.
+			
+			Sua natureza reservada e sua curiosidade mórbida o tornam um tanto solitário, mas pelo menos ele tem uma amiga em você.
+			
+			*** Sim, Dys!
+				> question6
+			
+			*** Espere, isso não está correto...
+				~set love_dys - 5
+				~call decrementSkillWithBonuses(bravery, -10)
+				~call decrementSkillWithBonuses(perception, -10)
+				~call losecard(dys1)
+				~call losecard(mental1)
+				~call clearchanges
+				
+				> question5
+			
+		** Tangente estudiosa e madura
+			~set mem_childfriend = tang
+			~set mem_met_tang
+			~set love_tang + 5
+			~set skill_reasoning + 10
+			~set skill_engineering + 10
+			~set card = tang1
+			~set card_hidden = mental1
+			
+			~set bg = creche
+			~set left = tang
+			
+			A Tangent fica sempre na primeira fila, bem em frente ao projetor holográfico, e sempre levanta a mão.
+			
+			Ela e seu irmão gêmeo, Dys, se distanciaram quando ela começou a receber tratamento genético para que seu corpo se adequasse ao seu gênero. Hoje, Tang é a garota que ela sempre foi, mas o relacionamento dela com Dys está pior do que nunca.
+			
+			*** Sim, Tangent!
+				> question6
+			
+			*** Espere, isso não está correto...
+				~set love_tang - 5
+				~call decrementSkillWithBonuses(reasoning, -10)
+				~call decrementSkillWithBonuses(engineering, -10)
+				~call losecard(tang1)
+				~call losecard(mental1)
+				~call clearchanges
+				
+				> question5
+			
+		** Tammy, tímida e adorável.
+			~set mem_childfriend = tammy
+			~set mem_met_tammy
+			~set love_tammy + 5
+			~set skill_empathy + 10
+			~set skill_creativity + 10
+			~set card = tammy1
+			~set card_hidden = social1
+			
+			~set bg = creche
+			~set left = tammy
+			
+			Tammy é a pessoa mais gentil que você conhece. Ela admira muito a [=mem_anneNick] e está sempre perto dela, ajudando-a com os bebês ou aprendendo a cozinhar.
+			
+			Ela sempre leva os melhores lanches para o intervalo da aula e sempre compartilha, especialmente com você e com o Cal. Ela e o Cal são muito próximos, então é como ter duas melhores amigas!
+			
+			*** Sim, Tammy!
+				> question6
+			
+			*** Espere, isso não está correto...
+				~set love_tammy - 5
+				~call decrementSkillWithBonuses(empathy, -10)
+				~call decrementSkillWithBonuses(creativity, -10)
+				~call losecard(tammy1)
+				~call losecard(social1)
+				~call clearchanges
+				
+				> question5
+				
+				
+/******************************************************************************* }*/
+/** Question 5 - friends (2nd life) ************************************************/
+/******************************************************************************* {*/
+
+	*= question5return
+		~call hidemenu(intro)
+		
+		~set bg = creche
+		~set left = anemone
+		~set midleft = cal
+		~set midright = marz
+		~set right = dys
+		
+		// versions for second time through with sub-events, no takebacks
+		// skill increases are lower because they're more spread out to other questions
+		
+		** Anêmona, enérgica e leal.
+			~set mem_childfriend = anemone
+			~set mem_met_anemone
+			~set love_anemone + 5
+			~set skill_toughness + 5
+			~set skill_combat + 5
+			~set card = anemone1
+			~set card_hidden = physical2
+			
+			~set bg = workshop
+			~set left = anemone
+			
+			Anemone corre em todos os lugares que vai.
+			
+			Eles correm um atrás do outro pelos corredores e fazem de conta que estão em lutas com lasers, em meio às luzes piscantes e ao barulho da ala de Engenharia.
+
+			-
+			
+			~set right = instance
+			
+			Um dia, você está se esforçando para subir em um console para surpreendê-la, mas algo que você toca causa uma série de luzes piscando e sirenes estridentes.
+			
+			O Doutor Instance entra correndo, furioso, mas Anemone se adianta e diz que a culpa foi dela.
+			
+			Você:
+		
+			*** Deixe que a Anemone assuma a responsabilidade.
+				~set love_anemone++
+				~set skill_reasoning + 5
+				~set skill_rebellion + 2
+				
+				A Anemone está impedida de deixar a ala de alojamento por alguns dias, mas ela não está nada chateada. Ela adora ser a heroína e diz que não há razão para que _vocês dois_ tenham se metido em problemas.
+				
+				Você pode compensar a situação compartilhando suas sobremesas com ela e permitindo que ela brinque com seus brinquedos durante a próxima semana.
+			
+				> question6
+				
+			*** Admita que você também estava brincando de pega-pega.
+				~set skill_rebellion - 5
+				~set skill_bravery + 2
+				
+				Anemone ficou impressionada com a sua coragem, mas Instance disse que está decepcionada com ambos. Parece que ela está sempre decepcionada com tudo.
+				
+				Vocês dois ficarão confinados em seus quartos pelos próximos dias. Não é tão ruim, pelo menos porque vocês estarão juntos.
+			
+				> question6
+				
+			*** Imagine que você estivesse tentando aprender coisas.
+				~set skill_engineering + 5
+				~set skill_rebellion + 2
+				
+				Você não tem certeza se Instance acredita em você, mas ela aproveita a oportunidade para mandá-lo para o Professor Hal para aulas extras sobre os fundamentos da engenharia, após o horário escolar, durante um mês.
+				
+				Você acaba aprendendo algumas coisas... mesmo que isso seja supostamente uma punição.
+		
+				> question6
+				
+		** Cal, forte e gentil.
+			~set mem_childfriend = cal
+			~set mem_met_cal
+			~set love_cal + 5
+			~set skill_biology + 5
+			~set skill_animals + 5
+			~set card = cal1
+			~set card_hidden = physical2
+			
+			~set bg = otherquarters
+			~set left = cal
+			
+			Quando ambos têm oito anos, Cal encontra um rato nas saídas de ventilação do navio.
+			
+			Animais são expressamente proibidos no Stratospheric, então _ninguém_ sabe como ele pode ter ido parar ali. Cal está determinado a mantê-lo escondido e cuidar dele. Você:
+		
+			*** Ajude a aumentá-lo
+				~set love_cal++
+				~set skill_empathy + 5
+				~set skill_rebellion + 2
+				~set left = cal_happy
+				
+				Você costuma entrar sorrateiramente nos jardins hidropônicos quando seus pais não estão por perto e rouba vegetais para o pequeno rato, que Cal chama de “Miss Manners”.
+
+				Ele até a ensina a se levantar e implorar por comida, e às vezes a carrega consigo, escondida no bolso.
+				
+				> question6
+				
+			*** Avise seus pais. Isso pode ser perigoso!
+				~set skill_organization + 5
+				~set skill_rebellion - 2
+				~set left = cal_sad
+				
+				Cal chora por horas quando eles vêm levar a pequena Miss Manners para ser destruída, mas você não acha que ele sabe que foi você quem o denunciou.
+				
+				O Capitão Eudicot agradece pessoalmente por sua denúncia. Qualquer contaminante em uma nave espacial pode representar um potencial desastre.
+			
+				> question6
+				
+			*** Procure o restante dos ratos.
+				~set skill_animals + 5
+				~set skill_rebellion + 2
+				~set left = cal_sad
+				
+				Você encontra um pequeno ninho acima das cozinhas e, com a ajuda de Cal, consegue capturar e tentar domesticar mais dois animais.
+				
+				É bastante evidente que você está tramando alguma travessura, e eventualmente você será descoberto. Você fica muito triste quando seus animais de estimação são levados, mas aprende muito sobre eles nesse processo.
+		
+				> question6
+				
+		** Marz, ousada e confiante.
+			~set mem_childfriend = marz
+			~set mem_met_marz
+			~set love_marz + 5
+			~set skill_persuasion + 5
+			~set skill_organization + 5
+			~set card = marz1
+			~set card_hidden = social2
+			
+			~set bg = creche
+			~set left = marz
+			
+			Marz sempre age como se fosse a chefe, até mesmo com os adultos! Ela frequentemente desafia [=mem_anneNick] e, por causa disso, se mete em confusão com frequência.
+			
+			Um dia, quando você tiver oito anos, todos vão para a academia para pular nos colchões infláveis, mas a Marz não pode. Ela está no “tempo de reflexão”, _de novo_.
+			
+			*** Fique com ela.
+				~set skill_rebellion - 5
+				~set skill_empathy + 2
+				
+				Você tenta animá-la, mas Marz está de muito mau humor. Ela fica emburrada e te chama de chato, porque por que alguém _queria_ ficar parado quando poderia estar brincando?
+				
+				Ela abre um vídeo em seu dispositivo holográfico – o que é expressamente proibido pelas regras do “Time Out” – e se vira para longe de você para assisti-lo sozinha.
+			
+				> question6
+				
+			*** Ajude-a a escapar sorrateiramente.
+				~set love_marz++
+				~set skill_rebellion + 2
+				~set skill_creativity + 5
+				~set left = marz_happy
+				
+				Você ajuda a Marz a arrumar alguns travesseiros e lençóis no quarto de descanso para que pareça que ela está dormindo. Em seguida, vocês dois voltam sorrateiramente para o quarto da Marz, onde você se veste com as roupas mais elegantes dela e finge estar comendo em um restaurante.
+				
+				Você nunca esteve em um restaurante – a cantina do navio não conta, _todo mundo_ come lá – mas Marz sabe tudo sobre eles, graças aos seus vídeos holográficos.
+				
+				> question6
+				
+			*** Defenda-a em seu nome.
+				~set love_marz++
+				~set skill_rebellion - 2
+				~set skill_persuasion + 5
+				
+				Você convence o [=mem_anneNick] a permitir que a Marz venha e participe desta vez.
+				
+				O [=mem_anneNick] permite isso, mas também alerta sobre como _algumas_ pessoas podem tirar vantagem de você.
+			
+				> question6
+				
+		** Dys, uma pessoa tranquila e aventureira.
+			~set mem_childfriend = dys
+			~set mem_met_dys
+			~set love_dys + 5
+			~set skill_bravery + 5
+			~set skill_perception + 5
+			~set card = dys1
+			~set card_hidden = mental2
+			
+			~set bg = engineering
+			~set left = dys
+			
+			Dys adora descobrir lugares no navio que ninguém mais conhece. 
+			
+			Ele é menor que as outras crianças, então consegue entrar nos compartimentos internos. Vocês sabem onde ele gosta de ir quando quer ficar sozinho.
+			
+			-
+			
+			~set bg = engineering
+			~set right = anne
+			~set midright = tang
+			
+			As luzes estão diminuídas para o ciclo noturno, e é então que você percebe que não viu Dys no jantar, _ou_ durante a noite na creche holovid.
+			
+			[=mem_anneNick] provavelmente também percebeu. Ela está constantemente verificando seu dispositivo de comunicação e digitando mensagens com ansiedade. A luz está te distraindo do vídeo.
+			
+			A irmã de Dys, Tangent, não está preocupada. Ela diz que ele sempre faz isso. Você sabe que isso é verdade, mas pular o _jantar_? Talvez algo esteja errado.
+			
+			*** Vá encontrá-lo.
+				~set skill_perception + 5
+				~set love_dys++
+				
+				~set bg = engineering
+				~set left = dys
+				
+				Você o encontra encolhido em um armário de depósito vazio, ao lado da sala de extração de nutrientes para o composto. Na verdade, o cheiro é muito agradável, como o de folhas de tomate recém-esmagadas.
+				
+				Ele reluta em voltar para a creche. Algo deve ter acontecido para que ele esteja mais quieto do que o normal... mas ele não quer falar sobre isso.
+			
+				> question6
+				
+			*** Capa para ele.
+				~set skill_persuasion + 5
+				~set skill_rebellion + 2
+				~set love_dys++
+				
+				Diga para a tia que o Dys vai dormir na sua acomodação hoje à noite, e que seus pais disseram que tudo bem. Provavelmente, ele foi direto para lá porque não queria assistir ao vídeo.
+				
+				[=mem_anneNick] parece aliviado. Tangent levanta uma sobrancelha com desconfiança, mas permanece em silêncio.
+				
+				-
+				
+				~set bg = engineering
+				~set left = dys
+				
+				No dia seguinte, Dys aparece. Ele agradece por sua ajuda e conta que passou a noite em um depósito vazio, ao lado da sala de extração de nutrientes para o composto. Ele diz que você pode usar o espaço quando precisar de privacidade, se quiser.
+			
+				> question6
+				
+			*** Diga a eles onde ele está.
+				~set skill_organization + 5
+				~set skill_rebellion - 2
+				
+				Você enumera os lugares favoritos de Dys para se esconder. São _muitos_ lugares.
+				
+				[=mem_anneNick] agradece com um abraço caloroso.
+			
+				> question6
+				
+		** Tangente estudiosa e madura
+			~set mem_childfriend = tang
+			~set mem_met_tang
+			~set love_tang + 5
+			~set skill_reasoning + 5
+			~set skill_engineering + 5
+			~set card = tang1
+			~set card_hidden = mental2
+			
+			~set bg = command
+			~set left = tang
+			
+			Você recebe seus dispositivos de comunicação holográficos (holopalms) quando tem oito anos, mas o acesso à rede holográfica (holonet) é bloqueado para crianças.
+			
+			A Tangent quer se infiltrar na ponte e conversar com a inteligência artificial da nave, chamada Congruence, porque, a partir da ponte, a Congruence é obrigada a responder _qualquer_ pergunta. Você:
+			
+			*** Ajude identificando a localização da ponte.
+				~set skill_perception + 5
+				~set skill_rebellion + 2
+				~set love_tang++
+				
+				~set bg = command
+				~set right = tang
+				~set left = congruence
+				~set speaker = tang
+				
+				Você notou que existe um horário no jantar em que a ponte geralmente está vazia. 
+				
+				Os dois entram sorrateiramente e correm até o console principal da Congruence, rindo tão alto que provavelmente podem ouvi-los na sala de refeições. "Levem-nos de volta à Terra!", Tangent ordena, meio brincando.
+				
+				-
+				~set left = congruence_happy
+				~set speaker = congruence
+				
+				...Congruence apenas ri e diz para você voltar para seus alojamentos antes que ela acione o alarme de intruso.
+				
+				É inacreditável que um computador tenha zombado de você! A inteligência artificial presente nos seus tablets de aprendizado é tão pouco interessante em comparação.
+				
+				> question6
+				
+			*** Peça permissão ao capitão.
+				~set skill_persuasion + 5
+				~set skill_rebellion - 2
+				
+				~set bg = command
+				~set right = eudicot
+				
+				Claro, a Capitã Eudicot responde que não, e ela se certifica de aumentar a segurança dos computadores para evitar futuras tentativas de expedição por parte de crianças curiosas.
+
+				Provavelmente, é o melhor que pode acontecer.
+			
+				> question6
+				
+			*** Invada a rede holonet em vez disso.
+				~set skill_engineering + 5
+				~set skill_rebellion + 2
+				~set love_tang++
+				
+				Você tem apenas oito anos, e, apesar da sua confiança, você não faz ideia do que está fazendo. 
+				
+				Você nem chega perto de conseguir acesso à ponte com seus dispositivos holográficos, mas você e Tangent se divertem tentando. Logo, ela esquece da sua missão de chegar à ponte.
+		
+				> question6
+		
+		** Tammy, tímida e adorável.
+			~set mem_childfriend = tammy
+			~set mem_met_tammy
+			~set love_tammy + 5
+			~set skill_empathy + 5
+			~set skill_creativity + 5
+			~set card = tammy1
+			~set card_hidden = social2
+			
+			~set bg = cafeteria
+			~set left = tammy
+			
+			Quando você tem oito anos, Tammy quer fazer um bolo especial para a [=mem_anneNick], que é a responsável pela creche.
+			
+			Precisa ser um bolo de cenoura de verdade, feito com cenouras de verdade, porque é o bolo favorito da tia. A Tammy precisa de ajuda para conseguir cenouras nos jardins onde seus pais trabalham. Você:
+			
+			*** Peça para sua mãe pegar as cenouras.
+				~set skill_biology + 5
+				~set skill_rebellion - 2
+				
+				~set bg = cafeteria
+				~set right = mom
+				
+				Sua mãe pergunta para que você precisa das cenouras, e você responde que é um segredo.
+				
+				Ela diz que não.
+				
+				Só porque você é o [criança|filha|filho] dela, isso não significa que você terá algum tratamento especial. Em vez disso, ela te dá uma aula de biologia.
+			
+				> question6
+				
+			*** Peça para o seu pai pegar as cenouras.
+				~set love_tammy++
+				~set skill_persuasion + 5
+				~set skill_rebellion - 2
+				
+				~set bg = cafeteria
+				~set right = dad
+				
+				Seu pai sempre é fácil de convencer. Ele pergunta por que você precisa das cenouras e sorri quando você diz que é um segredo.
+				
+				Ele te entrega algumas cenouras e te lembra para não contar para a sua mãe.
+				
+				O bolo ficou... _aceitável_, mas a [=mem_anneNick] está, de qualquer forma, satisfeita.
+			
+				> question6
+				
+			*** Roube as cenouras.
+				~set skill_perception + 5
+				~set skill_rebellion + 2
+				
+				~set bg = cafeteria
+				~set midright = dad
+				~set right = mom
+				
+				Você é quase imediatamente pego. Como _você_ poderia saber que sua mãe mantém registros detalhados da biomassa de cada cama?
+				
+				Você é _tão_ sensato. Tammy faz alguns biscoitos para você como um pedido de desculpas por ter te colocado em apuros.
+			
+				> question6
+				
+			*** Encontre outra opção para usar.
+				~set skill_creativity + 2
+				
+				Você substitui a maçã amassada.
+				
+				Bem... não é purê de maçã de verdade. É uma pasta com sabor de maçã, feita a partir de um pó. Surpreendentemente, _isso_ não é o que torna o bolo ruim; o verdadeiro problema é que você esquece de adicionar o fermento, então o bolo fica com uma textura completamente sem graça.
+				
+				Mas você aprende algo sobre culinária! É preciso usar agentes levedantes!
+		
+				> question6
+				
+		** Congruência do Computador da Embarcação.
+			~if hog_fixedCongruence
+			~set var_congruenceFriend
+			~set mem_childfriend = congruence
+			~set mem_met_congruence
+			~set skill_reasoning + 10
+			~set skill_engineering + 10
+			~set card = congruence
+			~set card_hidden = mental3
+			
+			~set bg = engineering
+			~set left = congruence
+			
+			Quando você tem oito anos, você passa mais tempo conversando com o computador da nave do que com outras crianças da sua idade.
+			
+			-
+			~set left = congruence_happy
+			
+			Você parece saber algumas coisas sobre ela, sem entender o porquê. Por exemplo, como pedir educadamente para que ela te trate como um adulto, ou como usar comandos que as outras crianças nem sequer sabem que existem.
+			
+			É uma artimanha que você usa, uma sequência de números e letras sussurrada. Uma linguagem secreta, exclusiva entre você e ela.
+			
+			> question6
+		
+		
+/******************************************************************************* }*/
+/** Question 6 - wormhole start ***************************************************/
+/******************************************************************************* {*/
+
+	// most of this skipped the first time, different version with extra question later
+
+	*= question6
+	
+		~set skill_stress + 10
+		~set bg = classroom
+		~set midright = sol_happy
+		~set left = spacer
+		~set right = hidden
+		~call showmenu(intro)
+		
+		Você tem dez anos quando a nave finalmente alcança o buraco de minhoca. O professor Hal diz que é como uma porta para outros sistemas estelares, e que o planeta Vertumna IV está do outro lado.
+
+		Vocês realizam simulações de emergência durante meses para se prepararem.
+		
+		-
+		~set effect = screenShake
+		
+		Quando o dia finalmente chega, tudo começa com um tremor, e então as coisas começam a escorregar das mesas. Você se apressa para se reunir perto das cápsulas de escape, só por precaução.
+		
+		** ...
+			~if hog_numLives <= 1
+			// straight to the wormhole scene
+			> wormhole
+			
+		** ...
+			~if hog_numLives > 1
+			// chance for secret ending first
+			> question6return
+		
+	*= question6return
+		
+		// chance to blow up the ship first
+		~set charas = none
+		~set midleft = hal
+		~call hidemenu(intro)
+		
+		"Em fila única, todos", o Professor Hal instrui, pedindo para que você o siga.
+		
+		[if hog_timelordVision]
+			Você sonhou com este dia desde que era bebê. É uma das suas primeiras memórias, mesmo que ainda não tenha acontecido: quando a nave atravessar o buraco de minhoca, os escudos falharão. Se você não os recalibrar, as fazendas hidropônicas dos seus pais serão perdidas.
+		[end]
+	
+		Você:
+
+		** Faça como ele diz.
+			> wormhole
+			
+		** Tente escapar discretamente.
+			~set skill_rebellion++
+			
+			~set bg = engineering
+			~set right = hal
+			
+			O professor Hal te agarra pela gola da camisa.
+			
+			"Não! Desculpe, [Name], este não é o momento de brincar. Você terá que ir junto com o restante da turma."
+			
+			> wormhole
+		
+		** Recalibre os escudos!
+			~if hog_timelordVision
+			
+			// need:
+			// 1) unlock glow exploration in story_artifactsBoss3Pyramid (hog_timelordVision)
+			// 2) fix congruence in story_robotCongruenceBroken (hog_fixedCongruence) and pick her as friend (var_congruenceFriend)
+			// 3) become second engineering (hog_secondEngineer) and pick engineeringBooks (var_engineeringBooks)
+			
+			~set bg = engineering
+			~set left = congruence
+			
+			Você se esquiva do Professor Hal – um movimento que você ensaiou para este dia – e corre em direção à parte traseira do avião, ultrapassando adultos confusos que tentam impedir você.
+			
+			Você localiza o terminal da Congruence mais próximo.
+
+			*** "Me ajude, Congruência!"
+				~if var_congruenceFriend = false
+				~set left = congruence_angry
+			
+				A Congruence ignora você. Quase toda a sua considerável capacidade de processamento está sendo utilizada para garantir que o buraco de minhoca não destrua a nave Stratospheric, e você não sabe como fazê-la agir da maneira que você deseja.
+				
+				Você grita e implora para que ela te ajude, mas é inútil.
+				
+				-
+				~set charas = none
+				~set effect = wormhole
+			
+				A nave entra no buraco de minhoca enquanto você ainda está tentando conversar com ela.
+				
+				Você desmaia, exatamente como sempre faz.
+				
+				> confirmation
+			
+			*** Insira o código de acesso de administrador.
+				// show this one so player knows they have more to do
+				// need hog_fixedCongruence AND pick her as friend
+				~ifd hog_fixedCongruence // for the icon
+				~ifd var_congruenceFriend = true
+				~set left = congruence_happy
+				
+				Congruence concorda em ajudar você, porque você é _sua_ amiga, _e_ porque você conhece a sequência de letras e números favorita dela.
+				
+				"Código de acesso aceito", ela diz. "Por favor, insira os parâmetros de calibração do escudo."
+				
+				[if var_engineeringBooks]
+					Você passou a infância estudando o projeto da nave e ainda guarda aquele manual antigo que ganhou no seu segundo aniversário. Você dá o comando à Congruence:
+				[end]
+				
+				**** "Hum... Eu não sei."
+					// need hog_secondEngineer AND pick engineeringBooks
+					~if !var_engineeringBooks
+				
+					Você conhece o conceito geral, mas não consegue explicar os passos para ela, simplesmente porque não tem conhecimento suficiente sobre a engenharia da embarcação.
+					
+					Você tenta tudo o que consegue imaginar, ficando cada vez mais agitado. Mas ela não entende o que você quer ou como fazer.
+					
+					-
+					~set charas = none
+					~set effect = wormhole
+				
+					A nave entra no buraco de minhoca enquanto você ainda está tentando entender o que está acontecendo.
+				
+					Você desmaia, exatamente como sempre faz.
+					
+					> medbay
+				
+				**** Bloquear a radiação do buraco de minhoca.
+					// don't show these ones because the options should be a surprise
+					~ifd hog_secondEngineer // for the icon
+					~if var_engineeringBooks
+					~set mem_foodSaved
+					~set mem_foodSavedIntro
+					~set charas = none
+					~set effect = wormhole
+					
+					A turbulência cessa. A nave desliza suavemente pelo buraco de minhoca e emerge do outro lado, sem sofrer nenhum dano.
+					
+					Você... _conseguiu_!
+					
+					-
+					~set bg = starfield
+					
+					À medida que o efeito do buraco de minhoca diminui, você sente uma onda repentina e intensa de tontura, como se a gravidade estivesse completamente invertida. Você é puxado para baixo com uma força irresistível.
+					
+					O buraco de minhoca pode ter poupado a nave Stratospheric, mas ele nunca vai te deixar.
+					
+					Você desmaia...
+					
+					> medbay
+				
+				**** Permita que a radiação passe completamente.
+					~ifd hog_secondEngineer // for the icon
+					~if var_engineeringBooks
+					~set hog_shipDestroyed
+					
+					~set bg = starfield
+					
+					Você dá a ordem para abaixar os escudos e destruir a nave.
+					
+					Confiança depositada em você, Congruence faz o que lhe é pedido.
+					
+					-
+					
+					Você sente o buraco de minhoca começar a se expandir e distorcer sua realidade, enquanto a nave emite um ruído horrivelmente estridente. Os alarmes começam a soar, mas já é tarde demais.
+					
+					Os reatores nucleares da engenharia explodem primeiro, e você é a primeira vítima. No instante que antecede sua morte dolorosa, você sente a realidade se recompor enquanto o buraco de minhoca se fecha ao seu redor.
+					
+					-
+					
+					Você morre, junto com todas as pessoas que você já conheceu.
+					
+					***** Fim.
+						~call endGame(shipDestroyed)
+				
+				**** Mantenha os escudos com metade da sua capacidade.
+					~ifd hog_secondEngineer // for the icon
+					~if var_engineeringBooks
+					
+					Pensando melhor, você está preocupado em fazer mais mal do que bem.
+					
+					-
+					~set charas = none
+					~set effect = wormhole
+					
+					Enquanto você hesita, a nave Stratospheric entra no buraco de minhoca.
+					
+					Você desmaia, exatamente como sempre faz...
+					
+					> medbay
+					
+			
+/******************************************************************************* }*/
+/** Question 7 - wormhole ***************************************************/
+/******************************************************************************* {*/
+
+	*= wormhole
+		~call hidemenu(intro)
+		~set bg = engineering
+		~set midright = mom
+		~set right = dad_sad
+		~set skill_stress + 20
+		~set effect = silence
+		
+		A área de emergência está lotada de famílias. "Vai ficar tudo bem, [Name]", seu pai diz, tentando tranquilizá-la. "Vamos passar pelo buraco de minhoca e chegar ao planeta em pouco tempo. Assim como praticamos."
+		
+		Sua mãe lança-lhe um olhar preocupado e apreensivo.
+	
+		-
+		
+		~set skill_stress + 30
+		~set effect = siren
+		~set effect = emergency
+		
+		As luzes de emergência vermelhas se acendem, enquanto um som de sirene começa a ecoar em algum lugar distante dentro do navio.
+		
+		Você tenta respirar lentamente, como foi ensinado, mas está muito assustado. Você olha pela vigia. As estrelas desapareceram!
+		
+		Quando você está assustado, você...
+		
+		// two copies with different skills but only one of each will show
+		
+		** Tente ser forte por aqueles que você ama.
+			~if skill_bravery >= 5
+			~ifd skill_bravery >= 5
+			
+			~set skill_stress - 10
+			~set love_tang++
+			~set card = toughFace
+			
+			~set charas = none
+			~set left = tang_noholo
+			
+			Às vezes, você finge estar confiante para que as pessoas ao seu redor se sintam menos assustadas. Você olha para sua colega de classe, Tang, e percebe que ela está fazendo a mesma coisa. Ela lhe dedica um sorriso forçado.
+			
+			Você a retorna e continua concentrando-se na sua respiração.
+			
+			> wormholeWait
+			
+		** Coloque uma expressão séria.
+			~ifd skill_toughness >= 5
+			~if skill_bravery < 5
+			
+			~set skill_stress - 10
+			~set love_tang++
+			~set card = toughFace
+			
+			~set charas = none
+			~set left = tang_noholo
+			
+			Às vezes, você finge estar confiante para que as pessoas ao seu redor se sintam menos assustadas. Você olha para sua colega de classe, Tang, e percebe que ela está fazendo a mesma coisa. Ela lhe dedica um sorriso forçado.
+			
+			Você a retorna e continua concentrando-se na sua respiração.
+			
+			> wormholeWait
+		
+		** Conecte-se com suas emoções.
+			~if skill_empathy >= 5
+			~ifd skill_empathy >= 5
+			
+			~set skill_stress - 10
+			~set love_tammy++
+			~set love_marz++
+			~set card = stressCry
+			
+			~set charas = none
+			~set left = marz
+			~set midright = tammy_cry
+			
+			Você chora como uma criança. Isso te faz sentir bem.
+			
+			Você não é a única. Perto de você, sua colega de classe, Tammy, tem lágrimas escorrendo pelo rosto. Marz está tentando, em silêncio, consolá-la. Ela suspira, pois o seu choro faz com que Tammy chore ainda mais alto.
+			
+			Seu pai te abraça enquanto você desaba em lágrimas.
+			
+			> wormholeWait
+			
+		** Chorar incontrolavelmente.
+			= cry
+			~ifd skill_bravery < 5
+			~if skill_empathy < 5
+			
+			~set skill_stress - 10
+			~set love_tammy++
+			~set love_marz++
+			~set card = stressCry
+			
+			~set charas = none
+			~set left = marz
+			~set midright = tammy_cry
+			
+			Você chora como uma criança. Isso te faz sentir bem.
+			
+			Você não é a única. Perto de você, sua colega de classe, Tammy, tem lágrimas escorrendo pelo rosto. Marz está tentando, em silêncio, consolá-la. Ela suspira, pois o seu choro faz com que Tammy chore ainda mais alto.
+			
+			Seu pai te abraça enquanto você desaba em lágrimas.
+			
+			> wormholeWait
+			
+		** Pense em um jogo para jogar.
+			~if skill_creativity >= 5
+			~ifd skill_creativity >= 5
+			
+			~set skill_stress - 10
+			~set love_cal++
+			~set love_dys++
+			~set love_anemone++
+			~set card = distraction
+			
+			~set charas = none
+			~set left = cal
+			~set midleft = dys
+			~set midright = anemone_angry
+			~set speaker = cal
+			
+			Você começa uma partida de Rambutan com alguns colegas de classe. Você escolhe o tema: tipos de frutas.
+			
+			Cal pensa sobre isso. "Eu conseguiria nomear dez tipos de frutas", ele diz.
+			
+			> rambutan
+		
+		** Encontre algo para se distrair.
+			= distraction
+			~ifd skill_organization >= 5
+			~if skill_creativity < 5
+			
+			~set skill_stress - 10
+			~set love_cal++
+			~set love_dys++
+			~set love_anemone++
+			~set card = distraction
+			
+			~set charas = none
+			~set left = cal
+			~set midleft = dys
+			~set midright = anemone_angry
+			~set speaker = cal
+			
+			Você começa uma partida de Rambutan com alguns colegas de classe. Você escolhe o tema: tipos de frutas.
+			
+			Cal pensa sobre isso. "Eu conseguiria nomear dez tipos de frutas", ele diz.
+			
+			> rambutan
+		
+		**= rambutan
+			~set speaker = dys
+			
+			"Hmm... talvez eu consiga dar nomes a onze", murmura Dys.
+			
+			Anemone responde com confiança, apresentando doze argumentos.
+			
+			-
+			~set speaker = cal
+			
+			De volta a Cal. Ele pensa novamente. "Eu conseguiria listar vinte."
+			
+			Os outros dão de ombros, e Anemone diz para ele prosseguir.
+			
+			"Maçã, laranja, banana", começa Cal. "E tomates são frutas, assim como pepinos e milho..."
+			
+			O jogo logo se transforma em uma discussão sobre interpretações, como acontece em muitas partidas de Rambutan.
+			
+			> wormholeWait
+
+	*= wormholeWait
+		~set bg = engineering
+		~set charas = none
+		~set effect = screenShakeEmergency
+		~set skill_stress + 20
+		
+		Você espera.
+		
+		A vibração aumenta.
+		
+		-
+		
+		~call closemenu(skills)
+		~set effect = wormhole
+		
+		Então, tudo começa a ficar _muito_ estranho.
+		
+		O corredor se estende... se estende... e você também se sente esticando, com os braços incrivelmente longos. Sua cabeça parece estar se enchendo lentamente como um balão, e ao mesmo tempo, se contraindo até o tamanho de um átomo.
+		
+		Será que este é o buraco de minhoca?
+		
+		-
+		// ~set effect = screenshakeWormhole
+		
+		Você ouve o som distante e ameaçador do metal se rompendo, enquanto o navio treme e se move lentamente.
+		
+		A parte mais estranha é uma sensação de déjà vu. Você tem a certeza de que isso já aconteceu com você antes, e, de alguma forma, você sabe que tudo vai ficar bem.
+		
+		-
+		// ~set effect = screenshakeWormhole
+		
+		A trepidação atinge o ápice.
+		
+		Você ouve um _estalo_ incrivelmente alto e sente-se sem peso por alguns segundos, antes que a gravidade o jogue contra a parede, de cabeça para baixo.
+		
+		Você desmaia...
+		
+		-
+		~set bg = starfield
+		~call stopsound(siren)
+		
+		Ao perder a consciência, você sente-se arrancado do tempo. É o presente, o passado e o futuro, tudo ao mesmo tempo.
+		
+		E não apenas _um_ amanhã, mas muitos.
+		
+		_Diferentes_ amanhãs.
+		
+		// use ~if random! so it isn't always the same on the same day (month 1)
+		
+		** ...
+			~if random!
+			
+			~set bg = colony_newship
+			~set right = marz3_angry
+			~set effect = dream
+
+			Você se encontra em um lugar que conhece de seus sonhos.
+			
+			Campos arados, encostas imponentes e uma pessoa desconhecida – mas também _não_ totalmente desconhecida – sorrindo enquanto ela pega sua mão. "Apresse-se", ela diz. "Eu não vou deixar você perder isso!"
+			
+			> confirmation
+			
+		** ...
+			~if random!
+			~if call_hasPinup(kom_attack14)
+			~set bg = pinup_kom_attack14
+			~set effect = dream
+			
+			Você se encontra em um campo de batalha que conhece de seus sonhos.
+			
+			Em volta de você, há apenas caos. Você tenta se mover, mas afundou até os joelhos em uma lama orgânica fétida. Você sente a presença de algo grande se aproximando, e seu hálito quente queima suas costas.
+			
+			Você não pode escapar. Você não pode impedir isso.
+			
+			> confirmation
+			
+		** ...
+			~if random!
+			~if call_hasPinup(dad)
+			~set bg = pinup_dad
+			~set effect = dream
+			
+			Você se encontra em um lugar que conhece de seus piores pesadelos.
+			
+			Seu pai está deitado na cama, à beira da morte, diante de você. Ele estende a mão em sua direção e agarra seu pulso. "Você... vai superar isso", ele sussurra, mas você sente... que a infecção também está se espalhando para você. Um fungo começa a brotar em seu braço, subindo pelo seu pescoço. Você tenta manter a boca fechada, mas o fungo cresce além dos seus lábios e desce pela sua garganta.
+			
+			Neste sonho, você não morre – você simplesmente se transforma em... algo diferente.
+			
+			> confirmation
+			
+		** ...
+			~if random!
+			~if call_hasPinup(mom)
+			~set bg = pinup_mom
+			~set effect = dream
+			
+			Você se encontra em um lugar que conhece dos seus piores pesadelos.
+			
+			Um vazio profundo te consome por dentro, corroendo seu corpo. Você se sente leve, exceto pelo peso da fome, como um caroço de pêssego mastigado que te aperta no estômago. Você flutua sobre campos áridos, cobertos de corpos esqueléticos. Sua mãe está cavando nos campos – não, ela está... cavando um buraco. Uma vala comum. Seus olhos se voltam para você enquanto você flutua acima, mas seu rosto é irreconhecível.
+			
+			> confirmation
+			
+		** ...
+			~if random!
+			~if call_hasPinup(tammy_saved)
+			~set bg = pinup_tammy_saved
+			~set effect = dream
+			
+			Você se encontra em um lugar familiar. Você reconheceria este lugar em qualquer lugar. É a sua casa.
+			
+			O berçário treme, e então suas sombras são consumidas por um urso gigante feito de luz. Ele sopra em você, e então ruge – você pode sentir a saliva espirrar em suas bochechas, como faíscas incandescentes.
+			
+			Uma mão fria te agarra pelo pulso. Uma jovem de cabelos rosa te levanta. "Vamos!", ela insiste. "É a minha vez de te salvar!"
+			
+			> confirmation
+			
+		** ...
+			~if random!
+			~if call_hasPinup(cal)
+			~set bg = pinup_cal
+			~set effect = dream
+			
+			Você se encontra em um lugar que conhece de seus sonhos.
+			
+			Você está em uma crista, com vista para um enorme desfiladeiro montanhoso, e o vento quente sopra em seu rosto. Uma enorme serpente-dragão emerge das profundezas, desenrolando-se aparentemente do nada. Um jovem forte – um estranho, mas... estranhamente _familiar_ – está montado na criatura e estende a mão para você, convidando-o a se juntar a ele. "Não desista!", ele o encoraja. "É fácil odiar o que você não conhece... mas é preciso ser _corajoso_ para ser gentil!"
+			
+			> confirmation
+			
+			
+		** ...
+			~if random!
+			~if call_hasPinup(tang)
+			~set bg = pinup_tang
+			~set effect = dream
+			
+			Você se encontra em um lugar que conhece de seus sonhos.
+			
+			Uma jovem de rosto expressivo, vestindo um jaleco, está diante de você. Em todas as direções, estende-se uma paisagem desolada de árvores mortas, que se assemelham a ossos perfurando a superfície seca do planeta.
+			
+			"Nós precisamos fazer melhor desta vez", ela diz, apertando sua mão com tanta força que suas unhas deixam marcas vermelhas no seu pulso. "_Você_ precisa fazer melhor desta vez."
+			
+			> confirmation
+			
+		** ...
+			~if random!
+			~if call_hasPinup(dys)
+			~set bg = pinup_dys
+			~set effect = dream
+			
+			Você se encontra em um lugar que conhece de seus sonhos: uma caverna no interior úmido de um planeta.
+			
+			Um líquido brilhante lambe seus tornozelos. Um garoto passa por você e entra na piscina, agarrando seu pulso. Você resiste, mas com a força implacável de um sonho, ele puxa e puxa até que ambos sejam submersos na piscina. O medo te domina enquanto o líquido cobre sua cabeça e você percebe que não consegue se mover – você está se transformando em uma substância gelatinosa junto com o garoto, seus corpos sendo aniquilados e reformados em algo diferente.
+			
+			> confirmation
+			
+		** ...
+			~if random!
+			~if call_hasPinup(rex)
+			~set bg = pinup_rex
+			~set effect = dream
+			
+			Você se encontra em um lugar que conhece de seus sonhos.
+			
+			É um sonho reconfortante. Você está na cama, banhada pela luz do amanhecer e envolta no cobertor mais macio que já sentiu. Um jovem esguio, com orelhas de cachorro, dorme suavemente ao seu lado, e enquanto você o observa, seus olhos se abrem e ele sorri alegremente para você.
+			
+			"Pronto para encarar o dia?", ele murmura, entrelaçando os dedos com os seus. "Acho que sim... mas poderíamos ficar aqui um pouco mais..."
+			
+			> confirmation
+			
+		** ...
+			~if random!
+			~if call_hasPinup(nomi)
+			~set bg = pinup_nomi
+			~set effect = dream
+			
+			Você se encontra em um lugar que conhece de seus sonhos.
+			
+			Seu corpo é feito de luz, leve e intangível. Um gigante amigável o segura na palma da mão. "Bu! Não desanime", ele ri, cutucando você na barriga com o dedo enorme. "É só um jogo. Você pode jogá-lo quantas vezes quiser."
+			
+			> confirmation
+			
+		** ...
+			~if random!
+			~if call_hasPinup(vace)
+			~set bg = pinup_vace
+			~set effect = dream
+			
+			Você se encontra em um lugar familiar.
+			
+			É a ponte de uma nave, e diante de você se estende a noite infinita do universo desconhecido. Um jovem com porte militar te segura firmemente pelo ombro. "Tudo isso é seu para conquistar", ele diz. "Você só precisa querer."
+			
+			> confirmation
+			
+		** ...
+			~if random!
+			~if call_hasPinup(marz)
+			~set bg = pinup_marz
+			~set effect = dream
+			
+			Você se encontra em um lugar que conhece de seus sonhos.
+			
+			Você está caminhando por uma areia fofa quando tropeça em um pedaço de pedra enterrada. Enquanto se levanta com dificuldade, um vento quente surge de repente e espalha a areia em todas as direções, revelando o restante da pedra: uma estátua quebrada. Seus traços foram desgastados pela areia ao longo de séculos, mas você... a reconhece. Você reconheceria esse rosto em qualquer lugar. Você tem sonhado com ela a vida toda.
+			
+			> confirmation
+			
+		** ...
+			~if random!
+			~if call_hasPinup(anemone)
+			~set bg = pinup_anemone
+			~set effect = dream
+			
+			Você se encontra em um lugar que conhece de seus pesadelos.
+			
+			É o mesmo sonho que você sempre tem: fogo, caos, medo. Você está correndo, e então cai, tropeça, seu corpo se desfaz enquanto o chão cede e você é engolido por um poço quente e seco de escombros em chamas.
+			
+			Através da fumaça, você a vê – tão familiar – uma mulher com uma cabeleira ruiva e um olhar de pânico. "Não me abandone!", ela implora, estendendo a mão para você. "Eu preciso de você!"
+			
+			> confirmation		
+		
+		 ** ...
+			~if random!
+			~if call_hasPinup(sym)
+			~set bg = pinup_sym
+			~set effect = dream
+			
+			Você se encontra em um lugar que conhece de seus sonhos.
+			
+			Um estranho – mas também _não_ um estranho – parece preocupado enquanto agarra seu pulso. Você abre a mão, derramando sementes pretas que desenvolvem pernas e começam a se afastar.
+			
+			"O que você está fazendo?", ele pergunta. "Isso não pertence a este lugar!"
+			
+			> confirmation
+			
+	*= confirmation
+		~set bg = starfield
+		
+		À distância, você pode sentir que o tremor do navio parou e ouvir as vozes preocupadas de seus pais. 
+		
+		Sentindo-se seguro, você se entrega ainda mais ao abraço acolhedor das estrelas.
+		
+		-
+		
+		Você se deixa levar...
+		
+		-
+		= medbay
+		~set effect = fadeToBlack
+		~set bg = medbay
+		// back down to 50
+		~set skill_stress - 20
+		~call playMusic(intro_happy)
+		~call delayText(2)
+		
+		Gradualmente, sua consciência se reorganiza. Você acorda... na enfermaria.
+		
+		A cama de tratamento em que você está emite um som suave e uma voz automatizada diz: "Duas semanas se passaram. A lesão craniana do paciente está completamente curada. Ele(a) pode agora receber alta com segurança."
+		
+		-
+		
+		À medida que a névoa se dissipa de sua mente, você percebe que algo parece diferente nesse quarto. Ele está tão... claro?
+		
+		Você tenta se concentrar na janela. Algo definitivamente está _diferente..._
+		
+		** Luz solar...?
+			> medbayContinue
+		
+		** Árvores?
+			> medbayContinue
+		
+		** “No chão!?”
+			=medbayContinue
+			// could jump here from debug option at start
+			~set bg = medbay
+	
+			Em vez da escuridão familiar do espaço, uma luz intensa proveniente de dois sóis, um azul e outro amarelo, entra pelas janelas. Você olha para fora e vê campos, cúpulas com paredes de vidro e muros cercados por árvores gigantes que se assemelham a cogumelos.
+			
+			Existem materiais de construção por toda parte, e pessoas caminhando, lá fora, no _chão_!
+			
+			-
+			~set midright = sol
+			~set left = spacer
+			~set right = hidden
+			~call showmenu(intro)
+			
+			É melhor você ir lá e participar!
+			
+			*** Corra para fora e comece sua nova vida!
+				> landing
+			
+			*** Avance com cautela para sua nova vida.
+				> landing
+	
+	*= landing
+		// can't be *=end because of shields and earth endings
+		// kill the looping character creation music
+		// no, keep playing it! it no longer loops...
+		// ~set effect = silence
+		
+		// just in case
+		~call showmenu(skills)
+		~call showmenu(toolbar)
+		~call showmenu(portrait)
+		~call hidemenu(intro)
+		~set skill_stress = 50
+		
+		// clear the last ending
+		~set hog_lastEnding = false
+		
+		~call introComplete()
+			
+			
+
+=== contentWarnings ==============================================
+	~if location = none
+	
+	“I Was a Teenage Exocolonist” é recomendado para maiores de 13 anos. O jogo não contém violência excessiva ou conteúdo sexual explícito, no entanto, aborda temas maduros que podem ser desconfortáveis para alguns jogadores.
+
+	Existem muitas maneiras de viver sua vida em Vertumna, e, assim como na vida real, algumas escolhas podem levá-lo a lugares sombrios. De forma geral, os avisos de conteúdo do jogo incluem o seguinte.
+	
+	Selecione uma opção para saber mais:
+	
+	* Morte de um personagem principal.
+
+		Muitos personagens morrem ao longo do jogo. Alguns deles são crianças no momento de sua morte. Outros são familiares e amigos próximos do seu personagem.
+		
+		Alguns personagens podem ser salvos ao vencer batalhas de cartas, atingir um nível de habilidade específico, tomar diferentes decisões ou desbloquear a capacidade de salvá-los ao jogar o jogo novamente.
+		
+		Alguns personagens não podem ser salvos, não importa como você joga o jogo.
+		
+	* (Atenção: spoilers) Quem exatamente morre?
+
+		Tammy pode morrer em um acidente no primeiro ano do jogo. É muito fácil salvá-la em uma segunda partida (ou recarregando o jogo).
+		
+		Sua mãe pode morrer de fome durante uma crise de escassez de alimentos. É difícil salvá-la.
+		
+		Seu pai pode morrer devido a uma doença respiratória. É relativamente fácil salvá-lo após encontrar a cura para a doença em qualquer partida, embora isso possa ser difícil.
+		
+		Um dos seus professores pode morrer de forma violenta durante um ataque à colônia. É relativamente fácil salvá-lo em uma segunda partida.
+		
+		A governadora da colônia pode morrer. É necessário salvá-la especificamente em cada partida, mas é possível deixá-la à própria sorte.
+		
+		O pai de Tammy pode morrer de forma violenta durante uma expedição. Você pode salvá-lo testemunhando o evento e vencendo uma batalha de cartas, ou impedindo-o de deixar a colônia.
+		
+		Dys pode desaparecer da colônia no final da adolescência, após cometer algo verdadeiramente terrível. Acredita-se que ele esteja morto, mas isso não é verdade.
+		
+		Em um final alternativo em que toda a vida nativa em Vertumna é exterminada, Cal é morta enquanto protesta. Nesse mesmo final, a Dra. Instance tira a própria vida.
+		
+		Kom morrerá durante o ataque. Ele não pode ser salvo.
+		
+		Parece que Sym morre. Mas ele não morre.
+	
+	* Children in peril/dying
+
+		Um dos seus amigos de infância pode falecer repentinamente no primeiro ano do jogo.
+		
+		O irmão de um dos seus amigos morrerá durante um ataque à colônia.
+		
+		Existem cenas que sugerem que crianças e bebês estão entre as vítimas de um evento catastrófico.
+		
+		Seu personagem estará sujeito a muitos perigos ao longo do jogo.
+		
+	* Crueldade e morte de animais.
+
+		É possível testemunhar a morte de muitos animais selvagens, alguns deles causados diretamente por nossas ações.
+		
+		Um animal de estimação de um amigo pode ser descoberto e eliminado pelo governo da colônia.
+		
+		Você pode testemunhar um colega de trabalho matando um animal.
+		
+		Você pode testemunhar animais sendo contidos e feridos durante o treinamento de soldados ou em eventos esportivos, ou animais sendo utilizados como cobaias em aulas de biologia ou em pesquisas.
+		
+		Seu próprio animal de estimação morrerá durante o final em que toda a vida nativa de Vertumna é eliminada.
+		
+	* Lesões corporais e comportamento grosseiro.
+		
+		O personagem jogável pode se deparar com situações durante a exploração em que pode ser violentamente atacado, engolido por inteiro e parcialmente digerido, despedaçado, e outras ocorrências perturbadoras.
+		
+		As descrições de diversas criaturas podem ser perturbadoras.
+		
+		O combate geralmente é opcional, mas nem sempre será realista ou caricatural. É possível matar um animal no final do primeiro ano espetando-o no olho.
+		
+	* Conteúdo sexual implícito.
+
+		Os personagens flertarão com você, e alguns usarão linguagem explícita.
+
+		Ao longo do jogo, seu personagem terá diversas oportunidades de ter momentos íntimos com os personagens românticos. Todas as cenas que envolvem intimidade são exibidas em preto e branco. Essas cenas só ficam disponíveis quando seu personagem tiver dezesseis anos.
+		
+		Todas as atividades são descritas como sendo consensuais. Há uma cena em que a intimidade com alguém pode evitar um conflito, o que poderia ser interpretado como coerção, embora seja apenas uma das opções possíveis.
+		
+		É possível convencer alguém que está em um relacionamento a trair o parceiro(a) com você.
+		
+		Seu personagem pode desenvolver um relacionamento com um ser que, tecnicamente, tem milhares de anos, embora ele só tenha existido em sua forma física durante a duração do jogo.
+		
+		Uma jovem de dezenove anos pode optar por engravidar e ter um filho.
+		
+	* Drogas e álcool.
+
+		Os personagens são mostrados consumindo álcool e substâncias alucinógenas leves. Alguns deles podem ter idade inferior à permitida por lei para consumir essas substâncias no local onde a história se passa.
+		
+		Seu personagem pode ser oferecido substâncias. Aceitar ou não é uma escolha sua.
+		
+		Na profissão de barista, o seu personagem, em algumas situações, serve bebidas alcoólicas.
+		
+	* Violência em textos.
+
+		Existem muitas cenas em que a violência é descrita de forma explícita, por vezes com grande detalhe. No entanto, não há imagens gráficas.
+		
+		Seu personagem pode sofrer danos de diversas maneiras, embora geralmente seja restaurado à saúde por meio de tecnologia médica avançada. As escolhas que você fizer e que resultem na sua recuperação podem levar à morte ou a ferimentos permanentes em outros personagens.
+		
+		Outros personagens podem ser feridos e até mesmo morrer, tanto na tela quanto fora dela.
+		
+		Um de seus colegas é um agressor violento e ataca regularmente outros colegas, sua parceira(o) romântica(o) e, possivelmente, você.
+		
+		Outro adolescente pode se desiludir e reagir violentamente contra a colônia, em um ato de terrorismo, o que pode causar um grande número de vítimas.
+		
+		Você pode descobrir que um personagem atacou outro quando eram crianças.
+
+		A mão de uma mulher é quebrada em uma demonstração pública de poder.
+		
+	* Saúde mental e trauma.
+
+		Viver múltiplas vidas pode ter um impacto significativo na saúde mental do seu personagem. Ele pode experimentar sonhos perturbadores e momentos de despersonalização.
+		
+		Compartilhar seus sonhos premonitórios com muitas pessoas pode levar a uma situação em que seu personagem é oferecido medicamentos e forçado a tirar um mês de descanso. Compartilhar ainda mais seus sonhos pode resultar em uma cena em que eles são internados e submetidos a tratamento médico forçado para “curá-los”. Isso pode ser facilmente evitado simplesmente não mencionando seus sonhos.
+		
+		Alguns de seus colegas podem sofrer de problemas de saúde mental, como depressão, sentimento de culpa por ter sobrevivido a alguma situação e transtorno de estresse pós-traumático.
+		
+		É possível descobrir, enquanto se trabalha como enfermeiro(a) ou barista, que a mãe de um amigo tirou a própria vida enquanto sofria de depressão.
+		
+	* Violência doméstica.
+
+		Duas das personagens românticas inevitavelmente formarão um relacionamento. No entanto, o homem nesse relacionamento é verbal e emocionalmente abusivo com a mulher, e a violência física é sugerida.
+		
+		É possível convencer um ou ambos a encerrar o relacionamento, estabelecendo amizade com um ou ambos, embora você provavelmente testemunhará mais casos de abuso.
+		
+		Se você fizer amizade com eles, mas não conseguir convencê-los a terminar o relacionamento, você poderá ver a infelicidade deles se aprofundar nas cenas finais. No fim das contas, ela foge do relacionamento após sofrer abusos.
+		
+		É possível evitar completamente essa linha de história simplesmente não interagindo com esses personagens após eles entrarem em contato com você no seu 17º aniversário.
+		
+	* Eventos globais traumáticos.
+	
+		Os temas abordados incluem colonialismo, genocídio, pandemias, fome, terrorismo e mudanças climáticas.
+
+		Seu personagem é retratado como um colono indesejado em Vertumna. Não existem povos nativos vivos em Vertumna, embora os remanescentes de sua inteligência artificial altamente avançada busquem repelir você e, eventualmente, destruir a colônia.
+		
+		O governo colonial, presente nas fases finais do jogo, possui uma natureza explicitamente fascista e utiliza retórica colonial para justificar suas ações em Vertumna.
+		
+		Na infância, o seu personagem é ensinado uma versão “limpa” da história da colônia, que pode ser interpretada como uma forma de doutrinação, por mais otimista e utópica que seja.
+		
+		As mudanças climáticas, a destruição ecológica e a instabilidade geopolítica são explicitamente mencionadas como as razões pelas quais os colonos deixaram a Terra. Um evento semelhante ocorre em Vertumna, muito antes do início do jogo.
+		
+		A colônia é atingida por uma terrível fome e por doenças respiratórias. Muitas pessoas podem morrer, inclusive personagens próximos ao jogador.
+		
+		Você pode testemunhar, ou até mesmo optar por participar, de um ato extremo de ecoterrorismo, o que poderia resultar em um grande número de vítimas.
+		
+		Suas escolhas podem levar a um genocídio de toda a vida nativa em Vertumna, através de uma praga geneticamente modificada.
+		

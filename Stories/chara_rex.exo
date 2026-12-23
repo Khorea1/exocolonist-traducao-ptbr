@@ -1,0 +1,3143 @@
+
+/******************************************************************************* }*/
+/** Rex - High Priority ***********************************************************/
+/******************************************************************************* {*/
+
+
+=== rexMourning ==============================================
+	~if chara = _high_rex
+	// block any happier events while you're in mourning for something not caught above
+	~if status = mourning
+	~if repeat
+	
+	[if mem_dead_dad && story_main_shimmerEnd <= 2]
+		As orelhas de Rex estão caídas, demonstrando tristeza. "Escute... Sinto muito pela sua situação com seu pai", ele diz. "Ele parecia ser uma pessoa realmente boa."
+		
+	[else]
+		Rex coça atrás da orelha. "Ei, [Name]," ele diz. "Tudo bem por aí?"
+		
+	[end]
+	
+
+==== rexIntro ==============================================
+	~if chara = high_rex
+	~if story_main_newShip < 12
+	~if mem_newShip
+	
+	~set bg = colony
+	~set charas = none
+
+	A colônia está cheia de pessoas novas. Em todo lugar que você olha, você vê um estranho... é desorientador, depois de crescer em uma nave espacial fechada. Você nunca esperava encontrar outros humanos que não fossem _criados_ aqui em Vertumna.
+
+	-
+	~set right = rex
+	
+	Enquanto você está correndo pela colônia, você esbarra em uma dessas pessoas novas. “Ops!” Ele ri e te segura para que você não caia, limpando a poeira imaginária de você e exibindo um sorriso largo, com seus dentes à mostra.
+
+	[if !mem_met_rex]
+		Olá! É um dos garotos do Heliopause. Acho que o nome dele é Rex.
+	[else]
+		É aquele garoto novo, o Rex! Você já o viu por perto, mas ainda não teve a oportunidade de se apresentar formalmente.
+	[end]
+	
+	* "Ei, você tem orelhas peludas como as minhas!"
+		~if mem_perk = catEars
+		~set love_rex++
+		~call charafact(rex, enhancement)
+		
+		Você não consegue resistir e estende a mão para tocá-los. Ele imediatamente faz o mesmo, observando sua expressão para ter certeza de que você está confortável com isso. Ele sabe exatamente onde coçar para que você sinta uma sensação _muito, muito_ boa.
+		
+		"Que legal!" ele diz, sorrindo para você. "Meu nome é Rex! É ótimo conhecer outro amigo com orelhas peludas."
+
+		"Eu era a única pessoa na região da heliopausa. Dizem que as orelhas peludas estavam muito em alta na Terra quando partimos. Todas as pessoas da moda estavam dando para seus bebês!"
+	
+		> continue
+		
+	* "Ah, oi. Olá. Nossa."
+		~call charafact(rex, enhancement)
+	
+		Suave, [Name], muito suave.
+		
+		Ele inclina a cabeça em sua direção, sorrindo. "Olá", ele diz gentilmente, "meu nome é Rex."
+		
+		Você consegue emitir um “hum-hum-olá”. Você não tem certeza do porquê ele está causando tanto impacto na sua capacidade de falar ou até mesmo de pensar, mas ele não se importa.
+
+		Você percebe que ele está mexendo suas orelhas de cachorro. Elas realmente se movem de forma independente!
+		
+		> continue
+		
+	* "E aí, tudo bem?"
+		~call charafact(rex, enhancement)
+	
+		Mantenha a calma. Dê a ele um pequeno aceno de cabeça.
+		
+		Você percebe que ele está mexendo suas orelhas de cachorro. Elas realmente se movem de forma independente!
+		
+		"Prazer em conhecê-lo", ele diz. "Eu sou o Rex."
+		
+		> continue
+	
+	* "Olá! Eu sou [Name]! Bem-vindo(a) ao Vertumna!"
+		~call charafact(rex, enhancement)
+	
+		Você estende a mão e aperta a dele, e ele ri. Você percebe que ele está mexendo suas orelhas de cachorro. Elas realmente se movem de forma independente!
+		
+		"Prazer em conhecê-lo", ele diz. "Eu sou o Rex. E adoro dar a pata. Eu sei _muitas_ coisas."
+		
+		Ele pisca o olho.
+		
+		> continue
+	
+	*= continue
+		Rex coloca a mão no rosto, com uma expressão adorável e um pouco perdida. "Oi, então, como sou novo por aqui, você acha que poderia me ajudar a encontrar o canteiro de obras? Estava pensando em me candidatar a um emprego lá."
+	
+		** "Para você? Qualquer coisa."
+			~set mem_flirt_rex
+			
+			Seus olhos se arregalam quando você pisca de forma sugestiva, e ele sorri, mexendo as orelhas e esticando a língua para fora, como um cachorro. Que fofura!
+			
+			"Talvez eu aceite essa sua proposta", ele disse.
+			
+			[if mem_perk = catEars]
+				Ele estende a mão e toca suavemente a parte de trás das orelhas do seu gato. A sensação causa um leve arrepio na sua espinha.
+			[end]
+			
+			Você explica a ele que muitas coisas mudaram desde a chegada da Heliopause, mas que você acredita que o canteiro de obras ainda está perto do quartel-general. Ele agradece as informações.
+		
+		** "Eu te levo até lá."
+		
+			Você o leva até a sede do Comando. Muitas coisas foram realocadas desde que a Heliopause chegou, mas o canteiro de obras ainda está na sede do Comando, como sempre esteve.
+			
+			Na entrada, você encontra Marz, que está esmaltando as unhas e parece estar esperando por alguém.
+			
+			-
+			~set left = marz
+			~set speaker = rex
+			
+			"Ora, olá fofo", ela diz a Rex, "De onde _você_ veio?"
+			
+			Ele a observa de cima a baixo e sorri. "Sou apenas um anjo que caiu do céu, querida."
+			
+			Você tenta não engasgar enquanto os dois flertam. Você tosse alto e chama a atenção de Rex, apontando para o canteiro de obras. Ele olha para trás, para Marz, por cima do ombro e pisca o olho antes de sair.
+		
+		** "Está no modo “Command”, assim."
+			Você explica a ele que muitas coisas mudaram desde a chegada da Heliopause, mas que você acredita que o canteiro de obras ainda está perto do quartel-general. Ele agradece as informações.
+	
+	
+=== rexSecretAdmirer ==============================================
+	~if chara = high_rex
+	~if mem_quest_secretAdmirer
+	
+	~set bg = colony
+	~set left = rex
+	
+	[if season == dust]
+		Rex está relaxando em uma rede que ele mesmo montou entre dois suportes de madeira. Ele parece estar dormindo, mas suas orelhas se movem e ele abre um olho quando você se aproxima.
+		
+		"Não vai conseguir me pegar de surpresa, [Name]", ele resmunga, enquanto se alonga. "Já houve pessoas que tentaram!"
+	[else]
+		Você flagra Rex secando o cabelo com uma toalha. "Eca!", ele ri. "Vou cheirar a cachorro molhado por horas!"
+	[end]
+	
+	_Alguém_ lhe deu uma pulseira de dados. Talvez tenha sido o Rex...
+	
+	* "Você é meu admirador secreto?"
+		~if mem_quest_secretAdmirer == rex
+		~set mem_quest_secretAdmirer = false
+		
+		Rex sorri calorosamente. "Claro que sou", ele diz, "embora, suponho, não seja mais um segredo..."
+		
+		** "Eu também gosto de você!"
+			~set love_rex++
+			~set mem_flirt_rex
+			
+			Rex se anima. "Ah, é mesmo?", ele diz. "Que legal!"
+			
+			*** Vá lá e dê um beijo!
+			
+				Enquanto você se aproxima e beija a bochecha de Rex, a parte de trás dele se mexe. Quando você se afasta, ele corre atrás de você e te dá um beijo rápido na boca.
+				
+				[if !mem_noDateRex] // from rex5Date, discourages him from making advances on you
+					"Você quer sair daqui?", pergunta Rex, sorrindo e levantando as sobrancelhas.
+				[end]
+				
+				**** "Abra o caminho!"
+					~if !mem_noDateRex
+					~set mem_kiss_rex
+					~set effect = fadeSexy
+					~set bg = darkness
+					
+					Você e Rex passam um tempo se conhecendo melhor.				
+					
+				**** "Não, obrigado(a)!"
+					~if !mem_noDateRex
+				
+					Rex encolhe os ombros. "Tudo bem!", ele diz. "De qualquer forma, não estou procurando nada sério neste momento."
+				
+			*** Deixe o momento passar.
+				
+				Vocês dois riem do silêncio constrangedor, e então Rex te abraça. "Hum, no momento, não estou procurando nada sério", ele admite. "Eu só queria que você soubesse o quanto eu gosto de você. Você é uma pessoa legal, [Name]."
+				
+		** "Eu não sinto o mesmo."
+			
+			"Ah, uma minhoca?", diz Rex, com uma expressão de surpresa. "Acho que estava enganado... ops! Desculpa!"
+			
+			Ele sorri. "No momento, não estou procurando nada sério", ele admite. "Eu só queria que você soubesse o quanto eu gosto de você. Você é uma pessoa legal, [Name]."
+			
+	* "Você é meu admirador secreto?"
+		~if mem_quest_secretAdmirer != rex
+		
+		"O que você recebeu?", Rex ri. "Um admirador secreto? Não, segredos não são muito a _minha_ praia."
+		
+		[if !mem_noDateRex]
+			"Mas, sabe... não estou descartando a possibilidade..."
+		[end]
+		
+	* Deixe-o em paz por enquanto.
+		~set charas = none
+		// run again next time you talk to the chara, 'if first' will still be true, won't log story
+		~call keep
+		
+		Você se desculpa. Sempre pode perguntar novamente mais tarde... se tiver coragem.
+		
+	* Isso não tem sentido. Eu não quero saber.
+		// end secret admirer phase
+		~set mem_quest_secretAdmirer = false
+		~set charas = none
+		
+		Você guarda a fita de dados no bolso e decide que tem coisas mais importantes para fazer do que descobrir quem a lhe entregou.
+
+
+=== rexShirtless ==============================================
+	~if chara = high_rex
+	~if age >= 17
+	
+	~set bg = colony
+	~set left = rex
+
+	Ao longo dos anos, muitas pessoas começaram a usar muito menos roupa do que você se lembra de quando estava crescendo na Stratosfera, com seu clima controlado. Definitivamente, _muito_ menos do que nos vídeos holográficos que você trouxe da Terra.
+	
+	Rex, no entanto.
+	
+	O Rex se adaptou _realmente_ ao clima quente e úmido de Vertumna.
+	
+	* "Cara, coloque uma _camisa_!"
+	
+		"Você está brincando?", ele pergunta, abrindo os braços em sinal de incredulidade.
+		
+		"Primeiro, está _extremamente_ quente aqui. Eu trabalho ao ar livre, e _nossa!_ Não é brincadeira, eu tiraria mais roupa se pudesse!"
+		
+		[if season == wet]
+			Ele inclina a cabeça para o céu. "Em segundo lugar, eu gosto da sensação da chuva na minha pele! Depois de quinze anos em um tubo sem luz, viajando pelo espaço, eu quero aproveitar ao máximo as condições climáticas – literalmente! Isso me faz _sentir_ muito bem."
+		[else]
+			Ele inclina a cabeça para o céu. "Em segundo lugar, eu gosto da sensação do sol na minha pele! Depois de quinze anos em um tubo sem luz, viajando pelo espaço, eu quero absorver o máximo possível. Isso me faz _sentir_ muito bem."
+		[end]
+		
+		Rex ri e bate com o ombro no seu. "Acho que nossos corpos foram feitos para viver assim! Nem quero começar a falar sobre calças, cara."
+		
+	* Retire sua própria camisa em sinal de solidariedade.
+		~ifd skill_empathy >= 40
+		~set love_rex++
+		
+		"Ah, com certeza!" Rex diz, mostrando dois polegares para cima enquanto você se liberta da camisa. "É bom saber que não sou o único que está sofrendo por aqui. Nem todos somos como o Cal, que parece ter superpoderes e nunca transpira!"
+		
+		Ele ri e passa as mãos pelo seu abdômen descoberto. "Às vezes, é preciso relaxar e deixar as coisas acontecerem!"
+		
+		-
+	
+		Você “deixou a conversa fluir” com o Rex por um tempo, permitindo que ele falasse sobre a vida a bordo da nave Helio e como tudo é diferente aqui, na colônia.
+		
+		"Eu realmente aprecio o fato de que as pessoas aqui não esperam apenas que eu seja um soldado", ele diz. "Tivemos civis a bordo do Helio, mas era mais ou menos assim... eles eram apenas cozinheiros e faxineiros, coisas assim. Depois de concluir a escola, que era como um treinamento militar básico, se você quisesse se divertir, havia apenas algumas opções."
+		
+		** "Você deve ter encontrado maneiras de se divertir."
+		
+			Rex sorri, com um tom um pouco mais suave do que o habitual. "Sim... eu tive a Nomi", ele diz, em voz baixa. "Nós éramos os diferentes juntos. Não importa o que aconteça, sempre teremos um ao outro."
+			
+		** "Parece que foi muito ruim."
+		
+			"Ah, _muita_ coisa," Rex ri. "Mas eu e a Nomi encontramos maneiras de tornar tudo mais divertido."
+			
+	* "AWOOOOOOO!"
+		~set mem_flirt_rex
+		~set left = rex_happy // smooch
+		
+		Rex joga a cabeça para trás e gargalha tão alto que o som ecoa pelo pátio. "Awooooooooooooo!", ele uiva. "Ah-ah-awooooo!!"
+		
+		Vocês dois riem e depois trocam olhares por alguns segundos que parecem literalmente meses. Eventualmente, Rex olha para você com um sorriso cheio de presas e coça a nuca. Faz coisas boas em toda a sua... situação peito-ombro-bíceps. "Então, você gosta do que vê, hein?"
+		
+		Ele se inclina, como se estivesse compartilhando um segredo. "Eu também," ele sussurra, e então pisca para você.
+	
+		
+==== rexBuildProgress ==============================================
+	~if chara = high_rex
+	// either you helped or enough time passed (you don't even need to be friends)
+	~if story_rex2BuildStart > 3 && mem_rexBuild >= 5 || age >= 18-dust-end
+	~if age >= 17
+	~if !mem_loungeBar
+	
+	[if !story_rex2BuildStart]
+		Você vê Rex carregando suprimentos e grandes pedaços de madeira para uma seção enorme coberta por uma lona, no final do salão. Ele acena para você – bem, da maneira que consegue, com os braços cheios de madeira. "Olá, [Name]!", ele grita para você. "Você veio para ver o bar?"
+	[else if mem_rexBuild >= 5]
+		Você vê Rex carregando suprimentos e grandes pedaços de madeira para o canteiro de obras no final do salão: o futuro local do seu bar. Ele acena para você – bem, da maneira que consegue, com os braços cheios de madeira.
+	[else]
+		Você vê Rex carregando suprimentos e grandes pedaços de madeira para o canteiro de obras no final do salão: o futuro local do seu bar. Ele acena para você – bem, da maneira que consegue, com os braços cheios de madeira.
+	[end]
+	
+	-
+	
+	[if !story_rex2BuildStart]
+		Você o olha com uma expressão de dúvida. O bar? Você não conhece o Rex tão bem... nunca ouviu falar de nenhum bar.
+		
+		Ele gesticula em direção às lonas. "É o meu bar!", ele diz. "Estou trabalhando em um projeto especial desde que me juntei à equipe de construção. A colônia precisava de um lugar para relaxar, entende?" Ele olha para cima, com um sorriso de orgulho. "Acho que está mais ou menos pela metade!"
+	[else if mem_rexBuild >= 5]
+		"Olá, [Name]!" ele te chama. "As coisas estão indo muito bem por aqui, graças a você... vai ficar pronto em pouco tempo!"
+	[else]
+		"Olá, [Name]!" ele grita para você. "Ufa! Devagar e sempre se chega lá, mas parece que estou trabalhando nessa barra há uma eternidade!"
+	[end]
+	
+	-
+	
+	Você observa o que consegue ver. Rex manteve tudo bem coberto com lonas e detesta deixar as pessoas entrarem para espiar, mas você consegue perceber que é _grande_. Talvez... um pouco grande demais. Talvez, ambicioso demais para um primeiro projeto de construção individual.
+	
+	Mas Rex recebeu muita ajuda de sua equipe e de toda a colônia. Ele precisava disso para conseguir encontrar madeira suficiente.
+	
+	* "Está pronto para ser finalizado _agora mesmo_."
+		~if hog_loungeBar
+		
+		Você já viu este bar em seus sonhos! O Rex estava muito orgulhoso dele, e ele _era_ perfeito e enorme... mas não precisava ser. A alegria que as pessoas sentiam ao frequentá-lo não vinha da sua opulência... vinha da possibilidade de relaxar com seus amigos.
+
+		Você se lembra de como brincávamos com o Rex, dizendo que as pessoas teriam adorado mesmo que fosse apenas algumas tábuas de madeira e um barril de cerveja.
+		
+		-
+		
+		A questão é... você também se lembra de outras coisas. É doloroso tentar recordar detalhes específicos do seu sonho, mas você sente que...
+
+		... talvez o Rex não tenha _tempo suficiente_ para terminar essa coisa. Parece que algo ruim está prestes a acontecer, e... bem, nós temos que viver a vida _agora_, enquanto as coisas estão boas.
+		
+		-
+		
+		Você diz isso a Rex, e a expressão de alívio no rosto dele indica que ele estava pensando a mesma coisa. "Você está certo, [Name]", ele diz, coçando a orelha. "Eu deveria parar de tentar fazer tudo tão perfeito, porque assim nunca vai ficar pronto."
+		
+		Ele sorri. "Que tal abrirmos isso na semana que vem?"
+		
+		-
+		
+		~set mem_allLoungeFinished_shortcut
+		~call story(allLoungeFinished)
+	
+	* "Eu adoraria ver isso."
+		~if mem_rexBuild >= 5
+		
+		Rex mexe os pés, impaciente. "Bem...", ele suspira, mordendo o lábio... mas dá para perceber que ele está _ansioso_ para compartilhar isso com alguém. "Tudo bem", ele diz. "Mas _apenas_ para você."
+		
+		Você o segue para dentro da tenda. O interior está caótico, repleto de pedaços de madeira de diferentes tamanhos e coberto por uma fina camada de serragem. A luz que entra por algumas frestas da tenda ilumina as minúsculas partículas de poeira suspensas no ar, criando uma atmosfera que parece... quase mágica.
+
+		-
+		
+		Rex abre os braços. "Bem, é isso!", ele diz. "Pelo menos por enquanto. Temos um bar e uma pista de dança... isso é tudo o que você realmente precisa!"
+		
+		Ele abre seu dispositivo holográfico e começa a tocar música, depois se move para o único espaço livre no meio da confusão. Aparentemente, ali é a pista de dança, porque ele começa a se mexer no ritmo da música, gesticulando para que você dance com ele.
+		
+		** Dance com ele!
+			~ifd skill_bravery >= 10
+			~set skill_bravery++
+			~set love_rex++
+			
+			Rex vibra de alegria ao te ver entrar na pista de dança. Ele pega sua mão e te faz girar, e você ri e dança ao som da música que sai do seu dispositivo holográfico.
+			
+			Mover o corpo apenas pela pura alegria que isso proporciona é incrível. Você pode vislumbrar o futuro deste lugar... um lugar onde as pessoas vêm não porque estão estressadas e precisam relaxar, mas onde elas podem realmente _se divertir_ e aproveitar. Rex estava certo.
+			
+			> continue
+		
+		** Vou apenas assistir...
+			
+			Rex simplesmente encolhe os ombros, completamente imperturbável pela sua hesitação. Ele dança sozinho na pista, balançando os quadris e executando alguns movimentos elaborados.
+			
+			Você pode ver o futuro deste lugar... um lugar onde as pessoas vêm não porque estão estressadas e precisam relaxar, mas onde elas podem realmente _se divertir_ e aproveitar. Talvez você esteja muito tímido(a) agora, mas... Rex teve a ideia certa.
+			
+			> continue
+			
+	* "Tenho certeza de que vai ser ótimo."
+		> continue
+	
+	*= continue
+		// get a bump if you still aren't halfway to helping him
+		~setif mem_rexBuild < 5 ? mem_rexBuild = 5
+		
+		Rex se aproxima de você e te abraça com um braço. "Só de te ver, me sinto super energizado!", ele diz. "Quase consigo ouvir a música agora. É isso, o bar vai ter _música ao vivo_! Você conhece alguém que toca algum instrumento?"
+		
+		"Vou trabalhar dobrado para terminar este lugar. Se você quiser ajudar, traga-me toda a madeira que conseguir encontrar!"
+		
+
+=== rexBreakup ==============================================
+	~if chara = rex
+	// dating or sleeping with rex is not monogamous 
+	// so if you start dating someone else he breaks it off
+	~if mem_relationship = monogamous
+	~if mem_date_rex
+	// don't run this if you're dating dys or sym and they're "dead"
+	~if call_dating
+	~set !mem_date_rex
+	
+	[if mem_date_vace]
+		Rex parece sério, e seu olho está inchado e fechado, com uma forte hematoma. "Ei, [Name]...", ele diz. "Eu... Você apareceu, me contou que vocês dois estavam juntos, agora."
+
+	[else]
+		Rex se aproxima de você e o faz girar. "Ei!", ele exclama. "Eu ouvi a boa notícia! Você e [=call_whodate()], não é?"
+	
+		Uau! A notícia se espalha rápido!
+	[end]
+	
+	-
+	
+	[if mem_date_vace]
+		"Acho que ele não quer mais que a gente fique junto", ele continua. "Mas, então..."
+		
+		Ele olha para o chão. "Se você quiser... falar sobre ele, se você... precisar de ajuda, você sabe onde me encontrar."
+	[else]
+		"Ah, que bom por você!", ele diz. "Imagino que você não terá mais tempo para mim, né?"
+		
+		Você balança a cabeça, sentindo as bochechas corarem.
+		
+		Ele ri e te dá um abraço apertado. "Não se preocupe com isso, amigo! Estarei sempre por perto se você quiser sair e conversar!"
+	[end]
+	
+	
+	
+/******************************************************************************* }*/
+/** Rex - Direct Calls ***********************************************************/
+/******************************************************************************* {*/
+
+=== date_rex ==============================================
+	~if location = none
+	
+	~set bg = colony
+	~set left = rex
+	
+	As orelhas de Rex se levantam, e ele se contorce todo de animação. "Nossa! Será mesmo? Vamos lá!"
+	
+	* Você volta para o apartamento dele...
+		~if random
+		~set bg = otherQuarters
+		~set left = rex_happy
+	
+		Você e Rex se retiram para o quarto dele por algumas horas, onde Rex te mostra... bem, algumas coisas que ele aprendeu. Que bom garoto.
+		
+		-
+		~set effect = fadeSexy
+		~set skill_stress - 20
+		
+		Você certamente saberá recompensá-lo de forma adequada. Afinal, o reforço positivo é importante.
+	
+	* Você sobe até o telhado...
+		~if random
+		
+		Rex guia você até o telhado do Helio, que já foi construído e adaptado para suportar diversas escadas, plataformas e esconderijos.
+		
+		O local para o qual ele o guia tem alguns travesseiros e cobertores guardados, que são muito úteis quando o vento sopra e torna tudo excepcionalmente frio para Vertumna.
+		
+		-
+		~set left = rex_happy
+		~set skill_stress - 20
+		
+		"Este é um dos meus lugares favoritos", diz Rex, beijando seu ombro. "E estou com uma das pessoas que mais gosto. O que mais alguém poderia querer?"
+		
+	* Você o leva para passear...
+		~if random
+		~set bg = geoponics
+		~set left = rex
+		
+		Você pergunta ao Rex se ele quer _dar uma volta_, e ele ri, segurando seu braço enquanto vocês entram nos jardins. Vocês caminham por um tempo, ouvindo todas as fofocas da colônia que o Rex conta, e eventualmente acabam sob um galho de árvores floridas.
+		
+		-
+		~set skill_stress - 20
+		~set left = rex_happy
+		
+		Rex pega uma flor e a coloca atrás da sua orelha, e lhe dá um sorriso torto. "Isso é bom", ele murmura, inclinando-se para beijá-la. "Eu poderia fazer isso por horas."
+	
+	* Você encontra um lugar secreto...
+		~if random
+		
+		Você está caminhando com Rex quando, de repente, ele muda de direção, puxando você para um beco estreito entre dois edifícios. Rex faz um gesto para que você fique _silencioso_, enquanto você se abaixa para passar por algumas janelas que dão para os espaços privados de algumas pessoas.
+		
+		-
+		~set left = rex_happy
+		~set skill_stress - 20
+		
+		Ele te guia para uma área aberta entre os edifícios, um local sem janelas e com apenas o céu aberto acima. Ele se vira para você, morde o lábio e, em seguida, se aproxima, sorrindo enquanto vocês dois se desvistem.
+		
+		Não é a maneira mais _saudável_ de passar um tempo com seu namorado, mas certamente é uma das mais _divertidas_.
+	
+	* Você vai até o bar...
+		~if random
+		~if mem_loungeBar
+		~set bg = bar
+		~set left = rex
+		
+		Você e Rex vão até o bar que Rex construiu com tanto carinho, e ele se inclina por cima da bancada para servir a vocês dois grandes copos de suco de watato fermentado.
+		
+		Vocês se aconchegam juntos em uma cadeira que provavelmente foi feita para uma pessoa, mas a interpretação bastante flexível de Rex sobre o espaço pessoal faz com que não pareça apertado.
+		
+		-
+		~set skill_stress - 20
+		~set left = rex_happy
+		
+		Você bebe lentamente o suco de watato, trocando fofocas com as outras pessoas, enquanto a mão de Rex sobe cada vez mais na sua coxa, que está apoiada sobre ele. Eventualmente, ele coloca as duas xícaras vazias e se inclina, beijando seu pescoço. "Que tal sairmos daqui, querida?", ele murmura.
+		
+		Você acha que essa é uma ótima ideia, e parece que você está certo: você está absolutamente correto.
+		
+	
+/******************************************************************************* }*/
+/** Rex ***********************************************************/
+/******************************************************************************* {*/
+
+		
+=== rex1Friendly ==============================================
+	~if chara = rex
+	~if love_rex >= 10
+	~if age < 17
+	// age 15 - 19
+	
+	~set bg = quarters
+	~set midleft = rex_normal
+	
+	Você encontra Rex jogando cartas sozinho na sala de estar, usando um baralho físico de verdade. Ele levanta a cabeça ao te ver e parece ficar visivelmente mais animado ao te reconhecer, sentando-se ereto e com suas orelhas, que lembram as de um cachorro, em estado de alerta. "Olá, [Name]!", ele exclama. "Tudo bem por aí?"
+	
+	"Você quer jogar um jogo comigo?"
+	
+	* "É Bottom's Up? Adoro esse jogo!"
+		~if hog_rex_cards
+		~set var_hogged
+		
+		Rex pisca para você, surpreso. "Oh! Eu não sabia que eles tocavam isso na colônia!", ele diz.
+		
+		Você não sabe como explicar a ele que você não entende, você apenas se lembra dele explicando aquilo para você _em outra vida..._, então você se mantém em silêncio.
+		
+		> bet
+
+	* "Claro, que tipo de jogo?"
+
+		"O jogo se chama 'Bottom's Up'", explica Rex. "Nós dois jogamos uma carta da nossa mão que achamos ser de valor inferior à carta que a outra pessoa está jogando, e a pessoa que tiver a carta de menor valor vence. Se você vencer, você recebe o número de pontos que estão na sua carta, e também pode pegar a carta do perdedor e adicioná-la à sua mão."
+		
+		"Então, você quer jogar uma _carta baixa_ para vencer, mas se você jogar suas _cartas mais fortes_ no momento certo, você ganha muitos pontos. É um jogo de concessões!"
+		
+		> bet
+		
+	* "Não hoje. Estou ocupado(a)."
+
+		Rex se encolhe e encolhe os ombros. "Ah, tudo bem!", ele diz, com um sorriso despreocupado. "Talvez em outra oportunidade?"
+	
+		Ele volta a jogar cartas sozinho, murmurando uma pequena melodia.
+		
+	*= bet
+		
+		[if var_hogged] // you scooped him with the hog
+			"Bem, já que você já sabe jogar", pergunta Rex, "o que você quer apostar?"
+		[elseif var_kissAsk] // you got here after declining to kiss him
+			Rex inclina a cabeça em sua direção, aparentemente indiferente. "Então, o que você quer apostar? Alto ou baixo?"
+		[else] // this is your first time through
+			"Eu costumava jogar isso o tempo todo no Helio, mas agora todo mundo está aqui, e, sabe, realizando seus grandes sonhos de serem heróis e salvarem a humanidade", diz Rex, revirando os olhos com um sorriso divertido.
+		
+			"Os soldados adoram jogar," diz Rex. "Sabe aquela coisa que vocês usam aqui, os 'Kudos'? Podemos apostar alguns 'Kudos' nela, ou talvez... podemos apostar algo mais interessante?"
+		[endif]
+
+		** "Que tal 100 elogios?"
+			~ifd skill_kudos >= 100
+			~set skill_bravery++
+			~set var_betBig
+
+			"Ei, gastão!" Rex ri. "Sim, claro! O que você se sentir mais confortável em fazer, está tudo bem para mim."
+			
+			Ele pisca o olho.
+			
+			> game
+			
+		** "Será que 20 “Kudos” está bom?"
+			~ifd skill_kudos >= 20
+			~set var_betSmall
+
+			"Claro!", exclama Rex. "O que for mais confortável para você, está ótimo para mim."
+			
+			Ele pisca o olho.
+			
+			> game
+			
+		** "Podemos apenas jogar por diversão?"
+			~set var_betFun
+			
+			"Claro!", diz Rex. "O que você se sentir mais confortável em fazer, está tudo bem para mim."
+			
+			Ele pisca o olho.
+			
+			> game
+			
+		** "O que você quer dizer com... “mais interessante”?"
+			~if !var_askBet
+			~if !var_hogged && !var_kissAsk
+			// skip if he and nomi are together, which probably isn't possible anyway
+			~if !mem_nomiRexDate
+				
+			~set var_askBet
+			~set var_kissAsk
+			~set midleft = rex_happy // tongue out age 15-16, lick lips age 17+
+
+			"Bem..." Rex diz, e seu sorriso se torna um pouco mais astuto. "Você... já beijou alguém antes?"
+			
+			*** "Claro!"
+			
+				"Então, deveríamos fazer isso!" Rex ri. "O vencedor ganha um beijo do perdedor."
+			
+				> kissask
+			
+			*** "Não, ainda não..."
+				~set var_firstKiss
+			
+				"Sério?", pergunta Rex. "Uau, mas... você é tão [deslumbrante|bonita|bonito] e legal!"
+				
+				Ele coloca a mão na sua e se aproxima, olhando para você com uma expressão sincera. "Eu adoraria ser o seu primeiro beijo, [Name]."
+				
+				> kissask
+				
+			*** "Hum, na verdade, estou namorando atualmente."
+				= dating
+				~if mem_relationship = monogamous
+				~set midleft = rex_normal
+				
+				Rex inclina a cabeça para o lado. "É possível namorar alguém sem beijar, pessoas assexuais fazem isso o tempo todo", ele diz, e então pisca algumas vezes enquanto entende o que você quis dizer.
+
+				"Ah, você quer dizer... aquele tipo de namoro em que você _não tem permissão_ para beijar outras pessoas...", ele diz, como se a ideia ainda fosse um pouco estranha para ele. "Tudo bem, não importa! Pode esquecer que eu perguntei, sem problemas!"
+
+				> bet
+							
+			***= kissask
+				
+				**** "Com certeza!"
+					~set var_betKiss
+					~set mem_flirt_rex
+					
+					Rex estende a mão para apertar... ou melhor, para selar o acordo. "Combinado!", ele ri. "A expectativa é a melhor parte."
+					
+					> game
+					
+				**** "Espera, a gente se beija, independentemente de quem ganhe?"
+					~ifd skill_reasoning > 20
+					
+					Rex joga a cabeça para trás e ri, depois lança um olhar sedutor em sua direção. "[Name]!", ele provoca, "não revele meu melhor truque."
+					
+					>>>
+					
+				**** "Não posso, estou namorando atualmente."
+					~if mem_relationship = monogamous
+					> dating
+					
+				**** "Ah, não, obrigado."
+					~set midleft = rex_normal
+				
+					"Sem problemas", diz Rex. "Não precisamos!"
+				
+					> bet
+
+	*= game
+		~set bg = pinup_rex_cards
+		~set speaker = rex
+	
+		Rex embaralha as cartas e distribui metade do baralho para cada um de vocês, e então vocês começam a jogar.
+		
+		-
+		
+		"O que há de melhor neste jogo é que não é muito difícil de jogar", diz Rex, enquanto recolhe suas cartas vitoriosas. "Tudo depende de quão bem você conhece a outra pessoa. E, bem, nós ainda não nos conhecemos muito bem, então... o que você gostaria de saber sobre mim?"
+		
+		** "Você já fez alguma amizade por aqui?"
+		
+			"Ah, sim, claro", diz Rex. Ele parece feliz. "Todos os adultos são _muito_ mais legais do que aqueles com quem eu cresci. Eles se importam tanto com _como_ e _por que_ fazem as coisas. Eu adoro estar perto deles."
+			
+			-
+			
+			[if mem_dead_tammy]
+				"E os outros adolescentes, tipo, _nossa_, vocês são todos tão legais! A Anemone e o Tang são muito apaixonados, o Cal é um doce... e a Marz é, tipo, uma beleza de nível _galáctico_, uau..." ele para de falar, perdido em seus pensamentos.
+			[else]
+				"E os outros adolescentes, tipo, _nossa_, vocês são todos tão legais! A Anemone e o Tang são tão apaixonados, o Cal e a Tammy são _muito_ simpáticos... e a Marz é, tipo, uma beleza de nível _galáctico_, uau..." ele para de falar, perdido em seus pensamentos.
+			[end]
+			
+			"Ah, e aquele cara da Dys parece interessante também!"
+			
+			>>>
+			
+		** "O que você gosta de fazer para se divertir?"
+			
+			"Converse com as pessoas, principalmente", diz Rex, e joga uma carta baixa para ganhar a rodada. "Eu gosto de ver o que todo mundo está fazendo e, se posso, ajudar com alguma coisa. Eu simplesmente adoro estar perto de outras pessoas! Gosto de fazer o que elas estão fazendo!"
+			
+			-
+			
+			"Ah, e... abraços, claro. Eu _adoro_ abraços. E correr. E... perseguir coisas?"
+			
+			Ele massageia a parte interna macia da orelha e sorri, com um ar de timidez.
+			
+			>>>
+			
+		** "Quais são seus planos para o futuro?"
+		
+			Rex pisca para você. "Nossa! Que pergunta difícil! Eu não sei... Acho que, se eu tivesse ficado na Heliopausa, provavelmente teria se tornado um soldado, como todo mundo, mas aqui, em um planeta...?"
+			
+			Rex sorri para si mesmo enquanto coloca uma carta de alto valor na mesa. "Eu poderia fazer qualquer coisa. Sempre gostei de criar coisas com as minhas mãos, e... gosto de fazer as pessoas felizes. Talvez eu possa encontrar uma forma de usar isso."
+			
+			>>>
+			
+		** "Chega de conversa, vamos logo começar a jogar."
+		
+			Você continua jogando as cartas restantes, mantendo uma pontuação relativamente equilibrada até que Rex fique com apenas uma carta, enquanto você tem duas. Você está perdendo, mas não por muito; se você jogar sua carta de menor valor para uma vitória fácil, você ganhará pontos suficientes para empatar. Se você arriscar e jogar a carta um pouco mais alta que você tem na mão, você pode perder completamente, mas... você _poderia_ ganhar.
+			
+			O que você faz?
+			
+				*** Verifique se Rex apresenta sinais reveladores.
+					~ifd skill_empathy > 40
+					
+					Você observa atentamente Rex. Você não tem certeza do porquê, mas sente que ele não está muito confiante de que vai ganhar essa rodada. Se você quer _vencer_, deve jogar uma carta alta.
+					
+					>>>
+					
+				*** Espere... já jogamos esse jogo antes.
+					~if hog_rex_cards
+				
+					Uma lembrança surge em sua mente, vinda de uma vida passada: “_A última carta de Rex é alta_”. Você definitivamente pode ganhar, mesmo com a sua carta alta.
+					
+					>>>
+					
+				*** Jogue uma carta de valor baixo para o sorteio.
+					~set hog_rex_cards = true
+				
+					Você joga a carta mais baixa, e Rex explode em gargalhadas. "Você está _sério?_" ele exclama. "Um empate? _Impossível!_"
+					
+					Ele vira o seu cartão – é um valor alto! Tão alto que você poderia ter ganhado, se tivesse usado o seu outro cartão. Ah, que pena.
+					
+					-
+					
+					[if var_betKiss]
+						"Nós dois ganhamos", declara Rex. "Acho que teremos que deixar esse beijo para outra oportunidade?"
+					[else]
+						"Nós dois ganhamos", declara Rex. "Esse é um resultado muito bom!"
+					[end]
+				
+				*** Jogue uma carta de valor alto para ter a chance de ganhar.
+					~set hog_rex_cards = true
+				
+					Você coloca uma de suas cartas, a mais alta, e Rex _grita_. "Você está _mesmo_ falando sério?" ele ri. "Essa foi uma jogada muito arriscada... você teve sorte que eu só tinha uma carta alta sobrando!"
+					
+					Ele mostra o cartão dele – e a pontuação é ainda maior que a sua! Você vence o jogo com uma boa vantagem.
+					
+					**** Reivindique seus prêmios!
+						~if var_betSmall
+						~set skill_kudos +20
+						
+						Rex conecta seus dispositivos e transfere seus ganhos. "É bom que eu goste tanto de ajudar", ele ri. "Você pode acumular muitos pontos rapidamente."
+						
+					**** Reivindique seus prêmios!
+						~set skill_kudos +100
+						~if var_betBig
+						
+						Rex conecta seus dispositivos e transfere seus ganhos. "É bom que eu goste tanto de ajudar", ele ri. "Você pode acumular muitos pontos de reconhecimento bem rápido."
+						
+					**** ...
+						~if var_betKiss
+						// ~set midleft = rex_happy // tongue out age 15-16, lick lips age 17+
+						
+						Rex organiza as cartas, mordendo o lábio com um de seus pequenos caninos enquanto lança um olhar malicioso em sua direção. "Então... quer receber o pagamento da aposta, campeão?"
+			
+						***** "Sim, por favor!"
+							~set mem_kiss_rex
+							// ~set midleft = rex_angry // tongue out age 15-16, smooch age 17+
+						
+							Rex solta uma risadinha e se aproxima, acariciando sua bochecha com a mão e depositando um beijo suave e pensativo em seus lábios. O beijo não dura muito, mas... você percebe que ele é um ótimo beijador. Ele sorri calorosamente enquanto se afasta.
+							
+							"Obrigado por jogar comigo, [Name]", ele murmura. "Talvez possamos fazer isso de novo em algum momento?"
+							
+						***** "Na verdade... mudei de ideia."
+							// ~set midleft = rex_normal
+						
+							A expressão de Rex muda instantaneamente para um semblante neutro e amigável, como se nada tivesse acontecido. "Ah, claro!", ele responde. "Se você mudar de ideia e quiser comprar, me avise!"
+							
+							Ele pisca para você. "Estou feliz em poder retribuir o favor!"
+							
+	
+=== rex2BuildStart ==============================================
+	~if chara = rex
+	~if love_rex >= 20
+	~if age < 17
+
+	~set bg = quarters
+	~set midleft = rex_normal
+
+	~set mem_rexBuild++
+	
+	Você encontra Rex em um espaço vazio, fora do salão, ajustando um projetor holográfico de construção e analisando diferentes projeções de edifícios futuros, fazendo anotações sobre cada um. Ele levanta os olhos do seu dispositivo holográfico ao se aproximar e irrompe em um sorriso enorme. "Olá, [Name]!"
+	
+	* "O que está acontecendo?"
+		
+		Rex gesticula com o polegar em direção ao próprio peito. "Vocês estão vendo o membro mais recente da equipe de construção da colônia! Estou avaliando a colônia para encontrar locais para construir novos alojamentos familiares! As pessoas logo vão querer formar famílias aqui, não é _verdade_?"
+		
+		** "Por que a equipe de construção?"
+			~set midleft = rex_happy // tongue out age 15-16, lick lips age 17+
+		
+			"O que não há para gostar?", responde Rex. "Eu fico ao ar livre quase o dia todo, consigo criar algo incrível, e, ei!" Ele se aproxima, como se estivesse revelando um segredo. "Você _viu_ como são os outros trabalhadores da construção? _Au au au!_"
+			
+			> bar
+				
+		** "Famílias?"
+			~set midleft = rex_happy // tongue out age 15-16, lick lips age 17+
+		
+			"Sim!" Rex exclamou, radiante de entusiasmo. "Principalmente nós, da Helios... estamos há muito tempo confinados em uma nave espacial, e, sabe, quando as pessoas sentem a grama sob os pés e o ar fresco entrando pelas narinas..."
+			
+			Ele esbarra o quadril no seu, soltando uma gargalhada. "...eles vão ter _filhos, muitos filhos!_ Preparem-se para um aumento na taxa de natalidade! As casas vão estar com muita procura!"
+			
+			> bar
+			
+	*= bar
+		~set midleft = rex_normal
+		
+		"Além disso", ele continua, "acho que já tenho uma ideia do que quero contribuir para a colônia: quero construir um bar! Um bar de verdade, não apenas um refeitório. Com uma decoração agradável, um espaço para música ao vivo, almofadas por toda parte, bebidas divertidas... A Marz tem me ajudado com os detalhes."
+		
+		Ele suspira, com um ar sonhador. "Você consegue imaginar? Um lugar onde o _objetivo_ principal é simplesmente relaxar e estar com seus amigos."
+
+		*** "Isso parece uma ótima ideia!"
+		
+			"Eu também acho!", diz Rex, abrindo os braços. "As pessoas precisam de tempo livre! Precisamos de tempo para nos conectar com outros seres humanos! Somos criaturas sociais... precisamos dos nossos grupos!"
+			
+			> continue
+		
+		*** "Não é meio superficial?"
+		
+			"Não, de forma alguma!", diz Rex, abrindo os braços. "As pessoas precisam de tempo livre! Precisamos de tempo para nos conectar com outros seres humanos! Somos criaturas sociais... precisamos dos nossos grupos!"
+		
+			> continue
+			
+	*= continue
+		"Tudo o que eu quero é ajudar as pessoas a se conectarem umas com as outras, sabe?" diz Rex. "Eu adoro criar coisas... adoro cozinhar... adoro fazer as pessoas felizes. Juntar forças para _criar_ algo é o motivo pelo qual estamos _vivos_!"
+		
+		Ele gesticula ao redor. "E não estou falando apenas de edifícios. Eles são bons, mas o que realmente me interessa é tudo o que envolve a construção de um edifício. É mais do que apenas paredes e um teto... é um acordo entre as pessoas de que vamos _formar uma sociedade_, de que vamos cooperar para criar algo maior do que nós mesmos, e então nos encontraremos lá em paz."
+		
+		-
+	
+		~set card = rex1 // Rex's Hug
+	
+		Rex balança a cabeça, tentando organizar seus pensamentos. "Desculpe, eu só sou muito apaixonado por essas coisas", ele ri. "Isso, e abraços. Nós, humanos, também somos _muito_ bons em dar abraços."
+		
+		-
+	
+		Rex passa o polegar na barba, pensativo. "Ei, na verdade, você pode me ajudar? Você pode me trazer qualquer pedaço ou tronco de madeira macia que encontrar? Quero começar a estocar, para que, quando eu receber a aprovação para começar a construção do bar, já estejamos preparados."
+	
+		** "Claro que sim!"
+		
+			Rex pula de alegria e corre para abraçar a pessoa. "Muito obrigado!", ele exclama. "Eu realmente aprecio isso! Se você encontrar alguma, pode me trazer!"
+		
+		** "Não seria você quem deveria _buscar_ gravetos para _mim_?"
+		
+			Rex te observa por alguns segundos antes de um sorriso _enorme_ iluminar seu rosto. "Que _ótima_ piada!", ele exclama. "Eu nem tinha pensado nisso dessa forma!"
+			
+			"Talvez, se você me trouxer um graveto, eu posso jogá-lo de volta para você algumas vezes", ele brinca, estendendo a mão para bagunçar seu cabelo. "Preciso te cansar um pouco, pequeno!"
+			
+		** "O que eu ganho com isso?"
+		
+			[if mem_kiss_rex]
+				Rex sorri calorosamente. "Está querendo mais um beijo?", ele provoca, aproximando-se de você. "Parece uma troca justa para mim!"
+				
+				"Traga-me um pouco de _madeira_", ele diz, fazendo uma pausa para levantar as sobrancelhas de forma sugestiva, "e veremos o que acontece!"
+			[else]
+				Rex inclina a cabeça, franzindo a testa por um instante enquanto pensa, antes de sorrir novamente. "Meu amor e carinho eterno?", ele responde, e então ri. "Brincadeira! Vocês já têm isso!"
+			[end]
+			
+		
+=== rex3Nomi ==============================================
+	~if chara = rex
+	~if love_rex >= 30
+	
+	~set bg = colony
+	~set left = rex_normal
+	~set right = nomi_normal
+	
+	Você segue os sons de risadas e encontra Nomi-Nomi e Rex brincando de arremessar e pegar.
+	
+	... ou talvez, a palavra para o jogo que eles estão jogando seja mais como “_buscar_”. A Nomi joga a bola o mais longe que consegue e o Rex corre atrás, escalando e pulando sobre tudo que está em seu caminho, como se não fosse nada.
+	
+	-
+	
+	Rex devolve a bola para Nomi, e Nomi se prepara para lançá-la novamente, mas, no último segundo, ela segura a bola com a palma da mão e a esconde sob o braço. Rex corre rapidamente para longe de Nomi, com seus longos passos, e se afasta bastante antes de parar e olhar ao redor, confuso.
+	
+	Ele olha para Nomi, que balança a bola em sua direção, e explode em gargalhadas.
+	
+	-
+	~set midleft = rex_normal
+	~set midright = nomi_happy
+	~set speaker = rex
+	
+	"Nomi!" ele grita, correndo de volta para eles. Ele os pega e os coloca sobre o ombro, e Nomi _grita_ de alegria enquanto Rex os gira.
+	
+	Duas crianças da escola Helio, vestindo seus uniformes impecáveis, passam por perto, lançando olhares de desdém para Nomi e Rex.
+	
+	-
+	
+	Rex coloca a Nomi no chão e, então, te vê por cima do ombro dela. "Uau, é o [Name]!", ele diz, e a Nomi se vira e te dá um sorriso radiante.
+	
+	Rex coloca o braço em volta de Nomi, e Nomi apoia a cabeça no ombro dele. Ambos estão sem fôlego e radiantes de felicidade.
+	
+	* "Eu perdi alguma coisa? Vocês dois estão namorando?"
+		~if !mem_date_nomi
+		~set midright = nomi_normal
+		~set speaker = rex
+	
+		Rex e Nomi se entreolham e fazem sons gêmeos de desgosto. "O quê, não! Não, não, de jeito nenhum!" Rex exclama. "Nomi-Nomi é praticamente minha _irmã_."
+		
+		Ele aperta seus braços ao redor dos ombros de Nomi. "Quer dizer, eu os amo, de verdade, mas... não _daquela_ forma."
+		
+		-
+		
+		~set speaker = nomi
+		
+		[if love_nomi >= 40]
+			"Você sabe que eu não gosto muito da maioria das pessoas _desse jeito_," diz Nomi, esticando a língua. "Mas... eu também amo o Rex. Ele é meu melhor amigo."
+		[else]
+			Nomi estica a língua. "Eu não gosto de ninguém _desse jeito_", ela acrescenta. "Mas... eu também amo o Rex. Ele é meu melhor amigo."
+		[end]
+		
+		> continue
+		
+	* "Não sou _eu_ quem está namorando com a Nomi, certo?"
+		~if mem_date_nomi
+		~set midright = nomi_normal
+		~set speaker = rex
+	
+		Rex e Nomi olham um para o outro, depois para você, e fazem sons gêmeos de desgosto. "Espere, você acha - ah, não! Eca!" Rex exclama. "Nomi-Nomi é praticamente minha _irmã_."
+		
+		Ele aperta seus braços ao redor dos ombros de Nomi. "Quer dizer, eu os amo, de verdade, mas... não _daquela_ forma."
+		
+		-
+		
+		~set speaker = nomi
+
+		"Você sabe que eu não gosto da maioria das pessoas que agem _assim_. Principalmente não gosto do Rex." Nomi diz, esticando a língua. "Mas... eu também o amo. Ele é meu melhor amigo."
+
+		> continue
+		
+	* "O que está acontecendo com seus amigos da Helio?"
+		~set midright = nomi_normal
+		~set speaker = rex
+	
+		Rex e Nomi se olham e esticam suas línguas. "Eles não são _nossos_ amigos", responde Rex, dando de ombros. "Tudo o que eles querem é agir como pequenos soldados sem cérebro e medir os... órgãos genitais uns dos outros."
+		
+		Ele revira os olhos. "Tem _tantas_ outras coisas mais divertidas para fazer com..."
+		
+		-
+		
+		~set speaker = nomi
+		
+		Nomi bate no peito de Rex. "Não seja grosseiro!", ela reclama.
+		
+		-
+		
+		~set speaker = rex
+		
+		"Desculpe, Nomi", Rex se desculpa. "Eu só quero dizer que não precisamos de mais ninguém. Desde que éramos crianças, sempre fomos eu e a Nomi. Ela é minha melhor amiga. Eu a amo como se fosse minha irmã."
+		
+		-
+		
+		~set speaker = nomi
+		
+		Nomi sorri timidamente e esconde o rosto. "O Rex também é meu melhor amigo."
+		
+		> continue
+		
+	*= continue
+	
+		~set speaker = rex
+		
+		"Ah, querido!" Rex diz, abraçando Nomi com todo o seu corpo. Ele beija-a barulhentamente na bochecha, cheirando seus cabelos, enquanto Nomi-Nomi solta outra gargalhada.
+		
+		-
+		
+		"Nós sempre fomos os diferentes na região da heliopausa", diz Rex. "As pessoas achavam que éramos _estranhos_, sabe? Talvez você não perceba porque todo mundo aqui é tão incrível, mas, comparados com o resto daquela gente arrogante e entediante, nós realmente nos destacávamos."
+		
+		"Mas, prefiro ser diferente do que ser como _eles_."
+		
+		Ele olha para Nomi, que sorri para ele. "E eu pude ser diferente com a minha melhor amiga, o que foi incrível! Nós simplesmente passávamos tempo juntas e nos divertíamos, enquanto todo mundo treinava para se tornar pequenos soldados. Certo, Nomi?"
+		
+		-
+		
+		~set speaker = nomi
+	
+		Nomi franze a testa. "Como o Vace e todos os seus comparsas," ela diz, em voz baixa. "Não foi tudo diversão e brincadeira."
+		
+		-
+		
+		~set speaker = rex
+		
+		Rex faz um gesto para que Nomi se cale e acaricia o cabelo dela com a mão. "Eu sei", ele diz. "Mas isso já ficou no passado. Não precisamos crescer para nos tornarmos soldados. Estamos aqui agora, e há muitas outras pessoas com quem podemos fazer amizade."
+		
+		Ele lhe lança um sorriso. "Como o [Name]!"
+		
+		** "Sim! Eu sou seu amigo!"
+			~set love_nomi++
+			~set love_rex++
+			
+			Rex sorri e estende o outro braço para você. "Um abraço coletivo!"
+			
+			O Rex dá abraços muito bons, e a Nomi também não fica atrás!
+		
+		** "Você ainda precisa seguir as regras da colônia."
+			~set skill_rebellion--
+			
+			Rex coloca a mão no peito. "Contanto que você não me faça marchar em formação, tudo estará bem."
+			
+		** "Talvez... mais do que amigos?"
+			~set mem_flirt_nomi
+			~set mem_flirt_rex
+			~set love_nomi--
+			~set love_rex++
+			~set midleft = rex_happy // tongue out age 15-16, lick lips age 17+
+			
+			Nomi faz uma careta e emite um som de desgosto no ombro de Rex, mas o sorriso de Rex se torna ainda maior. "Bem, eu não diria que diria _não_!"
+			
+	
+=== rex4Hugs ==============================================
+	~if chara = rex
+	~if love_rex >= 40
+
+	~set bg = construction
+	
+	Você está procurando pelo Rex perto do canteiro de obras... mas o Rex encontra você primeiro.
+	
+	"ABRAÇO DE TACKLE!!"
+	
+	-
+	~set midleft = rex_normal
+	
+	Você se vira na direção do grito: Rex está correndo em sua direção, com os braços estendidos. Você tem cerca de... dois segundos para decidir como reagir.
+	
+	* Pule em seus braços!
+		~set effect = screenShake
+		~set mem_flirt_rex
+		~set love_rex++
+		
+		Você se prepara para se entregar ao abraço dele, e vislumbra o sorriso radiante de Rex enquanto ele te levanta em seus braços fortes. Ele te ergue do chão e te gira, rindo.
+		
+		"Olá, [Name]!" Rex exclama. Ele te segura facilmente em seus braços. "O que uma pessoa tão boa como você, [pessoa|menina|menino], está fazendo em um lugar como este?"
+		
+		** "_Você_ é um bom menino, Rex!"
+		
+			"Ah, que vergonha," Rex ri. Ele te ajuda a se levantar com cuidado. "Você me pegou! Sou eu! Eu _sou_ o bom menino!"
+			
+			> continue
+			
+		** Dê a ele um beijo no rosto.
+			~set mem_kiss_rex
+			~set mem_flirt_rex
+			~set midleft = rex_happy // tongue out age 15-16, lick lips age 17+
+		
+			A bochecha de Rex está quente e macia, e você pode sentir o contorno do sorriso dele sob seus lábios.
+			
+			Ele te ajuda a se levantar, coloca as mãos no seu rosto e te dá um beijo carinhoso na testa. "Que bom te ver também, [Name]", ele diz.
+			
+			> continue
+		
+	* Dê a ele um grande e caloroso abraço!
+		~set love_rex++
+		
+		Você se mantém firme e abre os braços. Rex quase te derruba com a força do abraço, mas seus braços fortes te impedem de cair. Ele cheira tão bem, como suor, poeira e sol.
+		
+		"Sempre fico feliz em te ver, [Name]", diz Rex, te abraçando com força.
+		
+		> continue
+		
+	* Ofereça um “high five” em vez disso.
+		~set var_noHug
+		
+		A linguagem corporal sua deve estar sendo percebida por Rex, porque ele para abruptamente na sua frente e, em seguida, faz um gesto de “high-five” com entusiasmo, que ecoa por toda a colônia.
+		
+		Você sacode a mão, que está latejando de dor, e Rex ri, um pouco envergonhado. "Acho que não sei a minha própria força!"
+		
+		> continue
+		
+	*= continue
+		~set midleft = rex_normal
+	
+		~set card = rex2 // Rex's hug
+		// gotta put this somewhere so hide it before rex-more
+		~call charafact(rex, name)
+		// More interested in flirting than working, but he's fun to be around.
+		~call charafact(rex, more)
+		
+		Você está começando a entender esse garoto estranho, Helio, e o quanto ele gosta de abraços.
+		
+		"Então!", pergunta Rex, cruzando os braços. "Você estava me procurando? O que você precisa?"
+	
+		** "Eu só queria dizer olá!"
+		
+			"Ah!" Rex exclama. Ele parece satisfeito. "Olá para você também!"
+			
+			Ele gesticula com o polegar na direção do projeto de construção em que está trabalhando. "Preciso voltar ao trabalho, mas, se você quiser, pode vir ver o que estamos fazendo?"
+			
+			> tour
+			
+		** "Vamos fazer algo divertido."
+		
+			Rex inclina a cabeça para o lado. "Como o quê?"
+			
+			*** "Você quer faltar ao trabalho e sair para se divertir?"
+		
+				Rex parece dividido. "Ah, cara..." ele geme, "Normalmente, sim, _com certeza_, mas na verdade estou super feliz por trabalhar na construção hoje!"
+				
+				Ele gesticula com o polegar em direção ao projeto de construção que fica atrás dele. "Se você quiser, pode vir ver o que estamos fazendo?"
+				
+				> tour
+				
+			*** "Estou excitada, você está excitado... vamos nos beijar."
+				~if mem_relationship != monogamous
+				// skip if he and nomi are together, which probably isn't possible anyway
+				~if !mem_nomiRexDate 
+				~set mem_flirt_rex
+				
+				> makeout
+				
+		** "Ultimamente, tenho me sentido muito para baixo..."
+		
+			[if var_noHug]
+				"Oh, não!" Rex exclama. Ele vai instintivamente te abraçar, mas para quando se lembra de que você prefere dar _high-fives_. "Sinto muito, [Name]. Há algo que eu possa fazer para ajudar?"
+			[else]
+				"Oh, não!" Rex exclama. Ele te abraça novamente e passa as mãos pelas suas costas, tentando te confortar. "Sinto muito, [Name]. Existe algo que eu possa fazer para ajudar?"
+			[end]
+			
+			*** "Podemos ficar juntos um pouco?"
+			
+				Rex pensa por um momento e, em seguida, aponta com o polegar em direção ao canteiro de obras atrás dele. "Não posso me ausentar do trabalho agora, mas, se você quiser, pode vir ver o que estamos construindo?"
+				
+				> tour
+				
+			*** "Eu só me sinto presa, sabe?"
+			
+				"O que você quer dizer?", pergunta Rex.
+				
+				**** "Estamos literalmente presos neste planeta."
+				
+					Rex murmura. "Eu _tive_ uma vida entre as estrelas", ele diz. "Talvez você não se lembre disso, mas ter um chão firme sob seus pés é muito melhor do que estar _literalmente_ preso em uma nave espacial."
+					
+					-
+					
+					Ele gesticula com o polegar em direção ao projeto de construção que fica atrás dele. "Não posso me ausentar do trabalho agora, mas, se você quiser, pode vir ver o que estamos fazendo? Assim, você se distrai um pouco?"
+					
+					> tour
+					
+				**** "Queria estar solteiro(a) agora."
+					~if mem_relationship = monogamous
+					
+					Rex pondera sobre isso. "Então, não seja!", ele conclui. "A vida é muito curta para ser passada com alguém que te faz sentir preso."
+					
+					É _claro_ que o Rex diria algo assim.
+					
+					-
+					
+					Ele gesticula com o polegar em direção ao projeto de construção que fica atrás dele. "Não posso me ausentar do trabalho agora, mas, se você quiser, pode vir ver o que estamos fazendo? Assim, você se distrai um pouco?"
+					
+					> tour
+					
+				**** "Eu continuo vivendo a mesma vida, repetidamente."
+					~if hog_numLives >= 3
+					
+					Rex emite um som estranho. "Isso é profundo", ele diz. "Quer dizer, quem pode afirmar? Talvez sejamos todos uma única consciência, vivendo a vida de cada criatura que já existiu ou que um dia existirá, em nossa busca por conhecimento completo?"
+					
+					Ele te cutuca nas costelas e te lança um sorriso travesso. "O Cal me disse isso, quando perguntei por que ele não simplesmente captura e mata as mariposas 'dorbs'. Eu também não entendi."
+					
+					-
+					
+					Rex gesticula com o polegar em direção ao projeto de construção que fica atrás dele. "Não posso me afastar do trabalho agora, mas, se você quiser, pode vir ver o que estamos fazendo? Talvez isso ajude a distrair você."
+
+					> tour
+					
+			*** "Você quer discutir isso?"
+				= makeout
+				~if mem_relationship != monogamous
+				// skip if he and nomi are together, which probably isn't possible anyway
+				~if !mem_nomiRexDate 
+				
+				~set mem_flirt_rex
+				~set midleft = rex_happy // tongue out age 15-16, lick lips age 17+
+				
+				Os olhos de Rex se arregalam e ele morde o lábio com seus caninos. "Nossa...", ele diz, esfregando as mãos no rosto em uma falsa expressão de dor. "Quer dizer, obviamente, sim, _olá_, [Name], pode me contatar em qualquer outro momento, mas estou realmente muito animado para trabalhar no projeto hoje?"
+				
+				-
+					
+				Ele olha por cima do ombro para o canteiro de obras atrás dele, e então volta a olhar para você com um sorriso malicioso. "Se você quiser, pode... vir ver o que estamos fazendo? Tem, hum... vários pequenos espaços privados e outras coisas."
+					
+				**** "Oh, não... Essa ideia não me agrada."
+					~set skill_rebellion--
+					~set midleft = rex
+					
+					O sorriso de Rex muda instantaneamente, passando de um ar sedutor para um tom mais descontraído. "Sim, isso é justo", ele diz. "Talvez em outra oportunidade?"
+					
+					"Vamos", ele diz, estendendo a mão. "Eu te levarei em um tour para todas as idades, em vez disso!"
+					
+					> tour
+					
+				**** "Abra o caminho!"
+					
+					Você segue Rex de volta ao canteiro de obras. Ele acena para os outros trabalhadores e, em seguida, o guia até um cômodo em construção que está _quase_ completamente fora da linha de visão deles.
+					
+					"Isso é o melhor que posso fazer", ele sussurra, segurando você contra a parede com os braços. "Mas, sinceramente... é meio divertido, não é?"
+					
+					-
+					
+					~set bg = darkness
+					~set card = makeout
+					
+					Ele está certo. É _realmente_ divertido.
+					
+					-
+					
+					~set bg = colony
+					~set midleft = rex_angry // tongue out age 15-16, smooch age 17+
+					~set skill_stress - 1000
+					~set skill_rebellion++
+					~set mem_kiss_rex
+					
+					Um tempo depois, você e Rex saem do canteiro de obras, com a roupa amassada, marcas de beijos e uma pontada de remorso. Os outros trabalhadores, com tato, fingem não notar enquanto Rex te beija mais uma vez e te despede com um aceno animado.
+					
+					Você se sente mais relaxado do que se sentia há semanas!
+									
+			*** "Não exatamente."
+			
+				"Ah, tudo bem", diz Rex, com os ombros curvados. "Bem, você sabe que estou aqui para o que precisar, amigo."
+				
+				-
+				
+				Ele gesticula com o polegar em direção ao projeto de construção que fica atrás dele. "Não posso me ausentar do trabalho agora, mas, se você quiser, pode vir ver o que estamos fazendo? Assim, você se distrai um pouco?"
+				
+				> tour
+				
+	*= tour
+		~set skill_stress - 20
+		
+		Rex te leva em um tour pelo canteiro de obras. Ele é uma ótima companhia, e compartilhar do seu entusiasmo é uma maneira agradável de passar a tarde. Quando você se despede dele para que ele possa voltar ao trabalho, você sente uma leveza.
+		
+		
+==== rex5Date ==============================================
+	~if chara = rex
+	~if love_rex >= 50
+	// skipped if Rex and Nomi are together though I'm not sure it's possible without seeing this first
+	~if !mem_nomiRexDate
+	// age stage 3 hot bod rex
+	~if age >= 17
+
+	~set bg = construction
+	~set midright = rex_normal
+	
+	Rex sorri quando te vê se aproximando. "[Name]!", ele exclama. "É exatamente a pessoa que eu queria encontrar!"
+	
+	Você se abaixa para se proteger da sombra de uma parte da construção que se projeta para cima. "Eu queria conversar com você sobre uma coisa", começa Rex, sem rodeios. "Eu queria falar sobre... nós."
+	
+	// ALWAYS VISIBLE:
+	* "Não há nada a comentar. Somos apenas amigos."
+		~set mem_flirt_rex = false
+		~set mem_noDateRex
+		
+		[if !mem_kiss_rex]
+			Rex inclina a cabeça e olha para você com curiosidade. "Tem certeza? Porque eu juro que achei que... não, deve ter sido imaginação."
+			
+			Ele encolhe os ombros e dá uma risadinha de si mesmo. "Eu simplesmente gosto de todo mundo, sabe? Às vezes, acho que vejo coisas que não existem. Se vocês querem apenas ser amigos, tudo bem para mim."
+		[else]
+			Rex inclina a cabeça e olha para você com curiosidade. "Tem certeza? Porque não é isso que eu entendi quando nos beijamos..."
+			
+			"Mas, eu acho...", ele diz, encolhendo os ombros, "...se é assim que você quer fazer, tudo bem! Mas eu gosto de beijar pessoas que querem me beijar de volta, então talvez não devêssemos fazer isso de novo."
+		[end]
+		
+		> endFriends
+		
+	// IF YOU HAVE ELECTED TO KISS REX AT ANY POINT:	
+	* "Você está certo. Deveríamos conversar sobre isso."
+		~if mem_kiss_rex
+	
+		"Primeiramente, essa é uma conversa totalmente informal, sem pressão, ok?" Rex diz. Ele parece mais sincero do que você já o viu antes. "Eu gosto de _todas_ as pessoas, e eu adoro beijar, eu só quero, sabe, saber como você está. Porque nós já fizemos isso. E... eu realmente gostei, sabe? Eu quero fazer isso de novo."
+		
+		Rex se aproxima, invadindo seu espaço, e lança um olhar sedutor. "Eu só... quero saber o que você está pensando. O que você _quer_ de mim?"
+		
+		[if call_dating] // if you started dating someone after kissing Rex
+			[if mem_date_sym]
+				"Você simplesmente sente uma certa... distância. Como se houvesse outra pessoa que você _realmente_ gostasse."
+			[else]
+				"Quer dizer... você não está namorando o [=call_whodate()] agora?", ele pergunta. "Eu não perguntei antes porque não era da minha conta, mas... o que está acontecendo com _aquele_ relacionamento?"
+			[end]
+		[end]
+	
+		// IF YOU'RE NOT DATING ANYONE, OR ARE DATING MARZ, YOUR OPTIONS ARE:
+	
+		** "Eu gosto muito de você. Você quer ser meu namorado?"
+			~if mem_relationship != monogamous
+			~set mem_flirt_rex // for the icon
+		
+			Os olhos de Rex se arregalam. "Q-que?", ele gagueja, levantando-se. Ele aponta para si mesmo. "E-eu? Mesmo?"
+			
+			> poly
+		
+		** "Eu não estou procurando nada sério."
+			~if mem_relationship != monogamous
+			~set mem_date_rex
+			~set hog_love_rex
+			~set mem_relationship = open
+			~set midright = rex_happy // tongue out age 15-16, lick lips age 17+
+			~set mem_flirt_rex // for the icon
+			
+			"Que coincidência!", diz Rex, sorrindo. "Não levar as coisas a sério é a minha especialidade."
+			
+			Ele se aproxima e coloca as mãos em suas ancas. "Que tal não levarmos as coisas tão a sério... juntos?", ele murmura. "Começando agora."
+			
+			-
+			
+			~set bg = darkness
+			
+			Boa conversa, [Name]! Um cachorro realmente _é_ o melhor amigo do homem... com vantagens.
+
+		// IF YOU ARE NOW DATING SOMEONE, YOUR OPTION IS:
+		** "Vamos apenas nos divertir um pouco, sem compromisso..."
+			~if mem_relationship = monogamous
+			~set mem_noDateRex
+			~set mem_flirt_rex = false
+			~set love_rex--
+			~set left = rex_sad
+			
+			[if call_dating && !mem_date_sym]
+				Rex franze a testa. "Não sei, [Name]... isso parece muito injusto com [=call_whodate()]", ele diz.
+				
+				Ele faz aspas com os dedos no ar. "Mesmo que _eu_ não entenda completamente essa ideia de _namorar apenas uma pessoa_, isso não justifica você agir pelas costas da outra pessoa."
+			[end]
+			
+			"Acho que seria melhor sermos amigos, não acha?", ele pergunta. "É que eu gosto de você, mas se você está traindo alguém, acho que não posso fazer parte disso."
+			
+		// EITHER WAY, YOU CAN ALSO CHOOSE:
+		** "Podemos simplesmente esquecer que isso aconteceu?"
+		
+			"Esqueceu o que aconteceu?", pergunta Rex, com um ar inocente. Você dá um tapa leve no braço dele, e ele ri.
+			
+			"Não, falando sério, tudo bem!" ele diz. "Não precisa significar nada. De verdade."
+			
+			> endFriends
+
+	// IF YOU HAVEN'T KISSED REX YET
+	* "O que você quer dizer com 'nós'...?"
+		~if !mem_kiss_rex
+		
+		Rex inclina a cabeça em sua direção, e o canto de sua boca se curva em um sorriso torto, revelando seus dentes. "Quer dizer... como posso colocar isso... você é atraente, e eu sou receptivo... por que não juntamos essas duas coisas e vemos o que acontece?"
+		
+		[if mem_flirt_rex]
+			Ele passa a ponta dos dedos nas suas bochechas. "Eu sei quando alguém está flertando comigo, linda. Posso perceber que você está interessada nesse cachorro."
+		[else]
+			"Sabe, eu gosto muito da nossa amizade", diz Rex. "Eu acho que todas as amizades deveriam vir com alguns benefícios extras, se é isso que as duas pessoas desejam."
+			
+			"E, que linda", ele continua, observando você de cima a baixo. Os pelos da parte de trás dos seus braços se arrepiam sob o seu olhar.
+			
+			"Eu _quero_."
+		[end]
+		
+		-
+		
+		Ele ri e abaixa a cabeça, passando a mão no cabelo. "Desculpe, eu... não consigo desligar, haha."
+		
+		> poly
+		
+	*= poly
+		
+		Rex entrelaça os dedos atrás da cabeça e balança para trás, apoiando-se nos calcanhares. "Na verdade, eu nunca... namorei ninguém antes", ele confessa. "Eu _adoro_ pessoas, e eu _realmente_ gosto de me divertir com as pessoas, mas... nem sempre são as _mesmas_ pessoas, entendeu o que eu estou dizendo?"
+		
+		"É como o quanto eu gosto do Nomi-Nomi, mas eu não quero ser _sexy_ com eles. E eu definitivamente já me envolvi com pessoas por quem não sentia nada, só porque era divertido e nós dois queríamos."
+		
+		-
+		
+		Ele para de balançar e pega suas mãos. "Se você estiver de acordo, acho que podemos nos divertir muito e simplesmente... ver aonde isso nos leva."
+		
+		** "Certo, mas não será complicado namorar?"
+			// you always get this option, because you can always ask about Nomi
+			~set mem_flirt_rex // for the icon
+			
+			Rex inclina a cabeça. "O que você quer dizer?"
+		
+			*** "Você não está namorando a Marz?"
+				~if mem_marzRexDate
+				~if mem_relationship != monogamous
+				
+				Os olhos de Rex se arregalam. "Ah! Eu e a _Marz?_ Não, ela está totalmente de acordo! E vocês sabem como a Marz é... ela é a chefe aqui."
+				
+				"Ela não quer realmente se envolver com coisas como _amor_ e essas coisas, então nós simplesmente... passamos tempo juntos", ele acrescenta, levantando as sobrancelhas. "Ela gosta de me dizer o que fazer... eu gosto de ser um bom menino... funciona para nós."
+				
+				-
+				
+				"Então...", diz Rex, com um sorriso torto. "Se você estiver de acordo comigo e com a Marz..."
+				
+				**** "Sim, vamos tentar!"
+					= yesDate
+				
+					O sorriso de Rex ocupa quase metade do rosto dele. "Incrível!", ele exclama. "Vamos fazer isso! Vamos namorar, de verdade!"
+				
+					> endDate
+				
+				**** "Não, pare de “sair” com a Marz."
+					~set !mem_marzRexDate
+					
+					"Pronto!", diz Rex, com firmeza. "Bem, ok, não está _literalmente_ pronto; ainda preciso contar para ela sobre isso."
+					
+					Ele aperta suas mãos. "Ela vai ficar bem, não se preocupe. Não somos assim um com o outro."
+					
+					-
+					
+					"Ah, mas... e com _outras_ pessoas?" Rex pergunta. "O que acontece quando eu quero beijar outra pessoa?"
+					
+					***** "Podemos conversar sobre isso quando acontecer."
+						
+						> yesDate
+						
+					***** "Se isso acontecer, acabou."
+						= monogamy
+						~set mem_rex_monogamy
+						~set left = rex_sad
+						
+						Parece que Rex está refletindo profundamente sobre isso.
+						
+						"Tudo bem", ele diz, finalmente. "Se vocês só querem ser exclusivos por um tempo, tudo bem. Eu vou conversar com a Marz. Espero que possamos voltar a ser amigos quando terminarmos o relacionamento, no entanto."
+						
+						> endDate
+						
+					***** "Não me sinto à vontade com você e com a Nomi."
+					
+						> nomi
+				
+				**** "Não me agrada a ideia de você ficar tendo casos."
+					~set !mem_marzRexDate
+					
+					> monogamy 
+				
+			*** "Bem... estou namorando com a Marz!"
+				~if mem_date_marz
+				
+				"Eu sei!", exclama Rex. "Não precisa ficar estranho, mas... na verdade, eu já conversei com a Marz sobre isso?"
+				
+				Ao ver sua expressão de confusão, Rex sorri timidamente e pega seu dispositivo holográfico. "Espere, espere. Você deveria ouvir isso diretamente dela!"
+				
+				-
+				
+				~set left = marz_normal
+				~set speaker = marz
+				
+				O rosto de Marz aparece no dispositivo holográfico de Rex. "O quê?", ela pergunta, irritada. "Você está interrompendo o meu _tempo livre_."
+				
+				-
+				
+				~set speaker = rex
+				
+				"Olá, meu amor," responde Rex. "Você pode dizer para a [Name] sobre o que estávamos conversando antes? Sobre mim e a [Name], e essas coisas?"
+				
+				-
+				
+				~set speaker = marz
+				
+				Marz estreita os olhos, pensativa, e então sorri. "Ah, sim, certo; você está no [eles são?|ela é?|ele está?] agora? [Name], querida, eu concordei em compartilhar você com o Rex, caso você estivesse interessada."
+				
+				Ela acena com a mão, cuidadosamente maquiada, de forma desdenhosa em direção à tela. "Por favor, sintam-se à vontade para fazer o que quer que suas mentes pequenas e mesquinhas conseguirem inventar. Espero que me divirtam com os detalhes. Mas estou _ocupada_ neste momento."
+				
+				-
+				
+				~set left = none
+				~set speaker = rex
+				
+				Rex desliga seu dispositivo holográfico e olha para você com um sorriso encantador e um pouco torto. "Ela disse de uma forma mais gentil, quando perguntei", ele ri. "Então, o que você acha? Quer namorar comigo e com a Marz ao mesmo tempo?"
+				
+				**** "Nossa, como eu!"
+				
+					> yesDate
+					
+				**** "Não, a Marz é a única para mim."
+				
+					"Ah, com certeza, isso é justo", diz Rex, ainda sorrindo. "Eu entendo. Quer dizer, eu _não_ entendo, mas posso respeitar isso."
+					
+					Ele inclina a cabeça, pensativo. "Mas... estou pensando... talvez você e a Marz não estejam da mesma opinião sobre isso, amigo. Você deveria conversar com ela sobre isso."
+					
+					Um sorriso discreto surge em um canto de sua boca enquanto ele desvia o olhar. "... mas isso não é da minha conta."
+					
+					> endFriends
+				
+			// only option if you're dating someone else
+			*** "Eu já estou namorando outra pessoa..."
+				~if mem_relationship = monogamous
+				~if !mem_date_marz
+				
+				"Ah!" Rex exclama, levantando uma das mãos para coçar atrás da orelha. "É verdade, eu completamente esqueci! Às vezes, esqueço que existem coisas pelas quais outras pessoas precisam se preocupar. Eu entendo. Quer dizer, eu _não_ entendo, mas posso respeitar isso."
+				
+				"Esqueçam o que eu disse!", ele continua. "Podemos continuar sendo apenas amigos, com certeza!"
+				
+				> endFriends
+				
+			*** "E você e a Nomi, como estão as coisas?"
+				= nomi
+				~if mem_relationship != monogamous
+			
+				"E quanto a eles?" Rex pergunta, com curiosidade. "Ah, você quer saber... _quão_ perto estamos?"
+				
+				Rex ri e coça atrás da orelha. "Quer dizer, vocês sabem que eu amo a Nomi-Nomi como se fosse uma irmã", ele diz. Sua voz está carregada de carinho. "Até mais do que isso. Ela é minha melhor amiga. Quase como... sabe... minha alma gêmea? De forma platônica?"
+				
+				**** "Isso faz sentido!"
+				
+					"Sério?" Rex pergunta, demonstrando interesse. "Você... está de acordo com isso? Porque a Nomi-Nomi é muito importante para mim... não estou dizendo que você _não_ vai gostar, mas, como estamos nos conhecendo, então..."
+					
+					Ele ri. "Desculpe, estou me adiantando! Quer dizer, estou muito animado! Você quer sair comigo! Eu quero sair com você! Isso é incrível!"
+				
+					> endDate
+					
+				**** "Eu quero ser sua única alma gêmea!"
+					= loveNomi
+					~set mem_noDateRex
+					~set left = rex_sad
+					
+					Rex solta minhas mãos e dá um passo para trás. "Sério?", ele pergunta, confuso.
+					
+					"Mas... a Nomi é minha melhor amiga", ele diz, com firmeza. Ele parece desapontado com você, o que é... algo que você nunca viu antes. O efeito é alarmante. "Não há nada de errado em amar muitas pessoas, [Name]. Existem tantos tipos de amor quanto existem pessoas. Eu gosto de você, de verdade, mas talvez namorar não seja uma boa ideia para nós se você não entender isso."
+					
+					-
+					
+					Ele desvia o olhar, e quando ele olha de volta para você, seu sorriso despreocupado volta a aparecer. "Espero que você não se importe se eu ainda disser que amo _você_, cara!"
+					
+					> endFriends
+					
+				**** "Pensando melhor, não, não podemos."
+					> nope
+		
+		** "Pare, não, eu não sinto o mesmo."
+			=nope
+			~set mem_noDateRex
+			~set left = rex_happy // smooch
+			
+			O Rex tem os olhos de cachorrinho mais grandes e tristes que você já viu. "Sério?", ele lamenta – literalmente, ele faz um som de lamento.
+			
+			...então ele se levanta e lhe dá um enorme sorriso. "Brincadeira, brincadeira!" ele exclama. "Estou apenas brincando com você! Nós somos legais, de verdade. Quer dizer, você me conhece... um cachorro tem que caçar!"
+			
+			"Tenho muitos amigos com quem não tenho relações sexuais", ele afirma. "Sempre fico feliz em ter mais um."
+			
+			> endFriends
+			
+		** "Sim, nós deveríamos sair!"
+			// this is the 'uncomplicated' option
+			~if !call_dating and !mem_marzRexDate 
+			~set mem_flirt_rex // for the icon
+
+			"Sério?", diz Rex, demonstrando entusiasmo. Você não percebia o quão nervoso ele devia estar até que ele lhe dedica aquele sorriso radiante, expressando toda a sua empolgação.
+
+			"Você quer sair comigo! Eu quero sair com você! Isso é incrível!" ele exclama. "Eu... eu não sei o que fazer a seguir!"
+			
+			*** "E a Nomi?"
+				> nomi
+				
+			*** "Eu também não!"
+				> endDate
+			
+	*= endDate
+		~set left = rex_happy // smooch
+		
+		"O que devemos fazer agora?" Rex pergunta a você. "Normalmente, depois que eu digo a alguém que quero beijá-la, nós simplesmente... beijamos? É diferente se vocês estão _namorando_?"
+		
+		Ele bate as mãos nas bochechas, como se o seu sorriso radiante estivesse causando dor no rosto. "Estou pensando demais! Ah!"
+		
+		** Beije-o!
+			~set midright = rex_happy // tongue out age 15-16, smooch age 17+
+			~set mem_flirt_rex // for the icon
+			~set mem_date_rex
+			~set hog_love_rex
+			~set mem_relationship = open
+			~set mem_flirt_rex = true
+		
+			Você tem compaixão de Rex e o puxa para perto, selando um beijo profundo e apaixonado. Ele se entrega a você, emitindo um som suave e contente no fundo da garganta enquanto vocês se abraçam.
+			
+			"Uau", ele murmura durante o beijo, "esses tipos de beijos estão _disponíveis_ agora? Ok, eu poderia me acostumar com isso."
+			
+		** Data de término! Data de término!
+			Ele se inclina para beijá-la, mas ela se afasta, balançando a cabeça.
+			
+			> nope
+
+	*= endFriends
+		~set mem_noDateRex
+		~set mem_flirt_rex = false
+		~set left = rex
+
+		Rex coloca um braço amigavelmente sobre seus ombros. "Estou feliz que conversamos sobre isso", ele diz. "Não há nada melhor do que um cachorro da raça [criança|menina|menino] e [seus|a dela|seu], certo?"
+		
+		É difícil concordar. É estranho dizer a alguém que você não gosta dela _daquela forma_, mas você se sente bem com isso, e parece que o Rex está tão feliz quanto sempre. É bom ter um amigo como o Rex.
+		
+		
+=== rex6Vace ==============================================
+	~if chara = rex
+	~if love_rex >= 60
+	~if age >= 17
+	
+	~set bg = colony_newship_wet
+	~set midleft = rex_sad
+		
+	Você vê Rex sentado no segundo andar de um prédio em construção, com os pés pendurados na beirada. Ele acena para você e faz um gesto para que você se sente ao lado dele.
+	
+	"Olá, [Name]", ele diz, lançando um sorriso discreto antes de voltar a olhar para o restante da colônia. De onde você está, é possível ver os soldados da guarnição marchando em formação, com Vace à frente. Rex os observa com uma expressão preocupada.
+	
+	* "O que aconteceu? A Nomi caiu no poço?"
+		> whatsup
+	
+	* "Por que essa expressão de tristeza?"
+		= whatsup
+		~set midleft = rex_normal
+	
+		Rex esboça mais um sorriso. "Essa foi ótima", ele diz. "Você sempre sabe como alegrar meu dia."
+		
+		Você tem mais uma surpresa na manga! Você abre sua bolsa e tira a melancia em pó que trouxe da cantina. Rex fica radiante e faz gestos com as mãos, como se quisesse pegar. "Sim!", ele exclama. "Meu herói!"
+		
+		-
+		
+		Rex rasga a casca macia da melancia com os dedos e a divide entre vocês dois. Vocês se sentam juntos e observam Vace dando ordens aos outros jovens soldados.
+		
+		** "Você já desejou ser mais parecido com eles?"
+		
+			Rex bufa, franzindo um pouco os lábios enquanto dá uma mordida na melancia. "De jeito nenhum. Marchar e seguir ordens? Isso não é para mim."
+			
+			"É que... todo mundo no Helio ouve Vace, sabe? E ele não gosta _de mim_, então isso significa que eu sempre fui uma pessoa de fora, querendo ou não. Eles são amigáveis comigo, eu acho, mas... não é a mesma coisa que ter amigos. Não é como você, ou a Nomi."
+			
+			-
+			
+			Ele encolhe os ombros, soltando um suspiro pesado. "Felizmente, sou apenas um cachorro grande e amigável que gosta de todos, sabe?", ele brinca. "Senão, provavelmente doeria muito mais!"
+			
+			*** "Qual é a relação entre você e a Vace?"
+			
+				> vace
+			
+		** "Que bando de gente sem cérebro."
+		
+			"Nem _todos_ eles", diz Rex. "Alguns são bem legais, mas, todo mundo a bordo do Helio ouve Vace, sabe? E ele não gosta _de mim_, então isso significa que eu sempre fui um estranho, querendo ou não."
+			
+			"Eles são simpáticos comigo, acho, mas... não é a mesma coisa que ter amigos. Não é como você, ou a Nomi."
+			
+			-
+			
+			"Não tem problema, de qualquer forma", ele diz, dando de ombros de forma desinteressada. "Não é preciso _gostar_ de alguém para ter um relacionamento com essa pessoa. Eu meio que gosto de ser a pessoa para quem todos vêm quando só querem se divertir."
+			
+			*** "Qual é a relação entre você e a Vace?"
+			
+				> vace
+				
+			*** "Desde quando começamos a namorar, certo?"
+				~if mem_rex_monogamy
+				~set love_rex--
+				
+				Rex lhe dedica um sorriso amigável. "Claro que não, meu amor. Você é a única para mim, agora."
+				
+				>>>
+			
+	*= vace
+	
+		A boca de Rex se contorce, e ele cospe uma semente de melancia para fora da borda do prédio. "É uma história um pouco longa, e não muito agradável", ele diz, evitando seu olhar. "Sinceramente, prefiro não revivê-la."
+		
+		** "Pare de espalhar boatos sobre meu namorado."
+			~if mem_date_vace
+			~set love_rex--
+			~set midleft = rex_sad
+			
+			"Não estou tentando _espalhar boatos_!", diz Rex, levantando as mãos em sinal de rendição. "Você perguntou. Estou mantendo meus _assuntos_ no meu _passado_, você entende o que eu quero dizer?"
+			
+			> continue
+		
+		** "Me diga a versão resumida?"
+			~ifd skill_empathy >= 40
+			~set midleft = rex_sad
+			
+			Rex franze a testa enquanto coça o nariz, ainda observando os soldados da guarnição reunidos. "Em resumo, Vace não é realmente o herói que ele diz que é", ele diz, em tom baixo.
+			
+			"Ele é apenas um valentão. Todo mundo age como se gostasse dele, mas na verdade, eles estão apenas com medo do que ele fará se eles desobedecerem."
+		
+			*** "É essa a impressão que eu também tenho."
+			
+				Rex acena com a resignação de alguém que já aceitou sua situação. "Sim, é horrível", ele concorda. "É que..."
+				
+				> past
+				
+			*** "Apesar de tudo, ele consegue realizar o trabalho."
+			
+				Rex acena com a lentidão de quem já ouviu essa opinião antes. "Ah, sim, com certeza", ele concorda. "Precisamos de pessoas como o Vace, mas..."
+				
+				> past
+				
+			***= past
+			
+				"Você não sempre foi assim", diz Rex. "Ele costumava ser meio parecido comigo, um garoto estranho, com um certo complexo, que só queria que as pessoas o respeitassem."
+				
+				Ele passa cuidadosamente a ponta dos dedos pelo antebraço esquerdo, onde uma cicatriz retorcida serpenteia sobre o osso. "Bem, ele conseguiu", continua Rex. Ele parece que vai dizer mais, mas, em vez disso, fica em silêncio por alguns segundos.
+				
+				-
+				
+				"Eu gostaria que fosse diferente", ele diz, finalmente. "Eu gostaria que _ele_ fosse diferente. Poderíamos ter sido amigos, talvez."
+			
+				> continue
+				
+		** "Tudo bem. Eu entendo."
+		
+			Os ombros de Rex relaxam um pouco. "Obrigado", ele diz, passando os dedos pensativamente sobre o antebraço esquerdo. Observando com atenção, você nota uma cicatriz endurecida, bem sobre o osso, que cicatrizou com uma cor mais clara do que o restante da pele morena dele.
+			
+			"Eu gostaria que fosse diferente", ele diz, em tom suave. "Eu gostaria que _ele_ fosse diferente. Às vezes, penso em como poderíamos ter sido amigos."
+			
+			> continue
+			
+	*= continue
+		~set midleft = rex_sad
+
+		[if mem_anemoneVace_date]
+			Os soldados da guarnição se dispersam da formação, e você observa [=mem_anemoneNick] se aproximar de Vace. Ele a pega nos braços e a gira, e você consegue ouvir sua risada alegre daqui.
+			
+			Rex observa tudo isso com uma expressão de preocupação. "Eu e a Anemone não nos conhecemos muito bem", ele diz. "Provavelmente porque a Vace está contando mentiras sobre mim para ela. Mas... estou um pouco preocupado com ela, sabe? Ela não sabe do que ele é capaz."
+		[elseif mem_date_Vace]
+			"Só... tenha cuidado, tudo bem?" Rex diz, segurando sua mão. "Eu sei que você e Vace estão juntos agora, então... se você precisar conversar com alguém que saiba como ele é quando as pessoas não estão olhando..."
+			
+			Ele aperta sua mão. "Você pode sempre conversar comigo."
+			
+		[else]
+			Ele aperta sua mão. "Obrigado por ouvir, [Name]."
+		
+		[end]
+			
+		-
+		~set midleft = rex_normal
+		
+		Rex se endireita e coloca uma expressão mais alegre. "Eu não quero desperdiçar meu dia pensando em você!", ele diz, com firmeza. "Principalmente quando tenho amigos com quem conversar, um mundo inteiro para explorar e melancia para comer!"
+		
+		[if mem_date_rex]
+			Ele se aproxima de você com um olhar sedutor. "Claro, melancia não é a única coisa que eu gosto de comer! Que tal fazermos uma pausa e explorarmos novos sabores juntos?"
+		[else]
+			Ele corta outro pedaço da melancia e come com entusiasmo, rindo enquanto o suco escorre para o seu peito, quase descoberto. "E, acho que preciso tomar um banho", ele ri, limpando o suco e lambendo-o dos dedos, como se não tivesse nenhuma preocupação no mundo.
+		[end]
+	
+		
+=== rex7Children ==============================================
+	~if chara = rex
+	~if love_rex >= 70
+	~if age >= 17 // shirtless rex
+	
+	~set bg = colony
+	
+	Você está caminhando pelo pátio, procurando por Rex, quando algo se move rapidamente no canto da sua visão.
+	
+	* DESVIE-SE!!!
+		~ifd skill_perception >= 30
+		~set effect = screenShake
+	
+		Você desvia habilmente do disco que estava vindo diretamente para sua cabeça. O objeto cai no chão, sem causar danos, a poucos metros de você.
+		
+		> rex
+		
+	* Não se esconda...
+		~set effect = screenShake
+		~set skill_stress + 5
+		
+		Você não é das pessoas mais observadoras, não é? Isso não te ajuda, já que você leva um golpe bem forte de um disco voador direto na cabeça. O disco cai no chão, aos seus pés.
+		
+		> rex
+	
+	*= rex
+	
+		~set left = rex_normal
+		
+		Rex corre até você e pega o disco. "Olá, [Name]!", ele cumprimenta. "Desculpe por isso! Estou jogando com o Nougat, e, bem..."
+		
+		Ele te cutuca na lateral, sorrindo. "Ela tem um _força_ incrível! Acho que ela costumava praticar esportes. Que bom que eu sou tão cheio de energia, não é?"
+
+		-
+		
+		[if mem_dead_tammy]
+			"Quando não estou trabalhando com a equipe de construção, tenho ajudado a cuidar das crianças", continua Rex, girando o disco entre o dedo.
+		
+			"Nougat disse que sente falta da creche. Vocês sabem que a Heliopause não tem uma, certo? Em vez de brincarmos juntos o tempo todo, nós ficávamos em nossos _grupos familiares_ quando éramos crianças. Eu sou filho único, então... eu teria adorado a sua creche!"
+		[else]
+			"Tenho ajudado a Tammy a cuidar das crianças", continua Rex, girando o disco no dedo. "Ela me contou que vocês todos criavam os filhos juntos, antes que a creche fosse destruída. Eu gostaria de ter visto isso!"
+		
+			"Você tem muita sorte", ele reclama. "Crescer em uma creche com um monte de outras crianças parece muito divertido. Só brincar juntos o tempo todo? Isso é, tipo, o meu _sonho_."
+		[end]
+		
+		-
+		
+		~set right = nougat
+		~set speaker = nougat
+		
+		"Olá!"
+		
+		Você ouve Nougat gritando: "Jogue o disco voador!" Ela faz beicinho enquanto corre em direção a Rex. "Pare de conversar com seu [amante|namorada|namorado]!"
+		
+		-
+		~set speaker = rex
+		
+		"[Amante|Namorada|Namorado]?!" Rex exclama, com um tom de falsa indignação. "O que eu faço com o [Name] não é da sua conta, garoto!"
+		
+		Rex agarra Nougat pela cintura e a faz girar como se fosse uma nave espacial. Nougat grita de alegria, chutando e se debatendo, até que Rex a coloca de volta em pé.
+		
+		"É a sua vez de correr", instrui Rex. "Vamos, comece!"
+		
+		Nougat decola, gritando com toda a força de seus pulmões.
+		
+		-
+		
+		~set right = none
+		
+		"Homens, crianças, não é mesmo?!" Rex diz, com os braços cruzados. "Eles são ótimos, mesmo. Fico feliz que haja tantos aqui; sempre tem alguém com quem brincar."
+		
+		[if mem_tammyBaby]
+			"And not just kids, but _babies_! Real, planet-grown babies!" he continues, excitedly. "Tammy's kiddo is soooo cute. I'm Tammy's #1 babysitter, and Echinacea's #1 uncle!"
+		[elseif mem_tammyPregnant]
+			"And not just kids, but _babies_! Real, planet-grown babies!" he continues, excitedly. "I can't _wait_ for Tammy to have her baby! I'm gonna be her #1 babysitter, and that kid's #1 uncle!"
+		[else if !mem_dead_tammy]
+			"And not just kids, but _babies_! Real, planet-grown babies!" he continues, excitedly. "Tammy's always talking about how she can't wait to be a mom. I'm gonna be her #1 babysitter, and that kid's #1 uncle!"
+		[end]
+		
+		-
+		
+		"E você?", pergunta Rex. "Você quer ter filhos um dia?"
+		
+		** "Ainda não tenho certeza."
+		
+			"Ei, isso é justo!", diz Rex, com naturalidade. "Você não deveria tomar nada se não tiver certeza, certo? Mas, pelo menos na colônia, você sabe que eles terão uma vida muito boa."
+			
+			*** "E você?"
+			
+				> continue
+			
+		** "Um dia, quero ter muitos filhos!"
+			// one way to enable the parent ending
+			~set mem_endParent = true
+			
+			[if mem_date_rex]
+				Incomum para ele, Rex cora e desvia o olhar, pensativo. "S-sim," ele diz, sorrindo. "Acho que seria muito bom."
+			[else]
+				"Ah, que ótimo!" Rex exclama. "Estou muito feliz por você! Espero que você encontre alguém que também queira isso!"
+			[end]
+			
+			*** "E você?"
+			
+				> continue
+				
+		** "Talvez um ou dois."
+			// ~set mem_endParent = true
+			
+			[if mem_date_rex]
+				Rex inclina a cabeça e olha para você com um sorriso pensativo. "Sim," ele diz. "Acho que seria muito bom."
+			[else]
+				"Ah, que ótimo!" Rex exclama. "Estou muito feliz por você! Espero que você encontre alguém que também queira isso!"
+			[end]
+		
+			*** "E você?"
+			
+				> continue
+			
+		** "Eca, não! Eu detesto crianças!"
+			~set love_rex--
+			// undo parent ending if you set it earlier
+			~set mem_endParent = false
+			~set mem_parentNever
+		
+			Rex abaixa as mãos que estavam na cintura e olha para você com _completa_ surpresa. "O quê, _mesmo_? C- _como?_ Crianças são _maravilhosas_!"
+			
+			*** "Obviamente, você é a favor de ter filhos, certo?"
+			
+				> continue
+		
+		** "Eu vou criar uma versão melhor do [babá|tia|tio]."
+			// undo parent ending if you set it earlier
+			~set mem_endParent = false
+			~set mem_parentNever
+			
+			Rex faz um gesto de aprovação. "Com certeza!", ele exclama. "As crianças precisam de muito amor!"
+			
+			*** "E você?"
+			
+				> continue
+			
+	*= continue
+	
+		"Ah, sim, claro, sim", responde Rex, imediatamente. "Eu quero, tipo, um bilhão de filhos. Cada criança na colônia pode ser minha filha, absolutamente. Eu nem preciso ser o _pai_ deles, sabe? Quem se importa com genética ou qualquer outra coisa, eu só..." 
+		
+		Ele olha para a Nougat, que está agitando os braços, visivelmente ansiosa para que o Rex lance o disco. Rex o lança, e _nossa_, que distância; a Nougat volta a correr assim que o disco passa por cima da cabeça dela.
+		
+		"... Eu só quero que haja crianças _em todos os lugares_," Rex conclui seu raciocínio. "Quando há muitas crianças por perto, isso significa que a comunidade está saudável, que todos estão em paz e que as pessoas são otimistas em relação ao futuro."
+		
+		-
+		
+		"Além disso, as crianças são simplesmente maravilhosas!", acrescenta Rex. "Eu adoro fazer caretas para bebês, e rastejar de quatro com crianças pequenas, e brincar de luta com crianças maiores, e ajudá-las com a escola e outras coisas. É _divertido!_"
+		
+		Rex coça a nuca. "No programa Helio, esperava-se que nós, mais ou menos, parássemos de brincar tanto quando começamos o programa de treinamento," ele diz. "Qualquer atividade que fizéssemos deveria ser como... esportes, e focado em resistência, algo realmente voltado para o futuro soldado."
+		
+		-
+		~set left = rex_sad
+		
+		"Às vezes, eu gostaria de poder voltar atrás e mudar algumas coisas", diz Rex. "Como, se eu pudesse voltar para uma época em que ninguém se importava tanto com seus _objetos de estimação_ e seus _atributos masculinos_." Ele faz um gesto obsceno com a mão.
+		
+		"As crianças não se importam com essas coisas", ele continua. "Elas são apenas... inocentes. Puras de coração, sabe? Elas não têm todas essas..."
+		
+		Ele gesticula amplamente, apontando para a própria cabeça. "... _pensamentos_, imagino?"
+		
+		-
+		~set left = rex_normal
+		
+		É nesse momento que o disco volta a se destacar como um participante igual na interação. A atenção de Rex se volta imediatamente para ele, suas orelhas se erguem enquanto ele pula e o pega antes que ele possa representar uma ameaça para você novamente.
+		
+		"Haha," ele ri, quebrando o seu semblante pensativo. "Quase! Vou voltar a brincar com a Nougat antes que ela machuque alguém! Foi um prazer conversar com você, [Name]!"
+		
+	
+=== rex8Poly ==============================================
+	~if chara = rex
+	~if love_rex >= 80
+	~if age >= 17 // shirtless rex
+	// skipped if Rex and Nomi are together
+	~if !mem_nomiRexDate
+	
+	~set bg = colony
+	~set left = rex
+
+	"Psst... ei, [Name]... por aqui...!"
+	
+	Você olha ao redor e vê Rex gesticulando para você, indicando um monte de entulho coberto por uma lona. Você se aproxima e espreita para dentro. Rex te observa da escuridão, seus olhos de cores diferentes brilhando sob a luz do seu dispositivo holográfico. "Ok, olha", ele diz, "entre aqui e feche a lona atrás de você!"
+	
+	-
+	
+	Você se senta, com as pernas cruzadas, ao lado de Rex, e ele compartilha sua tela holográfica com você. "Olhe. O que eu encontrei", ele diz, com seriedade.
+	
+	Na tela, aparecem algumas... bem, uau. Essas pessoas não estão vestidas! E elas querem muito que você saiba disso!
+	
+	-
+
+	Agora que você é um adulto, é natural que você tenha acesso a _conteúdo_ para adultos, mas... uau! É tudo... simplesmente acessível, não é? E você pode simplesmente olhar? Isso parece um erro. Talvez você devesse contar para um adulto de verdade. Mas, não, está tudo lá – você pode até mesmo acessar os arquivos holográficos com sua própria senha e ver por si mesmo.
+		
+	De fato, vivemos em tempos interessantes.
+	
+	-
+	
+	Rex sorri para você. "Então! Quer dar uma olhada comigo?"
+	
+	* "Sim, eu! Em um lugar mais... _íntimo_."
+		~if mem_date_rex
+		~set mem_flirt_rex // for the icon
+		
+		"Ah, sim, eu entendi o que você está dizendo", ronrona Rex. "Vamos para o meu quarto."
+		
+		-
+		
+		~set bg = otherQuarters
+		~set left = rex
+		
+		Você volta para o quarto de Rex e se acomoda em sua cama enquanto ele cria o ambiente. Ele se aconchega ao seu lado e ativa sua tela holográfica, e você navega pelas opções de... entretenimento.
+		
+		"Nossa," Rex murmura, inclinando a cabeça para o lado ao ver uma das miniaturas de vídeo. "Eu não sabia que os corpos podiam ter aquela forma."
+		
+		Eventualmente, você encontra um que parece, bem, se não _bom_, então pelo menos um pouco divertido, e Rex se acomoda com o braço em volta do seu ombro.
+		
+		** Divirta-se um pouco!
+			~set left = rex_happy // smooch
+
+			Sim! Por que não! Você sorri e coloca a mão na coxa de Rex, e ele te olha com um olhar sedutor. "Ah, é assim que você quer?", ele diz, movendo-se até conseguir te beijar. "Você vai ver, gata."
+			
+			-
+			
+			~set effect = fadeSexy
+			~set skill_stress - 10
+			
+			Você passa uma tarde agradável na companhia de Rex e de algumas dezenas de pessoas muito simpáticas, que parecem gostar de não usar roupas e de se meter em lugares estranhos.
+			
+			E se você aprender algumas coisas novas para experimentar com ele? Alguma experiência prática? Bem, isso fica entre você e esta tela em branco.
+			
+			> continue
+			
+		** Observe de uma distância respeitosa.
+			
+			~set skill_stress - 10
+			
+			Você passa uma tarde agradável na companhia de Rex e de algumas dezenas de pessoas muito simpáticas, que parecem gostar de não usar roupas e de se meter em lugares estranhos.
+			
+			O Rex respeita seus desejos e mantém a compostura, e vocês dois se divertem muito com as atuações exageradas e os enredos artificiais.
+			
+			> continue
+			
+		**= continue
+		
+			~set bg = otherQuarters
+			~set left = rex
+			~set effect = none
+			
+			Eventualmente, você precisa se levantar, esticar as pernas, se hidratar e outras coisas. Rex se levanta e se alonga, ficando na ponta dos pés, e você aprecia a vista. "Ufa!", ele exclama, coçando a barriga. Ele pega suas garrafas de água e volta para a cama, deitando as pernas sobre o seu colo e apoiando a cabeça no seu ombro. 
+			
+			"Bem, aprendi algumas coisas hoje", ele ri, oferecendo-lhe sua água. "E uma delas foi que os humanos da antiga Terra tinham _muito_ tempo livre, nossa."
+			
+			-
+			
+			Ele olha para você com admiração. "Me diverti muito", ele diz, em voz baixa. "Estou feliz que vocês não sejam todos estranhos por causa de, sabe, do fato de que eu acho outras pessoas atraentes."
+			
+			*** "Eu adoro que você ame amar."
+			
+				O nariz de Rex se enruga quando ele ri. "Sim, essa é uma forma de dizer!"
+				
+				Ele envolve seus braços ao seu redor e solta um suspiro perto do seu ouvido, o que faz você dar uma risadinha. "Você é a melhor, [Name]. Eu me divirto muito com você."
+				
+				> enddate
+				
+			*** "Os atores são diferentes das pessoas comuns..."
+				~if mem_rex_monogamy
+				
+				Rex sorri. "Sim, isso é verdade...", ele diz. "Eu sinto falta de interagir com outras pessoas, mas prefiro que você se sinta à vontade. Pelo menos enquanto estivermos namorando."
+				
+				> enddate
+				
+			*** "Os atores são diferentes das pessoas comuns..."
+				~if !mem_rex_monogamy
+			
+				"Sim, isso é verdade...", diz Rex, e então faz uma pausa. "Espere, hum... você sabe que eu _fico_ com outras pessoas, certo?"
+				
+				**** "Com certeza! Eu também. Tudo está ótimo, querida(o)."
+					~if !var_what
+				
+					Rex lhe dá um sorriso largo. "Não é mesmo! Uau."
+					
+					Ele desliza a ponta do dedo pelo seu antebraço. "Você deveria me contar sobre isso."
+					
+					***** "Você não está com ciúmes?"
+					
+						"Claro que não!" Rex ri. "Quanto mais amor, melhor. Não podemos ficar juntos o tempo todo, certo? Então, se você estiver se divertindo com outras pessoas e isso te faz mais feliz, isso significa que você estará mais feliz quando _realmente_ tivermos tempo para ficar juntos."
+						
+						Ele junta suas mãos. "Na verdade, não há nada de ruim nisso."
+						
+						> enddate
+						
+					***** "Eu não conto os segredos dos outros."
+					
+						"Ah!" Rex ri. "Justo."
+						
+						Ele entrelaça suas mãos. "O que importa para mim é que você esteja se divertindo."
+						
+						> enddate
+						
+					***** "Parece ótimo."
+					
+						"Hum," Rex ronrona. "Talvez mais tarde? Estou um pouco exausto."
+						
+						Ele entrelaça suas mãos. "O que importa para mim é que você esteja se divertindo."
+						
+						> enddate
+					
+				**** "Estou de acordo com isso."
+				
+					Rex suspira aliviado. "Ah, tudo bem! Por um momento, achei que você estivesse indo para outro lugar."
+					
+					> enddate
+					
+				**** "Espere, o que?
+					~set var_what
+					~set left = rex_sad // look right
+					
+					Rex se recosta e lança um olhar sério para você. "Sim, nós conversamos sobre isso, certo? Quando começamos a nos encontrar? Eu não sou do tipo que gosta de ter apenas uma pessoa na vida, sabe? Tenho muito amor para compartilhar."
+					
+					Ele sorri. "Não, não é o mesmo que aquele _amor_ profundo, mas, sabe, eu me relaciono."
+					
+					>>>
+					
+				**** "Sim, e eu odeio isso."
+					> monogamy
+					
+			*** "Bem... na verdade..."
+				= monogamy
+				~set left = rex_sad // look right
+			
+				Rex se levanta e cria uma certa distância entre vocês. "Ah", ele diz. "Você não está de acordo com isso?"
+				
+				"Me desculpe, querida", ele diz. "Hum... o que você precisa de mim?"
+				
+				**** "Eu quero ser exclusivo(a)."
+					~set mem_rex_monogamy
+					
+					Rex apenas inclina a cabeça com um sorriso canino. "É isso mesmo! Chega de walkies para esse cachorrinho. De hoje em diante, só farei coisas com a boca de outras pessoas."
+					
+					Ao ver sua expressão de descontentamento, Rex explode em gargalhadas. "Falando! Quer dizer, falando. Oh, meu Deus, a sua _cara_, ahahahahaha..."
+					
+					> enddate
+					
+				**** "Eu não quero mudar nada em relação a nós."
+				
+					Rex segura sua mão. "Tudo bem, meu amor. Me avise se precisar que eu faça algo diferente para facilitar as coisas para você, combinado? Eu te amo. Obrigado por tentar fazer isso funcionar, mesmo que seja difícil para você."
+					
+					> enddate
+					
+				**** "Nós deveríamos terminar."
+					~set mem_date_rex = false
+					~set mem_rex_monogamy = false
+					~set mem_relationship = single
+					~set mem_rex_brokeUp
+				
+					O rosto de Rex se contorce por um instante, antes que ele disfarce com um sorriso neutro. "Ah", ele diz, com um tom calmo. "Eu... estou bem, se é isso que você quer ouvir."
+					
+					Ele pega sua mão e passa o polegar sobre seus nós dos dedos. "Sinto muito por não ter sido o que você queria. Me diverti muito enquanto durou."
+					
+					***** "Que tal mais um beijo para a viagem?"
+					
+						Rex lhe oferece um sorriso corajoso, mas com um toque de tristeza. "Sim. Para a viagem", ele diz, e se aproxima para lhe dar um último beijo.
+						
+						Você vai sentir falta disso, mas, no fim das contas, provavelmente é o melhor que pode acontecer.
+						
+					***** "Ainda poderíamos nos encontrar de vez em quando."
+						~set mem_rex_casualsex
+						~set mem_flirt_rex
+						
+						"Ah, é?", diz Rex, com um olhar esperançoso. "Eu adoraria isso. Tenho muitos amigos com quem também faço coisas! É só dizer, sabe? Estou sempre disponível."
+
+					***** Adeus, Rex.
+					
+						Rex lhe dá um abraço amigável e observa você partir.
+						
+						Você vai sentir falta disso, mas provavelmente é o melhor assim.
+							
+		**= enddate
+		
+			Rex ativa a tela holográfica novamente. "Isso é muito melhor do que estar no trabalho", ele diz. "Quer escolher algo, desta vez?"
+		
+	* "Com certeza, vamos fazer isso."
+		~if !mem_date_rex
+		
+		Rex se aproxima e você se acomoda entre os escombros. Você navega pelas opções de entretenimento.
+		
+		"Nossa," Rex murmura, inclinando a cabeça para o lado ao ver uma das miniaturas de vídeo. "Eu não sabia que os corpos podiam ter aquela forma."
+		
+		Eventualmente, você encontra um que parece, bem, se não _bom_, então pelo menos divertido!
+		
+		-
+		
+		Você passa uma hora ou mais em companhia de Rex e de algumas dezenas de pessoas muito simpáticas, que parecem gostar de não usar roupas e de se meter em lugares estranhos.
+		
+		Rex ri, bate palmas e faz barulhos de indignação nas partes mais engraçadas, e você aprende muito, sentindo várias emoções ao mesmo tempo!
+
+		-
+		
+		Eventualmente, as piadas acabam e Rex fecha seu dispositivo holográfico. "Uau", ele diz. "A moral da história: os humanos da Terra antiga tinham muito tempo livre, não é?"
+		
+		Ele enxuga as lágrimas de alegria dos seus olhos. "Foi ótimo. Deveríamos fazer isso de novo em algum momento."
+		
+		** "Que tal agora... no meu quarto?"
+			~if mem_relationship != monogamous
+			~set mem_flirt_rex
+			~set left = rex_happy
+		
+			Rex abaixa a mão e pisca para você, e então sorri. "Ah... mesmo?", ele diz. "Bem, querida, você me conhece... é só perguntar. Vamos procurar um lugar mais reservado."
+			
+			-
+			
+			~set effect = fadeSexy
+			~set skill_stress - 10
+			
+			Você retorna ao seu quarto para desfrutar de atividades de lazer agradáveis, saudáveis e adequadas para toda a família. Se você usar o que aprendeu assistindo a vídeos holográficos, bem... isso fica entre você e esta tela em branco.
+			
+			-
+			
+			~set bg = bedroom
+			~set left = rex
+			~set effect = none
+
+			Eventualmente, você faz uma pausa para se alongar e se hidratar. Rex se joga na sua cama e coça a barriga, que não tem pelos. "Tudo bem", ele diz, "nós deveríamos fazer _aquilo_ de novo em algum momento."
+			
+			*** "Talvez com a Marz...?"
+				~if mem_date_marz or mem_marzRexDate
+				~set mem_rex_casualsex
+				
+				[if mem_marzRexDate]
+					As sobrancelhas de Rex se elevam enquanto ele pondera sobre isso. "Por que eu não pensei nisso antes...", ele diz. "Essa é uma ótima ideia!"
+				[else]
+					Rex ri e cobre o rosto com as mãos. "Nós costumávamos ter algo, sabe?" ele lamenta. "É estranho. Ela está muito ocupada, e outras coisas. Mas, se você conseguir convencê-la, então, claro!"
+				[end]
+				
+				>! enddate
+				
+			*** "Sim, mas apenas como amigos."
+				~set mem_rex_casualsex
+				= casual
+				
+				"Sim, com certeza!" responde Rex. "É exatamente isso que eu quis dizer. Tenho muitos amigos com quem faço coisas assim. Se você quiser fazer isso de novo, é só me avisar!"
+				
+				>! enddate
+				
+			*** "Eu só quero o leite, não o produto 'Floatcow'."
+			
+				Rex ri. "Ah, [Name], eu sou um _cachorro_, não uma vaca flutuante!"
+				
+				Ele encolhe os ombros e diz: "Tudo bem! Faça como quiser!"
+				
+				>! enddate
+				
+			*** "Você quer ser meu namorado?"
+			
+				Rex olha para você. "Hum," ele diz, ponderando a ideia. "Bem, para ser honesto, eu não sou muito do tipo que gosta de namorar."
+				
+				Ele se levanta e senta. "Sem querer ofender, eu gosto muito de você, mas no momento, não estou procurando nada sério. Mas, se você quiser... eu realmente quero dizer que poderíamos fazer isso de novo. Algo bem casual, sabe?"
+				
+				**** "Parece ótimo!"
+					~set mem_date_rex
+					~set hog_love_rex
+					~set mem_relationship = open
+					
+					> casual 
+					
+				**** "Ah... não, obrigado(a)."
+				
+					Rex encolhe os ombros. "Tudo bem!"
+					
+					>! enddate
+					
+		** "Você pode me enviar aquele em que eles..."
+			
+			"Ah, sim! Aquele com o..." Rex responde, sabendo imediatamente a qual você se referia. Os sensores táteis do seu dispositivo holográfico vibram enquanto ele envia um link para a localização do objeto no arquivo holográfico. 
+			
+			-
+			
+			Vocês continuam explorando os arquivos holográficos juntos até que ouvem alguém chamando o nome de Rex. Ele encolhe os ombros e ri, nervosamente. "Ops", ele diz, "Acho que preciso voltar ao trabalho!"
+			
+			Rex acena alegremente e vai embora antes que alguém o encontre.
+					
+	* "Não, obrigado."
+		
+		"Tudo bem!", diz Rex, com uma expressão totalmente sincera. Ele fecha a aba na tela holográfica e abre um jogo cooperativo em vídeo. "Quer jogar algumas partidas de Dig Dig Diggerdog em vez disso? Eu _realmente_ não quero voltar ao trabalho ainda!"
+		
+		-
+		
+		Você se diverte jogando videogames no cantinho escondido de Rex até ouvir alguém chamando o nome dele. As orelhas dele murcham enquanto ele ri, nervoso. "Ops", ele diz, "Acho que preciso voltar ao trabalho!"
+			
+		Rex acena alegremente e vai embora antes que alguém o encontre.
+					
+	
+==== rex9Vace2 ==============================================
+	~if chara = rex
+	~if love_rex >= 90
+	~if age >= 17 // shirtless rex
+
+	~set bg = colony
+	~set right = rex_sad
+	~set left = nomi_sad
+	~set speaker = nomi
+	
+	Rex está conversando com Nomi em uma área isolada da colônia, mas, ao se aproximar, é possível perceber, pela caixa de primeiros socorros e pela postura tensa de Nomi, que essa não é uma visita casual.
+	
+	"_Por favor_, pare de se preocupar, Rex", Nomi resmunga, aplicando um creme sob o olho de Rex. "Você tem um corte _aqui_."
+	
+	-
+	~set right = rex
+	~set speaker = rex
+	
+	"É só um arranhão", protesta Rex. Ele te vê se aproximando e sorri, sentando-se mais ereto e afastando as mãos de Nomi.
+	
+	"Olá, [Name] está aqui!", ele diz, em um tom alto demais, e Nomi tenta desesperadamente alcançar o kit de primeiros socorros, mas percebe que já é tarde demais, e você já viu. Eles olham para você com reprovação, mas Rex está sorrindo. Se não fosse pelo hematoma roxo sob o olho dele e pelos cortes na maçã do rosto e nos lábios, você quase pensaria que tudo está normal!
+	
+	* "O que aconteceu?!"
+	
+		"Ah, não foi nada, não se preocupe", diz Rex, acenando com a mão. "Eu não estava prestando atenção para onde eu ia e acabei esbarrando em uma das paredes inacabadas daqui."
+		
+		-
+		~set speaker = nomi
+		
+		"Sim, dezessete vezes", Nomi murmura, tentando novamente, com determinação, cuidar do rosto de Rex. "Você deveria contar a verdade para a [Name]. Talvez a [eles|ela|ele ] possa fazer algo a respeito."
+	
+		// if you've seen vacePast
+		** "Você fez isso?"
+			~if mem_truth_vaceRex
+			~set right = rex_sad
+			~set speaker = rex
+			
+			Rex resmunga e balança a cabeça. "Ah, não, sabe, isso acontece às vezes. Depois daquela confusão toda com o Vace, as pessoas começaram a ter ideias parecidas, sabe? Acham que, se me importunassem um pouco _demais_, o Vace ia gostar mais deles."
+			
+			"Às vezes, as pessoas são assim", ele diz, com sabedoria. "Elas podem ser tranquilas quando estão sozinhas, mas perto dos amigos, elas não querem ter nada a ver com você. E se o cachorro maior atacar, elas querem estar do lado do filhote, não do seu."
+			
+			> continue
+			
+		** "O que está realmente acontecendo, Rex?"
+			~if !mem_truth_vaceRex
+			~set right = rex_sad
+			~set speaker = rex
+			
+			"Ah, não é nada", diz Rex. "Não é nada que eu não esteja acostumado. Às vezes, acontece. As pessoas ficam com a ideia de que precisam se manter no bom humor de Vace, e a maneira mais fácil de fazer isso é atacar alguém que ele não gosta."
+			
+			> continue
+			
+	*= continue
+		[if mem_rex_monogamy]
+			Rex encolhe um ombro, demonstrando indiferença. "Tudo bem", ele diz. "Eles se lembram do tipo de _amigos_ que éramos. Talvez eles estejam apenas com inveja por não poderem mais aproveitar a situação."
+		[else]
+			Rex encolhe um ombro, demonstrando indiferença. "Não tem problema", ele diz. "Eles vão lembrar do que eu faço de bom e, eventualmente, voltarão a me procurar."
+		[end]
+		
+		-
+		~set speaker = nomi
+		
+		"Mas a situação está piorando", acrescenta Nomi, em tom suave. "Eu pensei que isso pararia quando nos juntamos à colônia, mas eles estão até mais maldosos agora."
+		
+		-
+		~set right = rex
+		~set speaker = rex
+		
+		Rex sorri encorajadoramente para Nomi. "Vace está apenas bravo porque você e eu temos amigos de verdade aqui. Ele odeia que ele e seus valentões não sejam mais os únicos grandes heróis da cidade, e que ele não pode controlar o que as pessoas pensam sobre nós. Isso o faz se sentir pequeno, e ele odeia isso."
+		
+		** "Você me contou o que aconteceu..."
+			~if mem_truth_vaceRex
+			
+			"Ah, é? Ele disse isso?", pergunta Rex, arqueando uma sobrancelha em sua direção. "Sim, claro, você ouviu a versão _dele_. Ele está repetindo essa história há tanto tempo que provavelmente _acredita_ que seja a verdade."
+			
+			> truth
+			
+		** "O que está acontecendo com a Vace, afinal?"
+			~if !mem_truth_vaceRex
+			~set mem_truth_vaceRex
+			~set right = rex_angry
+			= truth
+			
+			Rex suspira, seus ombros caem. "Eu nem quero tocar no assunto, porque prefiro pensar no futuro e não no passado, mas..."
+			
+			-
+			
+			"Quando éramos mais jovens, o Vace era apenas um garoto comum, como eu. Nós dois éramos meio que os menores do grupo, mas ele ficava ressentido por causa disso e sempre tentava mandar nas pessoas, como se fosse o mais importante. Eu tentei ser gentil com todos porque, sabe, isso faz parte da minha natureza; eu só quero brincar e fazer amigos."
+			
+			"E o Vace… _não_ queria ser meu amigo", diz Rex. "Ele meio que me odiava, porque as pessoas gostavam mais de mim."
+			
+			-
+			
+			Nomi pega na mão de Rex, e ele sorri para ela antes de continuar. "E então, um dia, eu estava apenas conversando com meus amigos quando o Vace se aproximou e começou a me provocar, sabe? Ele me insultava e dizia que eu estava apenas fingindo para que as pessoas gostassem de mim. Meus amigos queriam agredir ele por causa disso, mas eu os pedi para pararem, e..."
+			
+			Ele balança a cabeça. "...e eu fui direto até ele, com as mãos abertas, tipo, _ei, ainda podemos ser amigos_, e aquele sujeito imundo simplesmente... quebrou meu braço. Nós nem estávamos _brigando_, ele só me derrubou no chão, e, _crack_, ele quebrou ali mesmo."
+			
+			-
+			
+			Rex mostra a cicatriz em seu braço, onde o osso provavelmente rompeu a pele. "Acho que ele estava determinado a provar um ponto", ele diz, em tom baixo.
+			
+			-
+			~set speaker = nomi
+			
+			"É por isso que todos deixam o Vace mandar neles", acrescenta Nomi. "Eles sabem o que ele faz quando fica bravo. Todos agem como se fossem heróis, mas na verdade são apenas covardes que preferem deixar o Vace continuar importunando o Rex, em vez de enfrentá-lo e irritá-lo."
+			
+			-
+			~set speaker = rex
+			
+			"Sim, ele não age assim com todo mundo", continua Rex. "Ele _é_ simpático com as pessoas que ele gosta. É por isso que todo mundo _quer_ ser amigo dele. As pessoas falsas sempre acabam se revelando!"
+			
+			*** "Você me disse que seria uma luta de quatro contra um."
+				~if mem_vace_arm
+				~set right = rex_sad
+			
+				Rex solta uma risada sem humor. "Sim, claro que ele diria isso", ele diz. "É o que ele contou para os adultos, de qualquer forma, então isso se tornou a versão oficial da história."
+				
+				> continue2
+		
+			*** "Por que ele não se meteu em confusão?"
+				~set right = rex_sad
+			
+				Rex solta uma risada sem humor. "Ele conseguiu convencer as pessoas de que _nós_ o _atacamos_," ele diz. "Como se fôssemos importuná-lo ou algo assim. Era o que ele contou para os adultos, então essa se tornou a versão oficial da história."
+				
+				> continue2
+				
+	*= continue2
+		"Sinceramente... eu só sinto pena da Nomi", diz Rex, olhando para baixo. "Se não fosse por minha causa, as pessoas provavelmente os deixariam em paz. Não é justo que eles sejam criticados por serem amigos de mim."
+		
+		-
+		~set left = nomi
+		~set speaker = nomi
+		
+		Nomi abraça Rex, que faz uma careta de dor. "Eu prefiro ser amiga de um Rex decente do que de cem capangas valentões como os de Vace."
+		
+		Rex se aconchega nos braços deles e cantaolar alegremente.
+		
+		** "As pessoas devem conhecer a verdade."
+			~set speaker = rex
+			~set right = rex
+		
+			"Já é tarde demais para isso", diz Rex. "As pessoas não gostam de mudar de ideia, especialmente quando correm o risco de serem criticadas por isso."
+			
+			> continue3
+			
+		** "Eu vou _destruir_ você, Vace."
+			~set speaker = rex
+			~set right = rex
+			
+			Rex resmunga. "Não pense que eu não considerei isso", ele diz, e Nomi resmunga em resposta. "Ei, eu não sou perfeita. Se eu achasse que lutar traria algum resultado, eu teria feito isso há anos. Além disso... se eu vencer apenas porque sou mais forte, isso não seria uma vitória de verdade."
+
+			> continue3
+			
+		** "É melhor deixar o passado para trás."
+			~set speaker = nomi
+			~set left = nomi_sad
+			
+			Nomi franze a testa. "Não é como se nós estivéssemos tendo facilidade para seguir em frente... _ele_ é quem não consegue deixar isso para trás."
+			
+			> continue3
+			
+	*= continue3
+		~set right = rex_sad
+		~set speaker = rex
+		
+		"Além disso", diz Rex, "eu sou um nativo da colônia agora. Posso ser o que eu quiser, fazer o que eu quiser, falar com quem eu quiser, e a Vace pode simplesmente morrer de raiva por causa disso."
+		
+		Apesar da sua atitude confiante, Rex suspira e coça a nuca. "No fundo, eu sinto muito pelo que aconteceu. É lamentável que o Vace tenha chegado ao ponto de pensar que a única maneira de conseguir respeito era sendo um valentão. Ele é um idiota, sem dúvida, mas..."
+		
+		-
+		~set left = nomi_sad
+		~set speaker = nomi
+		
+		Nomi bate no ombro de Rex. "Você não precisa defendê-lo", ela o repreende.
+		
+		-
+		~set speaker = rex
+		
+		"Eu não estou defendendo ele", diz Rex, abrindo as mãos. "Eu só acho que, às vezes, se eu pudesse ter percebido que ele estava sofrendo e tivesse sido um amigo melhor para ele, eu poderia ter mudado a vida dele por completo. Pensem em como as coisas seriam diferentes, crescendo em Helio, se ele _não_ fosse aquele amigo que se perdeu?"
+		
+		-
+		~set mem_rex_reconcileVace // 1/2 of what's needed for them to reconcile
+		~set right = rex
+		
+		Rex força um sorriso. "É por isso que eu tento não deixar que isso me afete. Não importa o que você, Vace, faça comigo... você não pode machucar alguém que escolhe não sentir dor. Ele vai acabar se metendo em uma enrascada e pagando caro um dia, e eu ainda estarei aqui."
+		
+		Ele estende a mão e a pega, e Nomi pega a outra, de modo que os três estão conectados.
+		
+		"E eu tenho tudo o que preciso."
+	
+	
+=== rex10Ultimate ==============================================
+	~if chara = rex
+	~if love_rex >= 100
+	~if mem_loungeBar
+	~if age >= 18
+	
+	~set bg = bar
+	~set left = rex
+	
+	Você passa no bar do Rex para relaxar e descansar um pouco com seus amigos. Rex está lá, como costuma estar ultimamente, servindo bebidas e conversando atrás do balcão.
+	
+	"[Name]!" ele exclama ao me ver, gesticulando para que eu me sente em um dos bancos do balcão. "Eu estava falando de você há pouco!"
+	
+	-
+	
+	Sente-se, e Rex pega algumas garrafas da prateleira. "Agora que você está aqui, posso apresentar uma nova bebida! Eu a batizei com o seu nome!"
+	
+	Ele adiciona diversos líquidos a um coqueteleira e, alguns minutos depois, serve uma bebida de um azul claro que quase brilha em branco sob as luzes do bar.
+	
+	-
+	
+	[if call_bestSkillSuit = physical]
+		Você toma um gole e quase imediatamente começa a engasgar. Tem um chute e tanto logo de cara... _preparar-se_ é uma boa palavra para isso. "Forte, né?" Rex ri. "Eu chamo de The [Name] Punch. Sacou?"
+	[else if call_bestSkillSuit = mental]
+		Você toma um gole, depois outro, e então... mais um, enquanto começa a apreciar todo o seu sabor. É uma bebida sofisticada, que vale a pena ser degustada lentamente. Parece que a textura muda a cada gole, e novos sabores se desenvolvem com o tempo. Rex apoia o cotovelo na barra. "Está boa, não é? É para ser apreciada aos poucos, sabe, quando você está aqui lendo relatórios ou algo assim. Eu a chamo de 'Tônico para a Mente e o Corpo [Name]'."
+	[else if call_bestSkillSuit = social]
+		Você toma um gole e, então, exala de prazer e toma outro imediatamente. É doce e agradável – como se o sol pudesse ser bebido! Rex ri. "Cuidado!", ele adverte. "É uma bebida deliciosa, mas vai te deixar completamente tonto. Eu a chamo de 'Teste de Carisma [Name]'."
+	[end]
+	
+	* "Você não precisava ter feito isso."
+		> thanks
+		
+	* "Rex, muito obrigado, estou honrado."
+		= thanks
+		~setif mem_vaceRex_reconciled ? right = vace : right = nomi
+		~set speaker = rex
+	
+		"Ah, não é nada!", diz Rex, enquanto lava o coqueteleira. "Eu tenho pensado sobre isso há um tempo. Você é um dos meus melhores amigos! Sinceramente, estou _muito_ feliz por ter te conhecido e por termos nos tornado amigos."
+		
+		[if mem_vaceRex_reconciled]
+			Rex move a cabeça em direção a Vace, que está sentada na outra extremidade do balcão. Ela parece um pouco deslocada, mas está claramente se esforçando. "A propósito, Vace me disse que você foi quem deu uma lição para ele por causa da forma como ele me tratou", diz Rex. "Não sei como você fez isso, mas... obrigado."
+		[else]
+			Nomi, que está sentada ao seu lado no bar, bebendo sua própria bebida – que tem um guarda-chuva, um espeto de morango e pequenos doces efervescentes –, pigarreia, e Rex ri. "Eu disse _um_ dos meus melhores amigos, meu Deus! Um cara não pode ter dois melhores amigos?"
+		[end]
+		
+		-
+		
+		~set right = none
+		
+		Rex salta a barra e coloca as pernas para fora. "Por que você não fica um pouco, [Name]? Você tem trabalhado tanto, deixe-me ajudá-la a relaxar. O que você gostaria de fazer?"
+		
+		** "Vamos sair daqui. Juntos."
+			~if mem_date_rex or mem_rex_casualsex
+			// can't be dating anyone except marz or rex
+			~if mem_relationship != monogamous
+			
+			"Ooooooh!" Rex canta. "Sim, eu _adoro_ a maneira como você pensa!"
+			
+			-
+			
+			~set bg = pinup_rex
+			
+			Rex pega na sua mão e te guia até seus aposentos, um cantinho aconchegante acima do bar, repleto de almofadas e cobertores. Você se acomoda em sua cama e ele se ajoelha ao lado, te observando com um olhar carinhoso. "Eu não pretendia te mostrar isso agora, mas... eu fiz uma impressão em nanoescala", ele diz.
+			
+			Ele alcança algo embaixo da cama e tira uma caixa. "Feche os olhos", ele diz, e você obedece, e quando você os abre...
+			
+			-
+			
+			Rex está segurando uma coleira em suas mãos. Ela tem cerca de dois dedos de espessura, é feita de couro sintético branco com detalhes dourados, e possui um acolchoamento interno para maior conforto. Ele olha para você com expectativa. "Você gosta?", ele pergunta. "Eu pensei que talvez pudéssemos..."
+			
+			*** "Ficará perfeito em você."
+			
+				Rex parece aliviado. "Você acha mesmo? Obrigado, [Name]. Não precisamos fazer nada diferente, eu só pensei que talvez fosse legal... usar algo quando estamos juntos que me lembre de você."
+				
+				-
+				
+				Rex se abaixa e você ajusta a coleira ao redor do pescoço dele com mãos delicadas. Quando você termina, ele olha para você com admiração. Você estava certa: a coleira realmente lhe cai muito bem.
+				
+				> fade
+				
+			*** "Vai ficar perfeito em mim."
+			
+				Rex parece surpreso e aperta a gola com as mãos. "Ah... oh! Oh, [Name]!" ele ri, ficando um pouco rosado nas bochechas. Uau! Você _realmente_ fez o Rex corar! "Eu pensei... por causa da coisa do cachorro... mas! Uau! Na verdade, a sua forma soa... muito boa também."
+				
+				-
+				
+				Você se abaixa e Rex coloca a coleira ao redor do seu pescoço com mãos delicadas. "Você não precisa usá-la o tempo todo", Rex murmura. "Isso não é... uma questão de posse, entendeu? Eu apenas pensei que seria legal usar algo para me lembrar de você, mas se você quiser usá-la, tudo bem também."
+				
+				Você se olha no espelho de Rex – realmente parece perfeito.
+
+				> fade
+				
+			*** "Oh, Rex, meu amor, não..."
+			
+				"Ah", diz Rex, olhando para a coleira. "Não? Ah, você tem razão, eu deveria ter perguntado antes."
+				
+				Ele guarda a gola e sorri para você. "Não se preocupe, não era uma questão de posse ou nada disso! Eu só achei que seria legal usar algo quando estivéssemos juntos que me lembrasse de você. Se você não gostar, tudo bem."
+				
+				> fade
+				
+			***= fade
+				~set effect = fadeSexy
+				~set card = rex3
+			
+				"Agora!" Rex diz, lançando um olhar sugestivo. "Onde estávamos? Acho que estava prestes a te ajudar a relaxar..."
+				
+		** "Vamos fazer um karaokê!"
+			~set var_play++
+			
+			~set right = nomi
+			~set midright = marz
+			
+			"Sim! Ótima ideia!" Rex exclama, e te leva até o aparelho de karaokê. Nomi e Marz se juntam a você assim que percebem o que está acontecendo – as duas nunca resistem a uma oportunidade de se exibir.
+			
+			Você canta uma música com cada um deles, e depois apresenta seu solo, _My Heart Flies Over the Wresting Ridges_. Essa sempre agrada a plateia! Rex levanta seu isqueiro enquanto Nomi e Marz fazem grandes e teatrais soluços – é uma diversão total.
+			
+			-
+			
+			~set right = none
+			~set midright = none
+			
+			Depois, Rex pergunta: "E agora, o que vem a seguir?"
+			
+			>>>
+			
+		** "Tiros! Tiros! Tiros!"
+			~set var_play++
+		
+			"Com certeza!" diz Rex. "Um brinde, um brinde, um brinde!"
+			
+			Ele volta para trás do balcão e serve sete doses. "Vamos fazer uma competição! Você começa por aquele lado, eu começo por este. Pronto? Comece!"
+			
+			-
+			
+			[if skill_toughness > 70]
+				Você avança rapidamente pelas etapas, estabelecendo um novo recorde, confiando na sua excelente condição física para superar facilmente Rex. Você bebe a dose do meio primeiro e para, não querendo ser _ganancioso_.
+				
+				"Uau!" Rex diz, terminando de beber e depois colocando a cabeça na mesa. "Ok! Impressionante! Me lembre de preparar sua bebida mais forte. Eu subestimei você."
+			[else if skill_toughness > 40]
+				Você avança pela sequência de lances em um ritmo constante, encontrando Rex exatamente no meio da quadra. Vocês dois vão para o desempate ao mesmo tempo, e Rex sorri e te deixa vencer.
+				
+				"Combinação perfeita!", ele diz. "E... exatamente a quantidade certa. Bom trabalho, eu mesmo."
+			[else]
+				A primeira dose queima de forma desagradável; com a sua constituição, você não é muito de beber. Rex percebe a sua expressão enquanto você se prepara para a segunda dose, e ele te impede com uma mão suave no seu braço. "Calma, [Name]", ele ri. "Você não precisa provar nada para mim."
+				
+				Rex distribui o restante das bebidas para as pessoas que estão no bar.
+			[end]
+			
+			Depois, Rex pergunta: "E agora, o que vem a seguir?"
+
+			>>>
+			
+		** "Vamos dançar!"
+			~set var_play++
+		
+			Rex segura suas mãos. "Que ótima ideia!", ele diz, e te leva até a pista de dança. Geralmente, esse horário a pista está vazia, com uma música ambiente discreta vinda dos arquivos holográficos, mas Rex mexe no sistema de som até que algo divertido e dançante comece a tocar.
+			
+			"Vamos lá!" ele diz, começando a se mover no ritmo da música. "Eu adoro essa música!"
+			
+			-
+			
+			Você e Rex se entregam à dança na pista por algumas músicas. Não importa que seja no meio do dia, ou que vocês sejam os únicos dançando, ou que vocês possam sentir que outras pessoas estão observando vocês com diversão – honestamente, é bom apenas movimentar o corpo sem se preocupar se é _certo_, _forte_ ou _inteligente_. Por alguns minutos de pura alegria, vocês são apenas dois corpos se movendo no espaço.
+			
+			-
+			
+			Quando termina, Rex limpa o rosto suado e sorri. "Ufa!", ele exala. "Isso fez o coração disparar! O que vem a seguir?"
+			
+			>>>
+			
+		** "Vamos jogar um jogo de tabuleiro!"
+			~set var_play++
+		
+			Rex vai até o armário de jogos e fica parado ali, pensativo. "Que tal este?", ele diz, pegando uma caixa. "Não acho que já tenhamos jogado com ele antes."
+			
+			-
+			
+			~set right = marz
+			~set speaker = marz
+			
+			Vocês se acomodam juntos para jogar o jogo. Marz se junta a vocês. "Oh, este aqui", ela diz. "Eu já joguei antes. É um jogo da Terra sobre, tipo, possuir propriedades e fazer as pessoas pagarem 'aluguel' por ficarem lá, e eventualmente deixá-las tão pobres que não podem continuar jogando, e então você vence."
+			
+			-
+			
+			~set speaker = rex
+			
+			Rex olha para a caixa com desconfiança. "O que é aluguel?", ele pergunta, e Marz encolhe os ombros.
+			
+			Você configura o jogo sob a orientação de Marz e joga algumas rodadas. Depois de um tempo, fica claro que Marz é a única com algum tipo de instinto competitivo; você e Rex apenas permitem que os outros fiquem em suas propriedades sem custo. Depois de um tempo, Marz reclama que você não está jogando o jogo corretamente e vai embora, irritada.
+			
+			-
+			
+			~set right = none
+			
+			Rex guarda o jogo de tabuleiro com um sorriso meio envergonhado. "Acho que todos nós ganhamos?", ele diz. "O que vocês querem fazer agora?"
+			
+			>>>
+			
+		** "Me diverti muito, muito obrigado(a)."
+			~if var_play >= 2
+			~set card = rex3
+			
+			"Estou feliz", diz Rex, e te abraça fortemente. "Estou falando sério... você é a melhor parte de toda essa colônia. Não sei por que você me escolheu, mas... estou feliz que tenha sido eu."
+			
+			[if mem_date_rex]
+				Ele te acompanha até a porta e te dá um beijo carinhoso. "Até logo, talvez?", ele pergunta, com esperança.
+			[else]
+				Ele o acompanha até a porta do bar e acena quando você vai embora.
+			[end]
+		
+		
+	
+/******************************************************************************* }*/
+/** Rex - Low Priority ***********************************************************/
+/******************************************************************************* {*/
+
+==== rexRepeat ==============================================
+	~if chara = low_rex
+	~if repeat
+	
+	// not present in glow
+	
+	[if story_main_newShip < 6]
+		O Rex ainda não se acostumou à vida na superfície. Você se lembra do seu primeiro ano – Vertumna parecia tão enorme, cheia de perigos e mistérios. Bem, ainda é, mas o choque acabou passando. O Rex ainda tem aquela expressão ligeiramente confusa no rosto sempre que sai e a luz do sol bate em seu rosto. É tão forte e quente!
+		
+	[elseif call_loveSubtract(vace, rex) > 0 && !mem_vaceRex_reconciled && !mem_date_rex]
+		
+		[if random!]
+			Rex observa você se aproximando com um olhar desconfiado. "Você não é amiga de Vace?", ele pergunta, cruzando os braços. "Ele vai ficar furioso se te vir conversando comigo."
+		
+		[else]
+			"Ora, ora, se não é um dos capangas do Vace," Rex provoca. "Ele te mandou vir me importunar, ou você está aqui apenas por diversão?"
+		
+		[else if age > 17]
+			Rex inclina a cabeça, observando você atentamente enquanto você se aproxima. "Se você está procurando por Vace, ele não está mais aqui", ele diz, e se aproxima de você. O dedo dele desliza sobre a sua clavícula. "Mas se você está procurando _por mim_, você está no lugar certo. Então, o que você quer?"
+		
+		[else]
+			Rex está segurando uma compressa fria sobre o olho. "Ah, que bom, é um dos passarinhos da Vace", ele diz, muito cansado para demonstrar irritação. "O que você quer?"
+			
+		[else if mem_date_vace]
+			Rex percebe que você está se aproximando e imediatamente olha ao redor, como se estivesse procurando por perigos. "Onde está o seu parceiro?", ele pergunta, desconfiado. "Ele te mandou fazer isso?"
+			
+		[end]
+	
+	[elseif age == 15]
+	
+		[if random!]
+			Rex está jogando uma pequena almofada de tecido para cima e para baixo em diferentes partes do corpo, impedindo que ela caia no chão. Ele para e a pega no ar quando você se aproxima. "Olá, [Name]! Quer brincar?"
+			
+		[else]
+			Rex te vê e acena... na verdade, todo o seu corpo se move de excitação. "[Name]!", ele exclama. "Mais um dia maravilhoso neste planeta maravilhoso, incrível! Que época para estar vivo!"
+			
+			Ele olha ao redor para as ruínas da colônia e solta uma risadinha. "E daí se precisar de alguns reparos? Tudo bem! Eu sou habilidoso com as mãos!"
+			
+		[else]
+			Rex inspira profundamente, seguido por uma série de pequenas inspirações. "Está com um cheiro tão interessante aqui", ele diz. "Bem, não é um cheiro _bom_, mas certamente é fascinante para alguém com um olfato apurado, como eu!"
+			
+			Rex ri e coça atrás de suas orelhas macias.
+			
+		[else]
+			Rex observa os esforços de reconstrução com uma expressão pensativa, que se desfaz quando ele te vê e sorri. "Olá, [Name]!", ele diz. "Estou pensando... deveríamos colocar uma piscina ali? Ah, que tal uma pista de dança! Com caixas de som enormes e luzes piscando! E uma bola de discoteca!"
+			
+		[else if season = dust]
+			Rex está deitado na sombra de um prédio, com a língua para fora da boca. "Eu não sabia... que o ar pudesse estar tão quente...", ele ofega. "Estou me perguntando o que vai acontecer primeiro... se eu vou derreter... ou virar cinzas..."
+		
+		[else if season != wet]
+			Rex está olhando para o céu, piscando sob a luz do sol. "É tão lindo", ele diz, perplexo. "E está tão quente? Eu nunca imaginei que a luz pudesse _ser_ tão quente."
+			
+		[else if season = wet]
+			Rex olha para o céu, com uma expressão de admiração no rosto. "O único lugar onde eu já vi água cair do céu antes foi no chuveiro", ele diz, estendendo a mão para sentir as gotas de chuva batendo na palma. "Tem tanta! É assim _todo_ ano?"
+			
+		[end]
+		
+	[elseif age == 16]
+		
+		[if random!]
+			Rex olha ao redor da colônia, coçando distraidamente atrás da orelha. Quando ele te vê, sorri tão abertamente que a língua dele sai da boca. "Olá, [Name]! O que você está fazendo?"
+		
+		[else]
+			O Rex está jogando um jogo em que ele arremessa uma bola para o alto, o mais alto que consegue, e tenta pegá-la sem usar as mãos. Ele quase me atropela ao correr, e a bola quica para longe.
+			
+			"Que pena!" Rex exclama, mexendo com sua grande orelha peluda. "Eu estava empolgado! Você precisa de alguma coisa?"
+			
+		[else]
+			Rex está empoleirado em uma cerca, seu almoço esquecido no colo, enquanto grita elogios para as pessoas que passam. "Essa cor fica ótima em você!", ele grita para alguém. "Você tem ido à academia?", ele pergunta a outra pessoa.
+			
+			Ele percebe que você está olhando e lhe dedica um sorriso bobo. "Na Terra, costumavam chamar isso de _importunação_," ele diz, encolhendo os ombros. "Acho que a minha maneira é melhor!"
+			
+		[else]
+			Você está conversando e fofocando com Rex quando ele de repente fica em silêncio. Você se vira e vê um grupo de jovens soldados da unidade Helio, que estão do outro lado do pátio, olhando para você com expressões de desdém.
+			
+			"Não dê atenção a eles", Rex murmura, voltando-se para você. "Se eles perceberem que conseguem te irritar, eles nunca vão te deixar em paz. Confie em mim. É melhor apenas sorrir."
+			
+		[else if mem_date_vace]
+			Rex te observa com preocupação. "Ei, [Name]...", ele diz, com cuidado. "Como você está...? Como estão as coisas? Com a Vace? Tudo bem por aí?"
+			
+			Ele olha ao redor e se aproxima, abaixando a voz. "Olha, eu sei que você provavelmente não quer ouvir isso, mas... eu conheço você. Se você precisar de _qualquer coisa_, pode conversar comigo, tudo bem?"
+			
+		[else if season = wet]
+			Rex espreita por baixo de uma marquise, observando a chuva torrencial. "Aprendi a lição no ano passado... se eu sair nessa chuva, vou cheirar a cachorro molhado por horas e horas", ele reclama, fazendo beicinho. "Vocês sabem de alguma atividade divertida que possamos fazer enquanto esperamos a chuva passar?"
+			
+		[else if season = quiet]
+			Rex estende a mão, permitindo que os flocos brilhantes derretam em sua palma. "Eu achava que a neve deveria ser fria", ele diz. "Será que _tudo_ neste planeta é quente?"
+			
+			Ele estica a língua, tentando sem sucesso pegar alguns pedacinhos com ela.
+
+		[end]
+		
+	[elseif age == 17]
+	
+		[if random!]
+		
+			Rex levanta os braços acima da cabeça e se alonga, exibindo seu corpo esguio e a notável ausência de roupas. Ele boceja e lambe os lábios.
+			
+			"E aí, [Name]", ele disse, coçando a barriga de forma descontraída. "Está fazendo alguma coisa divertida?"
+			
+		[else]
+			Rex está olhando para a colônia, em direção à guarnição, observando os soldados durante seus exercícios. "Não tenho muita certeza sobre essa 'guerra'", ele diz, franzindo a testa. "Parece que um bando de soldados está decidido a começar a matar coisas simplesmente porque elas não parecem humanas o suficiente."
+			
+			Ele resmunga com desdém. "Eu sou mais humano do que _eles_, e sou parte _cachorro_."
+			
+		[else]
+			Rex assobia quando você se aproxima, e seus olhos percorrem você de cima a baixo com curiosidade. "Você mudou algo no cabelo?", ele pergunta, e então se aproxima para te cheirar. "Novo [spray corporal|perfume|colônia]? Não, é uma camisa nova? Seja o que for que você esteja fazendo... está funcionando para você!"
+			
+			Ele faz uma garra com uma das mãos e rosna de forma provocante para você, e então começa a rir.
+			
+		[else]
+			"Ei, será que sou só eu, ou todo mundo aqui está, tipo, incrivelmente atraente?" Rex diz. "Sério, será que tem algo na água? Porque... awoooooooooooooo! Nossa!"
+			
+			Rex solta um pequeno latido e então ri, batendo palmas e dando um tapinha nas suas costas. "Incluindo a todos que estão aqui!"
+			
+		[else if mem_date_rex]
+			O rosto de Rex se ilumina quando ele vê você e ele te pega em um grande abraço. "Ei, querido!" ele diz, e beija você profundamente na boca. "Eu estava pensando em você!"
+			
+		[else if !mem_rex_monogamy]
+			Rex está conversando com uma das jovens soldados da unidade Helio, sorrindo de forma sugestiva para ela e colocando a mão acima da cabeça dela enquanto ela ri. Quando ela te vê se aproximando, o sorriso desaparece e ela se afasta rapidamente, evitando seu olhar.
+			
+			Rex se vira, e sua expressão confusa desaparece, dando lugar à alegria ao me ver. "Uau, [Name]!", ele exclama. "Alguns dos membros da Helios... ficam estranhos quando me veem com eles", ele continua, sem se importar. "Ela vai voltar."
+		
+		[else if mem_tammyPregnant]
+			"Você consegue acreditar que vai ter um bebê aqui?", pergunta Rex, com um sorriso radiante no rosto. "Um bebê! Finalmente, nós vamos ser uma colônia de verdade!"
+			
+			Ele para e ri, visivelmente constrangido. "Quer dizer, desculpem – vocês já eram uma colônia antes de nós chegarmos, mas... agora _todos_ nós vamos ser uma colônia de verdade, juntos! Com filhos e tudo!"
+			
+		[else if mem_date_rex && mem_date_marz]
+			"Vocês acreditam que _nós dois_ vamos sair com a Marz?" Rex comenta. "Tipo, _arrrgh_," ele rosna, formando as mãos em garras. "Que _gata_, né? Ela é uma beleza de outro nível, com certeza."
+			
+		[else if mem_date_vace]
+			Rex te observa com preocupação. "Ei, [Name]...", ele diz, com cuidado. "Como você está...? Como estão as coisas? Com a Vace? Tudo bem por aí?"
+			
+			Ele olha ao redor e se aproxima, abaixando a voz. "Olha, eu sei que você provavelmente não quer ouvir isso, mas... eu conheço você. Se você precisar de _qualquer coisa_, pode conversar comigo, tudo bem?"
+		
+		[else if season = dust]
+			Rex despejou a água da sua cantimplora na cabeça, espalhando pequenas gotas prateadas por todo o lado. "Que calor!", ele exclamou, passando os dedos no cabelo. "Se continuar assim, vou ter que começar a tirar algumas coisas que normalmente preciso usar!"
+
+		[else if season = quiet]
+			Uma bola de neve cai bem entre as suas omoplatas, seguida por outra que passa zunindo por cima da sua cabeça. Quando você se vira, Rex está rindo enquanto recolhe mais neve para fazer bolas. "Te peguei!"
+		
+		[end]
+		
+	[elseif age == 18]
+	
+		[if random!]
+			Rex está avaliando um terreno baldio com um olhar crítico. "Ainda há muito potencial aqui", ele diz, pensativo, enquanto digita algo em seu dispositivo holográfico. "Talvez uma casa de repouso para idosos? Um dia, esperamos ter a sorte de _ter_ pessoas idosas, e seria lógico ter essa casa no centro da colônia?"
+			
+			Ele afasta o dispositivo holográfico e se volta para você com um sorriso. "Precisamos _pensar_ no futuro, especialmente se ainda esperamos ter um!"
+			
+		[else]
+			Você vê a perna de Rex pendurada na lateral de uma rede improvisada que ele fez com lona. Ele está dormindo, mas se mexe quando sua sombra cobre seu rosto. "Hum... o quê?", ele murmura, piscando para você. "O que foi... você precisa de alguma coisa?"
+			
+		[else]
+			Você encontra Rex sentado na bacia de um dos edifícios em construção, tragando um cigarro enrolado que exala um cheiro muito forte e característico de maconha.
+			
+			Ele se assusta um pouco ao me ver, antes de se acalmar. "Ah, é você, [Name]", ele diz, acenando para a nuvem de fumaça e me dando um sorriso com os olhos semicerrados. "Não se preocupe comigo, estou apenas testando algumas das últimas colheitas para... controle de qualidade."
+		
+		[else if skill_stress > 40]
+			Rex sorri ao me ver me aproximando, mas logo demonstra preocupação. "Você está bem, [Name]?"
+			
+			Ele gesticula para o rosto dele. "Você tem... uma _cara_ de cansaço total, sabe? É bem _macho_ da sua parte."
+		
+		[else if mem_tammyBaby]
+			"Hoje, eu pude segurar a Echinacea por uma hora inteira", Rex suspira, sonhador. "Ela tem o focinho mais adorável, aqueles olhos grandes... e aquelas _orelhas!_ Essa é a filhote da Tammy, com certeza!"
+			
+			Rex ri e puxa sua orelha peluda. "Eu amo muito bebês!"
+			
+		[else if mem_tammyBaby]
+			Rex tem a bebê da Tammy, Echinacea, enrolada em um sling preso ao seu peito, e está se movendo, fazendo caretas engraçadas para fazê-la rir. Ele não para quando te vê, mas te puxa para dançar com ele.
+			
+			"Preciso aproveitar esse momento de tranquilidade enquanto a Tammy está dormindo!", ele diz, sorrindo tanto que dá para ver os dois caninos pontudos. "Olhem só para ela! Ela é a melhor!"
+			
+		[else if !mem_rex_monogamy]
+			"Uau, que legal!" Rex exclama, saltando de alegria ao me ver. "Como você está, [Name]?"
+			
+			Seus olhos se fixam em uma linha impressionante de marcas de beijo que percorre o pescoço dele e desaparece sob sua _..._peitoral. Ele percebe que você está olhando e ri. Sem constrangimento, ele abaixa o tecido do seu peitoral para mostrar que elas se estendem _..._muito_... mais do que isso. "Eu? Eu sou _..._bom_...", ele ri. "Muito bom, se você entender o que eu quero dizer."
+			
+		[else if !mem_rex_monogamy]
+			Você vê Rex deitado em sua improvisada rede, e ele não está sozinho. Ele faz um gesto para que você se cale ao se aproximar, colocando o dedo nos lábios e indicando que a pessoa aconchegada sob o braço dele está completamente dormindo. "Segure a rede", ele sussurra, "vou tentar sair."
+			
+			Entre vocês dois, vocês conseguem tirar o Rex da rede sem acordar seu... amigo. O Rex parece um pouco desgrenhado e com marcas de beijos, e seus olhos brilham com travessura. "Eu o deixei completamente exausto", ele murmura, satisfeito consigo mesmo. "O que você precisa, [Name]?"
+			
+		[else if mem_date_rex]
+			Rex faz um gesto para que você se aproxime da rede que ele improvisou entre duas partes de uma construção inacabada. Você entra na rede e se deita ao lado dele, aconchegando-se contra ele. Ele passa a ponta dos dedos pelo seu braço e olha para você com um sorriso suave. "Como você está, [Name]? Estava pensando em tirar uma soneca."
+			
+			Ele levanta as sobrancelhas de forma divertida. "Quer dormir comigo?"
+		
+		[else if mem_date_rex && mem_date_marz]
+			"Vocês acreditam que _nós dois_ vamos sair com a Marz?" Rex comenta. "Tipo, _arrrgh_," ele rosna, formando as mãos em garras. "Que _gata_, né? Ela é uma beleza de outro nível, com certeza."
+			
+		[else if mem_date_vace]
+			Rex te observa com preocupação. "Ei, [Name]...", ele diz, com cuidado. "Como você está...? Como estão as coisas? Com a Vace? Tudo bem por aí?"
+			
+			Ele olha ao redor e se aproxima, abaixando a voz. "Olha, eu sei que você provavelmente não quer ouvir isso, mas... eu conheço você. Se você precisar de _qualquer coisa_, pode conversar comigo, tudo bem?"
+		
+		[else if season = dust]
+			"Nossa!" Rex exclama, limpando a testa. "Quando eles falam sobre cães entrando no cio, não é isso que eles querem dizer! Você tem água, [Name]? Estou suando em lugares que nem sabia que existiam!"
+		
+		[end]
+		
+	[elseif age == 19]
+	
+		[if random!]
+			Rex coloca o braço em volta de você, batendo a cabeça na sua. "Mais um dia lindo no paraíso, não é?", ele diz, com uma voz leve, mas carregada de ironia. "Você está bem? Está se cuidando?"
+		
+		[else]
+			Rex é como sempre, movendo-se de uma tarefa para outra e não se deixando abalar pelo estresse. Ele acena alegremente quando você se aproxima. "Olá, [Name]!", ele exclama. "Trabalhando duro, ou malhando?"
+			
+			Ele te cutuca no lado, piscando. "Eu mesmo poderia usar um pouco mais disso!"
+			
+		[else]
+			Rex boceja e coça a barriga. "Acho que é um dia tão bom quanto qualquer outro para apreciar a maravilha da existência", ele diz, e levanta o polegar em sinal de aprovação. "Realmente, não poderia pedir muito mais."
+		
+		[else]
+			Você encontra Rex sentado na bacia de um dos edifícios em construção, tragando um cigarro enrolado que exala um cheiro muito forte e característico de maconha.
+			
+			Ele se assusta um pouco ao me ver, antes de se acalmar. "Ah, é você, [Name]", ele diz, acenando para a nuvem de fumaça e me dando um sorriso com os olhos semicerrados. "Não se preocupe comigo, estou apenas testando algumas das últimas colheitas para... controle de qualidade."
+		
+		[else if skill_stress > 40]
+			Rex bate na sua omoplate e olha para você com uma expressão séria. "Você precisa cuidar de si mesmo, [Name]", ele diz. "Relaxe um pouco comigo! Tudo está ótimo por aqui, em Rex-land, meu amigo."
+			
+		[else if mem_nomiRexDate]
+			Você vê Rex e Nomi relaxando na rede de Rex, enrolados um no outro, com as pernas penduradas para fora e a rede balançando suavemente. "Olá, [Name]", Rex chama, e bate na sua perna. "Tem espaço para mais um!"
+			
+		[else if mem_date_rex]
+			Quando Rex te vê, ele faz uma pequena dança, te pega nos braços e te gira. "Olá, querido(a)!", ele diz, e te beija barulhentamente na bochecha. "É exatamente a pessoa que eu queria encontrar."
+			
+			Ele pisca para você. "O segredo... é que eu sempre quero te ver."
+		
+		[else if mem_date_vace]
+			Rex te observa com preocupação. "Ei, [Name]...", ele diz, com cuidado. "Como você está...? Como estão as coisas? Com a Vace? Tudo bem por aí?"
+			
+			Ele olha ao redor e se aproxima, abaixando a voz. "Olha, eu sei que você provavelmente não quer ouvir isso, mas... eu conheço você. Se você precisar de _qualquer coisa_, pode conversar comigo, tudo bem?"
+		
+		[else if mem_vaceRex_reconciled]
+			Rex está cercado por um pequeno grupo de soldados de Helio, e você fica tenso, esperando uma luta.
+			
+			Surpreendentemente, Rex te vê e te chama com um aceno, com um sorriso enorme no rosto. "E aí, [Name]", ele diz, colocando um braço em volta dos seus ombros. "Você nunca vai adivinhar quem é o popular daqui de novo", ele diz, piscando para um dos soldados. "Um passarinho contou para esses caras que qualquer um que tiver um problema comigo, também tem um problema com a Vace. Que reviravolta, hein?!"
+		
+		[end]
+	
+	[end]
+	
+	* "Eu comprei um presente para você!"
+		// accepts anything on his birthday, loves wood and cake
+		~if call_charaBirthday(rex)
+		~if mem_foundCollectible
+		~ifd call_canGift(rex)
+		~call preventSeenSkip
+		~call chooseGift(rex)
+		
+		**= card_whiteFlower
+			[if call_charaBirthday(rex)]
+				"Is-so-" ele começa, hesitante, "Isso é _o_ presente de aniversário mais incrível que alguém já me deu."
+				
+				"Devo comer isso, ou...?"
+			[else]
+				"Não, não", Rex balança a cabeça com um sorriso e coloca o presente de volta nas suas mãos, com delicadeza.
+				
+				"O caminho para o _coração_ desse _garoto_ é através de abraços."
+			[end]
+		
+		// put part here so the event doesn't exit
+		**= card_wood
+			~setif story_rex2BuildStart && !mem_loungeBar ? mem_rexBuild++
+			// on non birthdays remove the wood card now which was refused initially
+			~callif !call_charaBirthday(rex) ? loseCard(wood)
+			// gifts gain +2 love and all story love increases are doubled, so +1 is +2
+			~setif !call_charaBirthday(rex) ? love_rex + 1
+			~set left = rex_happy
+			
+			[if call_charaBirthday(rex)]
+				[if story_rex2BuildStart && !mem_loungeBar]
+					"Uau!" Rex lateja de alegria ao pegar a madeira de você. "Você se lembrou do meu aniversário, _e_ me trouxe a coisa perfeita para ajudar a construir meu balcão."
+				[else]
+					"Uau!" Rex lateja de alegria ao pegar a madeira de você. "Você se lembrou do meu aniversário, _e_ me trouxe o galho perfeito para a minha coleção."
+				[end]
+				
+			[else]
+				[if story_rex2BuildStart && !mem_loungeBar]
+					[if call_loveSubtract(vace, rex) > 0 && !mem_vaceRex_reconciled && !mem_date_rex]
+						"Para mim, mesmo?", diz Rex, aceitando a madeira com uma expressão de surpresa. "Quer dizer... eu _preciso_ delas para construir o balcão, eu apenas... pensei que você fosse mais amiga da Vace..."
+					[else]
+						Rex sorri radiante ao receber a madeira. "Sério? De verdade?", ele exclama. "Eu preciso disso para construir o balcão! Muito obrigado!"
+					[end]
+				[end]
+				
+				Rex lhe dedica um sorriso tímido. "Não há nada que um cachorro goste mais do que um graveto, certo?"
+			[end]
+		
+	* "Eu comprei um presente para você!"
+		// rex accepts only wood on non-birthdays so refuse card initially
+		~if !call_charaBirthday(rex)
+		~if mem_foundCollectible
+		~ifd call_canGift(rex)
+		~call preventSeenSkip
+		~call chooseGift(rex, false)
+		
+		// put part here so the event doesn't exit but this is shared by both giftings
+		**= card_cake
+			[if call_charaBirthday(rex)]
+				[if call_loveSubtract(vace, rex) > 0 && !mem_vaceRex_reconciled]
+					"Por que você está me dando isso?" Rex pergunta, pegando o bolo. "Eu quero dizer... _é_ o meu aniversário, mas... a Vace não vai ficar brava com você?"
+				[elseif story_hug_rex != 0]
+					Rex sorri radiante ao ver o bolo de aniversário que você preparou. "Você se lembrou!", ele exclama. "Muito obrigado, muito obrigado, muito obrigado!"
+				[else]
+					Rex sorri radiante ao ver você apresentar o bolo de aniversário dele. "Você se lembrou!", ele exclama, abraçando você com força. "Muito obrigado, muito obrigado, muito obrigado!"
+				[end]
+				
+			[else]
+				"Ah, obrigado, [Name], mas estou tentando manter a forma", ele brinca, apontando para a barriga depois de devolver o bolo. "Tente me oferecer de novo no meu aniversário, não vou conseguir resistir."
+			[end]
+		
+		**= card_default
+			[if call_charaBirthday(rex)]
+				Rex aceita o presente com um sorriso. "Nossa, que gentileza da sua parte me trazer um presente de aniversário. E você sabe o que tornaria este aniversário ainda melhor?"
+			
+			[else]
+				"Não, não", Rex balança a cabeça com um sorriso e coloca o presente de volta nas suas mãos, com delicadeza.
+			[end]
+			
+			-
+			~callif !call_charaBirthday(rex) ? charafact(rex, birthday)
+			~set left = rex_happy
+			
+			[if call_charaBirthday(rex)]
+				Antes que você possa protestar, ele te abraça com força.
+				
+				"Um grande abraço!", ele ri.
+			
+			[else]
+				"Eu tenho tudo o que preciso, de verdade! Este lugar é ótimo! Três refeições e todos os abraços que eu poderia desejar! Mas, deixa eu te contar," ele diz, se aproximando, "meu aniversário é no primeiro mês da estação das flores, e eu adoraria ter um bolo... se você souber fazer um!"
+			
+				[if story_rex2BuildStart && !mem_loungeBar]
+					Seus ouvidos se erguem enquanto ele se lembra de algo. "Ah, e vocês têm toras de madeira macia? Eu poderia muito bem usá-las para a construção do balcão!"
+				[end]
+			[end]
+		
+	// tailies don't get twenties
+		
+	* Ajude o Rex a construir algo!
+		~ifd skill_engineering >= 40
+		~if mem_rexUnlock == 0
+		~set mem_rexUnlock = 1
+		~set card = fixing // Fixing Rundown Tech
+		
+		"Na verdade, estou trabalhando em algo agora", diz Rex, enquanto tira um projetor holográfico. Parece tão familiar... espere! É o projetor holográfico que vocês usavam para assistir vídeos na creche! Ele está quebrado desde que a creche foi destruída!
+		
+		"Eu estava esperando que você pudesse me ajudar a consertar isso... Quero fazer noites de cinema ao ar livre!"
+		
+		-
+		~set left = rex_happy
+		~set love_rex++
+		~set skill_engineering++
+		
+		Você ajuda o Rex a fazer o projetor holográfico voltar a funcionar, e depois o ajuda a construir um teatro ao ar livre para ele, completo com luzes e lugares confortáveis para colocar seus cobertores. [=mem_anneNick] fornece os lanches.
+		
+		Rex observa aquilo com orgulho. "Agora só precisamos descobrir o que vamos apresentar na nossa noite de estreia!"
+		
+	* Ajude o Rex a construir algo!
+		~ifd skill_engineering >= 80
+		~if mem_rexUnlock == 1
+		~set mem_rexUnlock = 2
+		~set card = planComesTogether // When a plan comes together
+		
+		"Sabe o que a minha rede precisa?", pergunta Rex. "De um sistema automático de entrega de lanches. Para quando minhas mãos estiverem ocupadas."
+		
+		"Eu estava pensando... se eu pendurasse um grande barril de biscoitos ali, _neste_ lugar...", ele continua, apontando para uma árvore retorcida próxima, "eu poderia usar rampas e polias para _trazer_ os biscoitos até aqui", ele gesticula em direção à sua rede, "e eles poderiam simplesmente cair diretamente na minha boca!"
+		
+		-
+		~set left = rex_happy
+		~set love_rex++
+		~set skill_engineering++
+		
+		É um plano ousado, e envolve _muitas_ rampas sinuosas, engrenagens, alavancas, braços articulados e muito mais. Provavelmente é muito mais complicado do que precisa ser, mas é _muito_ engraçado ver o Rex pressionar um botão e enviar um biscoito disparando por um duto, e, eventualmente, para a boca dele.
+		
+		O chão está coberto pelos restos de biscoitos de tentativas frustradas, mas Rex está orgulhoso mesmo assim. "Está perfeito!", ele diz, com a boca cheia. "Obrigado pela ajuda!"
+		
+	* "Preparem-se para os abraços!"
+		// never happened (-1) or happened last week (1) or earlier (2+)
+		// one hug per season the same rules as gift giving
+		~if story_hug_rex < 0 || call_seasonsSinceStory(hug_rex) > 0
+		// ~if story_hug_rex != 0
+		~set story_hug_rex
+		~set left = rex_happy
+		
+		// increases love once a season
+		// ~setif story_hug_rex == 0 || story_hug_rex > 3 ? love_rex++
+		~set love_rex++
+		
+		[if call_loveSubtract(vace, rex) > 0 && !mem_vaceRex_reconciled && !mem_date_rex]
+			"Ah, sério?", pergunta Rex, já abrindo os braços. "Quer dizer, sim, claro, obviamente, mas..."
+			
+			Ele te abraça, envolvendo você em um abraço reconfortante. "Não fique _chateado_ comigo quando a notícia chegar a Vace de que você está comigo, tudo bem? Esse cara tem olhos em todos os lugares."
+		
+		[else]
+			[if random]
+				Rex abre os braços. "Treinador, estou aqui!" ele ri, te pegando quando você se joga em seus braços. Ele te gira e rosna no seu pescoço, te apertando com força.
+			[else]
+				"Aaaaaaw, sim!" Rex exclama, envolvendo você em um abraço forte. Ele até te levanta um pouco do chão!
+			[else]
+				Rex me abraça, curvando todo o corpo para perto de mim. Ele cheira a algo quente e levemente picante, como suor limpo e sol.
+			[else if mem_date_rex]
+				Rex abre os braços, te pega e te faz girar. Ele te beija com beijos grandes e engraçados no pescoço, até você soltar um grito e chutar os pés. Então, ele te coloca no chão, ainda te abraçando com força.
+			[end]
+			
+		[end]
+		
+		É um abraço bom, daquele tipo que te faz relaxar um pouco instantaneamente.
+		
+	* "Estou voltando para mais um abraço!!"
+		// must have happened and within the current season
+		~if story_hug_rex >= 0 && call_seasonsSinceStory(hug_rex) == 0
+		~set left = rex // not rex_happy which looks too flirty in age17
+		
+		[if random]
+			Rex recebe seu abraço com a mesma energia de antes, levantando você do chão.
+		[else]
+			"De novo!?" Rex ri, mas, mesmo assim, te abraça com força.
+		[else if mem_date_rex]
+			Rex se esquiva do seu abraço e, em vez disso, cobre seu rosto de beijos, até que você não consegue evitar rir. "Eu gosto de abraços, mas eu te amo!", exclama Rex.
+		[end]
+		
+	* "Eu ouvi dizer que a sua amizade... tem seus benefícios."
+		~if age >= 17 && !mem_date_rex && story_rex5Date && mem_relationship != monogamous
+		// don't let them keep breaking up then getting back together here
+		// because it gives stat increases with the smitten perk
+		~if !mem_rex_brokeUp
+		// at least 17, not already hooking up or dating, not dating anyone else, and you've talked about it before
+		~set mem_date_rex
+		~set hog_love_rex
+		~set mem_relationship = open
+		~set mem_flirt_rex // for the icon
+		
+		As sobrancelhas de Rex se elevam até a linha do cabelo. "Ah, é?", ele diz, sorrindo tanto que seus dentes pontudos ficam à mostra. "Com certeza. Eu até peguei um cartão de fidelidade."
+		
+		Ele estende a mão e brinca com um fio do seu cabelo, depois empurra-o atrás da sua orelha e inclina sua cabeça suavemente com a ponta dos dedos sob o seu queixo. "É só dizer quando, meu amor", ele murmura, "e eu farei acontecer."
+		
+	* "Vamos conversar em um lugar mais reservado..."
+		~if age >= 17 && mem_date_vace
+		~if !story_hookup_rex || story_hookup_rex > 6
+		~if season != glow
+		~set story_hookup_rex
+		~set mem_flirt_rex // for the icon
+		
+		~set love_rex++
+		
+		[if mem_date_vace]
+			Rex me lança um sorriso malicioso. "Sério... _muito_ sério", ele diz, prolongando a palavra. "Vocês ainda estão namorando? Não que eu me importe... Não me incomoda compensar a falta que você faz nesse aspecto."
+			
+			Ele coloca as mãos em suas ancas e te puxa para mais perto. "É isso? Você precisa de alguém que saiba como tratar uma [corpo|mulher|homem]? Eu posso te ajudar. Eu entendo."
+			
+		[elseif mem_relationship = monogamous]
+		
+			[if call_dating && !mem_date_sym]
+				Rex franze a testa. "Não sei, [Name]... isso parece muito injusto com [=call_whodate()]", ele diz.
+				
+				Ele faz aspas com os dedos no ar. "Mesmo que _eu_ não entenda completamente essa ideia de _namorar apenas uma pessoa_, isso não justifica você agir pelas costas da outra pessoa."
+			[else]
+				Ele faz aspas com os dedos no ar. "Mesmo que _eu_ não entenda completamente essa ideia de _namorar apenas uma pessoa_, parece que você já está comprometida."
+			[end]
+			
+		[else if call_loveSubtract(vace, rex) > 0 && !mem_vaceRex_reconciled]
+			Rex sorri de forma astuta. "Oh, Vace não vai gostar disso... mas não me importo", ele diz. "Você não seria a primeira amiga dele a querer se envolver comigo sem que ele saiba. Posso ser discreto."
+			
+		[else]
+			Rex levanta as sobrancelhas. "Ah, é? Eu conheço o lugar perfeito."
+			
+			Acontece que ele _realmente_ conhece um lugar. O Rex conhece _muitos_ lugares, tanto aqueles dentro da colônia quanto... outros.
+		
+		[end]
+		
+		-
+		
+		[if mem_date_vace]
+			Você se aventura com Rex para um momento de diversão proibida. O que Vace não sabe não pode machucá-lo... nem você.
+		[elseif mem_relationship = monogamous]
+			Rex te cutuca com o cotovelo. "Mas, ei, sem ressentimentos, certo? Só me avise quando estiver solteira de novo, tudo bem?"
+		[else if call_loveSubtract(vace, rex) > 0 && !mem_vaceRex_reconciled]
+			Ele pega na sua mão e te leva até o quarto dele, onde vocês passam algumas horas agradáveis juntos. É evidente que Rex sente muito prazer em provocar o Vace... e, aparentemente, você também.
+		[else]
+			Rex te acompanha de volta ao pátio com a educação de um cavalheiro, e te beija como... bem, definitivamente não como um cavalheiro. "Foi divertido", ele diz, passando o polegar sobre a marca que deixou no seu pescoço. "Vamos fazer de novo algum dia."
+		[end]
+		
+	// no rexGated for the new kids
+	
+	* "Você gostaria de sair comigo?"
+		~if mem_date_rex
+		~if !story_date_rex || story_date_rex > 6
+		~set mem_flirt_rex // for the icon
+		~call preventSeenSkip
+		~call story(date_rex)
+		
+	* "Podemos conversar sobre nosso relacionamento?"
+		~if mem_date_rex
+	
+		Rex sorri. "Sim, claro! Em que posso ajudar?"
+	
+		** "Podemos ser exclusivos?"
+			~if !mem_rex_monogamy
+			~set mem_rex_monogamy
+			
+			O rosto de Rex fica sério, e ele parece estar refletindo muito sobre isso. "Bem, sim," ele diz, lentamente. "Não me importo!"
+			
+			"Mas, sabe..." Rex continua, coçando atrás da orelha. "Eu não acho que isso seja algo para a vida toda, para mim? Eu gosto muito de você, mas... eu também gosto de outras pessoas... não mais ou menos, mas de maneiras _diferentes_. Podemos tentar e ver o que acontece!"
+		
+		** "Acho que deveríamos parar de nos encontrarmos."
+			~set mem_date_rex = false
+			~set mem_rex_monogamy = false
+			// if you were also open with marz you're still open with marz
+			~setif !mem_date_marz ? mem_relationship = single
+			~set mem_rex_casualsex
+			~set mem_rex_brokeUp
+			
+			Rex inclina a cabeça em sua direção, piscando enquanto suas palavras fazem efeito. Se ele parece surpreso, ele disfarça a expressão tão rapidamente que você mal consegue perceber a emoção em seu rosto.
+			
+			"Sim, tudo bem!", ele diz, finalmente. "Não há razão para fazermos algo se isso não nos deixar _ambos_ felizes, certo?"
+			
+			Ele coloca o braço em volta dos seus ombros e bagunça seu cabelo. "E, ei... se você alguma vez só quiser se divertir... você sabe onde me encontrar", ele acrescenta, com um sorriso malicioso.
+			
+		** "Na verdade, não importa!"
+		
+			Rex pisca para você. "Ah, tudo bem!", ele diz.
+		
+	* Concluído.
+	
+		
+	

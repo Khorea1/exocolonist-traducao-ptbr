@@ -1,0 +1,2772 @@
+
+/******************************************************************************* }*/
+/** Forage (Pollen) - Quests *******************************************************/
+/******************************************************************************* {*/
+
+=== forageShimmer ==============================================
+	~if job = forage
+	~if mapspot = high_boss
+	~if mem_quest_shimmer
+	~if !mem_shimmerSample
+	~if age >= 13
+	// will block other bosses until you collect the sample or the shimmer ends
+	~if repeat
+	
+	~set sprite = fog
+	
+	~set bg = valley
+
+	Você está sozinho, explorando uma área inexplorada do Vale da Vertigem. O pólen é muito denso aqui e o filtro de ar está sobrecarregado; uma luz de advertência está piscando em laranja há os últimos dez minutos.
+	
+	-
+	
+	[if first]
+		Mas existem plantas aqui que você nunca viu antes: flores com cores vibrantes e intensas, como um arco-íris, e estranhas massas de matéria fúngica que pulsam, como se estivessem respirando.
+		
+		Você preparou algumas amostras. A empresa Utopia certamente irá reconhecer e valorizar muito esse seu esforço.
+		
+		O pólen está especialmente denso à frente, de um tom rosa-forte vibrante e cintilante. Tudo aqui parece dançar com minúsculas partículas que refletem a luz. É... quase mágico.
+	[else]
+		Demorou horas para você encontrar este lugar novamente. O pólen está especialmente denso à frente, com uma tonalidade roxo-rosa intensa, que brilha com cores vibrantes.
+	[end]
+	
+	* Avance.
+		~set bg = valley_close
+		~set effect = pollen
+	
+		Você avança na névoa rosa e densa. Ela é tão espessa que você só consegue enxergar alguns metros à frente. Você segue o brilho em direção ao ponto onde ele é mais intenso.
+		
+		Você se depara com uma clareira repleta de estruturas que parecem ser topiários estranhos. Elas emergem da névoa brilhante, cada uma com a forma de um animal. Todas são feitas da mesma substância rosa, esponjosa e brilhante, e estão salpicadas com protuberâncias fúngicas do tamanho de um dedo.
+		
+		> glade
+			
+	* Volte.
+		// will stick around and block other bosses until you get the sample
+		~call keep
+		
+		É prudente ter cuidado.
+		
+	*= glade
+		
+		Você está tão distraído que quase cai em um buraco grande no centro da clareira.
+				
+		** Você tem um pressentimento repentino!
+			~if hog_forageShimmerBadtimes
+			~if var_time == 2
+		
+			Você tem um forte senso de _percepção_. Este é um lugar perigoso. Uma doença terrível espreita nesta parte do vale, e ela atacará se você permanecer aqui por mais um instante.
+			
+			Você precisa sair daqui, _imediatamente_.
+			
+			A luz de alerta na sua máscara começa a piscar em vermelho, confirmando a ação.
+		
+			>>>
+			
+		** Verifique se há perigo.
+			~ifd skill_perception >= 10
+			~set var_time++
+			
+			Você já viu animais que se assemelham a plantas antes – essas “esculturas vivas” são realmente predadores, esperando que você se aproxime?
+			
+			-
+			
+			Você os observa atentamente da borda da clareira. Eles estão completamente imóveis, sem respirar. Não há sinais de vida. Ótimo.
+			
+			[if var_time == 1]
+				Seu traje de proteção ambiental emite um sinal de alerta.
+			[else if var_time == 2]
+				Seu traje de proteção ambiental emite um alerta sonoro mais alto.
+			[end]
+			
+			>>>
+			
+		** Inspecione os topiários.
+			~set var_time++
+			~set var_inspect
+			
+			A escultura vegetal que você escolheu é uma peça grande, do tamanho de um cachorro, que representa um quadrúpede aparentemente ajoelhado. É... incrivelmente... realista.
+			
+			À medida que você se aproxima, percebe com crescente repulsa que aquilo já foi um ser vivo, agora envolto ou... _transformado_ completamente em um fungo rosa brilhante. Está morto.
+			
+			-
+			
+			[if mem_shimmerHelp]
+				[if mem_shimmerSample]
+					Quanto mais você pensa a respeito, mais você tem certeza de que isso está relacionado ao “Shimmer”.
+				[else]
+					Você se lembra de ter ajudado a Tang para obter pontos extras na aula de biologia... ela disse que o “Shimmer”, a doença sazonal que afeta seu pai em Pollen, é um tipo de crescimento fúngico. Isso poderia estar relacionado?
+				[end]
+			[else]
+				Que lugar horrível! Dá arrepios só de pensar nele.
+			[end]
+			
+			[if var_time == 1]
+				Seu traje de proteção ambiental emite um sinal de alerta.
+			[else if var_time == 2]
+				Seu traje de proteção ambiental emite um alerta sonoro mais alto.
+			[end]
+			
+			>>>
+		
+		** Cole uma amostra do fungo.
+			// this is the only option that matters in this event but bury it so they might waste time
+			// counts as 1 of 3 required mem_shimmerHelp and also unlocks another 1 via analyzePlants
+			~set mem_shimmerSample
+			~set mem_shimmerHelp++
+			~set mem_collectedPlants
+			~set var_time++
+		
+			Ao se abaixar para coletar uma amostra, você percebe que a densa névoa brilhante está vindo das topiárias. A névoa está escapando por pequenos orifícios nas extremidades de cada estrutura fúngica.
+		
+			Você separa cuidadosamente algumas das estruturas que se formaram e as coloca em um frasco de coleta.
+			
+			-
+			
+			[if mem_shimmerHelp]
+				[if var_inspect]
+					Quanto mais você pensa a respeito, mais você tem certeza de que isso está relacionado ao “Shimmer”.
+				[else]
+					Você se lembra de ter ajudado a Tang para obter pontos extras na aula de biologia... ela disse que o “Shimmer”, a doença sazonal que afeta seu pai em Pollen, é um tipo de crescimento fúngico. Isso poderia estar relacionado?
+				[end]
+			[else]
+				// cat's out of the bag now since mem_shimmerHelp shows '+1 shimmer cure'
+				Você se pergunta se isso pode estar relacionado ao “Shimmer”, aquela doença sazonal causada por alergia ao pólen.
+			[end]
+			
+			[if var_time == 1]
+				Seu traje de proteção ambiental emite um sinal de alerta.
+			[else if var_time == 2]
+				Seu traje de proteção ambiental emite um alerta sonoro mais alto.
+			[end]
+			
+			>>>
+		
+		** Olhe para o buraco.
+			~set var_time++
+			~set var_hole = true
+			
+			No fundo da cratera, há uma caverna. O terreno inclina-se gradualmente em direção ao chão da caverna, que fica a cerca de quatro metros de profundidade, e então desaparece no subsolo. Não se sabe com certeza até onde a caverna se estende a partir desse ponto. É claro que está escuro lá embaixo, mas não é silencioso. 
+			
+			Há um tipo de ruído rítmico e estranho vindo de mais adentro da caverna.
+			
+			-
+			
+			Você levanta a palma da mão e acende a luz do seu dispositivo holográfico. O chão da caverna brilha com fungos rosa, e o ar está terrivelmente carregado com eles.
+			
+			[if var_time == 1]
+				Seu traje de proteção ambiental emite um sinal de alerta.
+			[else if var_time == 2]
+				Seu traje de proteção ambiental emite um alerta sonoro mais alto.
+			[end]
+			
+			>>>
+			
+		** Entre no buraco!
+			~if var_hole
+			~if once
+			~set var_time++
+			
+			~set bg = cave
+			~set effect = pollen
+			
+			Você desce a encosta suave em direção à caverna. O pólen espesso e brilhante dificulta a visão, impedindo que você veja além da sua própria mão. Você vê...
+			
+			-
+			~set bg = cave_array
+			~set effect = pollen
+			
+			...três tanques brilhantes embutidos no chão, semelhantes a banheiras de hidromassagem com luzes de neon, e uma interface mecânica antiga instalada na parede da caverna. O brilho refletido dos tanques cintila no teto da caverna, criando um efeito fantasmagórico e belíssimo.
+			
+			Você sente uma forte vontade de tirar a máscara e ficar um pouco mais.
+			
+			*** Brinque com o líquido nos tanques.
+			
+				Sem a máscara, você atravessa a caverna e insere seu braço nos tanques luminosos. O líquido parece quente... e quase vivo.
+				
+				> touched
+			
+			*** Explore a interface mecânica.
+			
+				Sem a máscara, você atravessa a caverna e coloca as mãos na interface. Ela parece... esponjosa. Quase como se estivesse viva.
+				
+				> touched
+				
+			***= touched
+				~set effect = screenshakeFlashDim
+				~set skill_stress + 20
+				
+				Instantaneamente, você pode sentir sua mente sendo completamente aberta por – por _tudo_, ao mesmo tempo; como se mil pares de olhos estivessem fixando seu olhar terrível em você.
+				
+				Você é tomado por um choque que o faz despertar abruptamente.
+				
+				-
+				
+				O pólen! Essa poeira brilhante parece pequenas facas nas suas vias nasais e causa uma dor pesada e sufocante nos seus pulmões. Por que você tirou a máscara?
+				
+				-
+				~set bg = valley_close
+				~set effect = pollen
+				
+				Você coloca o capacete do seu traje novamente e percebe que a luz está piscando em vermelho, indicando uma sobrecarga no filtro.
+				
+				Você sai cambaleando da caverna e volta em direção ao posto de controle, mal conseguindo respirar. Você sabe que precisa sair dali, mas uma pequena parte de você quer voltar para baixo. Para permanecer nessa clareira... para sempre.
+				
+				> continueLate
+			
+			*** Saia daqui!!
+				~set var_coward
+				>> glade
+			
+		** Sair.
+			~if var_time <= 2
+			~set bg = expeditionsReturn
+			
+			Você vai embora. [if !mem_shimmerSample]Se você quiser uma amostra daqui, terá que voltar em outro dia.[end]
+			
+			[if var_coward]
+				Ao sair da área com a alta concentração de pólen e conseguir enxergar novamente, a luz de aviso da sua máscara acende em vermelho fixo – o filtro finalmente está saturado. Você saiu de lá no momento certo.
+			[else]
+				Ao sair da área com a alta concentração de pólen e conseguir enxergar novamente, a luz de alerta da sua máscara começa a piscar em vermelho: o filtro finalmente está saturado. Você saiu de lá no momento certo.
+			[end]
+			
+			Você recua até o posto de controle, onde os outros membros do grupo rapidamente substituem seu filtro. Utopia o repreende por não estar prestando atenção.
+		
+			> snippet_doneboss
+		
+		** Sair.
+			~if var_time > 2
+			~set bg = valley
+			~set effect = pollen
+	
+			Ao se virar para sair, a luz do seu filtro começa a piscar em vermelho e um alarme soa dentro do seu capacete. Você percebe, com horror, que ficou exposto ao pólen denso por muito tempo.
+			
+			Você começa a espirrar assim que a poeira brilhante penetra na sua máscara de proteção. A sensação é de pequenas facas nos seios nasais e uma dor pesada e sufocante nos pulmões.
+			
+			-
+			
+			Você recua em direção ao posto de controle, mal conseguindo respirar. Seu capacete está tão cheio de sujeira que você não acha que está entrando nenhum ar.
+			
+			Você pode ver isso claramente, como se estivesse tendo uma visão: se você tirar a máscara, _com certeza_ você conseguirá respirar melhor. Algo no seu cérebro aterrorizado se agarra a essa ideia. Se você simplesmente... tirar a máscara e respirar o pólen... você ficará bem. Tudo ficará bem.
+			
+			*** Tire a máscara!
+			
+				Em pânico, você arranca a máscara que cobre seu rosto e respira profundamente. Isso só serve para levar mais pólen para dentro dos seus pulmões. Você sente que está perdendo a visão.
+				
+				> continueLate
+			
+			*** Mantenha-o ligado!
+			
+				Não! Não se entreguem passivamente a essa noite cor-de-rosa!
+			
+				Você está hiperventilando; não consegue obter oxigênio suficiente por causa do seu filtro obstruído! A escuridão se aproxima das bordas do seu campo de visão, até que você veja o mundo como se estivesse em um túnel longo.
+				
+				> continueLate
+	
+	*= continueLate
+		~set effect = fadeToBlack
+		~set bg = starfield
+	
+		À medida que você se aproxima do posto de controle, Utopia corre para ajudá-lo. Instintivamente, você se vira, sem pensar, desejando retornar à névoa, àquelas estranhas estátuas.
+		
+		Você desaba em seus braços...
+		
+		-
+		
+		~set card = shimmerGlade
+		~set mem_forageShimmerBadtimes
+		~set hog_forageShimmerBadtimes
+		~set effect = fadeToBlack
+		~set bg = medbay
+		
+		Alguns dias depois, você acorda.
+
+		Você não se lembra de muita coisa. Apenas de uma sensação forte e sufocante no peito, e do mundo te envolvendo e fechando sobre sua cabeça. Você tem alguns fragmentos de pensamentos conscientes dos últimos dias, mas é difícil saber se eram reais ou apenas um sonho.
+		
+		-
+		~set skill_toughness - 5
+		~set status = injured
+		
+		[if mem_dead_mom]
+			Você se lembra da sua mãe sentada ao lado da sua cama, a mão dela, fresca, em sua testa. Mas ela está morta... essa parte deve ter sido um sonho.
+		[else if mem_dead_tammy]
+			Você se lembra da Tammy sentada ao lado da sua cama, com a mão fria na sua testa. Mas ela está morta... essa parte deve ter sido um sonho.
+		[end]
+		
+		Parece que você _teve_ febre: uma sensação de calor e pegajosidade, dores por todo o corpo, como se tivesse sido fervido vivo. Você ainda está extremamente fraco, e sente uma dor no peito, como se alguém estivesse sentado sobre ele. É preciso todo o seu esforço para simplesmente respirar.
+
+		Você está vivo. Mas seu corpo sofreu um impacto muito forte e pode nunca mais ser o mesmo.
+		
+		** Descanse um pouco.
+			~call goHome()
+		
+
+=== forageQuestTangEggs ==============================================
+	~if job = forage
+	~if mapspot = high_miniboss
+	~if mem_quest_tangEggs = start
+	~if repeat
+	
+	~set sprite = hopeye
+	
+	~set bg = valley_close
+	
+	~set mem_xeno_hopeye++
+	
+	Você avista um ninho de Hopeye, exatamente como o Tangent pediu para você encontrar. Lá dentro, há nove ovos, todos envoltos em algo que parece um delicado casulo de vidro.
+	
+	Você não vê os pais...
+	
+	* Roube alguns ovos.
+		~set mem_quest_tangEggs = done
+		
+		Você faz um pequeno buraco no casulo e coloca três ovos na sua sacola. Eles estão um pouco pegajosos... você espera que não quebrem.
+		
+		-
+		
+		~set left = hopeye2
+		~set right = hopeye
+		~set speaker = hopeye
+		
+		Você se vira para ir embora e se depara com um adulto da espécie hopeye. É compreensível que ele pareça extremamente irritado. Ele bate seu forte pé no chão como um aviso, e mais quatro indivíduos emergem da vegetação rasteira e começam a sibilar para você.
+		
+		Você deveria ter _sabido_ que essas pequenas criaturas sociáveis criam seus filhotes em comunidade...
+		
+		** Utilize a psicologia animal.
+			~ifd skill_animals >= 30
+			
+			Você aprendeu na holopedia que os dois conjuntos de olhos diferentes de um “hopeye” têm propósitos distintos: os grandes olhos salientes na parte superior são especializados em detectar perigo, enquanto os pequenos olhos voltados para frente são mais focados em encontrar comida. Se você não é comida e também não representa perigo...
+			
+			Você se joga de bruços e se arrasta para longe, enquanto os “hopeyes” te observam com curiosidade. Quando você está a uma distância segura, eles voltam a cutucar o ninho que foi perturbado, confusos.
+			
+		** Mate um deles.
+			~ifd skill_combat >= 20
+			~set skill_empathy--
+			~set skill_combat++
+			~set charas = none
+			~set left = hopeye2
+			
+			Os “hopeye” são criaturas agressivas... mas também muito pequenas. Até mesmo o seu cortador de plasma comum é suficiente para eliminá-los. Você esperava assustá-los com sua demonstração de força, mas, durante a confusão, você acidentalmente pisa no ninho e destrói os ovos restantes.
+			
+			Isso leva os últimos defensores a um estado de histeria total. Agora, eles não têm mais nada a perder!
+			
+			*** Lute contra todos!
+				~call battle(combat_17)
+				
+				****= win
+					~set card = slaughterHordes
+					~set skill_stress + 5
+					
+					Você precisa eliminá-los todos. Você sofre alguns ferimentos leves, mas nada se compara à destruição que você causa nesse canto pacífico da floresta.
+					
+					Pelo menos os ovos na sua sacola estão seguros. Você terá que trazê-los de volta para a Instância quando retornar.
+				
+				****= lose
+					~set skill_stress + 30
+					~set status = injured
+					
+					Eles te atacam com violência e não param até que você esteja caído no chão, com as mãos cobrindo a cabeça. Eles cheiram o ninho e choram por um tempo, e então se afastam lentamente juntos. Você permanece imóvel por um longo período para ter certeza de que eles se foram.
+					
+					De alguma forma, os ovos na sua sacola sobreviveram. Você os leva de volta com você quando arrasta seu corpo machucado até o ponto de coleta do depósito.
+				
+					***** Volte para casa.
+						~call goHome()
+					
+			*** Corra!
+				> run
+			
+		** Jogue os ovos fora e fuja.
+			// failed the quest
+			~set mem_quest_tangEggs = false
+		
+			As aves “hopeyes” emitiam gritos de angústia e se lançavam para proteger os ovos, que eram macios e frágeis.
+			
+			Você se livra ileso.
+			
+		** Corra!
+			= run
+			~set skill_stress + 30
+			
+			Dois deles te perseguem e acertam suas panturrilhas com seus grandes pés. Você tropeça, mas eventualmente consegue escapar com seus ovos roubados. Você vai ficar com algumas contusões bem feias.
+			
+			Você terá que trazer os ovos de volta para a Instância quando retornar.
+			
+	* Deixe isso de lado por enquanto.
+		// can come back later
+		~call keep
+
+	
+=== forageQuestCookingSpice ==============================================
+	~if job = forage
+	~if mapspot = high_miniboss
+	~if mem_quest_cookingSpice = start
+	
+	~set sprite = plant
+	
+	~set bg = valley_close
+	
+	~set mem_quest_cookingSpice = done
+
+	Você está caminhando pelo Vale da Vertigem quando se depara com uma grande flor amarela. Cada pétala tem pelo menos o tamanho de um prato, todas delicadamente curvadas ao redor de uma cavidade central. Ao olhar para dentro da flor, você vê que as pétalas envolvem uma pequena depressão preenchida com um líquido vermelho pálido. O cheiro é _horrível_, como de vegetais em decomposição.
+	
+	Você está prestes a desistir quando percebe que as anteras da flor são de um tom profundo de roxo-avermelhado.
+	
+	Espere, não é isso que o usuário [=mem_AnneNick] pediu para você encontrar?
+	
+	-
+	
+	Você tapa o nariz com uma mão e agarra um punhado de estames com a outra. Com um puxão forte, você separa os estames da flor.
+	
+	Ah, que nojo! Está cheirando ainda pior agora!
+	
+	Seus olhos estão lacrimejando. Você se afasta daquela flor repugnante antes que ela cause mais danos aos seus sentidos.
+	
+	
+=== forageSpongecake ==============================================
+	~if job = forage
+	// make sure it's there the first year if possible
+	~if mapspot = high_miniboss
+	~if mem_work_geoponics >= 5 || hog_plantsSpongecake || mem_starve
+	~if !mem_collectedSpongecake
+	~if repeat_month
+	
+	~set sprite = plant
+	
+	~set bg = valley_close
+	
+	[if mem_collectedSpongecake]
+		Oh, é um pedaço de bolo esponjoso! Essa camada de bolo esponjoso cobre o chão aqui, e acaba com todas as outras plantas da região.
+		
+		Aproveite a oportunidade para se divertir um pouco enquanto estiver aqui!
+		
+	[else if hog_plantsSpongecake]
+		Você quase poderia ter passado por este lugar sem perceber, mas, por algum motivo, sente-se compelido a parar e observar o que o cerca.
+
+		Há algo... estranho neste lugar. Sobre esta terra macia e esponjosa. Você tem uma lembrança vaga de... estar comendo a _terra?_ Isso não pode estar certo...
+		
+	[else]
+		Você passou algum tempo trabalhando em Geoponics, então você entende um pouco sobre plantas. Ao caminhar por esta área, você percebe algo... diferente.
+
+		O solo exposto parece macio e elástico, como um trampolim, e as plantas parecem estranhamente pequenas e atrofiadas. Não é muito o que pode impedir a natureza aqui, então é um pouco estranho que não haja grama ou musgo crescendo neste local.
+		
+	[end]
+	
+	* Isso mesmo, o _solo_ é comestível!
+		~if hog_plantsSpongecake
+		~if !mem_collectedSpongecake
+		
+		Você se ajoelha e sente a textura macia sob seus pés. Você puxa um pedaço e remove um pouco da sujeira... da sujeira? Espere, o quê?
+		
+		Tudo volta para você. Em um sonho, em outra vida, você se lembra de ter coletado uma amostra dessa substância porosa – o “bolo esponjoso” – e de tê-la estudado no laboratório. Você se recorda de ter descoberto que ela é nutritiva e pode ser facilmente cultivada.
+		
+		Em sua imaginação, você visualiza vastos campos dessa substância, com mais sendo deixada para secar ao sol. As cozinhas a utilizariam, moendo-a até transformá-la em farinha.
+
+		-
+		
+		// see also plantsSpongecake which gets skipped
+		~set mem_collectedPlants
+		~set mem_collectedSpongecake
+		~set mem_food + 5
+		~set card = plantsSpongecake
+		~set hog_plantsSpongecake
+		~set mem_plantedSpongecake
+		
+		Você cava um pedaço para levar com você. Mais tarde, você o levará diretamente para a Geoponics e o plantará em um campo afastado. Não precisa perguntar a ninguém; você já sabe que é completamente seguro.
+		
+		Até que os outros agricultores percebam, vocês terão uma colheita saudável de bolo esponjado, pronta para ser colhida e transformada em _verdadeiro_ bolo. Eles se perguntarão de onde veio esse milagre, mas vocês não contarão.
+	
+	* Observe o solo estranho e esponjoso.
+		~ifd skill_perception >= 20
+		~if !hog_plantsSpongecake
+		~if !mem_collectedSpongecake
+		
+		Você olha para baixo e observa esse terreno estranhamente macio...
+		
+		É rosa, carnudo e... espere. _Será_ que é mesmo carne moída?
+		
+		> found
+		
+	* Observe a biodiversidade incomum.
+		~ifd skill_biology >= 20
+		~if !hog_plantsSpongecake
+		~if !mem_collectedSpongecake
+		
+		Todas as plantas nessa área estão estranhamente pequenas e há muito pouca grama ou erva daninha, como se algo tivesse retirado todos os nutrientes do solo.
+		
+		Ou... espere. Será que isso é mesmo terra?
+		
+		> found
+		
+	*= found
+		
+		Você se ajoelha e observa com mais atenção. Parece mais um tipo de musgo denso, ou talvez um coral. Você pressiona a mão na substância úmida e macia.
+		
+		Tem um cheiro doce e amiláceo, como o de bolo. Cobre o chão aqui em uma camada espessa e esponjosa, absorvendo tudo o que toca. Que nojo!
+		
+		Mas... cheira tão bem...
+		
+		-
+		~set mem_collectedPlants
+		~set mem_collectedSpongecake
+		
+		Você remove uma grande porção daquela substância semelhante a “bolo esponjoso” para levar de volta à Geoponics. Mais análises são necessárias, mas você tem uma boa impressão sobre isso.
+		
+	* Divirta-se e pule!
+		~if !hog_plantsSpongecake
+		~set skill_stress - 30
+		
+		Você pode aliviar um pouco do estresse pulando e se divertindo nessa área macia, como um bolo de esponja. Que divertido!
+		
+		Uau! A natureza é incrível!
+		
+		
+/******************************************************************************* }*/
+/** Forage (Pollen) - Start ***********************************************************/
+/******************************************************************************* {*/
+
+=== forageStart ==============================================
+	~if job = forage
+	~if mapspot = high_start
+	
+	~set sprite = utopia
+	
+	~set bg = expeditionsReturn_day
+	~set left = utopia
+	
+	[if mem_starveWarn || mem_starve]
+		Utopia recebe você calorosamente enquanto você se prepara para sua primeira expedição com a equipe de coleta. "[Name]! Que bom que você conseguiu vir! Precisamos de todas as pessoas que pudermos ter aqui agora, para aumentar nossas reservas de alimentos."
+	[else]
+		Utopia recebe você calorosamente enquanto você se reúne para sua primeira expedição com a equipe de coleta. "[Name]! Que bom que você conseguiu vir!"
+	[end]
+	
+	* "Estou pronto para farejar essas delícias!"
+		~ifd skill_perception >= 20
+		> continue1
+	
+	* "Farei o meu melhor."
+		> continue1
+	
+	*= continue1
+		
+		"Boa sorte na sua busca!", ela diz, entregando a você uma mochila grande – mais parecida com uma cesta do que com uma mochila. "Use seu dispositivo de visualização holográfica para identificar plantas comestíveis e medicinais, e simplesmente coloque-as aqui dentro. Eu as organizarei de volta no acampamento base."
+		
+		"Ah, e... fiquem atentos a possíveis criaturas. É bastante tranquilo por ali, no Vale, mas até mesmo um pequeno inseto pode causar problemas se você não tomar cuidado. Sigam um ritmo lento, prestem atenção ao que está ao seu redor. Se tiverem dúvidas sobre algo, não se aproximem. Mantenham-se na trilha e não se percam; não é à toa que chamamos de Vale da Vertigem!"
+		
+		-
+		
+		"Alguma dúvida?"
+			
+		** "Será que o Dys estará comigo desta vez?"
+			~if !mem_dead_dys
+		
+			Utopia parece estar tentando não sorrir. "Não, a Dys é boa em encontrar coisas novas... só que não é tão boa em encontrar as mesmas coisas, repetidamente."
+			
+			"Você vai ficar bem, mesmo assim", ela continua. "Você não estará sozinho(a) lá fora, e você está fazendo um trabalho importante."
+			
+			> continue
+		
+		** "Que tipo de coisas eu deveria colecionar?"
+		
+			A Utopia mostra como usar seu dispositivo holográfico para determinar se algo é comestível. Existe uma seção inteira na sua enciclopédia holográfica, que inclui fotografias e nomes científicos. São principalmente plantas, embora também haja alguns minerais e... outras coisas que, à primeira vista, não parecem comestíveis.
+			
+			"Ainda há muito por aí que ainda não encontramos", ela diz. "Documente tudo o que encontrar e que pareça que possa ser útil, mas não coloque nada na boca até consultar-me primeiro. _Mesmo_ que pareça comestível, pode ser uma imitação. Até mesmo as _plantas_ podem ser enganosas..."
+			
+			> continue
+			
+		** "É perigoso lá fora?"
+		
+			"Claro, querido(a)!" Utopia ri. "Tão perigoso quanto qualquer outro lugar neste planeta. Mas você não estaria aqui se tivesse medo de um pouco de perigo, certo?"
+			
+			"Use o bom senso e não se envolva em situações perigosas. E não coloque nada na boca que você não tenha trazido consigo... só para garantir."
+			
+			> continue
+			
+		** "O que uma moça como você está fazendo em um lugar assim..."
+			~if age >= 14
+			~set mem_flirt_utopia
+			~set left = utopia_angry
+			
+			"...um lugar como este?"
+			
+			"Que gracinha você!", ela ri, balançando a cabeça e gesticulando vigorosamente para que você se cale. "Você está zombando do meu sotaque? Vai, seu danado, vá embora."
+			
+		** "Não, estou bem, obrigado!"
+			> continue
+			
+	*= continue
+			
+		Você estava prestes a sair quando Utopia estala os dedos. "Espere um pouco, [Name]... estamos também investigando algumas espécies que poderíamos domesticar. Delas, queremos marcar e capturar."
+		
+		"Idealmente, estamos procurando por criaturas herbívoras que já vivem em grupos e que, ou produzem algo comestível, ou se reproduzem rapidamente o suficiente para que possamos abatê-las para consumo de carne. Se você encontrar algo que se encaixe nesse perfil, capture-o e traga-o de volta."
+		
+	
+/******************************************************************************* }*/
+/** Forage - Bottleneck ***********************************************************/
+/******************************************************************************* {*/
+
+=== forageVrikiCurious ==============================================
+	~if job = forage
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = vriki
+	
+	~set bg = valley_close
+	~set left = vriki
+	
+	~set mem_xeno_vriki++
+	
+	[if mem_xeno_vriki > 1]
+		Uma criatura estranha, um “vriki”, bloqueia seu caminho. Ela está agindo de forma peculiar... está correndo para cima das árvores e se pendurando de cabeça para baixo para tentar te observar de diferentes ângulos, e depois cai quando você tenta passar por baixo.
+	[else]
+		Uma criatura curiosa bloqueia seu caminho: macia e fofa como um cachorrinho, mas com uma combinação inusitada de membros: braços pequenos e adoráveis como os de um ursinho de pelúcia, pernas segmentadas como as de uma aranha e tentáculos enrolados. Ela corre constantemente pelas árvores e se pendura de cabeça para baixo para observar você de diferentes ângulos, e então desce quando você tenta passar por baixo.
+		
+		Você pesquisa rapidamente no seu dispositivo holográfico: ele se chama “vriki”!
+	[end]
+	
+	Pode ser pequeno, mas pelo menos está _tentando_ parecer intimidador. Isso deve significar _alguma coisa_.
+	
+	[if call_hasPet(vriki)]
+		Não está interessado no seu animal de estimação, o “vriki”, mas sim em VOCÊ. Até mesmo o [=mem_vrikiName] parece hesitante e se esconde entre suas pernas.
+	[end]
+	
+	* Aborde-o.
+		~call battle(bravery_15)
+		
+		**= win
+			~set skill_animals++
+			
+			O vriki _sobe pela sua perna_!! É uma criatura gigante parecida com uma aranha e tem tentáculos estranhos, e, aaaah! _Aaaaah!_ Tire-o de cima!!
+			
+			A vontade de dançar e se soltar é quase irresistível, mas você consegue manter a calma.
+			
+			A criatura vriki toca você com suas pernas que se assemelham a tentáculos, mas não parece interessada em causar danos. Ela cutuca sua mochila, tentando entrar, mas desiste e foge rapidamente.
+		
+		**= lose
+			~set skill_stress + 5
+			
+			O vriki _sobe pela sua perna_!! É uma criatura gigante parecida com uma aranha e tem tentáculos estranhos, e, aaaah! _Aaaaah!_ Tire-o de cima!!
+			
+			Você acaba cedendo à vontade de dançar e se libertar. O vriki chia indignado e foge para a floresta.
+			
+	* Encontre outra solução.
+		~call keep
+		// no text just quit and leave it there
+	
+	
+=== forageVrikiTree ==============================================
+	~if job = forage
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = vriki
+	
+	~set bg = valley_close
+	~set left = vriki
+	
+	Você não encontra apenas uma criatura “vriki”, mas sim um verdadeiro _enxame_ delas. A maioria são filhotes, com cerca do tamanho da sua cabeça.
+	
+	Eles estão todos reunidos ao redor de uma árvore enorme, correndo para cima e para baixo pelo tronco. Quando se consegue ver a própria árvore por baixo da nuvem de insetos, percebe-se que ela tem a mesma cor rosa pálida dos filhotes de vriki. Suas raízes, semelhantes a tentáculos, se estendem por uma distância considerável antes de se fincarem no solo.
+	
+	-
+	
+	Quando os vriki veem você se aproximando, eles ficam agitados. E eles parecem... famintos. Definitivamente famintos. Como dezenas de aranhas rosadas e peludas, do tamanho de uma toranja, que estão com fome. Um verdadeiro pesadelo.
+	
+	[if call_hasPet(vriki)]
+		Parece que seu animal de estimação, o [=mem_vrikiName], não demonstra nenhum sinal de medo...
+	[end]
+	
+	* Lute contra eles.
+		~ifd skill_bravery >= 10
+		~call battle(combat_15)
+		
+		**= win
+			~set skill_bravery++
+			
+			Bem, não foi tão difícil! Você derruba alguns deles no chão, e o restante corre para os galhos e se esconde ali. Você infla o peito com coragem e continua andando.
+		
+		**= lose
+			~set skill_stress + 50
+			
+			Aranhas! Aranhas são terríveis!! Em sua agitação, você tropeça em uma e bate a cabeça. Você acorda no chão, com uma dúzia delas correndo sobre você.
+			
+			Você está prestes a se tornar o almoço dessas pequenas criaturas!
+			
+			-
+			~set bg = expeditionsReturn_day
+			~set left = utopia
+			
+			Você se levanta de repente e começa a correr, sem parar até chegar de volta à estação.
+
+			"Calma, [Name]", Utopia ri, "Essas criaturinhas vriki não comem nada maior que frutas e insetos. Bem, _na maioria das vezes_, elas não comem."
+			
+			_Detesto_ aranhas, mesmo as fofas.
+			
+	* Talvez eles não sejam tão ruins assim?
+		~ifd skill_bravery >= 50
+		
+		Você se aproxima da árvore e coloca a mão nela. As pequenas criaturas “vriki” se aglomeram ao redor do tronco da árvore, muito irritadas com você, mas elas se acalmam ao perceber que você não está fazendo nada.
+		
+		Há uma vibração inconfundível de _vida_ sob a sua mão, não apenas pela proximidade da pequena planta “vriki”, mas também pela própria _árvore_. É quente, com uma textura semelhante à do couro, e você pode sentir algo parecido com um pulso. É... viva?
+		
+		-
+		~set skill_animals++
+		
+		Parece que essa árvore é, em _si_ mesma, uma vriki, apenas em uma fase diferente de seu ciclo de vida. Isso significa que os pequenos grupos de frutos em seus galhos são ovos de vriki – ou talvez, casulos? Há muito que você não sabe. Mas você _sabe_ que essa árvore, que serve como viveiro, é um lugar especial.
+		
+		-
+		
+		Não há nada para coletar aqui; esses jovens famintos já consumiram tudo o que era comestível em uma vasta área. É preciso seguir em frente.
+	
+	* Esquece isso, vou procurar outro caminho.
+		~call keep
+
+	
+=== forageVrikiRage ==============================================
+	~if job = forage
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = vriki
+	
+	~set bg = valley_close
+	
+	~set mem_xeno_vriki++
+	
+	Seu caminho está bloqueado por uma criatura xenofáuna colossal com oito patas, algo entre uma aranha, um polvo... e um urso.
+	
+	Está em fúria, grunhindo furiosamente e se chocando contra árvores e pedras aleatoriamente. Você se abaixa e se esconde enquanto ele fixa o olhar em você, sua respiração ofegante e dezenas de olhos brilhando com loucura.
+	
+	-
+	
+	[if mem_xeno_vriki != 1]
+		É a mesma tonalidade suave de rosa e roxo que você reconhece dos vrikis de múltiplas pernas que vivem nesta região, mas... muito maior. Poderia ser uma espécie relacionada?
+	[else]
+		Você se lembra de uma criatura no seu bestiário que _mais ou menos_ se parece com esse monstro. Eles eram chamados de vriki, mas eram _muito_ menores. Você não tem exatamente tempo para procurar isso agora.
+	[end]
+	
+	[if call_hasPet(vriki)]
+		Seu olhar se volta de você para o seu animal de estimação, um vriki modelo [=mem_vrikiName], que chia e corre em direção a ele, agitando seus tentáculos. A criatura gigante solta um suspiro e se inclina para cheirar o animal, esquecendo sua fúria.
+	[end]
+	
+	* Permita que o animal cheire o seu bichinho de estimação.
+		~if call_hasPet(vriki)
+		~set left = vriki
+		
+		A criatura maior emite um... som gutural, como um tigre: uma expiração grave e vibrante que arrepia a pelagem do seu vriki. Certo de que a criatura não vai comer o [=mem_vrikiName], você se mantém à distância e permite que elas se apresentem.
+		
+		[=mem_vrikiName] não demonstra absolutamente nenhum medo. Na verdade, parece completamente relaxado na presença dessa criatura colossal. Eles tocam seus tentáculos e se cheiram, e até mesmo seu vriki se aconchega nos braços do maior por um tempo.
+		
+		-
+		~set skill_stress - 30
+		~set skill_animals++
+		
+		Espere... eles se parecem exatamente com pai e filho! Será que isso é... mais uma fase da vida do vriki?
+		
+		Depois de um tempo, as grandes folhas de vriki caem inofensivamente. Você fica feliz que seu pequeno amigo teve a oportunidade de interagir com outros indivíduos da mesma espécie.
+	
+	* Assista a isso.
+		~set skill_animals++
+		
+		Fascinante. Está coberto por uma camada tão densa de pelos roxos que é difícil distinguir uma extremidade da outra – será que são mandíbulas, ou algum tipo de cauda?
+		
+		Você se pergunta se a agressividade é causada por hormônios, como acontece com alguns animais terrestres durante a época de acasalamento. Ou talvez ela tenha alguma doença cerebral que a leva a atacar outros para transmitir a doença.
+		
+		-
+		~set skill_stress + 15
+		~set effect = screenShake
+		
+		Enquanto você pondera, a criatura decide que você representa uma ameaça – ou, no mínimo, um obstáculo. Ela avança em sua direção, correndo diretamente sobre você. Isso dói! Mas ela continua avançando, concentrada em algo distante que pode ser real ou imaginário.
+		
+		Você está machucado e sangrando, mas o caminho agora está livre.
+	
+	* Lute contra isso.
+		~ifd skill_combat >= 20
+		~call battle(combat_17, winFight, loseFight)
+		
+		**= winFight
+			~set skill_combat++
+			
+			A Utopia já lhe disse inúmeras vezes para evitar a fauna alienígena perigosa, mas... se você não parar, pode machucar alguém! E talvez seja comestível? Talvez?
+			
+			Você pega seu cortador a plasma e ativa o dispositivo.
+			
+			-
+			
+			Seu cortador a plasma corta a pele macia da criatura com mais facilidade do que você esperava, removendo um tentáculo de forma limpa. Ela solta um grito de dor e desaba, gemendo e lambendo suas feridas.
+				
+			Você observa seus doze olhos multifacetados e vê inocência... e confusão. Uma criança pequena que pulou a soneca. A criatura adormece.
+			
+			[if call_hasPet(vriki)]
+				[=mem_vrikiName] emite um som triste e se esconde na vegetação rasteira.
+			[end]
+			
+			*** Deixe-o.
+				=leaveit
+				~set skill_empathy++
+				
+				Você deixa a criatura para trás e segue em frente.
+			
+			*** Elimine-o.
+				=killit
+				~set mem_food++
+				
+				Você usa o cortador de plasma para atingir a criatura na cabeça e sinaliza para o quartel-general das Expedições enviar uma equipe de resgate. Em questão de minutos, eles reduzem o corpo a quatro pilhas de carne, pele, órgãos e ossos.
+				
+				-
+				~set skill_rebellion++
+				~set left = utopia
+				~set skill_kudos + 10
+				
+				Em “Utopia”, a premissa é que a criatura deve ter atacado você, e você a matou em legítima defesa. Você não corrige essa informação.
+
+				Ela lhe diz que parece ser uma relíquia antiga, talvez com mais de cem anos. Ela o recompensa com elogios por sua coragem.
+		
+		**= loseFight
+			A Utopia já lhe disse inúmeras vezes para evitar a fauna alienígena perigosa, mas... se você não parar, pode machucar alguém! E talvez seja comestível? Talvez?
+			
+			Você pega seu cortador a plasma e ativa o dispositivo.
+			
+			-
+			
+			A criatura, que parece uma mistura de aranha e urso, quase morde sua perna! A Utopia desce em um planador e te resgata, agarrando também a perna. A criatura ruge enquanto você consegue escapar dela.
+			
+			-
+			~set bg = medbay
+			~set skill_stress + 30
+			~set status = injured
+			~set skill_rebellion++
+			
+			Você teve muita sorte: descobriu-se que as macas médicas podem regenerar membros. Você vai se recuperar, mas pode precisar de algumas semanas de descanso.
+			
+			Em “Utopia”, presume-se que a criatura tenha atacado você primeiro, e você decide que é melhor não confrontá-la se quiser continuar fazendo parte da equipe de coleta.
+			
+			*** Volte para casa.
+				~call goHome()
+			
+	* Cante para isso
+		~ifd skill_empathy >= 20
+		~call battle(animals_15, winSing, loseSing)
+		
+		**= winSing
+			~set skill_creativity++
+		
+			Essa é uma abordagem incomum, mas você já viu que pode funcionar em alguns casos. Às vezes, a música pode acalmar até mesmo os mais exaltados.
+			
+			Você canta uma canção de ninar, e a enorme criatura o observa com curiosidade. Eventualmente, seus olhos se fecham e ela se acomoda, dobrando suas muitas patas por baixo do corpo.
+				
+			Deve ter estado muito cansado desde o início, como uma criança pequena que perdeu a soneca.
+			
+			*** Deixe-o.
+				> leaveit
+			
+			*** Elimine-o.
+				> killit
+				
+		**= loseSing
+			~set skill_stress + 30
+			~set skill_creativity++
+	
+			As muitas pálpebras do enorme animal começam a cair. Em seguida, ele balança a cabeça de forma irritada e ruge em sinal de desagrado. Ele pisa em você – ai! – e foge para a selva.
+			
+			Bem... pelo menos agora você pode passar.
+		
+	* Escapule.
+		~call keep
+	
+	
+=== forageVrikiCarcass ==============================================
+	~if job = forage
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = vriki
+	
+	~set bg = valley_close
+	~set left = vriki
+	~set mem_xeno_vriki++
+	
+	[if mem_xeno_vriki == 1]
+		Você já ouviu falar dos vriki: pequenas criaturas rosadas, que se movem rapidamente e possuem muitas pernas e olhos, como uma aranha. Pelo menos... geralmente, eles são pequenos e fofos.
+	[else]
+		Os vrikis são carnívoros, você diria, mas os filhotes são muito pequenos para caçar algo maior que um inseto.
+	[end]
+
+	Não é bem assim com este. A criatura vriki que está bloqueando seu caminho é bem grande – provavelmente do tamanho da sua cintura – e está rosnando para você sobre o corpo... de algo ainda maior, que parece estar sem a cabeça. Que nojo.
+	
+	-
+	
+	Não se sabe se o animal matou ou se alimentou de um animal morto, mas ele arrastou o corpo para a trilha e parece estar pronto para lutar com você por ele.
+	
+	* Lute contra isso!
+		~call battle(combat_15, combatWin, combatLose)
+		
+		**= combatWin
+			~set skill_biology++
+			
+			Você afasta os vriki e reivindica a posse do animal morto.
+			
+			Não é um prêmio... está completamente estragado. Nem vale a pena chamar uma equipe de resgate. Que desperdício.
+		
+		**= combatLose
+			~set skill_stress + 5
+			
+			Durante a confusão, o vriki te morde com força. Enquanto você está desequilibrado, ele rasga um pedaço da presa e foge, segurando-o preso sob o corpo com duas de suas muitas pernas.
+			
+			O que restou do animal morto é irreconhecível, e, mais importante: está em decomposição. É nojento. Que desperdício.
+		
+	* Espere até que ele vá embora.
+		~set skill_stress + 5
+			
+		Você se afasta e espera. Ele permanece ali, roendo lentamente aquele animal por horas. É nojento.
+		
+		Eventualmente, ele se vira, deita e tira uma soneca, com suas muitas patas levantadas no ar e a barriga protuberante. Você tenta passar sorrateiramente, mas ele acorda novamente e emite um sibilo.
+		
+		-
+		~set charas = none
+		
+		Ele arrasta o resto do corpo para dentro de uma árvore, e então você finalmente pode passar.
+		
+	* Encontre outra rota.
+		~call keep
+	
+	
+=== foragePollenCloud ==============================================
+	~if job = forage
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = fog
+	
+	~set bg = valley_alt
+	
+	~setif random ? var_outcome = good : var_outcome = bad
+	
+	Uma densa nuvem de pólen torna difícil até mesmo enxergar a própria mão na frente do rosto neste lugar.
+	
+	É bom que você tenha um capacete com filtro. No entanto, ele não é perfeito e não melhora a visibilidade.
+	
+	* Seja paciente e observe com atenção.
+		~ifd skill_perception >= 50
+		~set var_perceived
+		~setif var_outcome == bad ? mem_xeno_snapbladder++
+		
+		[if var_outcome = good]
+			Eventualmente, as nuvens de pólen se dissipam, e você consegue vislumbrar o caminho. Parece estar livre.
+		[else]
+			As nuvens de pólen eventualmente se dissipam, revelando vislumbres de... _algo_ que obstrui o caminho. Parece ser uma _snapbladder_, um predador notório e territorial nesta região. Quando estão prenhes, elas usam a névoa de pólen para capturar suas presas.
+		[end]
+		
+		>>>
+	
+	* Evite cuidadosamente a criatura.
+		~if var_perceived && var_outcome = bad
+		
+		Você atravessa a nuvem ileso, mantendo-se fora do alcance da enorme criatura chamada “snapbladder”. Ela tenta atacar com suas “snappers” na sua direção, mas está muito pesada, carregada de filhotes, para te perseguir.
+		
+	* Passeie por...
+		~if var_outcome = good
+		
+		Hum. Sem problemas desta vez.
+		
+	* Passeie por...
+		~if var_outcome = bad
+		~set mem_xeno_snapbladder++
+		
+		// text before a battle means we don't warn people it's coming
+		
+		[if mem_xeno_snapbladder == 1]
+			Você avança pela nuvem de pólen... e acaba direto nas mandíbulas de uma _snapbladder_ grotescamente inchada e prenha! Esses predadores territoriais são notórios entre as expedições. Quando estão muito grávidas, usam a névoa de pólen para emboscar suas presas.
+			
+			Hoje, você é a presa.
+
+		[else]
+			Você se move pela nuvem de pólen... e acaba indo direto para a boca de uma enguiça grotescamente inchada e grávida!
+		[end]		
+		
+		** Defenda-se!
+			~call battle(toughness_15)
+	
+		**= win
+			É uma situação tensa! Você se liberta das partes pegajosas e se move rapidamente. A criatura, que está muito cheia, ruge de frustração por não conseguir te acompanhar.
+			
+			*** Volte e entregue!
+				~set skill_stress + 10
+				~set card = smellyInside
+				~set bg = darkness
+				
+				Essa coisa é uma armadilha que pode ferir outros topógrafos, então você estará fazendo um favor a todos se simplesmente...
+				
+				- Oh, não, você acabou de tropeçar e cair de volta para o alcance daquela coisa? Sim, sim, você caiu. Ela te imobiliza com dois apêndices afiados e então te engole por inteiro.
+				
+				> inside
+			
+			*** Siga em frente com segurança.
+				~call preventDoneCancel()
+				// end
+		
+		**= lose
+			~set skill_stress + 30
+			~set status = injured
+			~set card = smellyInside
+			~set bg = darkness
+			
+			A criatura “snapbladder” rasga suas roupas em pedaços e o engole por inteiro!
+			
+			-
+			= inside
+			~set bg = valley_alt
+			
+			Poucos minutos depois, enquanto você é lentamente esmagado e os sucos digestivos começam a causar ardência, uma fresta de luz aparece.
+			
+			A bolsa de reprodução é cortada ao meio e você sai dela, quase nu e coberto de gosma, junto com centenas de filhotes de bolsa de reprodução, que se movem e se contorcem.
+				
+			-
+			
+			~setif mem_met_sym && !mem_dead_sym ? left = sym
+			~set mem_symSaved++
+			~setif mem_symSaved == 1 ? card = stranger
+			~setif mem_symSaved == 2 ? card = stranger2
+			~setif mem_symSaved >= 3 ? card = stranger3
+			
+			[if mem_met_sym && !mem_dead_sym]
+				Seu salvador: Sym. É claro. Ele sorri e estende a mão, e então faz um grande esforço para limpar a gosma digestiva em uma folha.
+				
+				"Você realmente se encontra em situações muito interessantes, não é?"
+				
+				Ele te ajuda a voltar para o caminho e te acompanha até a sua casa.
+				
+			[else]
+				Quando você finalmente consegue se levantar e observar o que está acontecendo, você percebe que está sozinho.
+				
+				Você não tem certeza do que ou de quem o salvou, mas está grato. De alguma forma, você consegue voltar para a trilha e retorna para casa, machucado e com queimaduras.
+			[end]
+			
+			*** Volte para casa.
+				~call goHome()
+		
+	* Encontre outra solução.
+		~call keep
+		
+	
+=== forageMushrooms ==============================================
+	~if job = forage
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = plant
+	
+	~set bg = valley_close
+	
+	// good ending and food increase only once while food is still relevant
+	~setif random ? var_outcome = good : var_outcome = bad
+	~setif age < 15 && !first ? var_outcome = bad
+	
+	Você se depara com um grupo de cogumelos. Será que eles são comestíveis...?
+	
+	Só existe uma maneira de descobrir!
+	
+	Bem... existem algumas maneiras, se você não for um _covarde_.
+	
+	* Identifique os cogumelos.
+		~call battle(biology_15)
+		
+		**= win
+			~set skill_biology++
+			~set skill_kudos + 5
+			~setif var_outcome == good ? mem_food++
+		
+			[if var_outcome == good]
+				Você consegue determinar que esses cogumelos são comestíveis. Você enche sua cesta com grandes pedaços desse fungo saboroso.
+				
+				A Utopia está muito satisfeita com o seu desempenho. Ótimo trabalho!
+			[else]
+				Você determina que esses cogumelos não são apenas venenosos, mas também _explosivos_. Você marca a localização deles no seu dispositivo holográfico para que outros coletores saibam evitar a área, e Utopia te envia alguns elogios por sua excelente exploração.
+			[end]
+		
+		**= lose
+			~set skill_biology++
+			~set skill_stress + 5
+			
+			Você está indeciso. Eles _poderiam_ ser cogumelos _fringecap_ comestíveis, _ou_ poderiam ser _smokecaps_ explosivos. Você não tem certeza absoluta.
+			
+			*** Colha-os de qualquer maneira.
+				~setif var_outcome == good ? skill_kudos + 5 : skill_stress + 10
+				~setif var_outcome == good ? mem_food++
+				
+				[if var_outcome == good]
+					Sua aposta deu certo! Você encheu sua cesta com grandes pedaços de um delicioso cogumelo.
+				
+					A Utopia está muito satisfeita com o seu desempenho. Ótimo trabalho!
+					
+				[else]
+					Você colhe o primeiro cogumelo...
+					
+					...ah, parece que sua aposta deu muito errado. Literalmente. Que dor!!
+				[end]
+				
+			*** Deixem-nos em paz.
+				~call keep
+			
+	* Experimente, prove um e veja!
+		~setif var_outcome == good ? skill_kudos + 5 : skill_stress + 10
+		~setif var_outcome == good ? mem_food++
+				
+		[if var_outcome == good]
+			Sua aposta valeu a pena! Não apenas são comestíveis, mas também são _deliciosos_! Você enche sua cesta com grandes pedaços desse saboroso fungo.
+		
+			A Utopia está muito satisfeita com o que você conseguiu. Você teve muita sorte hoje! _Muita_ sorte.
+			
+		[else]
+			Você colhe o primeiro cogumelo... e-ei, espere, isso não é uma cápsula... é uma _máquina de fumaça explosiva!!_
+			
+			Parece que sua aposta deu muito errado. Literalmente. Que dor!
+		[end]
+		
+	* Avance sem hesitar.
+		~setif var_outcome == bad ? skill_stress + 10
+
+		[if var_outcome == good]
+			Você pisa nos cogumelos. Espero que eles não fossem comestíveis! Seria um desperdício.
+		[else]
+			Você conhece aqueles cogumelos que estouram e liberam pequenas nuvens de fumaça quando você pisa neles? Imagine se, em vez de fumaça, eles explodissem com _explosivos_, e suas calças pegassem fogo?
+		
+			É o que acontece.
+		[end]
+	
+	* Vou dar uma volta.
+		~call keep
+	
+	
+=== forageBristleslug ==============================================
+	~if job = forage
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = creature
+	
+	~set bg = valley
+	~set left = bristleslug
+	
+	~set mem_xeno_bristleslug++
+	
+	Um _bristleslug_ está revirando a vegetação rasteira. É como um pequeno ouriço sem pernas. Bem, _pequeno_ é relativo – ele chega até a sua cintura e deve pesar pelo menos cem quilos.
+	
+	Você já deve ter visto alguns desses na Geoponics. Eles são fáceis de capturar, e seus espinhos e frutos se soltam naturalmente e são comestíveis – uma fonte de alimento mastigável e renovável, meio que como carne seca. Talvez você consiga pegar este aqui?
+	
+	* Apenas observe.
+		~set skill_animals++
+		
+		Incrívelmente, ele nem percebe a sua presença. Você pode observá-lo se movendo de forma desajeitada – é tão adorável! Ele não tem pernas, apenas um abdômen escamoso que ele usa para se locomover, flexionando e ondulando. E, ao contrário de uma lesma, ele não é nada viscoso!
+		
+		Na verdade... é incrivelmente fofo.
+		
+	* Tente pegá-lo.
+		~ifd skill_animals >= 40
+		
+		~call battle(animals_17, winCatch, loseCatch)
+		
+		*= winCatch
+			~setif !mem_capturedBristleslug ? var_firstCapture
+			~set mem_capturedBristleslug
+			
+			[if var_firstCapture]
+				Você tem quase certeza de que essa é uma fêmea, porque ela tem cerdas tanto na parte traseira quanto na cabeça. Seus olhos são de um verde intenso... você acha que vai chamá-la de Esmeralda.
+				
+				Ela parece calma na rede, como se não estivesse muito preocupada com para onde vai. Você se abaixa, segurando um monte de folhas, e ela coloca o focinho na rede e as come diretamente da sua mão. Os seus bigodes fazem cócegas!
+			[else]
+				Mais um “Bristleslug” para os galpões da Geoponics! Você está ficando muito bom nisso.
+			[end]
+			
+			-
+			
+			~set mem_food++
+			~set mem_job_tendAnimals
+			~set skill_kudos + 10
+			
+			[if var_firstCapture]
+				Você acaricia a testa dela e a leva para os galpões da Geoponics. Se quiser, você pode visitá-la lá mais tarde.
+			[else]
+				Você aciona uma equipe de resgate para capturar o animal e enviá-lo de volta para a colônia.
+			[end]
+			
+		*= loseCatch
+			
+			A lagosta-espinhosa se contorce e se move, escapando do alcance da sua rede, como um crocodilo cheio de espinhos. Droga! Você terá que tentar novamente com outra, que não esteja no auge da sua vida.
+		
+	* Tente eliminá-lo.
+		~ifd skill_combat >= 20
+		
+		~call battle(combat_15, winKill, loseKill)
+		
+		*= winKill
+			~set mem_food++
+			~set card = carnivore
+			~set skill_kudos + 10
+			
+			A _bristleslug_ de movimento lento é fácil de matar. Você consegue se aproximar dele e _zzzrrrp_, atingi-lo diretamente na cabeça com seu cortador de plasma, e ele cai no chão.
+			
+			Você chama uma equipe de resgate para recuperar o corpo. Mais alimento para a colônia!
+			
+		*= loseKill
+			~set skill_stress + 20
+			~set charas = none
+			
+			Uau! Essas criaturas com cerdas são mais resistentes do que parecem!
+			
+			Ele escapa e _você_ acaba com as cerdas no rosto.
+			
+			Claro, eles são uma fonte de alimento renovável e você poderia simplesmente colher seus frutos em vez de tentar _matá-lo_, mas quem quer ter espinhos no rosto o tempo todo?
+	
+	* Ignore-o.
+		// just end
+		
+		
+=== forageSqueedger ==============================================
+	~if job = forage
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = creature
+	
+	~set bg = valley
+	
+	~set mem_xeno_squeedger++
+	
+	[if first]
+		Uma fileira de insetos semelhantes a cupins atravessa o caminho. Curioso, você os segue até o seu destino: um enorme ninho, com a aparência de uma esponja, repleto de insetos rastejantes, pulsando com vida. Os insetos cuidam de larvas que se encontram nos buracos da esponja, alimentando-se da rica geleia real que exala do ninho.
+		
+	[else]
+		Você se depara com mais uma colmeia de “squeedgers” e com a sua miríade de filhotes, que se contorcem e exalam substâncias.
+	[end]
+	
+	-
+		
+	[if first]
+		[if mem_xeno_squeedger == 1]
+			Você se aproxima para observar melhor e ouve um sibilo de advertência vindo de cima! No topo da colmeia, há uma rainha... ou o que quer que seja... espere, não! Ela _é_ a colmeia! Espere, isso é uma colmeia “squeedger”! O abdômen dela está inchado e preso no chão, o que a torna imóvel...
+		
+			...mas não indefesa! A rainha da colmeia geme e rosna para você, e o ar se torna carregado com o sabor pungente do ácido. Ela deve ter... algum tipo de spray ácido de defesa.
+			
+			Apesar de tudo, aquela geleia parece bem apetitosa...
+		[else]
+			Oh! É uma colmeia de “squeedger”! A rainha da colmeia escolheu este local para se fixar no chão, e seu abdômen inchado forma a colmeia esponjosa que sustenta todos os seus filhotes.
+			
+			Você sente um pouco de medo da acidez dela... mas aquele mel real parece delicioso...
+		[end]
+		
+	[else]
+		[if mem_forageSqueedgerFood]
+			Quando ela te vê, suas mandíbulas começam a chiar de irritação e ela se infla de raiva. Ela parece muito mais perigosa do que outras criaturas semelhantes que você já viu.
+			
+			Parece que sua tentativa de roubar a geleia real dela teve consequências!
+		[else]
+			Você sente um pouco de medo da acidez dela... mas aquele mel real parece delicioso...
+		[end]
+	[end]
+	
+	* Vá até a árvore e colete um pouco de seiva.
+		~if mem_forageSqueedgerFood
+		~call battle(animals_20)
+	
+	* Vá até a árvore e colete um pouco de seiva.
+		~if !mem_forageSqueedgerFood
+		~call battle(animals_17)
+		
+		**= win
+			~set skill_stress + 5
+			~set skill_kudos + 5
+			~set mem_food++
+			~set mem_forageSqueedgerFood // harder next time
+			~set skill_animals++
+			~set card = milkSqueedger
+			
+			Você entra lá e consegue extrair um pouco de geleia de um dos muitos orifícios da rainha da colmeia, e de alguma forma consegue evitar ser _demasiadamente_ atingido pelo ácido dela. Algumas gotas caem no seu braço e na parte de trás da sua mão, e queimam brevemente, mas você mantém a calma por tempo suficiente para escapar com o seu “prêmio”.
+			
+		**= lose
+			~set skill_stress + 20
+		
+			Você se esquiva e tenta desviar, mas a rainha das espátulas é muito esperta para suas manobras. Em resposta aos seus esforços, você é atingido no rosto por um ácido de origem insetoide e vai embora de mãos vazias.
+	
+	* Contorne-o.
+		// don't keep
+		
+	
+=== forageLost ==============================================
+	~if job = forage
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = fog
+	
+	~set bg = valley_alt
+	
+	Você decide pegar um atalho pela selva até um caminho que você tinha certeza de que estava _logo_ à frente... e agora você está perdido.
+	
+	Tudo parece igual aqui. As plantas são muito altas, o que impede que se veja algum ponto de referência, e você _jura_ que algumas delas se movem quando você não está olhando.
+	
+	-
+	
+	Você tenta verificar sua localização com seu _holopalm_, mas essa maldita coisa não está funcionando e também não consegue se conectar às comunicações de longo alcance. Que típico! A Utopia _realmente_ avisou que as comunicações eram instáveis por aqui.
+	
+	Você pode pensar que consegue determinar a direção norte pela posição dos dois sóis, mas é só isso que você consegue fazer.
+	
+	* DEBUG: Saia dessa situação complicada!
+		~if call_isDebug()
+		
+		Essa foi por pouco.
+	
+	* Encontre uma saída daqui.
+		~ifd skill_perception >= 40
+		
+		Você escala uma árvore e, de cima, traça um caminho pela região selvagem. Com essas informações no seu dispositivo holográfico, navegar até o ponto de referência mais próximo se torna muito fácil.
+	
+	// three possible starting places for extra confusion
+	* Comece a caminhar.
+		~if random
+		> 8
+		
+	* Comece a caminhar.
+		~if random
+		> 7
+		
+	* Comece a caminhar.
+		~if random
+		> 14
+	
+	*= 2
+	
+		Tudo parece igual aqui: rosa, brilhante, bonito e, ao mesmo tempo, completamente comum.
+		
+		** Siga para o norte.
+			// special indicator won't show an icon or a tooltip, just gray it out with no reason
+			~ifd skill_stress < 0
+		** Siga para o leste.
+			> 3
+		** Vá para o sul.
+			> 7
+		** Siga para o oeste.
+			~ifd skill_stress < 0
+	*= 3
+		
+		Você acha que consegue ver o caminho através das árvores, mas é apenas um pequeno riacho. Você o segue por um tempo, mas ele simplesmente desaparece entre as raízes de uma árvore.
+		
+		** Siga para o norte.
+			~ifd skill_stress < 0
+		** Siga para o leste.
+			~ifd skill_stress < 0
+		** Vá para o sul.
+			> 8
+		** Siga para o oeste.
+			> 2
+			
+	*= 6
+		
+		Aqui, você segue o que parece ser uma trilha de animais, esperando que ela eventualmente cruze com as trilhas feitas pelas expedições.
+		
+		Não, não faz.
+		
+		** Siga para o norte.
+			~ifd skill_stress < 0
+		** Siga para o leste.
+			> 7
+		** Vá para o sul.
+			~ifd skill_stress < 0
+		** Siga para o oeste.
+			~ifd skill_stress < 0
+			
+	*= 7
+		~set var_tied++
+	
+		[if var_tied > 1]
+			Você vê seu lenço enrolado em uma dessas estruturas de suporte. Você já esteve aqui antes!
+		[else]
+			Isso é impossível! _Cada_ cipreste parece _exatamente_ igual! Você amarra seu lenço em um deles, esperando que isso lhe dê _pelo menos_ uma referência.
+		[end]
+		
+		** Siga para o norte.
+			> 2
+		** Siga para o leste.
+			> 8
+		** Vá para o sul.
+			> 12
+		** Siga para o oeste.
+			> 6
+			
+	*= 8
+	
+		[if random]
+			Você encontra o que parece ser um ninho de ovos de Snapbladder. Felizmente, está vazio. Aqueles pequenos bandidos já cresceram e estão aterrorizando outra pessoa.
+		[else]
+			Você se depara com uma teia... de alguma coisa. Ela não é grande o suficiente para te prender, mas, pelo número de carcaças de insetos que você encontra em seus cabelos, fica claro que ela funcionava muito bem antes de você destruí-la.
+		[end]
+		
+		** Siga para o norte.
+			> 3
+		** Siga para o leste.
+			> 9
+		** Vá para o sul.
+			> 13
+		** Siga para o oeste.
+			> 7
+			
+	*= 9
+	
+		O terreno aqui é pantanoso. É difícil perceber, devido à espessa camada de pólen que cobre tudo, mas ao dar um passo, você afunda até os tornozelos em uma lama rosa e úmida. Que nojo.
+		
+		** Siga para o norte.
+			~ifd skill_stress < 0
+		** Siga para o leste.
+			~ifd skill_stress < 0
+		** Vá para o sul.
+			> 14
+		** Siga para o oeste.
+			> 8
+			
+	*= 12
+	
+		Você acha que reconhece essa planta. Talvez. É difícil dizer.
+		
+		** Siga para o norte.
+			> 7
+		** Siga para o leste.
+			~ifd skill_stress < 0
+		** Vá para o sul.
+			> 17
+		** Siga para o oeste.
+			~ifd skill_stress < 0
+			
+	*= 13
+	
+		A floresta fica silenciosa enquanto você a atravessa desajeitadamente. Você sente que não deveria estar ali.
+		
+		De forma alguma.
+		
+		** Siga para o norte.
+			> 8
+		** Siga para o leste.
+			> 14
+		** Vá para o sul.
+			~ifd skill_stress < 0
+		** Siga para o oeste.
+			~ifd skill_stress < 0
+			
+	*= 14
+	
+		[if random]
+			Você se depara com uma densa nuvem de pólen. É impossível enxergar qualquer coisa!
+		[else]
+			A quantidade de pólen é tão grande aqui que é preciso parar e desobstruir a máscara. Ainda não se vê nenhum sinal de trilha, no entanto.
+		[end]
+		
+		** Siga para o norte.
+			> 9
+		** Siga para o leste.
+			> 15
+		** Vá para o sul.
+			~ifd skill_stress < 0
+		** Siga para o oeste.
+			> 13
+			
+	*= 15
+		~setif !var_lost ? skill_stress - 30
+		~setif !var_lost ? skill_perception++
+		~setif !var_lost ? card = lost
+		~set var_lost++
+		
+		[if var_lost == 1]
+			Impasse. Mas... é um impasse encantador: um beco sem saída mágico e belíssimo. Um raio de luz consegue penetrar na névoa e ilumina toda a clareira.
+			
+			Às vezes, perder-se pode ser uma experiência valiosa. Você pode não saber para onde está indo, mas sabe onde está.
+		[else]
+			É aquele ponto final, de uma beleza singular, com a clareira ainda banhada pela luz do sol filtrada e completamente cercada por uma floresta densa e intransponível.
+			
+			Não é tão mágico quanto na primeira vez.
+		[end]
+		
+		** Siga para o norte.
+			~ifd skill_stress < 0
+		** Siga para o leste.
+			~ifd skill_stress < 0
+		** Vá para o sul.
+			~ifd skill_stress < 0
+		** Siga para o oeste.
+			> 14
+			
+	*= 17
+		~set skill_perception++
+		
+		Na frustração, você bate a palma da sua mão contra... a palma da outra mão. Basicamente, você está aplaudindo, sozinho, no meio do nada, como um tolo.
+		
+		Parece que está funcionando! Seu dispositivo Holopalm está captando o sinal da base e exibindo um mapa e uma bússola. Bom, pelo menos você conseguiu sair daqui.
+		
+		Observar toda essa floresta _fez_ você ficar um pouco mais atento às diferenças sutis. Talvez, da próxima vez, você não se perca tanto.
+
+	
+=== forageTreenutRepeat ==============================================
+	~if job = forage
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = plant
+	
+	~set bg = valley
+	
+	Uma árvore absolutamente enorme faz parte do caminho. Suas raízes formam degraus naturais no percurso, e sua magnífica copa, com suas grandes folhas planas, bloqueia completamente a luz do céu. Os galhos se estendem acima, quase até o chão do outro lado. Caminhar sob ela é como entrar em um túnel.
+	
+	Dentro do túnel, a escuridão é densa e o ambiente é sombrio, com uma temperatura surpreendentemente baixa, e o ar está cheio do sussurro das folhas. Você sente a impressão de que algo está ciente da sua presença.
+	
+	* Responda em voz baixa.
+		~if once_today
+		~call battle(animals_15)
+		
+		**= win
+			~set skill_animals++
+			
+			Uma folha próxima se abre e oferece a você duas nozes grandes e duras. Você sente uma sensação de paz e cooperação, como se você e a árvore tivessem uma compreensão mútua.
+			
+			*** Coma um, plante o outro.
+				~set skill_toughness++
+				
+				Você abre uma das nozes e come a parte interna. É amarga, mas saborosa!
+				
+				Você leva a outra para uma clareira, a cerca de uma hora de distância, e planta a segunda noz. Boa sorte, árvore assombrada!
+			
+			*** Coma os dois.
+				~set skill_rebellion++
+				~set skill_toughness + 2
+				~set skill_stress + 5
+				
+				Você abre as duas nozes e come a parte interna. É amarga, mas saborosa!
+				
+				Não acontece mais nada. Afinal, é apenas uma árvore. Ela não pode te julgar.
+				
+				Você sente uma certa... inquietação, no entanto. Quase como se estivesse com náuseas, na verdade. Talvez você não devesse ter comido os dois.
+				
+			*** Tragam ambos de volta para Utopia.
+				~set skill_rebellion--
+				~set skill_kudos + 5
+				
+				Você é, afinal, um coletor. A Utopia saberá o que fazer com isso.
+		
+		**= lose
+		
+			Você sussurra para si mesmo. Nada acontece, embora você se sinta um pouco mais ridículo do que o normal.
+			
+			>> start
+	
+	* Caminhe por baixo dele.
+		~set skill_bravery--
+		
+		Absolutamente nada acontece, exceto que você sente _uma sensação muito forte_ de arrepios.
+		
+		Você começa a correr em um ritmo mais acelerado por volta da metade do percurso, completamente assustado. A experiência deixa você com uma sensação estranha que persiste durante todo o dia.
+	
+	* Suba nele.
+		~ifd skill_bravery >= 20
+		~set skill_perception++
+		
+		Você sobe e se coloca em uma das grandes folhas planas, surpreso ao perceber que elas realmente conseguem suportar o seu peso. Que legal!
+		
+		Você consegue subir o suficiente para sair da neblina e ter uma visão da área inteira. É muito bonito, mas não acontece mais nada.
+		
+	* Volte.
+		~call keep
+	
+	
+=== forageWatatos ==============================================
+	~if job = forage
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = plant
+	
+	~set bg = valley
+	
+	Algo no solo daqui chama a atenção. 
+	
+	É estranho... parece irregular. O que está acontecendo?
+	
+	* Analise o escopo
+		~if once_today
+		~call battle(perception_15)
+		
+		**= win
+		
+			Uau, que campo minado de abóboras! No subsolo, a chuva recente fez com que as abóboras jovens inchassem até explodir. É melhor tomar cuidado com onde você pisa, ou você vai acabar com as canelas submersas em suco de abóbora.
+			
+			A boa notícia é... eles são saborosos!
+			
+			*** Explore!
+				~set skill_kudos + 5
+				~set mem_food++
+				
+				Elas são tão pesadas que a relação entre calorias e peso não é ideal. A maioria ainda está muito verde, mas você encontra uma que está madura, a desenterra e a leva de volta para o depósito.
+				
+			*** Aproveite um momento de descanso.
+				~set skill_stress - 30
+				
+				A maioria das frutas “watato” ainda não está madura, mas você encontra uma boa e a corta, rompendo sua casca membranosa. Por dentro, o suco é doce e refrescante. Você relaxa por um tempo, saboreando o suco fresco de “watato” e cuspindo suas sementes.
+				
+				Delicioso!
+		
+		**= lose
+		
+			Você coça a cabeça. Sim. O terreno é irregular, isso mesmo.
+			
+			>> start
+		
+	* Explore-o.
+		~set skill_stress + 5
+		~set effect = screenShake
+		
+		Você dá alguns passos, e então o chão cede! Você afunda até a coxa em um líquido viscoso e de odor desagradável que se encontra abaixo.
+		
+		Eca, que nojo! O que é isso...? Ah! É apenas um pedaço de batata verde. Você deve ter rompido a pele membranosa dela. Infelizmente, as batatas verdes têm um cheiro _horrível_... e você também vai cheirar assim pelo resto da expedição.
+	
+	* Encontre outra solução.
+		~call keep
+	
+	
+=== forageFollow ==============================================
+	~if job = forage
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = silhouette
+	
+	~set bg = valley_close
+	
+	Você ouve um barulho entre os arbustos e vislumbra uma figura sombria. Poderia ser uma pessoa?
+	
+	Não importa o que seja, você rapidamente perde de vista aquilo na selva.
+	
+	* Siga as instruções.
+		~set skill_perception++
+		
+		A vegetação é densa nesta região, assim como a névoa que chega em ondas. Será necessário confiar em suas habilidades de rastreamento para avançar mais.
+		
+		** Rastreie-o.
+			~call battle(perception_15)
+		
+			***= win
+				~set skill_animals++
+				~set mem_xeno_goopface++
+				
+				Você está _procurando_ uma pessoa, então é uma surpresa quando você se depara... _cara a cara_ com uma criatura de aparência estranha.
+				
+				Parece um pouco com uma pessoa... mais ou menos. Na verdade, se parece mais com uma árvore. Talvez seja algum parente do “bushbub”? Mas com mais... tentáculos e gosma. Como uma árvore, exalando uma seiva pegajosa. E com duas pernas. Que nojo.
+				
+				Ele emite um tipo de som de “_baroooo?”_ quando você se afasta.
+			
+			***= lose
+			
+				Você acaba ficando preso em um ciclo vicioso. Não importa o que você faça, a situação sempre escapa.
+		
+		** Deixa pra lá.
+			// quietly leave, doesn't keep
+			
+	* Deixa pra lá.
+		// quietly leave, doesn't keep
+		
+	
+=== forageBerries ==============================================
+	~if job = forage
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = plant
+	
+	~set bg = valley
+	
+	Você se depara com uma verdadeira _farta_ quantidade de arbustos de frutas vermelhas:
+	
+	* ...
+		~if random
+		~set var_berry = blue
+		
+		Arbustos delicados, com folhas macias e longas bagas azuis. Eles parecem _deliciosos_.
+		
+		>! continue
+	
+	* ...
+		~if random
+		~set var_berry = red
+		
+		Arbustos espinhosos e de aparência selvagem, com bagas vermelhas brilhantes. Eles parecem _deliciosos_.
+		
+		>! continue
+	
+	* ...
+		~if random
+		// twice as often they are purple berries
+		> purple
+	
+	* ...
+		= purple
+		~if random
+		~set var_berry = purple
+		
+		Arbustos viscosos e pendentes, com enormes bagas roxas. Eles parecem _deliciosos_.
+		
+		>! continue
+		
+	*= continue
+		
+		** Pesquise sobre eles primeiro.
+			~if once_today
+			~call battle(biology_15)
+			
+			***= win
+				~set skill_biology++
+				~set var_researched
+						
+				[if var_berry = blue]
+					Sua pesquisa confirma que essas amoras azuis são comestíveis!
+				[else if var_berry = red]
+					Sua pesquisa confirma que essas bagas vermelhas são _extremamente_ tóxicas. Você nem deveria _estar_ aqui.
+				[else]
+					Ah, essas bagas roxas? Elas nem sequer estão na _holopedia_ como _bagas_... são algum tipo de cápsula de semente explosiva! Você dá alguns passos para trás, tomando cuidado para não acionar nenhuma.
+				[end]
+				
+				> continue
+			
+			***= lose
+				~set skill_biology++
+				
+				Frutas silvestres? Ah, por favor, existem como se fossem _cinquenta_ espécies diferentes só nesse grupo. Você pode passar alguns minutos navegando na enciclopédia digital, mas não consegue encontrar nada que se pareça com essa espécie específica.
+				
+				>> continue
+				
+		** Colha-os.
+			~if var_berry = blue
+			~set skill_kudos + 5
+			~set midleft = utopia
+			
+			Você colhe as amoras azuis, pegando-as em punhados e enchendo sua cesta. Quando você as leva de volta para Utopia, ela fica radiante! Essas são as favoritas dela!
+			
+			"Aqui, doces!", ela diz, jogando uma fruta vermelha para você. "Experimente!"
+			
+			Eles são deliciosos!		
+		
+		** Colha-os.
+			~if var_berry = red
+			~set skill_kudos - 5
+			~set midleft = utopia
+			
+			Você enche sua cesta com amoras vermelhas e a carrega de volta para Utopia, no acampamento base.
+			
+			"Ei, o que você está tentando fazer aqui?", ela pergunta, observando o que você coletou. "Isso é venenoso! Você poderia ter matado alguém! Preste atenção, [Name]!"
+			
+		** Colha-os.
+			~if var_berry = purple
+			~set skill_stress + 10
+			
+			Assim que você pega uma das frutas, que tem o tamanho de um punho, você ouve um _estalido_ e sente uma onda de calor no seu rosto.
+			
+			Não são bagas: são cápsulas de sementes que se abrem! Literalmente!
+			
+			Você para, abaixa-se e rola no chão para apagar as pequenas chamas que pegaram fogo em sua roupa. Que sorte que não foi pior!
+		
+		** Ignore-os e continue avançando.
+			~if var_berry != purple
+			
+			[if var_researched]
+				[if var_berry = red]
+					Você abriu caminho entre os arbustos, tendo cuidado para não tocá-los com a pele.
+				[else]
+					Você abriu caminho entre os arbustos, apressado para chegar ao seu destino.
+				[end]
+			[else]
+				Você abre caminho entre os arbustos, sentindo a saliva na boca ao imaginar que aquilo pode ser um veneno mortal. Você provavelmente nunca saberá!
+			[end]
+			
+		
+		** Ignore-os e continue avançando.
+			~if var_berry = purple
+			~if !var_researched
+			~set skill_stress + 10
+			
+			Você tenta abrir caminho entre os arbustos – ou pelo menos, tenta. Assim que você se aproxima, é atacado por explosões de todos os lados!
+			
+			Oh, não! Não são frutas! São cápsulas de sementes que explodem! Cada explosão faz com que uma fruta próxima também exploda, causando uma reação em cadeia de sementes que caem sobre você como granizo.
+			
+			Você se abaixa e protege a cabeça, esperando que as explosões parem. Ai!
+
+		** Acione-os de uma distância segura.
+			~if var_berry = purple
+			~if var_researched
+			
+			Você se esconde atrás de uma árvore e atira pedras nos arbustos até que, com um som satisfatório de “pop-pop-pop”, as bagas explosivas comecem a detonar em uma reação em cadeia. Cada explosão lança sementes em todas as direções, como estilhaços, e provoca a detonação de arbustos de bagas próximos.
+			
+			Em seguida, você corta cuidadosamente um caminho pela mata densa e continua sua jornada.
+		
+		** Siga por outro caminho.
+			// must set off researched purple berries cuz you won't remember when you come back
+			~if !var_researched || var_berry != purple
+			~call keep
+
+	
+=== foragePath ==============================================
+	~if job = forage
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = utopia
+	
+	~set bg = valley_close
+	~set left = utopia
+	
+	As trilhas são estreitas e estão constantemente precisando de reparos. Há uma equipe trabalhando aqui, tentando consertar um trecho onde uma das estruturas de suporte cedeu e cobriu a trilha com cerca de trinta centímetros de uma substância pegajosa.
+	
+	Utopia chama sua atenção. "Olá, [Name], você pode nos ajudar? Não conseguimos passar veículos por aqui até que isso seja resolvido, e vai levar o dia todo."
+	
+	Você pode ter um plano melhor...
+	
+	* Eu tenho um plano melhor, usando a biologia!
+		~call battle(biology_13, winBiology, loseBiology)
+		
+		**= winBiology
+			~set skill_biology++
+			~set skill_kudos + 5
+			
+			Ah, sim! Você já deve ter visto esse tipo de material ressecar em ambientes com baixa umidade, como no filme “Dust”. Basta espalhar um dessecante em pó sobre ele e deixar a física fazer o resto.
+			
+			É mais fácil remover uma grande quantidade de grânulos de gel dessecante inchados do que tentar remover toda aquela lama pegajosa. Você economiza algumas horas.
+	
+		**= loseBiology
+			~set skill_biology++
+			
+			Você teve a ideia de adicionar água. Isso não funciona... na verdade, piora ainda mais a situação.
+			
+			>! shovel
+	
+	* Sim, vamos remover isso com uma pá.
+		=shovel
+		~set skill_toughness++
+		~set skill_stress + 10
+		
+		Você faz da maneira dela, usando pequenas pás de expedição. Utopia não gosta de cavar essa lama tanto quanto você, mas vocês se conectam por causa do sofrimento compartilhado.
+	
+	* Não, vou procurar outro caminho.
+		~call keep
+	
+	
+/******************************************************************************* }*/
+/** Forage - Miniboss ***********************************************************/
+/******************************************************************************* {*/
+
+=== forageFloatcows ==============================================
+	~if job = forage
+	~if mapspot = miniboss
+	~if repeat
+	
+	~set sprite = floatcow
+	
+	~set bg = valley_close
+	~set left = floatcow
+	
+	~set mem_xeno_floatcow++
+	
+	[if mem_xeno_floatcow == 1]
+		Um rebanho de “floatcows” está pastando nas proximidades – animais enormes e desajeitados, cuja pelagem azul e áspera esconde várias bolsas de hélio. O hélio lhes confere uma agilidade que contrasta com suas formas desajeitadas e arredondadas, e durante a época de migração, eles incham como balões de ar quente, permitindo que percorram grandes distâncias.
+	[else]
+		Um rebanho de “floatcows” está pastando nas proximidades.
+	[end]
+	
+	-
+	
+	[if mem_xeno_floatcow == 1]
+		Durante a época da floração, as “floatcows” (vacas flutuantes) grávidas e em lactação enchem parcialmente seus sacos com um leite salgado e rico em proteínas, que alimenta seus filhotes e as mantém mais próximas do chão. É nesse momento que elas se tornam perigosas: cuidado com seus chutes e com seus ataques de respingos!
+	[end]
+	
+	Você os observa flutuando calmamente, liberando ocasionalmente pequenas quantidades de urina ou gás hélio para manter uma altura constante.
+
+	* Tente ordenhar uma.
+		~ifd skill_animals >= 20
+		
+		~set skill_kudos + 5
+		~set mem_food++
+		
+		Você se aproxima de uma vaca flutuante prenha, emitindo um som suave para acalmá-la. Seus grandes olhos curiosos a observam enquanto você se abaixa perto de suas tetas e coleta – uau, quase dez litros de leite de vaca flutuante!
+		
+		A vaca robótica parece aliviada por estar sendo “ordeirada”. Depois de finalizado o processo, ela fica tão leve que salta para o ar, e o restante do rebanho a segue. Elas flutuam sobre as copas das árvores, como balões perdidos.
+		
+	* Tente capturar um.
+		~ifd skill_animals >= 30
+		~call battle(animals_17)
+		
+		**= win
+			~set mem_capturedFloatcow
+			~set card = floatcow
+		
+			Eventualmente, você escolhe uma jovem fêmea que parece estar desnutrida e se move mais lentamente do que as outras. Ela parece ser uma excluída; as outras não a deixam comer e a perseguem e importunam constantemente. Ela deve ser mais fácil de capturar e, apesar de estar desnutrida, talvez seja mais fácil de domesticar.
+			
+			-
+			
+			Você a envolve com uma corda e a segura, enquanto ela relincha de terror e libera o líquido que a ajuda a flutuar, tentando escapar. Você está na área de impacto, mas se mantém firme.
+			
+			Você consegue rebocá-la atrás de você, até levá-la de volta para a estação.
+			
+			-
+			~set skill_kudos + 10
+			~set mem_job_tendAnimals
+			~set mem_food++
+			
+			~set bg = expeditionsReturn_day
+			~set midleft = utopia
+			~set right = floatcow
+			~set speaker = utopia
+			
+			"Olá!", diz Utopia, quando você traz a vaca voadora. "O que temos aqui... ah, você é um verdadeiro [vaqueiro|vaqueira|vaqueiro], [Name]! Estou um pouco com inveja!"
+			
+			Ela examina a vaca flutuante, que parece estar abatida. "Ela não está com boa aparência", declara Utopia. "Esperemos que possamos cuidar dela e recuperá-la de volta à fazenda."
+			
+			"Eu mesmo a levarei de volta. Vocês podem visitá-la a qualquer momento em Geoponics."
+	
+		**= lose
+			~set skill_stress + 10
+		
+			Você corre desesperadamente como um louco, tentando capturar uma delas com uma corda, mas acaba tendo que mudar constantemente de alvo. Eventualmente, todas elas saltam para o ar, liberando a urina e te cobrindo com a urina de vaca flutuante.
+			
+			Bom trabalho, [vaqueiro|vaqueira|vaqueiro].
+			
+	* Tente eliminar um.
+		~set skill_stress + 15
+	
+		Você _tenta_, mas lidar com animais de rebanho é complicado. Assim que eles sentem que você quer lhes fazer mal, todos eles saltam para o ar em uma explosão de urina.
+		
+		Você vai ter muita dificuldade em explicar isso para a Utopia.
+		
+	* Deixem-nos em paz.
+		// end
+	
+	
+=== forageTrippetHarvest ==============================================
+	~if job = forage
+	~if mapspot = miniboss
+	~if repeat
+	
+	~set sprite = trippet
+	
+	~set bg = valley_close
+	~set left = trippet
+	
+	~set mem_xeno_trippet++
+	
+	[if mem_xeno_trippet == 1]
+		Você encontra um _trippet_. Uma planta grande e saborosa... hum... mais ou menos? Você ouviu dizer que é _mais ou menos_ como um animal também. Como muitas criaturas em Vertumna, ela desafia a classificação.
+		
+		Não importa o que seja, é enorme! É praticamente mais alto do que você!
+		
+	[elseif mem_forageTrippetHarvestFood]
+		Você encontra um cogumelo. É bem pequeno... mas comida é comida, e você _é_ um coletor.
+		
+	[else]
+		Você encontra uma “trippet”. Uma planta grande e saborosa...?
+		
+		Este é enorme! É praticamente mais alto do que você!
+		
+	[end]
+	
+	* Colha alguns talos.
+		=harvestStart
+		
+		Comece a cortar os brotos mais novos e com melhor aparência. A planta parece tremer.
+		
+		** Analise essa vibração.
+			~if once
+			~call battle(animals_15)
+			
+			***= win
+				~set skill_animals++
+				
+				Sim... esta planta está viva e possui consciência, como um animal. É evidente que ela não está feliz com o fato de você estar arrancando seus galhos. É difícil dizer se ela está sentindo _dor_ de verdade, mas, no mínimo, ela deve estar sentindo algum tipo de desconforto.
+				
+				De qualquer forma...
+				
+				>> harvestStart
+			
+			***= lose
+				
+				O tripé está imóvel. Hum. Devia ter sido o vento.
+				
+				>> harvestStart
+		
+		** Continue colhendo.
+			~set skill_kudos + 5
+				
+			Ele continua vibrando. Você ouve um assobio baixo e prolongado, e percebe que ele está vindo das aberturas do mecanismo, como uma gaita de foles muito silenciosa, que se contrai lentamente.
+			
+			*** Continuar.
+				~if !mem_forageTrippetHarvestFood
+				~set mem_food++
+				~set mem_forageTrippetHarvestFood
+				~set mem_eatingTrippet
+				~set skill_kudos + 5
+			
+				É um tripa grande o suficiente para que você consiga encher completamente sua cesta antes mesmo de tocar na carne mais macia e interna. A tripa parece um pouco vazia, mas... você tem certeza de que ela vai produzir mais partes.
+				
+				Você faz uma anotação no seu mapa indicando a localização, mas, curiosamente, você nunca mais consegue encontrá-lo.
+			
+			*** Continuar.
+				~if mem_forageTrippetHarvestFood
+				~set charas = none
+				
+				Você consegue colher. Este era bem pequeno, e tinha menos talos. Quando você chega aos brotos internos, mais macios e claros, o som do chiado aumenta de tom e se torna... quase um grito.
+				
+				Então, ele para de funcionar, emitindo um som horrível, como uma gaita de foles que exprime seus últimos suspiros, e o tripé se curva, desestabiliza e tomba completamente. Sim. Acabou.
+				
+				-
+				~set skill_kudos + 5
+				
+				Bem, ainda é um sucesso! Com os braços cheios dos poucos pedaços de tripa que você conseguiu colher, você retorna ao depósito para receber suas recompensas.
+				
+			*** Pare!
+				
+				Você interrompe a colheita dos caules de trippet e permite que a planta se recupere em paz.
+				
+				Você faz uma anotação no seu mapa indicando a localização, mas, curiosamente, você nunca mais consegue encontrá-lo.
+		
+		** Pare.
+			
+			Sim, não. Algo no que você está fazendo simplesmente... não parece certo.
+			
+			Você faz uma anotação no seu mapa indicando a localização, mas, curiosamente, você nunca mais consegue encontrá-lo.
+		
+	* Observe a localização e siga em frente.
+	
+		Curiosamente, quando você volta mais tarde... ele não está mais lá. Você deve ter registrado as coordenadas erradas.
+		
+	
+=== forageSqueedgerCalm ==============================================
+	~if job = forage
+	~if mapspot = miniboss
+	~if repeat
+	
+	~set sprite = creature
+	
+	~set bg = valley
+	
+	~set mem_xeno_squeedger++
+	
+	[if mem_xeno_squeedger == 1]
+		Você se depara com uma colmeia curiosa, com aparência de esponja, repleta de buracos que contêm larvas se movendo e que exalam um xarope com aroma adocicado.
+		
+		No topo da colmeia, parece estar a rainha, que se assemelha a... oh! Espere! O abdômen inchado _é_ a colmeia! Ela está fixada aqui, provavelmente absorvendo nutrientes do solo como uma planta, enquanto cuida de suas larvas. A Utopia mencionou isso: é uma _colmeia “espremedora”_.
+	
+	[else]
+		Você se depara com mais um ninho de “squeedger” – uma colmeia com uma rainha extremamente fértil e centenas de larvas se movendo, enraizadas ali como qualquer outra árvore.
+		
+		Este parece estar calmo. É possível se aproximar o suficiente para sentir o aroma adocicado e característico do seu geleia real.
+	
+	[end]
+	
+	* Observe em silêncio.
+		~if once_today
+		~set skill_animals++
+		
+		É absolutamente fascinante. A rainha da colmeia, conhecida como “squeedger”, emite sons suaves para seus filhotes, que entram e saem dos buracos em sua superfície. É possível perceber onde seus olhos costumavam estar, mas agora ela se assemelha mais a um monte do que a uma criatura. Ela ainda respira, mas se alimenta apenas do que consegue absorver de suas pernas, que se transformaram em raízes.
+		
+		Seus filhotes, ainda em estágio larval, a mordiscam quando estão com fome. Ela geme, se contrai, e de suas aberturas exala uma substância gelatinosa com um aroma doce.
+		
+		-
+		
+		Criaturas semelhantes a cupins, já em seu tamanho adulto, caminham para frente e para trás, sem prestar atenção a você.
+		
+		>>>
+		
+	* Aproxime-se sorrateiramente e colha o mel.
+		~call battle(animals_15)
+		
+		**= win
+			~set skill_kudos + 5
+			~set mem_food++
+			
+			A abelha-rainha, geralmente calma, possui apenas um senso básico de perigo. As colmeias dos “Squeedger” podem ser muito defensivas quando detectam uma ameaça aos seus filhotes. No entanto, desde que você não perturbe as abelhas operárias ou as larvas, você pode se aproximar dela sem problemas.
+			
+			Com cuidado, você evita machucar qualquer um dos filhotes enquanto coleta a grande quantidade de mel que ela produz e o coloca em um recipiente.
+		
+		**= lose
+		
+			As colônias de abelhas Squeedger podem ser muito agressivas quando sentem que seus filhotes estão em perigo.
+		
+			Infelizmente, você parece perigoso.
+			
+			A rainha da colmeia emite um som estridente, que é tudo o que você recebe de aviso antes que ela o ataque com um jato de ácido. Queima! Queima muito!
+			
+			Você pensa brevemente em provar a substância ácida, mas como algumas gotas que entraram em contato com suas roupas as corroeram, você decide não fazê-lo. E talvez, você simplesmente deixe essa colmeia em paz.			
+			
+	* Deixe-o em paz.
+		~call keep
+	
+	
+=== forageBlep ==============================================
+	~if job = forage
+	~if mapspot = miniboss
+	~if repeat
+
+	~set sprite = plant
+	
+	~set bg = valley
+	~set left = utopia
+	
+	~set skill_kudos + 5
+
+	Você encontra um arbusto de “blep” saudável e colhe algumas folhas para levar de volta à colônia. Utopia fica extremamente animada quando vê o que você trouxe.
+
+	"Oh, que coisa!" ela exclama, colocando as mãos diretamente na cesta de folhas farfalhantes. "[Name], você é uma [criança|menina|menino] que fala direto com o meu coração!"
+	
+	-
+	
+	Ela coloca uma folha na boca e mastiga, depois solta um suspiro de satisfação. "Uau!", ela exclama. "Isso te dá um bom ânimo! A [=mem_anneNick] faz uma bebida deliciosa com isso, mas eu? Eu prefiro consumir _diretamente_."
+	
+	Ela aponta para você. "Não pense em fazer nada que não deva. Isso vai te deixar verde e cheio de manchas, juro por tudo. Fique longe até você ficar mais velho!"
+	
+	* Mastigue algumas folhas de blep.
+		~set skill_rebellion++
+		~set card = blepTea
+		~set charas = none
+		
+		Ah, só porque a Utopia nasceu na Terra, ela acha que é uma adulta como todas as outras! Ela está mais perto da sua idade do que de todas as outras pessoas adultas! O que ela realmente sabe, afinal!
+		
+		Espere até que Utopia vá embora, e então coloque uma folha na boca. ... Eca! Você se esforça para não cuspir imediatamente: é _tão_ amarga!!
+		
+		É impossível não esticar a língua. Que gracinha!
+		
+		-
+		
+		~set skill_stress - 30
+				
+		De repente, alguns minutos depois, você sente uma onda de euforia. Uau! Nossa! Essa coisa é realmente boa! Não é à toa que os adultos mantêm isso longe das crianças; provavelmente é viciante.
+		
+	* Não mastigue.
+		~set skill_rebellion--
+		
+		Olá, [criança|menina|menino]. A Utopia provavelmente está exagerando sobre os efeitos estéticos, mas ela deve ter uma boa razão. As folhas de Blep provavelmente vão prejudicar o seu crescimento, ou algo assim.
+	
+	
+=== forageFlowers ==============================================
+	~if job = forage
+	~if mapspot = miniboss
+	~if repeat
+	
+	~set sprite = plant
+	
+	~set bg = valley_alt
+	
+	[if first]
+		Você se depara com um vasto campo de flores. A maioria são pequenas e rosa, mas algumas são belas e grandes, de cor amarela. Você consulta a “holopédia”: parece que são uma espécie completamente nova! Elas nem sequer têm um nome.
+		
+		Eles precisam de um nome... algo como “biscoitos amanteigados”. Mesmo que não se pareçam nem com margaridas nem com dentes-de-leão. Sinceramente, eles... meio que se parecem mais com cobras que coscem do que com qualquer outra coisa.
+	
+	[else]
+		Ah, é o seu campo de margaridas! Olá, flores deslumbrantes. Aproveite alguns minutos para apreciar a beleza desse tapete de flores.
+	[end]		
+	
+	* Escolha todos!
+		~call battle(perception_15)
+		
+		**= win
+			~set card = yellowFlower
+			~set card = yellowFlower
+			~set card = yellowFlower
+			
+			Você percebe que existe uma diferença notável entre as flores. Ao observar os insetos voando de uma flor para outra, você nota que eles deixam um rastro de espécimes que parecem um pouco mais “amassados” ou “deformados”.
+			
+			As flores que foram polinizadas provavelmente murcharão e ficarão enrugadas até a manhã seguinte. Com esse conhecimento, você seleciona três flores saudáveis e não polinizadas.
+		
+		**= lose
+			~set card = yellowFlower
+			
+			Você colhe um monte, mas, misteriosamente, todas, exceto uma, estão murchas e mortas quando você chega em casa. Que estranho.
+	
+	* Tome apenas um.
+		~set card = yellowFlower
+		
+		Você encontra a flor amarela mais alta e perfeita e deixa o restante. Não há necessidade de ser ganancioso.
+		
+	* Aprecie-os sem colher.
+		~set skill_stress - 30
+		
+		Você se deita entre as flores e inala seu perfume doce. Insetos voam preguiçosamente acima, e o zumbido deles te embala para uma soneca muito necessária.
+	
+	
+=== forageManticoreEgg ==============================================
+	~if job = forage
+	~if mapspot = miniboss
+	~if repeat
+	
+	~set sprite = egg
+	
+	~set bg = valley_close
+	
+	Você sai das árvores e chega a uma grande clareira coberta de grama. No centro, há... bem, a única forma de descrevê-lo é como um _pilar_.
+	
+	No meio de um leito de flores, repousa um ovo _enorme_, muito maior do que qualquer ovo que você já tenha visto. Ele é branco com manchas vermelhas, e está simplesmente ali, no meio da clareira vazia, completamente desprotegido.
+	
+	* Aceite.
+		
+		Você coloca um pé sobre o pedestal para se equilibrar – essa coisa é enorme!
+
+		No entanto, conforme você age... o pedestal começa a se mover. E ele começa a _roncar_. Seus apêndices florais se abrem, revelando o rosto de...
+		
+		-
+		
+		~set right = manticore
+		~set effect = screenShake
+		
+		...uma mancorrente! Ela estreita seus olhos felinos e emite um rosnado de advertência enquanto se ergue em toda a sua altura, aterrorizante. Você finalmente descobriu de onde veio o ovo!
+		
+		Com os braços cheios de ovos, você dificilmente consegue lutar. Suas opções são limitadas.
+		
+		** Arremesse o ovo e corra.
+			~set skill_stress + 10
+			
+			Você joga o ovo e corre. A mantícora tenta te atacar com sua grande garra, mas rapidamente desvia a atenção para garantir que o ovo não seja danificado.
+			
+			Você conseguiu escapar, mas essa experiência provavelmente tirou um ano da sua vida.
+		
+		** Mantenha o ovo e corra.
+			~call battle(toughness_15)
+			
+			***= win
+				~set charas = none
+			
+				Você se move cambaleante pela clareira, em direção à relativa segurança das árvores, com o ovo pesado obstruindo sua visão dos próprios pés. Você cai algumas vezes, mal conseguindo escapar das garras da manticore.
+				
+				Eventualmente, você encontra um membro da equipe de proteção das expedições, que dispara um tiro de advertência com seu rifle de plasma acima da cabeça da mantícora. A criatura ruge em desafio e se esconde entre as árvores.
+				
+				-
+				~set skill_kudos + 10
+				~set card = egg
+				~set mem_food++
+				
+				O ovo está bastante danificado por causa de toda a correria e das quedas; se ele já não ia chocar antes, certamente não vai agora. Você recebe muitos elogios por isso, e é super saboroso!
+				
+			***= lose
+				~set skill_stress + 10
+				
+				Simplesmente não é possível – o ovo é _tão_ grande e pesado. Você nem consegue ver seus próprios pés! Você tropeça e cai na terra, e a sombra da mantícora bloqueia o sol...
+				
+				-
+				~setif mem_met_sym && !mem_dead_sym ? left = sym
+				~set mem_symSaved++
+				~setif mem_symSaved == 1 ? card = stranger
+				~setif mem_symSaved == 2 ? card = stranger2
+				~setif mem_symSaved >= 3 ? card = stranger3
+				
+				Você ouve um apito agudo, e a manticore se move para trás bruscamente, emitindo um rosnado.
+				
+				[if mem_met_sym]
+					Sym entra na clareira. Enquanto você está em estado de choque, ele pega cuidadosamente o ovo de você e o devolve à manticore, que se enrosca para fazer um ninho para o ovo.
+				[else]
+					Você está muito atordoado por causa da queda para conseguir focar a visão, mas _alguém_ alto sai da floresta. Enquanto você está em choque, essa pessoa pega cuidadosamente o ovo de você e o devolve ao ninho.
+				[end]
+				
+				-
+				
+				A criatura parece estar mais calma. Ela examina o ovo repetidamente, e ocasionalmente lança olhares para você.
+					
+				[if mem_met_sym && !mem_dead_sym]
+					Sym lança um olhar cansado e desaprovador, e então desaparece de volta na selva.
+				[else]
+					Assim que você começa a clarear a mente e formula uma pergunta, você percebe que a figura desapareceu.
+				[end]
+			
+		** Lute contra a mantícora.
+			~call battle(combat_20, fightWin, lose)
+			
+			***= fightWin
+			
+				Você está equipado apenas com seu cortador a plasma. No entanto, a quimera hesita em realmente _atacar_ você, com medo de prejudicar seu ovo. Ela está claramente furiosa com você, mas você mantém o ovo entre você e a quimera, e, eventualmente, com pura determinação, você consegue ferir a criatura o suficiente para que ela decida desistir do seu ovo.
+				
+				Ela se retira lentamente para dentro da névoa, resmungando de forma lamentosa.
+				
+				-
+				
+				~set skill_kudos + 10
+				~set card = egg
+				~set mem_food++
+				
+				O ovo está bastante danificado por causa da luta; se ele fosse eclodir antes, certamente não vai eclodir agora. Mesmo assim, você merece muitos elogios por isso, e ele é super saboroso!
+			
+	* Deixe-o.
+		// keep walkin
+	
+	
+=== forageJellyArch ==============================================
+	~if job = forage
+	~if mapspot = miniboss
+	~if repeat
+	
+	~set sprite = utopia
+	
+	~set bg = valley
+	
+	Assim como o resto do planeta, o Vale abriga algumas espécies de plantas e animais incomuns. Em Utopia, você pode encontrar uma estrutura intrigante: um arco gelatinoso gigante, mantido unido por “veias” sólidas, com espaço suficiente para que uma pessoa possa caminhar por baixo.
+	
+	Elas não _parecem_ animais, mas você já esteve por aqui tempo suficiente para perceber que as coisas nem sempre são o que aparentam. Ao examinar mais de perto, os arcos parecem pulsar e respirar, mesmo não tendo órgãos visíveis. E eles sempre são meio... quentes. Isso é perturbador.
+	
+	-
+	~set left = utopia
+	
+	"Agora, eu _sei_ que isso não está certo", murmura Utopia para si mesma enquanto você se aproxima. "[Name], você já viu um arco de gelatina parecer tão... murcho?"
+	
+	Você dá uma olhada. É verdade, essa estrutura parece não ser tão... sólida quanto as outras.
+	
+	"Estou começando a pensar que todos estão conectados", diz Utopia, coçando o queixo. "É como se fossem corredores subterrâneos. Eles aparecem de vez em quando em ondas, como esta. Se um deles estiver em má situação, o que vai acontecer com os outros?"
+	
+	-
+	
+	Ela coloca a mão na substância viscosa, e a estrutura parece se retrair enquanto ela explora seu interior. "Tem uma espécie de estrutura cristalina aqui dentro, suspensa nela", ela diz, colocando a língua entre os dentes. "Será que ela tem o focinho deslocado, ou o que quer que tenha no lugar do focinho."
+	
+	A estrutura gelatinosa emite um ruído borbulhante e gutural, e sua superfície se agita... de dor? Será que ela consegue sentir dor? Ou é apenas uma reação ao ser agitada por dentro?
+	
+	* Ofereça à Utopia um cristal.
+		~ifd call_hasCard(crystal)
+		~call loseCard(crystal)
+		
+		A Utopia emite um zumbido. "Não pode fazer mal", ela diz, e empurra o cristal para dentro da massa gelatinosa do arco.
+		
+		O arco se torna rígido, e Utopia grita em alarme. "Essa coisa pegou meu braço!", ela exclama. Ela coloca o pé no arco gelatinoso – que já não é tão maleável – e consegue retirar o braço de dentro dele.
+		
+		"Hahaha!", ela ri. "Isso vai me ensinar a não enfiar a mão em lugares que não devo!"
+		
+		-
+		
+		~set skill_kudos + 5
+		~set skill_biology++
+		
+		A estrutura gelatinosa parece mais saudável agora, voltando a ficar firme e vibrante. "Excelente ideia, [Name]", diz Utopia. "Quem diria?"
+		
+	* Faça com que ela pare.
+		~ifd skill_animals >= 20
+		~set skill_empathy++
+		
+		Utopia retira seu braço da estrutura gelatinosa com uma expressão confusa. "Sim, acho que deveria ter mais cuidado", ela diz. "Obrigada por me avisar, [Name]."
+		
+	* Sair.
+		// just go
+
+		
+/******************************************************************************* }*/
+/** Forage - Boss ***********************************************************/
+/******************************************************************************* {*/
+
+=== forageBossManticoreHopeye ======================================
+	~if job = forage
+	~if mapspot = boss
+	
+	~set sprite = manticore
+	
+	~set bg = valley_close
+	~set left = manticore
+	~set right = hopeye
+	
+	~set mem_xeno_manticore++
+	~set mem_xeno_hopeye++
+	
+	Você se depara com uma cena terrível:
+	
+	Uma manticore encurralou um pequeno peixe-olho e está brincando com ele, empurrando-o e pegando-o repetidamente. O peixe-olho está emitindo gritos de terror. É algo horrível de se assistir.
+	
+	* Tente interromper a briga.
+		~call battle(animals_15)
+		
+		**= win
+			~set skill_bravery++
+			
+			Você sobe silenciosamente em uma árvore. As mantícoras não conseguem escalar árvores. Você... tem quase certeza de que se lembra de ter ouvido isso.
+		
+			Você tentará afastar o agressor emitindo sons altos e jogando pedras.
+			
+			-
+			~set skill_animals++
+			~set card = scaryFace
+		
+			Você faz uma cara assustadora e tenta assustá-lo para que ele vá embora.
+		
+			A mantícora está tão irritada com você, que está jogando pedras e fazendo barulho, que ela volta sua atenção para você. Ela ruge de raiva. Arrepios de medo percorrem sua espinha. Isso... definitivamente é uma expressão facial mais assustadora do que a sua.
+			
+			O peixe-olho-de-esperança, que havia fingido estar morto, de repente se levantou e saltou para dentro da selva.
+			
+			-
+			
+			~set charas = none
+			~set midleft = manticore
+			
+			A mancorra está agora _extremamente_ irritada com você. Ela se levanta e enterra suas garras na sua árvore. Você se agarra com todas as suas forças enquanto a árvore treme.
+			
+			Ele ruge e agita sua juba, caminhando de um lado para o outro sob a árvore. Em seguida, fareja o local onde o peixe-olho estava, emite um último grunhido de frustração e se afasta, desaparecendo na selva.
+			
+			-
+			
+			~set charas = none
+			
+			Você permaneceu naquela árvore por mais uma hora inteira antes de se aventurar a descer. Que susto! Mas você salvou a vida daquele pequeno pássaro!
+		
+		**= lose
+			~set skill_bravery++
+		
+			Você sobe silenciosamente em uma árvore. As mantícoras não conseguem escalar árvores. Você... tem quase certeza de que se lembra de ter ouvido isso.
+		
+			Você tentará afastar o agressor emitindo sons altos e jogando pedras.
+			
+			-
+			~set skill_stress + 10
+			
+			A mantícora não se impressiona nem um pouco com suas pedras e insultos. Você observa, horrorizado, enquanto ela finalmente quebra o pescoço da criatura com suas mandíbulas, a joga no chão e desaparece na selva.
+			
+			-
+			
+			~set charas = none
+			
+			Espere até ter certeza de que a mantícora se foi, depois desça e observe o corpo mutilado. 
+		
+			Nem sequer comeu. A natureza é cruel!
+			
+	* Observe o que acontece.
+		
+		A mantícora gira o “hopeye” por cerca de dez minutos. Eventualmente, o “hopeye” para de tentar escapar e simplesmente se deita de lado, tentando fingir que está morto, mas é possível ver suas pequenas laterais se movendo rapidamente, indicando que ele está hiperventilando.
+		
+		A mantícora empurra o objeto algumas vezes, parecendo entediada, e por um momento você pensa que o peixe-esperança pode sobreviver.
+		
+		Então, a mantícora pega a criatura com a boca, a mastiga e quebra o pescoço dela, e a joga no chão antes de desaparecer na selva.
+		
+		-
+		~set skill_animals++
+		~set charas = none
+		
+		Espere até ter certeza de que a mantícora se foi, depois desça e observe o corpo mutilado.
+	
+		Nem sequer comeu. A natureza é cruel!
+		
+	* Não é da minha conta.
+	
+		Arriscar a vida por uma esperança vaga e comum? Não, isso é apenas a forma como a natureza funciona.
+	
+	*= end
+		> snippet_doneboss
+	
+	
+=== forageBossHive ==============================================
+	~if job = forage
+	~if mapspot = boss
+	// repeat until capture
+	~if !mem_capturedSqueedger
+	
+	~set sprite = creature
+	
+	~set bg = valley
+	
+	~set mem_xeno_squeedger++
+	
+	[if mem_xeno_squeedger == 1]
+		Você avista uma criatura semelhante a uma barata, cavando na terra, com seu abdômen inchado arrastando-se atrás dela. Uma rápida consulta à sua enciclopédia revela que se trata de uma rainha de “squeedger” em estágio juvenil.
+		
+		Assim que ela encontrar o local adequado, ela se fixará ali e se dedicará a incubar a próxima geração, com seu abdômen, semelhante a uma esponja, inchando com larvas e geleia real. Será impossível movê-la sem destruir a colmeia.
+	[else]
+		Você avista uma fêmea jovem da espécie “squeedger”, completamente sozinha. Ela ainda está se movendo, mas muito lentamente, cavando um pouco na terra aqui e ali, lambendo o chão, possivelmente procurando um local para se fixar e viver o restante de sua vida.
+	[end]
+	
+	-
+	
+	Esta pode ser uma oportunidade para capturar uma colmeia ativa. Talvez você possa convencê-la a se fixar em um dos celeiros da colônia, fornecendo à colônia uma fonte de mel sem a necessidade de tanto esforço e risco na busca por alimento.
+	
+	Ela cospe ácido se você se aproxima demais, e possui um bico forte e perigoso. Não é surpresa que ninguém tenha conseguido capturar uma!
+	
+	* Enganar
+		~call battle(animals_17, winAnimals, lose)
+		
+		**= winAnimals
+			~set skill_stress + 10
+			
+			A rainha das “squeedgers” é quase completamente cega e, portanto, alheia às suas intenções. Você passa um dia inteiro, de forma sutil, guiando-a na direção certa. Ela é como uma tartaruga incrivelmente lenta que vive parando para lamber o chão, por algum motivo.
+			
+			É _extremamente_ chato.
+			
+			> captured
+		
+	* Simplesmente pegue.
+		~call battle(toughness_17, winToughness, lose)
+		
+		**= winToughness
+			~set skill_stress + 20
+			
+			Você chama uma moto voadora e a levanta, colocando-a em um trenó.
+			
+			A estrutura de raspagem emite gemidos e contrações em suas laterais. De todos os seus orifícios, exala uma fina névoa de ácido. É tóxica e terrível, sobrecarregando o filtro da sua máscara e causando ardência nos olhos. O ácido corrói uma das suas luvas, e você precisa retirá-la rapidamente, para evitar perder alguns dedos.
+			
+			Você realmente está se perguntando se essa coisa deve ser levada para dentro da colônia, mas quase consegue sentir o doce mel que será sua recompensa. E, uma vez que ela libera a névoa, leva algumas horas para recarregar. Nesse tempo, você consegue retornar ao ponto de controle.
+			
+			> captured
+		
+	*= captured
+		~set skill_kudos + 5
+		~set mem_capturedSqueedger
+		~set mem_food++
+		~set card = milkSqueedger
+		~set mem_job_tendAnimals
+		
+		~set bg = expeditions
+		~set left = utopia
+		~setif mem_dead_dad ? right = cal : right = dad
+		~setif mem_dead_dad ? speaker = cal : speaker = dad
+		
+		[if mem_dead_dad]
+			Cal espera por você nos portões para receber a rainha. "Sua majestade", ele brinca, fazendo uma reverência profunda.
+		[else]
+			Seu pai o espera nos portões para receber a rainha. "Sua Majestade", ele brinca, fazendo uma reverência profunda.
+		[end]
+		
+		"Eu vou garantir que ela se acomode", ele diz a você. "Venha visitá-la sempre que quiser."
+		
+		> snippet_doneboss
+		
+	*= lose
+		~call keep
+		~set skill_stress + 10
+		
+		A rainha percebe sua presença e se levanta, emitindo um som de clique com suas mandíbulas como um aviso. Alguns segundos depois, a ardência intensa do ácido queima seus olhos, mesmo através da máscara que você está usando no rosto.
+		
+		Você é forçado a recuar antes que o ácido queime suas roupas.
+		
+		[if skill_stress < 100]
+			Observando de uma distância segura, você engasga e tenta conter a tosse, e decide tentar novamente quando ela se acalmar.
+		[else]
+			Com a garganta irritada e tossindo de uma distância segura, você decide, com sabedoria, não tentar novamente até se recuperar.
+		[end]
+		
+	* Deixe isso de lado por enquanto.
+		~call keep
+		
+		
+=== forageBossManticoreBeset ==============================================
+	~if job = forage
+	~if mapspot = boss
+	
+	~set sprite = manticore
+	
+	~set bg = valley_close
+	~set left = utopia
+	
+	// just for fun, make it different each playthrough
+	~setif random ? var_outcome = manticore : var_outcome = snapbladders
+	
+	O Vale da Vertigem abrange uma área vasta e relativamente segura, por isso é raro encontrar outros coletores por aqui. Por isso, é surpreendente deparar-se com Utopia e outros dois coletores escondidos na vegetação rasteira.
+	
+	"Psst, [Name]!" Utopia sussurra, chamando você para perto. "Venha cá!"
+	
+	-
+	
+	~set left = utopia
+	~set right = manticore
+	~set mem_xeno_manticore++
+	~set mem_xeno_snapbladder++
+	
+	Você se aproxima sorrateiramente dos outros animais que estão procurando comida. Através de uma abertura na vegetação rasteira, você avista uma cena impressionante: uma mantícora adulta caiu em um ninho de pelo menos vinte criaturas semelhantes a bolsas de ar, e elas estão envolvidas em o que parece ser uma luta mortal.
+	
+	"Eu recebi dez elogios pelos meus implantes de bexiga," ela disse. "Uma vez, eu caí em um ninho... Fiquei na enfermaria por uma _semana_."
+	
+	-
+	
+	// makes it look like the manticore is talking? why?
+	//~set speaker = none
+	
+	"Que pena daquela mantícora...", diz um dos outros exploradores. "Que maneira terrível de morrer..."
+	
+	[if mem_dead_hal]
+		O último membro do grupo resmunga. "Quem se importa? Depois do que eles fizeram com Hal, que todas as mantícoras apodreçam, para mim."
+	[else]
+		O último membro do grupo resmunga. "Aqueles 'snapbladders' não têm a menor chance. Eu aposto dez unidades no mantícore."
+	[end]
+	
+	A quimera ruge de dor enquanto é despedaçada pelos rápidos e vorazes “snapbladders”.
+	
+	* Ajude aquela Manticora!
+		~call battle(animals_15)
+		
+		**= win
+			~set left = none
+			~set card = helpAnimal
+		
+			A Utopia tenta impedi-lo enquanto você avança pela vegetação densa, dedicando-se a ser a melhor distração que seu corpo humano, frágil e vulnerável, pode oferecer.
+			
+			Basta que alguns dos “balões” (referindo-se a criaturas pequenas e vulneráveis) direcionem sua atenção para você, que a mantícora consegue facilmente eliminar os outros. _Estalos_ - _rangidos_ - _estalidos_! Várias cabeças são arrancadas pelas poderosas mandíbulas da mantícora, e os sobreviventes, percebendo a situação, abandonam a luta e desaparecem de volta para suas tocas.
+			
+			-
+			
+			Agora, você se encontra frente a frente com a mantícora, a máquina de assassinato perfeita de Vertumna.
+			
+			Ele te olha com curiosidade.
+			
+			-
+			
+			Você olha para trás.
+			
+			Você sente uma conexão estranha com essa criatura.
+			
+			-
+			
+			~set effect = screenShake
+			
+			De repente, a manticore ruge, avançando em sua direção e agitando sua grande crina. Sabiamente, você grita de terror e _se afasta o mais rápido possível_.
+			
+			-
+			~set bg = valley
+			
+			Felizmente, a mantícora está gravemente ferida e não tem energia para persegui-la. Você e os outros membros do grupo conseguem escapar sem sofrer ferimentos.
+		
+		**= lose
+			~set skill_stress + 20
+			~set left = none
+			
+			Utopia grita em alarme e tenta te agarrar enquanto você se abre caminho pela vegetação densa, dedicando-se a ser a melhor distração que seu corpo humano, frágil e vulnerável, pode oferecer.
+			
+			Nem as mantícoras nem os “snapbladders” prestam atenção em você até que você esteja praticamente dentro do ninho, o que é uma situação realmente terrível. Um número suficiente de “snapbladders” direciona sua atenção – e suas mandíbulas – para você, a ponto de você ter que fugir por sua própria segurança.
+			
+			> watch
+			
+	* Aposte na manticore.
+		~ifd skill_kudos >= 10
+		~set var_bet_manticore
+		
+		> watch
+		
+	* Aposte nos “snapbladders”.
+		~ifd skill_kudos >= 10
+		~set var_bet_snapbladders
+		
+		> watch
+		
+	*= watch
+		~setif var_outcome == manticore && var_bet_manticore ? var_wonBet
+		~setif var_outcome == manticore && var_bet_snapbladders ? var_lostBet
+		~setif var_outcome == snapbladders && var_bet_manticore ? var_lostBet
+		~setif var_outcome == snapbladders && var_bet_snapbladders ? var_wonBet
+		~set right = none
+		~set speaker = utopia
+		
+		[if var_outcome == manticore]
+			É angustiante ver a quantidade de dano que a mantícora consegue suportar, sendo lentamente envenenada e desmembrada pedaço por pedaço. Finalmente, ela desaba em meio à carnificina. Não há nenhum movimento.
+			
+			"Hum, parece que eles se mataram...", murmura Utopia, mas um dos membros do grupo de busca engasga e aponta. A quimera está se movendo!
+			
+			Ela se levanta lentamente, apoiando-se em suas delicadas patas, e manca para longe, sangrando abundantemente, mas ainda viva.
+		[else]
+			Não há nem mesmo comparação. Os rugidos da mantícora se tornam mais fracos à medida que ela é envenenada e lentamente desmembrada, pedaço por pedaço. Finalmente, ela desaba em meio à carnificina.
+			
+			O ninho da “snapbladder” está destruído, mas algumas cabeças semelhantes às de lagartos continuam a rasgar o corpo da quimera.
+			
+			"Acho que eles venceram", murmura Utopia.
+		[end]
+		
+		-
+		
+		~setif var_wonBet ? skill_kudos + 10
+		~setif var_lostBet ? skill_kudos - 10
+		
+		[if var_wonBet]
+			Você recebe seus prêmios.
+		[elseif var_lostBet]
+			Você resmunga e paga a aposta perdida.
+		[end]
+		
+		[if var_outcome == manticore]
+			"Certo, vamos entrar e procurar o que pudermos," diz Utopia.
+		[else]
+			"Certo, vamos entrar e procurar o que pudermos," diz Utopia. "Tenham cuidado, aquelas criaturas ainda são perigosas!"
+		[end]
+		
+	*= end
+		> snippet_doneboss
+
+	
+=== forageLowBoss ==============================================
+	~if job = forage
+	~if mapspot = low_boss
+	~if repeat
+	
+	~set sprite = plant
+	
+	~set bg = valley_close
+	
+	Você está se acostumando a navegar pela densa e sufocante nuvem de pólen no Vale da Vertigem. Depois de aprender a decifrar o caminho na névoa, é quase como se o vale tivesse sido projetado intencionalmente, coberto de ponta a ponta com alimentos comestíveis, prontos para serem colhidos.
+	
+	* Você encontra um...
+		~if random
+		~set var_forage = egg
+		~set card = egg
+		
+		[if random]
+			Você cava na base de uma árvore e encontra uma toca cheia de ovos. Você remove alguns, deixando o restante para que eclodam e se tornem... o que quer que sejam.
+		[else]
+			Você escala uma árvore e rouba alguns ovos, do tamanho da palma da mão, de um ninho. Não pegue muitos... você não quer que o animal que fez esse ninho volte e te pegue!
+		[else]
+			Você praticamente tropeça em um ovo enorme – ele tem pelo menos o tamanho da sua cabeça e é muito pesado! Seja o que for que o botou, você não vai querer estar por perto quando ele voltar.
+		[end]
+		
+		>! continue
+
+	* Você encontra um...
+		~if random
+		~set var_forage = fruit
+		~set card = fruit
+		
+		[if random]
+			As plantas de bobberfruits crescem selvagens aqui, com seus frutos suculentos pendurados. Você pode encher sua cesta com essa “fruta ao alcance da mão”.
+		[else]
+			Aqui, a _fruta_ é abundante. Você nem reconhece algumas das coisas que coloca no seu cesto... mas algumas certamente são comestíveis!
+		[else]
+			Você desenterra algumas batatas e as leva de volta para o acampamento. Deliciosas e refrescantes!			
+		[end]
+		
+		>! continue
+		
+	* Você encontra um...
+		~if random
+		~set var_forage = flower
+		~set card = yellowFlower
+		~set midleft = utopia
+		
+		[if random]
+			Existem flores _em todos os lugares_ aqui, sem dúvida a causa da grande quantidade de pólen e do cheiro doce e enjoativo no ar. Você colhe algumas das flores comestíveis, pensando nas saladas deliciosas que poderá preparar.
+		[else]
+			Você não encontra nada comestível por ali, mas há muitas flores. Você colhe uma delas e a coloca atrás da orelha, enquanto continua andando.
+			
+			...espere! Esta flor tem um cheiro incrível! Picante e doce... ah! Você enche sua cesta com flores para serem secas e transformadas em temperos.
+		[end]
+		
+		>! continue
+		
+	*= continue
+	
+		Você encontra Utopia, que o parabeniza pela sua descoberta.
+		
+		** Procure mais informações.
+			~call battle(perception_15)
+			
+			***= win
+				~if var_more = false
+				~set var_more = true
+				~set skill_kudos + 5
+				~set speaker = utopia
+				~set mem_food++
+						
+				Você permanece por mais um tempo, transportando cestos cheios de materiais de volta ao acampamento base.
+				
+				"Bem, obrigado, querido!" Utopia diz, agradavelmente surpresa. Ela recompensa você com um punhado de elogios.
+			
+			***= lose
+				
+				Você permanece por mais um tempo, mas volta sem nada.
+				
+				Ah, que seja!
+			
+		** Volte para casa.
+			~call goHome()
+		
+		** Continue explorando em outros lugares.
+			// ends
+			
+	

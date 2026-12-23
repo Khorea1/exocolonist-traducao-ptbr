@@ -1,0 +1,2645 @@
+
+/******************************************************************************* }*/
+/** Anemone - High Priority ****************************************************/
+/******************************************************************************* {*/
+
+		
+=== anemoneRebuilding ==============================================
+	~if chara = _high_anemone
+	~if mem_rebuilding
+	~if repeat
+	
+	~set bg = destroyed
+	~set left = anemone_angry
+	
+	[if random]
+		[=mem_anemoneNick] mal olha para você. "Ele se foi", ela murmura. "Nada mais importa..."
+	[else]
+		Você encontra [=mem_anemoneNick] chorando baixinho. Ela nem sequer tenta disfarçar o choro. "O que você está olhando?! Vá embora!"
+	[else]
+		[=mem_anemoneNick] está chutando uma bola esportiva de forma apática. Depois de um tempo, ela pega a bola e simplesmente olha para as paredes da colônia, perdida em seus pensamentos.
+	[end]
+	
+
+=== anemoneTammyDeadRepeat ==============================================
+	~if chara = _high_anemone
+	~if mem_dead_tammy
+	~if story_main_tammyDie <= 2
+	~if repeat_today
+	
+	~set midleft = anemone_sad
+	
+	[if first]
+		[=mem_AnemoneNick] está atirando pedras na nave Strato, produzindo _sons metálicos_ que ecoam pela colônia. "Planeta idiota!", ela grita. "Creche idiota! Nave espacial idiota!"
+		
+		Ela se abaixa para pegar outra pedra, mas em vez disso, começa a chorar e apoia as mãos nos joelhos. "Que absurdo! Por que ela teve que morrer? Não é justo! Crianças não deveriam morrer!"
+
+	[else]
+		[if random]
+			[=mem_AnemoneNick] está estranhamente quieta hoje. Ela está sentada no banco de reservas da quadra de esportes, brincando com uma boneca feia de cabelos vermelhos.
+				
+			"A Tammy me deu isso", ela suspira. "Eu meio que a mandei embora, porque eu não gosto de brincar com bonecas. Por que eu tive que ser tão má com ela?"
+			
+		[else]
+			"Eu... eu simplesmente não sei como devo me sentir em relação ao que aconteceu com a Tammy." [=mem_anemoneNick] suspira, girando uma bola de esportes com o pé. "Parece que não é real. Quanto tempo vai demorar para que isso pareça real?"
+		[end]
+	[end]
+	
+	
+=== anemoneMourning ==============================================
+	~if chara = _high_anemone
+	// block any happier events while you're in mourning for something not caught above
+	~if status = mourning
+	~if repeat
+	
+	~set left = anemone_sad
+	
+	[if mem_dead_dad && story_main_shimmerEnd <= 2]
+		[=mem_anemoneNick] acena para você ao se aproximar. "Sinto muito pelo seu pai", ela diz, com um sorriso compreensivo, mas... um pouco distante. "Ele era uma pessoa legal."
+	[else if mem_dead_mom && story_main_starveDeath <= 4]
+		[=mem_anemoneNick] coça as escamas em seu rosto. "Não acredito que sua mãe se foi...", ela diz. "Ela era... muito forte. Muito mais legal do que a _minha_ mãe."
+	[else if story_main_tammyDie <= 2]
+		[=mem_AnemoneNick] está estranhamente quieta hoje. Ela está sentada no banco de reservas da quadra de esportes, brincando com uma boneca feia de cabelos vermelhos.
+			
+		"A Tammy me deu isso", ela suspira. "Eu meio que a mandei embora, porque eu não gosto de brincar com bonecas. Por que eu tive que ser tão má com ela?"
+	[else]
+		[=mem_anemoneNick] parece estar desconfortável. "…desculpe", ela murmura. "Eu realmente não sei o que dizer..."
+	[end]
+	
+
+=== anemoneWeek1 ==============================================
+	~if chara = high_anemone
+	~if month == 10-quiet-1
+	
+	~set midleft = anemone
+	
+	"Olá, [Name]!"
+	
+	Anemone parece estar muito à vontade aqui. Ela está chutando uma bola esportiva com o pé, criando desenhos na neve azulada e incomum.
+	
+	"Isso é diferente da neve que encontramos na Terra", ela diz, "porque não é frio. Mas ainda é interessante, e você pode fazer coisas com ele."
+	
+	-
+	
+	Sua mente, antes turva, começa a clarear um pouco. Anemone é simples, física, real. Você sempre se sente segura perto dela.
+	
+	* "O que você está fazendo?"
+		~set midleft = anemone_happy
+	
+		"Estão caindo apenas flocos de neve," ela diz. "Mas antes, eu e o Cal fizemos um boneco de neve enorme! Você perdeu, estava dormindo na enfermaria."
+		
+		Ela sorri para você, exibindo seus dentes da frente que estão separados. "Agora que você acordou, podemos brincar!"
+		
+		>>>
+		
+	* "Você viu algum monstro?"
+		~if story_dysWeek1
+		
+		"Não! São apenas alguns pequenos insetos... os adultos diriam se houvesse monstros, certo?"
+		
+		Ela encolhe os ombros e, em seguida, sorri de forma tranquilizadora. "Mesmo que _houvessem_ monstros, o chefe Rhett os derrotaria a todos, então não se preocupe! Minha mãe diz que estamos mais seguros aqui do que estávamos no espaço!"
+		
+		Vocês dois olham para os destroços da Stratosfera, a nave espacial onde vocês nasceram. A mãe da Anemone, [=mem_anneNick], provavelmente está certa. Vejam o que o buraco de minhoca fez com a sua nave!
+		
+		>>>
+	
+	* "Por que você não está na escola?"
+	
+		Ela bate na testa. "A escola! Estava me perguntando onde estavam todos. Acho que vou me atrasar para a aula de humanas."
+		
+		Para você, ela não parece estar muito preocupada.
+		
+		-
+		
+		"Tudo bem", ela diz. "O professor Hal é tranquilo. Ele não vai se importar. Mas... acho que deveríamos ir agora."
+		
+		Ela sorri e começa a correr em direção ao departamento de Engenharia. "Ei... vamos ver quem chega primeiro!"
+		
+		Que injustiça! Ela está começando com uma vantagem!
+
+	* "Até logo!"
+	
+		"Não, se eu te encontrar primeiro!" Anemone diz, fazendo um gesto de paz. "Oi! Quem sabe a gente se esbarra na aula!"
+		
+		Ah, certo! Você provavelmente deveria ir para a aula! Como sua mãe disse: vocês, jovens, precisam aprender a gerenciar seus próprios horários. Então, não é obrigatório ir se você não estiver se sentindo bem, mas não é uma má ideia.
+		
+		
+=== anemoneSportsballUnlock ==============================================
+	~if chara = high_anemone
+	~if week > 10-quiet-1
+	~if !mem_dead_kom
+	
+	~set midleft = anemone
+	
+	[=mem_anemoneNick] está usando os pulsos para impulsionar uma bola esportiva, tentando mantê-la no ar.
+	
+	"Atenção!" ela grita, e passa a bola em sua direção. Pense rápido!
+
+	* Faça um truque.
+		~ifd skill_toughness >= 10
+		~set midleft = anemone_happy
+		~set love_anemone++
+		
+		Você pega a bola com os pulsos, a lança para cima e a cabecea de volta para [=mem_anemoneNick].
+		
+		Ela sorri, exibindo seu grande sorriso com a falta de dentes. "Uau, que movimentos incríveis, [Name]!"
+		
+		> play
+	
+	* Devolva a resposta.
+		=play
+		~set skill_toughness++
+		~set mem_work_sportsball++
+		~set midleft = anemone
+		
+		Você troca passes com ela, tentando ver quantas vezes conseguem manter a sequência e continuar jogando.
+		
+		[=mem_anemoneNick] informa sobre a nova quadra esportiva: uma quadra de tamanho regulamentar, muito maior do que a pequena quadra de gravidade zero da nave Stratospheric!
+		
+		O irmão dela, Kom, é o técnico da equipe juvenil de esportes neste ano.
+		
+		-
+		~set mem_job_sportsball = true
+		
+		"Ele é incrível!", ela diz. "Ele é bom em tudo, especialmente em ataques. Ele está me treinando para jogar muito bem, como ele. Vocês deveriam vir participar!"
+			
+	* Atenção! Uma bola está vindo em sua direção!
+		~set effect = screenshake
+	
+		Você se assusta e se afasta rapidamente para evitar a bola, que passa raspando pela sua cabeça. Uau, que susto!
+		
+		-
+		~set midleft = anemone_happy
+		
+		[=mem_anemoneNick] dobra-se ao meio de tanto rir.
+		
+		"Que defesa boa, [Name]!", ela ri, correndo para pegar a bola. "Haha, _não!_ Quer que eu te mostre como fazer?"
+		
+		** "Tudo bem, sem problemas."
+			> play
+		
+		** "Eu não gosto de esportes com bola."
+			~set mem_job_sportsball = true
+			~set midleft = anemone
+		
+			"O quê?!" ela exclama, com um olhar de choque. "Impossível, não existe nada mais divertido. Como você pode não gostar de diversão?"
+			
+			Você simplesmente encolhe os ombros.
+			
+			[=mem_anemoneNick] coloca a língua para fora, entre os dentes. "De qualquer forma, você deveria vir jogar esportebol com a gente", ela diz. "Você pode ser o goleiro, é fácil."
+			
+			"Mas, uh, _bolas_ vão voar na sua cabeça com bastante frequência."
+
+
+=== anemoneSportsballUnlockOlder ==============================================
+	~if chara = anemone
+	~if !mem_job_sportsball
+	~if mem_dead_kom
+	
+	// same as garrison during first half of game
+	~set bg = sportsball
+	~set midleft = anemone
+	
+	"Olá, [Name]," diz [=mem_anemoneNick], chamando sua atenção.
+	
+	Ela está parada no meio do campo de esportes, sozinha, rolando uma bola com o pé. Ao redor do campo, manequins estão dispostos como se fossem torcedores silenciosos.
+
+	[=mem_anemoneNick] chuta a bola para as mãos dela e a observa, como se estivesse um pouco envergonhada por não saber o que fazer com ela.
+	
+	-
+	~set midleft = anemone_sad
+	
+	"Ah, as equipes esportivas sempre deixam suas coisas espalhadas por aqui", ela resmunga. "Elas podem chutar uma bola em _qualquer_ lugar. Essa área é necessária para os exercícios da força de defesa."
+	
+	-
+	~set effect = screenshake
+	~set midleft = anemone
+	
+	Ela solta a bola das mãos e a chuta com toda a força, lançando-a por cima da parede. "Isso resolve," ela diz, com um sorriso de satisfação.
+	
+	-
+	~set mem_job_sportsball = true
+	
+	Ela estica os ombros. "Ei, se você está aqui, pode me ajudar a levar esses manequins para o campo?"
+	
+	Você ouve a [=mem_anemoneNick] tagarelar sobre os planos da guarnição para o antigo campo de esportes. "Se você quiser jogar algumas partidas", ela diz, "provavelmente deveria fazer isso logo."
+
+	
+=== anemoneBffs ==============================================
+	~if chara = high_anemone
+	~if story_main_bffsStart < 2
+	~if mem_bff = null
+	~if repeat
+	
+	[if first]
+		A [=mem_anemoneNick] está chutando uma bola esportiva de um pé para o outro, sem deixá-la tocar o chão. Ela faz de conta que vai passar a bola para você, mas então chuta para o lado e corre para pegar a bola antes que você consiga chegar lá. "Muito lento!", ela ri.
+		
+		Você realmente quer ser melhor amiga dessa garota tola?
+	[else]
+		[=mem_anemoneNick] sorri e coloca sua bola esportiva por baixo do braço. "Oi, [Name], você voltou!"
+	[end]
+
+	* "Queremos ser melhores amigos?"
+		= bffs
+		~set love_anemone++
+		~set mem_bff = anemone
+		
+		Você oferece alguns doces de soja para a Anemone. Ela coloca um na bochecha e, em seguida, esbarra em você com o ombro com tanta força que você quase cai.
+		
+		"Parece legal!", ela diz, enquanto você coça o braço. "Tudo bem, melhor amiga... agora é a sua vez!"
+		
+	* "Estávamos destinados a ficar juntos."
+		~if hog_love_anemone
+		~set mem_flirt_anemone
+		
+		Você tenta explicar como vocês envelheceram juntos em um sonho recorrente que você tem. Ela acha que você é estranho.
+		
+		"Que bobagem...", ela murmura, corando sob todas as suas sardas. "Que coisa mais tola de se dizer."
+		
+		** "Então... melhores amigos?"
+		
+			> bffs
+	
+	* Repensando...
+		
+		Ela te provoca novamente, e então volta a equilibrar a bola esportiva no joelho.
+
+	
+=== anemoneSecretAdmirer ==============================================
+	~if chara = high_anemone
+	~if mem_quest_secretAdmirer
+	
+	~set bg = garrison
+	~set left = anemone
+	
+	[if season == dust]
+		Ela vê [=mem_anemoneNick] entre as atividades de treinamento, apoiando os cotovelos na cerca da base. Ela toma um gole de sua cantimplora e, em seguida, despeja o líquido sobre si mesma para se refrescar.
+	[else]
+		Você vê a [=mem_anemoneNick] voltando de uma corrida. Está chovendo muito aqui, mas nada impede a [=mem_anemoneNick] de treinar. Ela lhe lança um sorriso enquanto retira a camiseta de baixo que estava grudada em sua barriga tonificada.
+	[end]
+	
+	"Oi, [Name]", ela disse, sacudindo o cabelo. "O que está acontecendo?"
+	
+	_Alguém_ lhe deu um dispositivo de armazenamento de dados. Talvez tenha sido o [=mem_anemoneNick]...
+	
+	* "Você é meu admirador secreto?"
+		~if mem_quest_secretAdmirer == anemone
+		~set mem_quest_secretAdmirer = false
+		
+		[=mem_anemoneNick] fica tão vermelha quanto seu cabelo. "Eu... Quer dizer...! Seria estranho se eu estivesse?"
+		
+		** "Não! Eu também gosto de você!"
+			~set love_anemone++
+			~set mem_flirt_anemone
+			
+			[=mem_anemoneNick] parece surpresa. "Espera, é mesmo verdade?", ela pergunta.
+			
+			*** Vá lá e dê um beijo!
+			
+				Você se aproxima e beija [=mem_anemoneNick] na bochecha. Quando você se afasta, ela bate a mão na bochecha e se afasta como se tivesse sido queimada.
+				
+				"Agora preciso voltar para o treinamento!", ela exclama, e corre para longe.
+				
+			*** Deixe o momento passar.
+			
+				Você e [=mem_anemoneNick] se encaram por mais alguns segundos, nenhum dos dois querendo ceder. Eventualmente, ela diz que precisa voltar para o treinamento.
+			
+		** "Bem... um pouco..."
+			
+			[=mem_anemoneNick] ri de forma constrangida. "Ok, então... entendido! Desculpe por, hum, ser estranho."
+			
+			Ela se afasta correndo, visivelmente envergonhada.
+		
+	* "Você é meu admirador secreto?"
+		~if mem_quest_secretAdmirer != anemone
+		
+		[=mem_anemoneNick] solta uma risadinha nervosa. "Hum, _que nojo_," ela diz. "Nem pensar, [Name]."
+		
+		...brutal.
+		
+	* Deixe-a em paz por enquanto.
+		~set charas = none
+		// run again next time you talk to the chara, 'if first' will still be true, won't log story
+		~call keep
+		
+		Você se desculpa. Sempre pode perguntar novamente mais tarde... se tiver coragem.
+		
+	* Isso não tem sentido. Eu não quero saber.
+		// end secret admirer phase
+		~set mem_quest_secretAdmirer = false
+		~set charas = none
+		
+		Você guarda a fita de dados no bolso e decide que tem coisas mais importantes para fazer do que descobrir quem a lhe entregou.
+	
+
+=== anemoneVaceDumped ==============================================
+	~if chara = high_anemone
+	~if mem_anemoneVace_anemoneDumped
+	~if story_vace9Mean < 2 // has to be within 2 weeks of talking to Vace about it
+	
+	Você está indo para a base militar para conversar com [=mem_anemoneNick], mas você a reconhece pela sua característica cabeleira ruiva antes mesmo de entrar. Ela está ao lado do prédio, andando de um lado para o outro, visivelmente preocupada.
+	
+	Ela levanta o olhar quando você se aproxima e retira as unhas da boca. As cutículas dela estão em péssimo estado – coitada da [=mem_anemoneNick], isso vai dar escamas.
+	
+	-
+	
+	"Oh, olá, [Name]," ela diz, "Eu estou apenas... tomando um pouco de ar fresco antes de ir para lá, sabe!"
+	
+	* "Hum... hum..."
+	
+		[=mem_anemoneNick] lhe lança um sorriso esperançoso, como se esperasse que você a deixasse. Quando você não cede, seus ombros caem.
+		
+		> continue
+		
+	* "O que aconteceu, [=mem_anemoneNick]?"
+	
+		Os ombros de [=mem_anemoneNick] caem enquanto ela suspira. "É... é simplesmente horrível, tudo bem?"
+		
+		> continue
+		
+	*= continue
+		
+		"Você me abandonou", ela diz, arrastando o pé na terra. "Não quero entrar, sabe? Porque... é o _espaço dele_." 
+		
+		** "Que droga."
+		
+			"Sim," resmunga [=mem_anemoneNick]. "É que estou... reunindo minhas forças, sabe?"
+			
+			Ela força um sorriso. "Não se preocupe comigo, [Name]. Eu vou ficar bem."
+			
+		** "É o melhor que pode acontecer, sinceramente."
+		
+			[=mem_anemoneNick] solta uma risada sem humor. "Sim... já ouvi isso de outras pessoas. Mas não parece ser o caso."
+		
+			Ela força um sorriso. "Não se preocupe comigo, [Name]. Eu vou ficar bem."
+
+	
+=== anemoneVaceCheat ==============================================
+	~if chara = high_anemone
+	~if mem_anemoneVace_cheat
+	~if age >= 17 // same as anemoneVace_cheat
+	
+	Você está passando pela base militar quando a voz de [=mem_anemoneNick] ecoa acima do barulho habitual das pessoas treinando.
+	
+	"Você... _idiota!_"
+	
+	-
+	
+	Você se vira e vê [=mem_anemoneNick] se aproximando, furiosa. Ela se coloca na sua frente, bem perto do seu rosto.
+	
+	[if love_anemone >= 50]
+		"Eu achava que éramos _amigos!_", ela exclama, cuspindo palavras. "Seu traidor filho da mãe!"
+	[else]
+		"Eu sempre achei que você fosse uma pessoa horrível", ela dispara. "É bom saber que eu estava certa!"
+	[end]
+	
+	-
+	
+	Algumas pessoas próximas viram a cabeça para olhar, mas [=mem_anemoneNick] parece não notar, ou simplesmente não se importa. "Você quer o Vace?!" ela grita. "Muito bem! Vocês podem ficar juntos! Espero que sejam muito felizes juntos!"
+	
+	* "Espere, não é bem assim..."
+		~set love_anemone = 0
+	
+		"Isso que você diz me interessa?" responde [=mem_anemoneNick], piscando os olhos com raiva para disfarçar as lágrimas. "Não quero mais ver nenhum de vocês! Acabou!"
+		
+	* "Vocês, de qualquer forma, foram um desastre."
+		~set love_anemone = 0
+	
+		"Pelo menos eu não sou uma pessoa desonesta e repugnante como você", responde [=mem_anemoneNick], piscando os olhos para conter as lágrimas. "Eu não quero mais ver nenhum de vocês!"
+		
+		
+=== anemoneVaceBreakup ==============================================
+	// triggered by telling her you want to talk about Vace in anemoneRepeat
+	~if location = none
+
+	Os olhos de [=mem_anemoneNick] se movem rapidamente, como se estivessem procurando alguém, antes de ela lhe oferecer um sorriso forçado. "E ele, o que dizer dele?"
+	
+	* "Vocês são um casal muito simpático."
+		~set mem_anemoneVace_support
+	
+		[if love_vace >= 60]
+			A expressão de [=mem_anemoneNick] é difícil de entender. "Oh, obrigada, [Name]!" ela diz, cutucando uma área de escamas no cotovelo. "Ele também gosta muito de você."
+		[else]
+			A expressão de [=mem_anemoneNick] é difícil de entender. "Oh, obrigada, [Name]!" ela diz, cutucando um pedaço de escamas no seu cotovelo. "Sim, ele é muito legal. Não posso acreditar que ele goste de alguém como eu."
+		[end]
+		
+	* "Ele é um lixo disfarçado de homem."
+		= proof
+		
+		[if mem_anemone_confront] // you tried in L9, or you've done this before unsuccessfully
+			"De novo isso?" [=mem_anemoneNick] resmunga. "Você precisa parar, [Name]. O que é _desta_ vez?"
+		[else]
+			A cabeça de [=mem_anemoneNick] se vira em sua direção, chocada. "O-o quê? Como você pode dizer isso, [Name]?! Sim, eu sei como ele age às vezes, mas ele ainda é meu _namorado_!"
+		[end]
+	
+		** Apresente evidências de que ele a insultou.
+			~if mem_anemoneVace_namecalling
+			
+			Você conta para o [=mem_anemoneNick] sobre a maneira como você fala dela quando ela não está presente.
+			
+			-
+			
+			"Eu não acredito...", ela diz, quando você termina. "Ele nunca age assim comigo. Ele é sempre tão gentil... bem, a menos que ele esteja bravo comigo, então ele simplesmente fica quieto, e..."
+			
+			> breakup
+			
+		** Apresente evidências de que Vace fez propostas inapropriadas a você.
+			~if mem_anemoneVace_proposition
+			
+			Você conta para [=mem_anemoneNick] sobre como Vace te disse que você poderia ser a “companheira discreta” dele, enquanto ele ainda está namorando [=mem_anemoneNick].
+			
+			-
+			
+			Seus olhos estão cheios de lágrimas quando você termina de falar. "Por que você...? Por que ele...? Isso... ele nunca disse nada sobre estar infeliz comigo..." Ela solta um fungo. "V-você não fez isso, certo?"
+			
+			Você a tranquiliza, assegurando que você não fez isso.
+
+			> breakup
+			
+		** Apresente evidências de sua crueldade com outras pessoas.
+			~if mem_anemoneVace_cruel OR mem_anemoneVace_psychopath
+			
+			Você conta para a [=mem_anemoneNick] sobre como você viu Vace extravasar sua raiva em pessoas indefesas. Ela ouve, horrorizada.
+			
+			-
+			
+			"Eu... eu não sabia", ela diz, quando você termina. "Ele nunca age assim comigo. Ele é sempre tão gentil..."
+			
+			O rosto dela empalidece. "Bem, a menos que ele esteja bravo comigo... e se ele ficar bravo comigo daquela maneira, [Name]?"
+			
+			> breakup
+			
+		** "A forma como ele te trata não é saudável."
+			~ifd skill_persuasion >= 30 or skill_empathy >= 30
+			
+			As sobrancelhas de [=mem_anemoneNick] se franzem. "O que você quer dizer, [Name]?"
+			
+			*** "Você _gosta_ quando ele te acusa?"
+			
+				[=mem_anemoneNick] franze a testa. "Não, obviamente. Qual a relação disso com qualquer coisa?"
+				
+				**** "O problema não é você, é ele."
+				
+					Você diz a ela que ela não deveria ter que se provar constantemente para a Vace.
+			
+					"Eu... nunca tinha pensado nisso dessa forma", responde [=mem_anemoneNick]. "É como se... nós tivéssemos essa discussão o tempo todo... ele fica irritado porque acha que eu estive falando com alguém por muito tempo, ou porque eu disse algo que o deixou incomodado."
+					
+					***** "E quando você fala com ele sobre isso?"
+					
+						"Bem... ele fica muito chateado porque _eu_ estou chateada com ele, e então _eu_ tenho que me desculpar e tranquilizá-lo, dizendo que o amo, e sempre acontece essa _situação_ toda..."
+						
+						Ela suspira. "Estou tão cansada disso, sabe? Não sei mais o que fazer. Não sei se existe mais alguma coisa que eu _possa_ fazer."
+						
+						****** "Você merece algo melhor."
+						
+							> breakup
+					
+		** "Eu simplesmente acho que ele não é a pessoa certa para você."
+			~set love_anemone--
+			~set mem_anemone_confront
+			
+			"É só isso?" diz [=mem_anemoneNick], incrédula. "Ele não é _adequado_ para mim? O que você sabe, [Name]? Você está... você está apenas com _ciúmes_ do que nós temos."
+		
+			"Eu sei que ele _...é meio bruto...,_ mas ele é uma boa pessoa por dentro, eu prometo. Ele só fica agressivo por causa de certas coisas porque se importa muito em manter todos seguros."
+
+	*= breakup
+		~set !mem_anemoneVace_date
+		~set mem_fight_vace++
+		~set mem_anemoneVace_vaceDumped
+		~set mem_anemoneVaceBreakup
+		~call cheevo(love_break_up_anemone_vace)
+		
+		[=mem_anemoneNick] enxuga os olhos. "Eu não sei o que pensar", ela diz. "Vou conversar com ele sobre isso e ver o que ele tem a dizer. Ele merece ter a chance de se explicar, mas... não sei se ele será capaz."
+		
+		Ela lhe dá um abraço rápido. "Obrigada por conversar comigo sobre isso, [Name]. Você é minha melhor amiga em todo o planeta."
+		
+		
+/******************************************************************************* }*/
+/** Anemone - Direct Calls ***********************************************************/
+/******************************************************************************* {*/
+
+
+=== anemoneConfess ==============================================
+	~if location = none
+
+	[=mem_anemoneNick] olha ao redor e faz uma careta ao ver Vace olhando para vocês dois enquanto conversam. "Claro", ela diz, "mas vamos para outro lugar."
+	
+	-
+	
+	~set bg = walls
+	~set left = anemone
+	
+	Ela te leva até as paredes, um dos poucos lugares onde é possível ter uma conversa particular na colônia. O vento que sopra pela área de proteção levanta seus cabelos e os cobre o rosto. "Sobre o que você queria conversar, [Name]?"
+	
+	** "Eu... eu estou apaixonado(a) por você."
+		> confessLove
+	
+	** "Ah, não, não é nada, não se preocupe."
+		~set left = anemone_happy
+		
+		[=mem_anemoneNick] olha para você com um olhar vazio por um momento, e então força um sorriso. "Nossa, você quase me enganou por um instante. Eu pensei..."
+		
+		Ela te empurra de brincadeira, mas um pouco mais forte do que deveria. "Não _me provoque_ assim. _Estrelas_, [Name]. Você já era bem pior."
+	
+	**= confessLove
+		
+		[=mem_anemoneNick] olha fixamente para você por um longo tempo, e seu rosto fica cada vez mais vermelho. Ela ri, de forma desconfortável. "V-venha cá, [Name], isso é... não me provoque."
+		
+		*** "Eu não estou brincando!"
+		
+			Ela cruza os braços e dá alguns passos para trás, observando a paisagem selvagem. "Bem, você está errada", ela diz. "Você está apenas sentindo pena de mim, ou algo assim."
+			
+			[=mem_anemoneNick] faz uma expressão de descontentamento. "Eu não sou alguém fraco, [Name]. Eu consigo me cuidar... Eu não preciso de você, nem de Vace, nem de... ninguém."
+			
+			**** "Eu gosto muito de você. Prometo."
+			
+				O [=mem_anemoneNick] volta a ficar inativo, recusando-se a responder ou até mesmo a prestar atenção.
+				
+				Depois de um tempo, ela esfrega os olhos com a parte de trás da mão. "Eu não sei por quê", ela murmura. "Depois do que aconteceu com o Vace, acho que... eu não sei se estou pronta para confiar em alguém assim novamente."
+				
+				-
+				
+				Ela se vira para você. "Mas... eu te conheço há muito tempo, [Name]. Você é como... minha melhor amiga. Você estava comigo quando... quando Kom morreu, e você não desistiu de mim quando eu estava sendo manipulada por Vace... e eu também gosto de você... acho que sempre gostei..."
+				
+				Os lábios dela tremem, revelando sua tensão. "Estou apenas com medo, [Name]. Não quero que seja como foi com ele."
+				
+				-
+				
+				Você se aproxima e [=mem_anemoneNick] não se afasta. Com cuidado para não assustá-la, você estende a mão e acaricia suavemente a bochecha dela.
+				
+				***** "Isso nunca mais vai acontecer da mesma forma."
+					> kiss
+					
+				***** "Você não precisa ter medo."
+					> kiss
+					
+				*****= kiss
+					~set mem_date_anemone
+					~set hog_love_anemone
+					~set mem_relationship = monogamous
+				
+					Você demonstra suas intenções de forma gradual, dando a ela tempo para se afastar, mas [=mem_anemoneNick] reúne coragem e se aproxima de você, oferecendo um beijo hesitante e curioso.
+					
+					Seu coração quase pulsa para fora do peito. Você quase se pergunta se ela consegue ouvir também.
+					
+					-
+					~set left = anemone_happy
+					
+					Quando vocês se despedem, [=mem_anemoneNick] pisca rapidamente, como se estivesse tentando não chorar. Em vez disso, ela te dá um tapa no ombro e ri, ainda um pouco sem jeito. "Tudo bem", ela diz. "Tudo bem. Isso... então é isso. Estamos... namorando, né?"
+					
+					****** "Estamos namorando."
+					
+						[=mem_anemoneNick] sorri e olha para o chão, depois se aproxima para te beijar novamente. "Hum. Tudo bem", ela diz. "Eu, então, preciso voltar para o meu posto, mas acho que vou te ver por aí... [parceiro|namorada|namorado]?"
+						
+						Ela acena para você e sai correndo, parecendo mais leve do que você a tinha visto há algum tempo.
+	
+
+=== date_anemone ==============================================
+	~if location = none
+	
+	~set bg = garrison
+	~set left = anemone
+
+	[=mem_AnemoneNick] verifica a hora em seu dispositivo holográfico e sorri. "Sim, acho que consigo fazer isso."
+	
+	* Você se esgueira até os alojamentos...
+		~if random
+		
+		Você e [=mem_AnemoneNick] se retiram para o quarto para passar um tempo a sós.
+		
+		-
+		~set effect = fadeSexy
+		~set bg = bedroom
+		~set left = anemone_happy
+		~set skill_stress - 20
+		
+		Depois, ela lhe dá um beijo rápido enquanto veste suas roupas. "Tenho que ir", ela diz, empurrando você gentilmente com uma risada quando você tenta abraçá-la com mais força. "[Name]! Preciso dar um bom exemplo!"
+	
+	* Você vai para o refeitório...
+		~if random
+		
+		[=mem_AnemoneNick] confessa que faz muito tempo desde que ela tomou uma refeição sem estar em pé, então você a leva para o refeitório para que ela possa almoçar.
+	
+		-
+		~set bg = cafeteria
+		~set left = anemone_happy
+		~set skill_stress - 20
+	
+		É bom passar tempo com ela, e você consegue até provocar uma risada dela ao esculpir uma figura obscena com o purê de vísceras. "[Name]!", ela diz, fingindo estar chocada. "Deixe-me te ajudar a esconder as evidências."
+		
+		É difícil ficar chateado quando ela come da sua mesa. Pelo menos alguém está cuidando dela!
+	
+	* Ela parece cansada...
+		~if random
+		
+		Você está caminhando com a [=mem_AnemoneNick] pela colônia quando, de repente, ela para e se curva. "Na verdade, [Name]...", ela diz, "Estou tão cansada que mal consigo manter os olhos abertos. Seria possível que nós... dessemos um pouco juntos? É só isso que eu quero."
+		
+		-
+		~set bg = bedroom
+		~set skill_stress - 20
+		
+		Você responde que, claro que sim, e [=mem_AnemoneNick] parece aliviada. Você volta para o seu quarto e a ajuda a se deitar na sua cama, e ela já está quase dormindo quando você se veste e se junta a ela.
+		
+	* Você pode relaxar na área de convivência...
+		~if random
+		~set bg = quarters
+		~set left = anemone_happy
+		
+		Você e [=mem_AnemoneNick] vão para o salão, onde ela coloca os pés no seu colo e o diverte com histórias incríveis sobre seus outros amigos soldados.
+		
+		-
+		~set skill_stress - 20
+		
+		"...Acho que ele _nunca_ descobriu onde colocamos suas roupas íntimas", [=mem_AnemoneNick] ri. "Acho que ele pensa que nós _na verdade_ os alimentamos com as vacas flutuantes. Que idiota, certo?"
+		
+		É bom passar tempo com ela! Ela está sempre tão ocupada.
+		
+	* Ela te aproxima das paredes...
+		~if random
+		~set bg = walls
+		~set left = anemone
+		
+		[=mem_AnemoneNick] o(a) guia(a) para um local nas paredes com uma bela vista da natureza ao redor.
+		
+		-
+		~set skill_stress - 20
+		
+		"É meio bonito, não é?" [=mem_AnemoneNick] suspira, segurando sua mão e apoiando a cabeça no seu ombro. Você balança as pernas na beirada das paredes. "É uma pena que esteja cheio de alienígenas assassinos", ela murmura, e esfrega os olhos no seu ombro. "Eu queria que eles simplesmente nos deixassem em paz."
+		
+	* Você evita Vace...
+		~if random
+		~if mem_anemoneVace_anemoneDumped or mem_anemoneVace_vaceDumped
+		
+		Você caminha de mãos dadas com [=mem_AnemoneNick], saindo da guarnição e passando por Vace no caminho. Ele lança um olhar venenoso para vocês, como se estivesse se contendo para não cuspir em ambos.
+		
+		-
+		~set skill_stress - 20
+		
+		[=mem_AnemoneNick] suspira de alívio quando você sai. "É muito desconfortável com ele sempre por perto", ela diz. "Ele _não_ superou o fato de que você e eu estamos namorando agora."
+		
+		Apesar disso, ou talvez _para_ irritar Vace, você e [=mem_AnemoneNick] desfrutam de uma caminhada agradável pela colônia, conversando sobre coisas que não o dizem respeito de forma alguma.
+	
+
+/******************************************************************************* }*/
+/** Anemone ***********************************************************/
+/******************************************************************************* {*/
+
+=== anemone1Scrapes ==============================================
+	~if chara = anemone
+	~if love_anemone >= 10
+	~if age <= 13
+	
+	"...então eu o capturei no meu quarto!" Anemone diz, contando tudo sobre o inseto que ela viu em seus aposentos. "As asas dele eram do tamanho da minha mão, e ele tinha antenas enormes, tipo, _uau!!_ Ele estava pulando para todo lado, fazendo um barulho de 'boing! Boing! Boing!'"
+	
+	Ela gesticula com entusiasmo, balançando os braços acima da cabeça. "As pragas aqui são enormes! E estão em todos os lugares!!"
+	
+	-
+	
+	"Eu ia dar para a Tang", ela disse. "Ela _adora_ coisas nojentas sobre insetos. Mas ela disse que eu deveria simplesmente deixar isso de lado, porque se me picasse, eu poderia desenvolver poderes mutantes estranhos. Quer dizer... além daquele que eu já tenho!"
+	
+	"E eu queria ver se eu conseguiria desenvolver _mais_ poderes estranhos e mutantes... então eu comecei a pular, de lugares cada vez mais altos, até que estava pulando da parte de trás do navio! E eu me meti em _muita_ confusão! Mas nem era tão alto assim!"
+	
+	-
+	
+	Ela para abruptamente. "Espere um pouco", diz ela, abaixando-se para esfregar irritadamente os joelhos, provavelmente pela centésima vez nos últimos cinco minutos. "Ah! Eu vou morrer!! Eu machuquei meus joelhos e coça muito quando minhas escamas crescem!"
+
+	-
+	
+	~set speaker = anne
+	
+	"Annie! Não fique cutucando!"
+	
+	A voz do _Chief Steward_, do Antecedent, ecoa pelo pátio da guarnição, sendo agradável, mas firme; instantaneamente, ela te transporta de volta para a creche do navio, onde você puxava a saia dela e a chamava de _tia_.
+	
+	Anemone dá um pulo e se levanta, com as mãos se movendo rapidamente para os lados.
+	
+	-
+	
+	~set right = anemone
+	~set left = anne
+	~set speaker = anemone
+	
+	"Mas, _mamãe_," Anemone reclama, enterrando os dedos nos joelhos enquanto o [=mem_anneNick] se aproxima de vocês duas. "Está tão _incrivelmente irritante_!"
+	
+	-
+
+	~set speaker = anne
+	
+	"Eu sei, querida", diz [=mem_anneNick], acariciando seus cabelos ruivos e rebeldes. "Mas quanto mais você se coça, mais grossas suas escamas vão ficar."
+	
+	-
+	
+	~set speaker = anemone
+	
+	Anemone coloca as mãos sob os braços para evitar coçar. "E se eu _quisesse_ ter escamas bonitas?", ela faz beicinho.
+	
+	-
+	
+	~call charafact(anemone, enhancement)
+	~set speaker = anne
+	
+	[=mem_anneNick] sorri com indulgência. "No ritmo em que você está, tenho certeza de que estará coberto por eles antes mesmo de perceber. Não precisa ter tanta pressa."
+	
+	A pele de Anemone é coberta por pequenas áreas de escamas azul-esverdeadas protetoras, que se desenvolvem sempre que ela sofre um corte ou arranhão. Ela esfrega a área em sua mandíbula com indignação, aquela que ela adquiriu quando bateu de frente com o sintetizador de alimentos a bordo da nave.
+	
+	-
+	
+	[=mem_anneNick] abre sua bolsa e retira um conjunto de roupas. "A fila para a impressora de nanopartículas tem mais de uma semana de espera, então eu remendei suas calças com retalhos das roupas do seu irmão. Por favor, tente não fazer mais nenhum buraco nelas – ou em você, tudo bem?"
+	
+	Ela entrega as roupas para Anemone e beija sua testa. Anemone estica a língua e faz uma careta, _que nojo._
+	
+	-
+	
+	~set charas = none
+	~set right = anemone
+	
+	Anemone avalia as roupas enquanto sua mãe se afasta. "_Galácticas,_" ela sussurra, passando os dedos pelas manchas de cores diferentes. Em seguida, bem ali, no meio do quintal, ela, sem qualquer constrangimento, tira suas calças e veste as novas.
+	
+	"Waaaah! Pareço um caça a jato, visto dos holos!" ela exclama, exibindo suas calças 'novas'. "Como quando eles marcaram sua contagem de mortes em seu avião!"
+	
+	* "Ou como uma cicatriz bem legal!"
+	
+		Anemone sorri. "Sim! Você entendeu! Minhas calças estão rasgadas, assim como eu!"
+		
+	* "Você deveria ter mais cuidado..."
+	
+		Anemone estende a língua para você. "Você fala como a minha mãe", ela provoca.
+		
+	
+=== anemone2Nick ==============================================
+	~if chara = anemone
+	~if love_anemone >= 20
+	~if age <= 13
+	
+	~set speaker = none
+	
+	Você e Anemone estão brincando no pátio da fortaleza com gravetos, correndo um atrás do outro e fingindo estar lutando com espadas. Os adultos que estão treinando nas proximidades são pacientes com vocês, desde que não se aproximem dos manequins de treinamento, mas às vezes vocês se aproximam demais.
+	
+	"Cuidado, Annie!", grita um dos seguranças enquanto Anemone esbarra nela. "Vocês, crianças, fiquem atrás das cercas, combinado?"
+	
+	-
+	
+	~set speaker = anemone
+	
+	"É a Anemone!", ela responde, enquanto vocês dois se afastam para uma distância segura.
+	
+	-
+	=choices
+	
+	Anemone joga seu graveto no chão e faz beicinho. "Só porque todo mundo encurta o nome, não significa que eu tenha que fazer o mesmo! Eu gosto de ser Anemone!"
+	
+	"Mas... _ter_ um apelido é meio legal... e misterioso... como ter um código de identificação, sabe? Como você me chamaria, [Name]?"
+
+	* "O que aconteceu com a Annie?"
+		~if once
+		
+		"Não, não, não", Anemone reclama, arrastando os dedos pelo rosto. "Anne é o nome da minha mãe, e ela sempre me chama de 'pequena Annie', como a criança dos vídeos holográficos, e eu odeio isso, _por favor_, não escolham esse nome."
+		
+		** "Tudo bem, eu não vou."
+		
+			Anemone suspira, aliviada.
+			
+			>>! choices
+			
+		** "Eu acho que é fofo."
+			~set mem_anemoneNick = Annie
+			~set love_anemone--
+		
+			'Annie' abaixa a cabeça em derrota. "Tudo bem..." ela suspira. "Mas só porque você é meu amigo."
+			
+			> continue
+		
+	* "E o Nem, o que você acha?"
+		~set mem_anemoneNick = Nem
+		
+		Nem inclina a cabeça. "Hum! Nunca ouvi isso antes!"
+		
+		Ela faz de conta que está balançando uma espada algumas vezes. "Nem, Nem... Eu gostei! Curto e impactante... assim como eu! É como se eu fosse uma 'aventureira de um conto de fadas'!"
+		
+		> continue
+
+	* "O que você acha da Nemmie?"
+		~set mem_anemoneNick = Nemmie
+		
+		"Nemmie“ inclina a cabeça. ”Hum!"
+		
+		[if mem_dead_kom]
+			"O Kom costumava me chamar assim", ela diz, com um tom distante, e então, "Tudo bem, sim, acho que gostaria que você me chamasse de Nemmie."
+		[else]
+			Ela faz de conta que está balançando uma espada algumas vezes. "Nemmie, Nemmie... Sim, o Kom às vezes me chama assim. Pelo menos não é _Annie_."
+		[end]
+		
+		> continue
+		
+	* "Apenas... Anêmona?"
+		~set mem_anemoneNick = Anemone
+		
+		O sorriso hesitante de Anemone se alarga. "É exatamente o que eu sempre digo!", ela exclama. "É um nome perfeito, por si só. Eu não preciso de um apelido para ser legal, certo? Todos nós já temos nomes muito legais!"
+		
+		> continue
+		
+	* "Mais alguma coisa..."
+		~call setInputMem(anemoneNick, somethingElseContinue)
+		
+		"Então, qual apelido você gostaria de usar?"
+		
+		**= somethingElseContinue
+			
+			"[=mem_anemoneNick]“ inclina a cabeça. ”Hum! Nada mal!"
+			
+			Ela faz mímicas de estar balançando uma espada algumas vezes. "[=mem_anemoneNick], [=mem_anemoneNick]... bem... pelo menos não é a Annie. Ok, já que você é meu amigo, pode me chamar assim."
+			
+			> continue
+		
+	*= continue
+	
+		~set card = anemone1
+	
+		[=mem_anemoneNick] pega o graveto que ela havia jogado no chão. "Agora," ela diz, exibindo o graveto na sua direção. "Prepare-se para ser derrotada pelo poderoso [=mem_anemoneNick]!"
+		
+		-
+		
+		Você passa a próxima hora treinando com o [=mem_anemoneNick] no pátio.
+		
+		//From now on, she'll spar with you whenever you ask her about it.
+	
+	
+=== anemone3Nougat ==============================================
+	~if chara = anemone
+	~if age <= 13
+	~if love_anemone >= 30
+	
+	// 10-13 means nougat will be 3-5
+	
+	~set left = anemone
+	~set right = nougat
+	~set speaker = anemone
+	
+	[if season == wet or season == glow]
+		[=mem_anemoneNick] e Nougat estão se divertindo em uma grande poça de lama no terreno macio, localizado fora da base militar, jogando uma bola e correndo um atrás do outro. [=mem_anemoneNick] levanta a cabeça ao se aproximar e, animadamente, joga lama em você.
+	[else]
+		[=mem_anemoneNick] e Nougat estão levantando uma grande nuvem de poeira do lado de fora da fortaleza, passando uma bola para frente e para trás e correndo um atrás do outro. [=mem_anemoneNick] levanta a cabeça ao se aproximar e se agita de excitação ao te ver.
+	[end]
+	
+	"[Name]! Olá!" ela diz, pulando para cima e para baixo. "Olha! Olha! Olha!" Ela faz a bola de esportes quicar em seus joelhos. "Olha o que o Nougat e eu estamos treinando!"
+	
+	-
+	
+	[=mem_anemoneNick] faz o objeto esportivo quicar de um joelho para o outro algumas vezes antes de lançá-lo para o alto. Ela se abaixa, salta para alcançá-lo e o golpeia com a cabeça em direção a Nougat, emitindo um grito.
+	
+	-
+	~set effect = screenshake
+	
+	A bola de esportes _bate_ no peito de Nougat, fazendo com que ela caia no chão. Por um segundo, você fica paralisado, esperando que ela comece a chorar.
+	
+	Em vez disso, Nougat grita e ri, agarrando a bola, enquanto [=mem_anemoneNick] pula para cima e para baixo, levantando o punho de forma exagerada.
+	
+	-
+	
+	"Quatro pontos se a bola não tocar o chão após o contato!" [=mem_anemoneNick] anuncia. "A torcida está em êxtase!! Os Garrison Galaxies vencem novamente! Uau!"
+	
+	Nougat cobre a boca com as mãos, imitando o rugido de uma multidão.
+	
+	* "Uau! Que incrível!"
+		~set love_anemone++
+		
+		"Eu sei, né?!" [=mem_anemoneNick] exclama, radiante. Ela se ajeita, endireita a postura e cruza os braços. "Um dia, eu vou ser tão boa quanto meu irmão mais velho! E a Nougat também."
+		
+		Ela passa a parte de trás da mão no nariz, deixando uma mancha de sujeira. "Ei, você deveria visitar o campo de esportes algum dia! Posso te mostrar alguns truques!"
+			
+		> continue
+		
+	* "Eu poderia fazer melhor."
+		~set love_anemone--
+		
+		[=mem_anemoneNick] cruza os braços e faz beicinho.
+		
+		[if mem_work_sportsball < 3]
+			"Ah, é mesmo?", ela debocha. "Adoraríamos ver você tentar!"
+			
+			Ela inclina a cabeça, pensativa, antes de sorrir abertamente. "Na verdade, você deveria! Venha algum dia ao campo de esportes e eu posso te mostrar alguns truques!"
+		[else]
+			"Sim, provavelmente...", ela resmunga, mas logo se anima. "Você deveria visitar o campo de esportes algum dia! Poderia nos mostrar alguns de seus truques!"
+		[end]
+		
+		> continue
+	
+	*= continue
+	
+		[=mem_anemoneNick] e Nougat olham para você, esperando sua reação.
+		
+		** "Certo! Eu farei!"
+			~set love_anemone++
+			
+			"Sim! Ótimo!" [=mem_anemoneNick] diz, saltando. "Mal posso esperar! Estou tão animado! Sportsball é minha coisa favorita no planeta!"
+			
+			Os olhos dela se arregalam. "Talvez até em toda a galáxia!!"
+			
+			> continue2
+		
+		** "Bem... talvez..."
+			[=mem_anemoneNick] se inclina e dá um soco no seu ombro. "Ah, está tudo bem!" ela diz. "Você não precisa! Só acho que seria muito divertido!! Sportsball é minha coisa favorita no planeta!"
+	
+			Os olhos dela se arregalam. "Talvez até em toda a galáxia!!"
+			
+			> continue2
+		
+	*= continue2
+		
+		~set speaker = nougat
+		
+		"Eu também! Eu também!" Nougat grita, ainda deitada no chão.
+		
+		Ela se levanta, coloca a bola cuidadosamente no chão, à sua frente, e então chuta a bola para Anemone.
+		
+		-
+		
+		~set speaker = anemone
+		
+		"Você viu isso?", [=mem_anemoneNick] ri. "Ela chutou a bola com o _pé_! A Nougat é talentosa, ela já está inventando novas maneiras de jogar esportes. Futura treinadora, Nougat!"
+		
+		-
+		
+		~set speaker = nougat
+		
+		Nougat coloca as mãos na cintura, como se estivesse poseando. "Se você vier treinar, tem que participar!", ela desafia, apontando para você. "A Nemmie disse que posso ser a treinadora, então são as minhas regras!"
+		
+		Você e o [=mem_anemoneNick] começaram a rir juntos. O Nougat é tão peculiar.
+		
+		
+=== anemone4Kom ==============================================
+	~if chara = anemone
+	~if love_anemone >= 40
+	~if !mem_dead_kom
+	// creates a mem we can reference later in Kom's funeral
+	
+	// both age group 1 and 2 look frustrated
+	~set midleft = anemone_sad
+	
+	Você encontra [=mem_anemoneNick] nas arquibancadas, concentrada em seu dispositivo holográfico. Ela parece frustrada com o que está vendo nele.
+	
+	* "Nossa, você está mesmo estudando?"
+	
+		[if skill_reasoning > 20 or skill_biology > 20 or skill_engineering > 20]
+			"Haha, muito engraçado, [Name]", responde [=mem_anemoneNick]. "Não, eu _não_ estou estudando, porque as superestrelas do esporte não precisam ser gênios como você!"
+		[else]
+			"Haha, muito engraçado, [Name]", responde [=mem_anemoneNick]. "Não, eu _não_ estou estudando, porque as superestrelas do esporte não precisam ser gênios!"
+		[end]
+		
+		>! continue
+		
+	* "Esqueça isso, vamos jogar bola."
+		~if mem_job_sportsball
+		~set love_anemone++
+		
+		[=mem_anemoneNick] suspira. "Ah, não consigo", ela responde.
+		
+		>! continue
+		
+	* "E aí?"
+		= continue
+		
+		"Não sei o que dar de presente para o Kom no aniversário dele", ela resmunga. "No ano passado, tentei fazer algo especial, criei um troféu com o tema de esportes e dei para ele."
+		
+		Ela desliga seu dispositivo holográfico. "É que eu estou ficando sem ideias, sabe?"
+		
+		** "Que tipo de coisas ele gosta?"
+			~set midleft = anemone
+		
+			[=mem_anemoneNick] encolhe os ombros. "Não sei, coisas legais...? Tipo, esportes? E coisas relacionadas à defesa?"
+			
+			Ela sorri e coça o nariz. "Ele é o melhor irmão. Ele sempre brinca comigo e com os trigêmeos, mesmo quando está exausto do trabalho. E ele _nunca_ fica bravo ou me provoca quando estou em apuros. Ele é exatamente como..." [=mem_anemoneNick] se senta mais ereta e ajeita os ombros, imitando Kom. "Você sabe, Nemmie", ela diz, abaixando a voz. "Você tem que seguir as regras."
+			
+			[=mem_anemoneNick] coça uma crosta azulada no joelho. "Eu o amo mais do que qualquer outra pessoa aqui. Eu só quero dar a ele algo bom."
+			
+			>>>
+			
+		** "Você deveria dar a ele algo útil."
+			~set midleft = anemone
+		
+			"Sim?", diz [=mem_anemoneNick]. "Eu também estava pensando isso... não queria dar a ele um presente de criança, sabe? Como a mãe nos ensinou a fazer coisas com macarrão e cola."
+			
+			[if !mem_dead_tammy]
+				Ela enruga o nariz. "Ou como a Tammy sempre dá bonecas estranhas para as pessoas. O que _acontece_ com isso?"
+			[end]
+			
+			"O problema é... o que eu devo comprar para ele?", ela continua. "Ele já consegue imprimir praticamente tudo o que ele _precisa_ com a impressora de nanopartículas."
+			
+			*** "Que tal um par de óculos de sol?"
+				~set mem_komGift_sunglasses
+				
+				"Hmm, essa não é uma má ideia", responde [=mem_anemoneNick]. "É verdade que _fica_ bem claro aqui..."
+				
+				Ela acena com a cabeça. "Certo! Está decidido. Eu vou imprimir um par de óculos de sol para ele."
+				
+				> continue2
+				
+			*** "Uma nova cantina?"
+				~set mem_komGift_canteen
+			
+				"Hum, essa não é uma má ideia", responde [=mem_anemoneNick]. "Eu poderia fazê-lo nas cores favoritas dele, e colocar uma pequena alça para que ele possa prendê-lo no cinto..."
+				
+				Ela acena com a cabeça. "Certo! Está decidido. Eu vou fazer uma nova cantina para ele."
+				
+				> continue2
+		
+		** "Ele apreciaria algo que venha do coração."
+			~set midleft = anemone
+		
+			"Sim, você provavelmente está certo", diz [=mem_anemoneNick]. "Eu só não quero dar a ele um presente de criança pequena, sabe? Como a mãe nos ensinou a fazer coisas com macarrão e cola."
+			
+			[if !mem_dead_tammy] Ela enruga o nariz. "Ou como a Tammy sempre dá bonecas estranhas para as pessoas. O que _acontece_ com isso?" [end]
+			
+			"O problema é... eu não sou _boa_ nisso", ela reclama. "O que posso fazer que seja fácil, mas que ainda seja interessante?"
+			
+			*** "Que tal uma pulseira de amizade?"
+				~set mem_komGift_bracelet
+			
+				[=mem_anemoneNick] bate os dedos. "Exatamente!", ela exclama. "O Cal sabe fazer todos os tipos de nós, provavelmente ele pode me ajudar a descobrir um padrão."
+				
+				Ela sorri. "Ah, que ótima ideia! Muito obrigada, [Name]!"
+				
+				> continue2
+				
+			*** "Uma foto de vocês dois?"
+				~set mem_komGift_photo
+			
+				"Enquanto eu não tiver que colocar macarrão na moldura...", responde [=mem_anemoneNick], rindo. "Mas sim, isso é bom... ele provavelmente vai se mudar dos alojamentos familiares em breve, e assim ele já terá uma foto nossa para levar com ele."
+				
+				Ela se assusta e levanta-se rapidamente. "Ah! Eu também tenho a foto perfeita! Muito obrigada, [Name]! Essa é uma ótima ideia."
+				
+				> continue2
+				
+	*= continue2
+	
+		~set speaker = kom
+		~set right = kom
+		
+		"Ei, garoto! O que você está fazendo aí em cima?"
+		
+		Você olha para o campo, onde Kom está parado, com uma bola esportiva embaixo do braço e um sorriso tranquilo. "Esse sujeito está te incomodando?"
+		
+		-
+		~set midleft = anemone_happy
+		~set speaker = anemone
+		
+		[=mem_anemoneNick] suspira, depois ri. "Kom!", ela reclama, "[Name] é minha amiga! Estamos apenas conversando!"
+		
+		-
+		
+		~set midleft = anemone
+		~set speaker = kom
+		
+		Kom deixa a bola de esportes no chão e a empurra com o calcanhar. "Estou reunindo a equipe para fazer alguns exercícios. O [Eles|Ela|Ele] também pode participar."
+		
+		[=mem_anemoneNick] olha para você, esperando algo.
+		
+		** "Com certeza, eu poderia aproveitar essa oportunidade de praticar."
+			~if mem_work_sportsball
+			~set skill_toughness++
+			~set love_anemone++
+			
+			> continue3
+			
+		** "Eu não sei como jogar."
+			~if !mem_work_sportsball
+			= no
+			
+			"Sem problemas", diz Kom. "Você pode vir assistir e participar se se sentir à vontade. Não há pressão."
+			
+			> continue3
+			
+		** "Não, obrigado(a)."
+		
+			> no
+
+	*= continue3
+		~set charas = none
+	
+		[=mem_anemoneNick], animada, desce correndo as arquibancadas e se joga nos braços de Kom, abraçando-o com força.
+		
+		Você a observa com mais cuidado enquanto ela desce, ouvindo suas conversas animadas com Kom sobre o dia dela, enquanto caminham juntas pelo campo. Ela realmente ama o irmão mais velho.
+		
+
+=== anemone5Lawful ==============================================
+	~if chara = anemone
+	~if love_anemone >= 50
+	// card granted so can be age 14+, kom may be dead or alive
+	~if age >= 14
+	~if !mem_dead_dys
+	
+	~set bg = sportsball
+	~set left = anemone
+	
+	Você avista [=mem_anemoneNick] na metade de uma torre de vigia, com as pernas enroladas nos andaimes, enquanto ela se estica para olhar por cima da cerca através de um par de óculos especiais. Você pigarreia, e ela olha para baixo e acena para você.
+	
+	"[Name]! Venha cá! Quero te perguntar uma coisa!"
+	
+	-
+	
+	~set bg = walls
+	~set left = anemone
+	
+	[if skill_toughness < 20]
+		Você sobe desajeitadamente pela estrutura de andaimes, agarrando-se com todas as forças. Nossa, talvez você devesse passar mais tempo no campo de esportes...
+	[else]
+		Você sobe facilmente pela estrutura de andaimes. O [=mem_anemoneNick] lhe dá um “high five”.
+	[end]
+	
+	[if skill_perception <20]
+		"Aqui, dê uma olhada nisso", diz [=mem_anemoneNick], entregando os óculos de visão para você. Você os leva até os olhos e olha na direção que ela está apontando. Você... não vê nada, apenas uma área selvagem sem características. [=mem_anemoneNick] suspira e move fisicamente sua cabeça até que você perceba uma forma humanoide escura se movendo pela densa floresta de fungos.
+	[else]
+		"Aqui, dê uma olhada nisso", diz [=mem_anemoneNick], entregando os óculos de visão para você. Você os leva até os olhos e olha na direção que ela está apontando. A uma distância considerável, _muito_ mais longe do que as expedições estão indo, você avista uma forma humanoide escura se movendo pela densa floresta de fungos.
+	[end]
+	
+	-
+	
+	"Você o viu?" pergunta [=mem_anemoneNick]. "É o Dys, eu juro que é. Ele sempre está escapando por cima das paredes!"
+	
+	* "E daí?"
+		~set skill_rebellion++
+		
+		[=mem_anemoneNick] olha para você. "E daí?", ela repete, chocada. "Ele vai se meter em _problema!_"
+		
+		** "Só se você o denunciar."
+			
+			"Bem, s-sim!" [=mem_anemoneNick] gagueja. "Mas... mas alguém DEVERIA!"
+			
+			> continue
+			
+	* "Ele não deveria fazer isso!"
+		~set skill_rebellion--
+		
+		"Certo?!" exclama [=mem_anemoneNick]. "Ele vai se meter em _problemas_!"
+		
+		> continue
+		
+	*= continue
+		
+		"Os adultos dizem que não devemos sair da colônia, a menos que seja em uma expedição", diz [=mem_anemoneNick], pegando os óculos de visão e colocando-os em volta do pescoço. "E o Dys simplesmente sai quando quer! E se ele se machucar? E se ele _morrer_?"
+		
+		Ela enruga o nariz. "E se ele contrair alguma doença alienígena estranha e voltar com três cabeças?"
+		
+		-
+		
+		[=mem_anemoneNick] coça a bochecha, onde a acne deixou sua pele seca e irritada. "Ai", ela murmura, enquanto pequenos pedaços se desprendem.
+		
+		"Eu simplesmente não sei o que fazer a respeito disso", ela diz. "O que você acha?"
+		
+		** "Não se envolva nos assuntos dele."
+			~set skill_rebellion++
+			
+			"Eu _não posso_ fazer isso", resmunga [=mem_anemoneNick]. "Como o garoto mais forte da colônia, eu preciso proteger todos os outros!"
+			
+			> continue2
+			
+		** "Você deve contar para um adulto."
+			~set skill_rebellion--
+		
+			[=mem_anemoneNick] franze a testa, pensativo. "Sim, eu acho. Provavelmente é a coisa certa a fazer... mas eu não quero que ele fique bravo comigo... mas também quero que ele esteja seguro..."
+			
+			Ela exala com força. "Arg! Por que é tão difícil proteger todo mundo?!"
+			
+			> continue2
+			
+		** "Tente convencê-lo a ficar dentro?"
+		
+			[=mem_anemoneNick] solta uma risada. "Ah, claro! Eu tentei. Ele me mandou ir para o inferno", ela diz. "E eu também falei com a Tang, mas parece que _elas_ também não estão se falando. Não sei o que está acontecendo com isso."
+			
+			> continue2
+			
+		** "Nós deveríamos ir atrás dele."
+		
+			[=mem_anemoneNick] te olha como se você tivesse ficado verde. "O quê?!" ela exclama. "_Fora da colônia?_ Sozinhos? De jeito nenhum! Nem pensar!"
+			
+			*** "Isso seria divertido!"
+			
+				[=mem_anemoneNick] balança a cabeça. "Não! Nem um pouco!"
+				
+				**** "Ninguém notaria que nós tínhamos ido embora!"
+				
+					"Não! Definitivamente não!" [=mem_anemoneNick] exclama, com um tom divertido.
+					
+					***** "Vamos, viva um pouco!"
+						~set skill_rebellion++
+					
+						[=mem_anemoneNick] lhe dá um leve tapa no braço. "Casa Internacional do 'Não', cara!", ela diz. "Vamos _morrer_ um pouco se formos para lá!"
+						
+						> continue2
+						
+	*= continue2
+	
+		"A colônia tem regras por um motivo", diz [=mem_anemoneNick], olhando para a vastidão selvagem. "Se fizermos o que quisermos e não nos importarmos com as regras, todos estaremos em sérios apuros."
+		
+		"É meio que como um time esportivo... todos nós estamos fazendo coisas diferentes, mas todos precisamos seguir as mesmas regras, para que possamos conseguir o máximo de pontos possível."
+		
+		-
+		
+		~set speaker = none
+		
+		"Anêmona! [Name]!"
+		
+		Você olha para o chão, onde um colono que passava está acenando para você. "Vocês dois precisam descer daí! Não é seguro!"
+		
+		-
+		
+		~set speaker = anemone
+		
+		"Ok! Desculpe! Estou de guarda!" [=mem_anemoneNick] responde, apontando para seus óculos de visão.
+		
+		Ela lhe lança um sorriso. "Acho que deveríamos _entrar_ na torre de vigia, não é?"
+		
+		-
+		
+		// Anemone's Loyalty II
+		~set card = anemone2
+		// Stubbornly loyal to her friends and the colony
+		~call charafact(anemone, more)
+		
+		Vocês dois continuam a subir até a plataforma de guarda. [=mem_anemoneNick] se esforça para ultrapassar a borda e se abaixa para te ajudar a subir, e você percebe que suas mãos estão machucadas e cobertas de crostas, provavelmente por causa de suas constantes movimentações.
+		
+		Ela percebe que você está olhando e ri de forma constrangida. Ela passa a mão no cabelo volumoso. "Talvez, se eu levar muitos tombos, eu tenha tantas escamas que não terei mais espinhas", ela brinca.
+			
+			
+=== anemone6Defend ==============================================
+	~if chara = anemone
+	~if love_anemone >= 60
+	// age 15-18
+	~if mem_newShip
+	~if age < 18
+	
+	[=mem_anemoneNick] não percebe que você se aproxima; ela está totalmente concentrada no documento que está lendo em seu dispositivo holográfico, mordiscando a unha enquanto analisa os detalhes.
+	
+	Ela se assusta ao te ver, demonstrando por um momento um certo constrangimento. "Ah, oi, [Name], eu estava apenas... revisando alguns documentos. A Helios exige que você assine vários documentos, caso queira..."
+	
+	-
+	
+	Ela hesita, mordendo o lábio. "Eu vou me inscrever para fazer parte da Helios", ela diz, com certa hesitação, "mas tem uma parte em que, se você tiver menos de dezoito anos, precisa da permissão de um dos pais para se inscrever, mesmo como reserva, e..."
+	
+	-
+	
+	[=mem_anemoneNick] olha para o chão e arrasta o sapato na terra. "Minha mãe vai ficar _muito_ brava", ela murmura. "_Muito_ brava, tipo... ela provavelmente vai chorar e tudo isso será por causa dessa coisa idiota, e..."
+	
+	Ela respira fundo. "Mas eu preciso fazer isso. Eu simplesmente preciso fazer _algo_."
+	
+	* "Quem se importa com o que sua mãe pensa?"
+	
+		"Sim," diz [=mem_anemoneNick]. "Você está certo... Eu deveria simplesmente perguntar a ela agora e acabar com isso. Além disso... se ela não me permitir me inscrever, eu vou acabar indo para a batalha da próxima vez que os alienígenas aparecerem... e seria melhor se eu soubesse o que estou fazendo."
+	
+		> continue
+		
+	* "Ela entenderá se você explicar."
+	
+		"Sim, espero que sim...", diz [=mem_anemoneNick]. "Vou dizer a ela que, se ela não me deixar me inscrever, eu simplesmente vou entrar em combate da próxima vez que os alienígenas aparecerem e... bem... seria melhor se eu soubesse o que estou fazendo."
+
+		> continue
+		
+	* "Isso é uma ideia ruim, [=mem_anemoneNick]."
+	
+		[=mem_anemoneNick] cheira e esfrega o nariz com a parte de trás da mão. "Talvez. Talvez seja _muito_ ruim. Eu não sei. Mas eu não posso simplesmente ficar parada sem fazer nada. Da próxima vez que aqueles alienígenas vierem... eu quero estar preparada para eles."
+	
+		> continue
+		
+	*= continue
+			
+		"Eu não vou ser pega de surpresa de novo", diz Anemone, cerrando os dentes. "Quando eles voltarem, quero estar preparada para lutar com todas as minhas forças. Ninguém mais precisa morrer como o Kom."
+		
+		-
+	
+		[=mem_anemoneNick] gesticula com raiva para desligar a tela holográfica e cobre o rosto com as mãos. Ela se abaixa, encolhida, pressionando a cabeça contra os joelhos, e respira profundamente, com angústia. "Esses alienígenas malditos", ela diz. "Um bando de idiotas que parecem dinossauros..."
+	
+		** "Você está fazendo a coisa certa."
+		
+			Ela se levanta e esfrega os olhos. "Sim, sou eu", ela diz. "Não vou permitir que eles tirem mais ninguém."
+		
+		** "Você não precisa fazer isso."
+		
+			Você diz a ela que existem outras maneiras de ajudar além de lutar.
+		
+			Ela se levanta e esfrega os olhos. "Talvez", ela diz. "Mas esta é a minha melhor opção. Eu não vou permitir que eles tirem mais ninguém."
+	
+
+==== anemone7Mom ==============================================
+	~if chara = anemone
+	~if love_anemone >= 70
+	~if age >= 16
+	// age 16+
+	~if mem_anemoneVace_date || mem_anemoneVace_anemoneDumped || mem_anemoneVace_vaceDumped || mem_date_anemone
+	
+	~set right = anemone
+	
+	Você está conversando com [=mem_anemoneNick] durante uma pausa entre seus exercícios, quando ela olha por cima do seu ombro e faz uma careta. "A _maldita_ maçã de Newton", ela resmunga, parecendo se encolher atrás de você. "Ela está aqui de novo."
+	
+	Você se vira e, na outra extremidade da guarnição, pode ver um pequeno grupo de jovens soldados reunidos em torno da Chefe Steward Antecedent. Ela está distribuindo marmitas de almoço e dando abraços a todos que se aproximam – e são bastante alguns.
+	
+	Você notou, apenas por estar por perto da guarnição, que até alguns dos soldados Helio recém-chegados começaram a chamá-la de _tia_. Isso deve ser o motivo!
+	
+	-
+	
+	"Ela aparece a cada dois dias", resmunga [=mem_anemoneNick]. "É como se ainda fôssemos crianças na creche, brincando em suas saias. É _muito_ inconveniente."
+	
+	-
+	
+	~set left = anne
+	~set speaker = anne
+	
+	Eventualmente, a multidão ao redor de Antecedent diminui e ela consegue chegar até você e [=mem_anemoneNick]. Ela o cumprimenta com um abraço caloroso; ela cheira bem, como farinha e fermento.
+	
+	"Olá, [Name]", ela diz. "Você já comeu?"
+	
+	* "Estou bem, tia."
+	
+		"Deixe-me trocar sua garrafa de água", ela diz, pegando a sua e entregando uma cheia. "É importante manter-se hidratado!"
+		
+		> continue
+		
+	* "Ainda não, tia!"
+	
+		Ela sorri carinhosamente e entrega a você uma marmita, ainda quente. "É importante manter suas energias, meu amor", ela diz, e lhe dá um beijo na bochecha.
+		
+		> continue
+		
+	* "Eu não preciso da sua ajuda."
+		~set love_anemone++
+		~set var_mean
+		
+		O sorriso de Antecedent se torna forçado. "Claro, passarinho. Que bom... você já está toda crescida, não é? Assim como a minha Annie."
+		
+		> continue
+		
+	*= continue
+	
+		O texto anterior se transforma em [=mem_anemoneNick]. Quase se pode sentir a temperatura na sala cair alguns graus enquanto [=mem_anemoneNick] a observa fixamente, com um olhar frio, sua mãe.
+		
+		[if !var_mean]
+			O sorriso de Antecedent se torna hesitante, e ela aperta as alças da sua cesta. "E você, Annie? Já comeu? Precisa de..."
+		[else] 
+			Antecedent segura as alças da sua cesta. "E você, Annie? Já comeu? Precisa de alguma coisa...?"
+		[endif]
+		
+		-
+	
+		~set speaker = anemone
+	
+		[=mem_anemoneNick] faz uma expressão de descontentamento e cruza os braços. "Estou _bem_", ela diz, interrompendo a mãe. "Assim como estava ontem, e na semana passada. Não preciso que você me _controle_."
+		
+		-
+	
+		~set speaker = anne
+	
+		"Se... você tem certeza", responde Antecedent, hesitante. "É natural que uma mãe se preocupe, Annie."
+		
+		Ela estende a mão para tocar na bochecha escamosa de [=mem_anemoneNick], mas [=mem_anemoneNick] se afasta bruscamente e afasta a mão dela.
+		
+		-
+		
+		~set speaker = anemone
+		
+		"Ah, é?", responde [=mem_anemoneNick]. "Você só fica aí, preocupada? Que coisa _agradável_."
+		
+		"Eu aposto que você gostaria que _eu_ fizesse só isso também, não é? Se eu deixasse de ser soldado e passasse o dia todo abraçando bebês, limpando narizes e consertando roupas, como _você_ fez?! Tranquila e segura na creche, para sempre?"
+	
+		** "[=mem_anemoneNick]! Mas ela é sua mãe!"
+			~set skill_empathy++
+			
+			[=mem_anemoneNick] direciona para você seu olhar ameaçador. "Não se envolva nisso, [Name]."
+		
+			> continue2
+			
+		** "Você não pertence a este lugar, Antecedent."
+			~set love_anemone++
+			
+			[if var_mean]
+				Antecedent se afasta um pouco de você, piscando rapidamente. Ao seu lado, [=mem_anemoneNick] solta um suspiro de triunfo.
+			[else]
+				Antecedent te encara, chocado, surpreso com a sua mudança repentina de tom. Ao seu lado, [=mem_anemoneNick] solta um suspiro de triunfo.
+			[end]
+			
+			> continue2
+			
+		**= continue2
+		
+			~set speaker = anne
+			
+			"Nunca pensei nisso, Annie", ela disse, colocando a mão no peito. "Eu me preocupo porque eu te _amo_, e sempre vou te amar. Estou apenas fazendo o que posso para te proteger."
+			
+			-
+			
+			~set speaker = anemone
+			
+			"O _amor_ não protege ninguém!", exclama [=mem_anemoneNick], elevando a voz o suficiente para que alguns dos soldados se virem para observá-la. Sua expressão intensa convence a maioria deles a retornar às suas tarefas.
+			
+			[=mem_anemoneNick] fecha os punhos. "O a-amor não protegeu o Kom, não é?", ela diz, com a voz embargada. "Não existe quantidade de amor ou preocupação neste planeta inteiro que possa fazer isso, então você – você deveria simplesmente _parar_, entendeu? Pare, ou... ou faça algo que seja realmente _útil!_ Eu nunca serei como você! Eu vou _lutar!_"
+			
+			*** Oh, não. // not dating vace
+				~if !mem_anemoneVace_date
+				~set speaker = anne
+				
+				O rosto de Antecedent se contorce. "Sinto muito, Annie", ela diz. "Eu sei que você está sofrendo. Mas quero que você saiba que sua mãe sempre estará aqui para você, quando você estiver pronta."
+				
+				Ela ajeita a saia e se afasta, deixando você com o código [=mem_anemoneNick]. A raiva transborda dela em ondas.
+				
+				-
+				
+				"Que vaca burra", resmunga [=mem_anemoneNick], e se afasta de você.
+			
+			*** Oh, não. // dating vace
+				~if mem_anemoneVace_date
+			
+				~set midleft = vace
+				
+				Vace se afasta de sua unidade e corre até ficar ao lado de [=mem_anemoneNick]. "Você está bem, querida?", ele pergunta, colocando a mão no ombro de Anemone. Ela cobre a mão dele com a própria e inclina o corpo em direção a ele.
+				
+				-
+				
+				~set speaker = anemone
+				
+				"Sim, tudo é simplesmente incrível", resmunga [=mem_anemoneNick]. "Minha mãe estava _quase_ me dizendo de novo o quanto ela gostaria que eu deixasse de ser soldado para que eu pudesse ter filhos e ficar _segura_."
+				
+				-
+				
+				~set speaker = vace
+				
+				A mulher, visivelmente emocionada, tenta se explicar, mas Vace a interrompe. "Anemone é uma soldado exemplar, chefe de cozinha", ele diz, com calma. "Eu sei que é difícil para uma mãe aceitar, mas todos nós estamos muito mais seguros graças ao serviço que ela prestou à colônia."
+				
+				Ele coloca um dedo sob o queixo de [=mem_anemoneNick], falando diretamente com ela. "E lembre-se, Nemmie, que nossa missão é proteger pessoas como sua mãe... preservar o vínculo entre pais e filhos."
+				
+				Vace oferece a Antecedent um sorriso forçado. "Se as circunstâncias forem favoráveis, um dia não perderemos mais nenhum filho."
+				
+				-
+				
+				~set speaker = anne
+				
+				Um suave _"oh"_ escapa de Antecedent enquanto ela enxuga os olhos. "Oh... você é um dos bons, não é?", ela diz, claramente tentando não chorar.
+				
+				-
+				
+				~set speaker = vace
+				
+				"Estou apenas seguindo os passos dos homens e mulheres dedicados que me precederam, senhora", responde Vace. "Não poderíamos fazer isso sem vocês mantendo a chama acesa para nós. A propósito... posso almoçar, se sobrar alguma coisa?"
+				
+				-
+				
+				Antecedent ri e entrega a ele uma marmita de sua cesta, depois se levanta na ponta dos pés para lhe dar um abraço rápido. Por cima do ombro, Vace pisca maliciosamente para [=mem_anemoneNick], que revira os olhos e resmunga.
+	
+	
+=== anemone8War ==============================================
+	~if chara = anemone
+	~if love_anemone >= 80
+	// age 17+
+	~if mem_war
+	~if age >= 17
+	
+	~set bg = colony
+	
+	Você tinha combinado de almoçar com a [=mem_anemoneNick], mas ela não apareceu. Você vai para a base militar para ver se consegue encontrá-la.
+	
+	-
+	
+	~set bg = garrison
+	~set midleft = anemone
+	
+	Você avista o cabelo ruivo e chamativo de [=mem_anemoneNick] perto do ringue de combate corpo a corpo. Ao se aproximar, ela finaliza uma sequência de golpes com um chute circular que quase arranca a cabeça do manequim de treinamento.
+	
+	"Ki-YAAAAAAH!", [=mem_anemoneNick] ruge, e o som ecoa no teto abobadado da guarnição.
+	
+	-
+	
+	[=mem_anemoneNick] se afasta do ringue e levanta a parte inferior da camisa para limpar o rosto, revelando um vislumbre de sua musculatura abdominal e a escamação azul-esverdeada que se espalha por sua caixa torácica e descendo pelos quadris. Sua pele brilha de suor sob as luzes fortes.
+	
+	Você a olha e ela lhe dedica um sorriso, tão rápido e brilhante quanto o reflexo do sol em um telhado de metal, antes que ele desapareça por trás de sua expressão geralmente sombria. Ela corre até você. "O que você está fazendo aqui, [Name]?"
+	
+	-
+	
+	Ela verifica a hora em seu dispositivo holográfico e seus olhos se arregalam. "Droga, _hoje_ era o dia em que tínhamos combinado de almoçar juntos? Me desculpe!"
+	
+	* "Tudo bem, você estava ocupado."
+	
+		"Sim, mas isso não é desculpa", responde [=mem_anemoneNick], com seriedade. "Eu deveria ter sido mais cuidadoso."
+		
+		> continue
+		
+	* "Claramente, você tinha algo melhor para fazer."
+	
+		"Não seja idiota", resmunga [=mem_anemoneNick]. "Eu não quis, tudo bem?"
+	
+		> continue
+		
+	* "Você está... incrível hoje."
+		~set mem_flirt_anemone
+		
+		Você engole em seco e lança a ela um olhar longo e provocador.
+		
+		[if mem_anemoneVace_date]
+			[=mem_anemoneNick] fica vermelha e coloca a mão sobre sua boca. "Shhh, não diga coisas assim!", ela sussurra. "Eu não sabia que você estava assistindo! Você vai me meter em problemas com a Vace!"
+		[else]
+			[=mem_anemoneNick] limpa a garganta e passa a mão no queixo. "Ah, sim?", ela diz. "Acho que todo esse treinamento serve para alguma coisa, afinal!"
+		[end]
+		
+		> continue
+		
+	*= continue
+	
+		[=mem_anemoneNick] pega sua garrafa de água e bebe um pouco, depois despeja o restante na cabeça e espalha a água pelo lado da cabeça onde ela raspou o cabelo. "Ainda podemos ir buscar alguma coisa para comer, se você quiser", ela diz. "Só me dá um segundo."
+		
+		[=mem_anemoneNick] veste um casaco esportivo de tamanho grande por cima de suas roupas de treino, e seus polegares aparecem pelos buracos desgastados nas mangas. A inscrição nas costas diz “_KOMBUCHA_”.
+		
+		-
+		
+		Ao sair da guarnição, você é abordado por alguns dos outros soldados, que parecem querer dar um “high-five” para [=mem_anemoneNick] ou contar sobre seus dias. Mesmo estando visivelmente exausta, ela se esforça para dizer algumas palavras encorajadoras a cada um deles.
+		
+		[if mem_anemoneVace_date]
+			"Eles sabem que estou namorando o Vace", ela diz, com um tom de desculpa, quando você finalmente sai para a luz do sol. "É... estranho. De repente, eu sou como uma heroína para eles também. E eu nem fiz nada ainda."
+		[else]
+			 "Eu achei que isso acabaria depois que o Vace terminou comigo", ela diz, com um tom de desculpa, quando você finalmente sai para a luz do sol. "Mas não acabou. Todo mundo ficou muito feliz por mim, o que é... estranho. Não é como se _eu_ tivesse feito algo de especial."
+		[end]
+		
+		-
+		
+		"Eu treino todos os dias, mesmo assim. Provavelmente... seis ou oito horas?", ela diz, massageando o ombro e esticando-o enquanto caminha. "É bom se dedicar muito. Isso... simplesmente elimina todos os pensamentos negativos. Qualquer coisa que esteja me incomodando..."
+		
+		Ela faz um gesto com a mão, como se algo estivesse explodindo. "Simplesmente desaparece. Puff."
+		
+		-
+		
+		"Eu não posso perder o foco", diz [=mem_anemoneNick], com seriedade. "Não posso me deixar distrair; se eu fizer isso, e alguém morrer por causa disso? É inaceitável", ela diz, balançando a cabeça. "A ideia disso me perturba e me impede de dormir. Às vezes, eu simplesmente levanto e corro pela colônia até ficar exausta. Ninguém mais vai morrer sob minha responsabilidade."
+		
+		"Você entende, certo?", ela pergunta, voltando-se para você. "Você trabalha mais do que qualquer um. Como você consegue? Pelo que você está lutando, [Name]?"
+	
+		** "Pelo futuro da colônia."
+			~set love_anemone++
+		
+			[=mem_anemoneNick] acena em concordância. "Eu também," ela diz. "No fim das contas, é só isso que importa."
+	
+		** "O que importa para mim é ser o melhor."
+		
+			[=mem_anemoneNick] para, pensativa, ao ouvir isso. "Eu acho... parece egoísta, mas não é essa a motivação de todo mundo? Nós só queremos coisas boas", ela diz, após um momento. "Pelo menos você é honesta sobre isso, diferente de algumas pessoas."
+	
+		** "Porque não existe outra opção."
+		
+			[=mem_anemoneNick] considera isso. "Sim... é a pura verdade", ela responde, arrastando o pé na terra. "As pessoas deveriam simplesmente... viver suas vidas. Não deveríamos ter que lutar tanto só para sobreviver, mas estamos aqui."
+			
+			Ela passa os dedos pelas escamas ásperas de sua mandíbula. "Eu me pergunto... o que eu teria feito, se não tivesse que defender a colônia contra um bando de alienígenas idiotas. Eu... provavelmente não deveria pensar nisso. O que importa é que isso é o que eu _tenho_ que fazer."
+			
+			Ela acena com a cabeça, para si mesma. "Isso que nós dois precisamos fazer."
+	
+		** "Eu... estou apenas tentando superar isso."
+		
+			[=mem_anemoneNick] acena em sinal de solidariedade. "Eu entendo como isso se sente."
+			
+			Ela bate no seu ombro. "Eu sei como é não querer pensar no futuro... no motivo de estarmos aqui. Fazer parte das forças de defesa me deu um propósito. Eu acordo todas as manhãs e penso: _hoje, vou ser melhor do que ontem. Estou pronta._"
+			
+			Seus lábios se curvam em um sorriso, que logo desaparece. "Eu sei que é difícil. Mas enquanto eu estiver viva, você terá comigo. Estou aqui para você."
+		
+	
+==== anemone9VaceDefend ==============================================
+	~if chara = anemone
+	~if love_anemone >= 90
+	~if age >= 17
+	~if mem_anemoneVace_date || mem_date_vace || mem_anemoneVace_anemoneDumped
+	
+	// This unlocks the ability to break them up, assuming you find evidence that will show her Vace is an arse, and/or if your skills are high enough. The option will now appear on her default repeating story.
+	
+	Hoje, parece que algo não está bem com [=mem_anemoneNick]. É possível perceber, apenas observando seu treinamento, que ela está se movendo mais lentamente e parece distraída. De vez em quando, ela interrompe o exercício para olhar para Vace, que está trabalhando com um grupo de aprendizes do outro lado da base.
+	
+	A líder da sua unidade a destaca e a repreende, gesticulando para que ela faça uma pausa e se acalme. [=mem_anemoneNick] faz uma careta enquanto se aproxima da área de descanso, onde você lhe entrega uma garrafa de água.
+	
+	"Oi, você," ela diz, lançando um sorriso discreto enquanto toma um gole.
+	
+	* "E aí?" 
+		// but Vace broke up with her
+		~if mem_anemoneVace_anemoneDumped AND !mem_date_vace
+		
+		[=mem_anemoneNick] suspira profundamente enquanto enche sua garrafa de água. "Você acha que ele pensa em mim, de alguma forma?", ela pergunta, movendo o queixo na direção de Vace. "Eu sei, sim, que nós brigávamos o tempo todo e que ele era terrível, mas... eu sinto falta dele."
+		
+		> console
+		
+	* "E aí?" 
+		// but Vace cheated on her with you, or he dumped her AND you're dating
+		~if mem_date_vace
+		
+		[=mem_anemoneNick] suspira profundamente enquanto enche sua garrafa de água. "Tenho certeza de que _você_ consegue descobrir", ela responde, de forma seca.
+		
+		Ela esfrega os olhos com a parte de trás da mão. "Desculpe, foi rude, mas...", ela continua, franzindo a testa, "eu ainda estou muito... _irritada_ que você e Vace tenham ficado juntos. Não consigo superar isso. Estou _tentando_, porque ainda quero ser sua amiga, mas... é muito difícil."
+		
+		"Ele é um idiota desprezível e eu o odeio, mas... ainda sinto falta dele."
+		
+		> console
+		
+	*= console
+	
+		"Eu simplesmente não sei o que _fazer_", diz Anemone. "Por que eu não consigo seguir em frente?"
+		
+		** "Você vai encontrar outra pessoa em breve."
+			
+			[=mem_anemoneNick] solta uma risada, sem humor. "Tem um monte de estrelas no céu, não é?"
+			
+			[if mem_date_vace] 
+				"É fácil para você dizer", ela suspira. "_Você_ pode ter qualquer pessoa que desejar. O resto de nós fica com o que sobra."
+			
+				Ela olha para o chão, recusando-se a encarar você. "Espero que você esteja feliz... porque eu não estou."
+			[end]
+			
+			*** "Algumas estrelas estão bem aqui, na sua frente."
+				~if !mem_date_vace
+				~set mem_flirt_anemone
+				
+				[=mem_anemoneNick] se assusta, quase derrubando sua garrafa de água. "O quê...? Vamos lá, [Name], não seja estranha", ela diz, ficando vermelha de vergonha. "Isso foi muito clichê!"
+				
+				Ela salta, de repente cheia de energia nervosa. "Estou só", ela late, "só estou! Vou voltar a treinar agora! Tchau!"
+				
+			*** Saia.
+			
+		** "Ele era um canalha abusivo!"
+			> terrible
+			
+		** "Vocês dois _não deram certo_ juntos!"
+			= terrible
+			
+			[if !mem_date_vace]
+				[=mem_anemoneNick] acena com a cabeça, olhando para o chão. "Eu sei", ela diz, em voz baixa. "Ele é terrível. Ele me fez sentir que eu não valia nada, como se eu fosse sortuda por um cara como ele sequer se interessar por mim. Eu deveria ter percebido antes, mas... eu estava tão com medo de perdê-lo que nem percebi."
+				
+				"Até hoje, ainda penso nele e quero que ele se orgulhe de mim. É uma situação complicada", ela diz, limpando os olhos. "Não é assim que eu imaginei que o amor seria."
+			[else]
+				[=mem_anemoneNick] estreita os olhos. "Espera, não estou dizendo que vamos _discutir_, mas... você está _namorando_ ele? O que está acontecendo?"
+				
+				A voz dela se eleva. "Mesmo sabendo como ele me tratou? Você está simplesmente... _concordando_ com isso?"
+			[end]
+			
+			*** "Meu amor por você não se parece com isso."
+				~if !mem_date_vace
+				~set mem_flirt_anemone
+				
+				[=mem_anemoneNick] se assusta, quase derrubando sua garrafa de água. "O quê...? Vamos lá, [Name], não seja estranha", ela diz, ficando vermelha de vergonha. "Isso foi muito clichê!"
+				
+				Ela salta, de repente cheia de energia nervosa. "Estou só", ela late, "só estou! Vou voltar a treinar agora! Tchau!"
+				
+				-
+				
+				[=mem_anemoneNick] começa a correr, depois para e volta para te dar um abraço rápido. "Eu também te amo, amiga", ela diz, e então corre para longe.
+				
+			*** "Sim, mas eu sou mais forte que você."
+				~if mem_date_vace
+			
+				[=mem_anemoneNick] olha para você com indignação, tentando e falhando em formar palavras. "Como _ousa_ você!", ela exclama. "Depois de tudo que ele fez, de tudo que ele me fez passar?! Vá para o inferno, [Name]! Vocês dois merecem um ao outro!"
+				
+				Ela se choca no seu ombro enquanto se afasta, empurrando você para o lado.
+				
+			*** "Ele não age assim comigo."
+				~if mem_date_vace
+			
+				[=mem_anemoneNick] olha para você com uma expressão de dúvida e pena nos olhos. "Eu também não imaginei que ele fosse assim", ela diz, colocando as mãos nos seus ombros. "Por favor, [Name], apenas tome cuidado, tudo bem? Ele pode parecer atraente e charmoso, mas... é tudo uma fachada."
+				
+				"Se você _alguma vez_ precisar conversar comigo sobre isso, ou se precisar de um lugar para se afastar dele, ou se precisar de apoio, é só me ligar. De dia ou de noite."
+				
+			*** Saia.
+				~if !mem_date_vace // you get to leave in peace if you're not a hypocrite
+				
+		** "Se fortaleça, soldado."
+		
+			[=mem_anemoneNick] cheira o ar, então acena com a cabeça, determinada. "Você está certa", ela diz. "É o que todo mundo mais está dizendo. E eu estou me esforçando!"
+			
+			Ela lança mais um olhar para Vace, que parou e está olhando para você. Ela franze a testa e volta a olhar para você. "O coração é um músculo, certo? Eu só preciso ficar mais forte."
+				
+	* "E aí?" 
+		// but they're not broken up yet
+		~if mem_anemoneVace_date
+		
+		"Vace não está falando comigo", responde [=mem_anemoneNick], suspirando pesadamente enquanto retoma sua garrafa de água. "Já se passaram dois dias e ele simplesmente... age como se eu nem estivesse aqui. Tentei falar com ele e ele apenas disse que 'precisa de tempo para pensar'."
+		
+		"Discutimos sobre quanto tempo você e eu passamos juntos. Ele acha que você sente algo _por mim_, e eu disse a ele que não é bem assim, somos apenas amigos, mas..."
+		
+		-
+		
+		[=mem_anemoneNick] solta um suspiro ruidoso e esfrega o calcanhar da mão nos olhos.
+		
+		[if love_vace < 50]
+			"Talvez o problema seja simplesmente que ele não te conhece tão bem", ela diz. "Ele não confia em você na minha presença, é só isso."
+		[else]
+			"Talvez o problema seja que vocês são tão parecidos", ela diz. "Se eu amo _ele_, então por que eu não poderia sentir o mesmo por você? Ele tem motivos para não confiar em nós."
+		[end]
+		
+		** "Você está certo em não confiar em mim."
+			= confess
+			~set mem_flirt_anemone
+			
+			Você diz à [=mem_anemoneNick] que você gosta dela, e que seus sentimentos vão além da amizade. Você tem sentimentos que deseja compartilhar...
+			
+			[=mem_anemoneNick] fica completamente imóvel enquanto a cor some de suas bochechas. Seus olhos se voltam para Vace, do outro lado do cômodo. "Por favor, não diga coisas assim, [Name]", ela murmura. "Você só vai piorar a situação para mim."
+			
+			*** "Você merece algo melhor."
+				"Não posso falar sobre isso aqui", diz [=mem_anemoneNick], dando alguns passos para se afastar de você. "Por favor, não faça isso comigo. Eu estou com a Vace, [Name]. É assim que as coisas são. Se você é realmente meu amigo, você precisa entender isso."
+				
+				Seus olhos voltam-se para Vace. "Eu sei que ele pode parecer um pouco rude, mas ele é uma boa pessoa por dentro, eu prometo. Ele só age de forma agressiva porque se preocupa muito em manter todos seguros."
+				
+			*** "Você é um idiota, e eu tenho provas disso."
+				> proof
+				
+			*** "Tudo bem. Sinto muito."
+				[=mem_anemoneNick] acena com a cabeça. "Tudo bem, entenda. Você precisa saber. Eu estou com a Vace, entendeu? Se você é realmente meu amigo, você precisa entender isso."
+				
+				Seus olhos voltam-se para Vace. "Eu sei que ele pode parecer um pouco rude, mas ele é uma boa pessoa por dentro, eu prometo. Ele só age de forma agressiva porque se preocupa muito em manter todos seguros."
+			
+		** "Você quer que eu converse com ele?"
+			"Oh! Um..." [=mem_anemoneNick] gagueja, visivelmente surpreso. "Você não precisa fazer isso! Quer dizer, você pode, se for necessário, mas..."
+			
+			Ela cruza os braços e começa a coçar as áreas ressecadas de seus cotovelos. "Por favor, não vá simplesmente falar com ele, tudo bem? Se ele souber que eu conversei com você sobre isso..."
+			
+			-
+			
+			Ela pisca e balança a cabeça, como se estivesse se livrando de um pensamento ruim. "Sabe o que? Esquece, tudo bem? Não é nada. Tenho certeza de que ele vai voltar eventualmente. Nós dois, somos apenas amigos, certo?"
+			
+			*** "Mas eu quero ser mais."
+				~set mem_flirt_anemone
+				> confess
+				
+			*** "Ele não vale a pena, [=mem_anemoneNick]."
+				> proof
+				
+			*** "Você só precisa de um pouco de tempo."
+				Anemone olha para baixo. "Sim... espero que sim. Obrigada, [Name]."
+		
+		** "Você deve ter feito algo de errado."
+		
+			Se ele suspeita que ela está traindo, deve ser porque ela fez algo que o fez acreditar que ela estava.
+			
+			[=mem_anemoneNick] acena com a cabeça e olha para o chão. "É o que ele disse", ela responde, em voz baixa. "Acho que falo demais sobre você, ou algo assim. Tentei explicar para ele que não é bem assim, que você e eu somos apenas amigos, mas..."
+			
+			Ela suspira. "A culpa é minha", ela diz. "Eu só queria que ele me permitisse me desculpar..."
+			
+			*** "Você está certo em não confiar em mim."
+				~set mem_flirt_anemone
+				> confess
+				
+			*** "Você só precisa de um pouco de tempo."
+				Anemone olha para baixo. "Sim... espero que sim. Obrigada, [Name]."
+			
+		** "Ele é um canalha, [=mem_anemoneNick]."
+			= proof
+		
+			A cabeça de [=mem_anemoneNick] se vira em sua direção, chocada. "O-o quê? Como você pode dizer isso, [Name]?! Sim, eu sei como ele age às vezes, mas ele ainda é meu _namorado_!"
+		
+			*** Apresente evidências de que ele a insultou.
+				~if mem_anemoneVace_namecalling
+				
+				Você conta para o [=mem_anemoneNick] sobre a maneira como você fala dela quando ela não está presente.
+				
+				-
+				
+				"Eu não acredito...", ela diz, quando você termina. "Ele nunca age assim comigo. Ele é sempre tão gentil... bem, a menos que ele esteja bravo comigo, então ele simplesmente fica quieto, e..."
+				
+				> breakup
+				
+			*** Apresente evidências de que Vace fez propostas inapropriadas a você.
+				~if mem_anemoneVace_proposition
+				
+				Você conta para [=mem_anemoneNick] sobre como Vace te disse que você poderia ser a “companheira discreta” dele, enquanto ele ainda está namorando [=mem_anemoneNick].
+				
+				-
+				
+				Seus olhos estão cheios de lágrimas quando você termina de falar. "Por que você...? Por que ele...? Isso... ele nunca disse nada sobre estar infeliz comigo..." Ela solta um fungo. "V-você não fez isso, certo?"
+				
+				Você a tranquiliza, assegurando que você não fez isso.
+
+				> breakup
+				
+			*** Apresente evidências de sua crueldade com outras pessoas.
+				~if mem_anemoneVace_cruel OR mem_anemoneVace_psychopath
+				
+				Você conta para a [=mem_anemoneNick] sobre como você viu Vace extravasar sua raiva em pessoas indefesas. Ela ouve, horrorizada.
+				
+				-
+				
+				"Eu... eu não sabia", ela diz, quando você termina. "Ele nunca age assim comigo. Ele é sempre tão gentil..."
+				
+				O rosto dela empalidece. "Bem, a menos que ele esteja bravo comigo... e se ele ficar bravo comigo daquela maneira, [Name]?"
+				
+				> breakup
+				
+			*** "A forma como ele te trata não é saudável."
+				~ifd skill_persuasion >= 30 or skill_empathy >= 30
+				
+				As sobrancelhas de [=mem_anemoneNick] se franzem. "O que você quer dizer, [Name]?"
+				
+				**** "Você _gosta_ quando ele te acusa?"
+				
+					[=mem_anemoneNick] franze a testa. "Não, obviamente. Qual a relação disso com qualquer coisa?"
+					
+					***** "O problema não é você, é ele."
+					
+						Você diz a ela que ela não deveria ter que se provar constantemente para a Vace.
+				
+						"Eu... nunca tinha pensado nisso dessa forma", responde [=mem_anemoneNick]. "É como se... nós tivéssemos essa discussão o tempo todo... ele fica irritado porque acha que eu estive falando com alguém por muito tempo, ou porque eu disse algo que o deixou incomodado."
+						
+						****** "E quando você fala com ele sobre isso?"
+						
+							"Bem... ele fica muito chateado porque _eu_ estou chateada com ele, e então _eu_ tenho que me desculpar e tranquilizá-lo, dizendo que o amo, e sempre acontece essa _situação_ toda..."
+							
+							Ela suspira. "Estou tão cansada disso, sabe? Não sei mais o que fazer. Não sei se existe mais alguma coisa que eu _possa_ fazer."
+							
+							> breakup
+						
+			*** "Eu simplesmente acho que ele não é a pessoa certa para você."
+				~set love_anemone--
+				
+				"É só isso?" diz [=mem_anemoneNick], incrédula. "Ele não é _adequado_ para mim? O que você sabe, [Name]? Você está... você está apenas com _ciúmes_ do que nós temos."
+			
+				"Eu sei que ele _...é meio bruto...,_ mas ele é uma boa pessoa por dentro, eu prometo. Ele só fica agressivo por causa de certas coisas porque se importa muito em manter todos seguros."
+
+	*= breakup
+		~set !mem_anemoneVace_date
+		~set mem_fight_vace++
+		~set mem_anemoneVace_vaceDumped
+		~set mem_anemoneVaceBreakup
+		~call cheevo(love_break_up_anemone_vace)
+		
+		[=mem_anemoneNick] enxuga os olhos. "Eu não sei o que pensar", ela diz. "Vou conversar com ele sobre isso e ver o que ele tem a dizer. Ele merece ter a chance de se explicar, mas..."
+		
+		Seu olhar volta rapidamente para Vace. "Não sei se ele conseguirá."
+		
+		Ela lhe dá um abraço rápido. "Obrigada por conversar comigo sobre isso, [Name]. Você é minha melhor amiga em todo o planeta."
+
+	
+=== anemone10Ultimate ==============================================
+	~if chara = anemone
+	~if love_anemone >= 100
+	~if age >= 17
+	~if !mem_anemoneVace_cheat
+	
+	~set bg = garrison
+	~set midleft = anemone
+	
+	Você vai para a guarnição procurando por [=mem_anemoneNick], mas ela te encontra primeiro, pulando em você e envolvendo seu braço em volta dos seus ombros. "Amigo! Camarada! Companheiro!", ela exclama. 
+	
+	Ela se aproxima, sorrindo amplamente com uma energia quase incontrolável. "Se eu não fizer algo um pouco ousado, vou enlouquecer", ela diz, em um tom baixo para que apenas você possa ouvir. "Todo mundo está tão estressado e eu sinto que..."
+	
+	-
+	
+	Ela inspira profundamente e morde o lábio. "Sinto que preciso fazer algo _radical_. Quero tirar a roupa e subir até o topo da colônia e gritar até que alguém me faça parar. É como se eu tivesse baratas na cabeça."
+	
+	"Então, tive uma ideia", ela continua, "e preciso que você venha comigo para que eu não desista."
+	
+	-
+	
+	~set bg = garrison
+	~set speaker = none
+	
+	[=mem_anemoneNick] guia você por um dos corredores menos utilizados da base militar até que você chegue a uma pequena sala. Dentro, há duas cadeiras de barbeiro e uma mesa ao lado de algumas máquinas que parecem perigosas, mas são delicadas. Uma mulher forte, com o cabelo raspado, levanta a cabeça de sua leitura em um dispositivo holográfico. 
+	
+	"E aí, Anemone? Já quer dar uma aparada nessa lateral da cabeça?"
+	
+	-
+	
+	~set midleft = anemone
+	~set speaker = anemone
+	
+	[=mem_anemoneNick] balança a cabeça e aperta sua mão com força. "Não... eu quero fazer uma tatuagem", ela diz. "Você consegue fazer isso?"
+	
+	-
+	
+	~set speaker = none
+	
+	A mulher gesticula para dispensar seu dispositivo holográfico e retira um livro grosso de trás do balcão. Você e [=mem_anemoneNick] se aproximam, maravilhados ao ver o _papel_ de verdade, que se abre para exibir uma seleção de desenhos para tatuagens.
+	
+	"Antigamente, o que eu fazia aqui era só cortes bem curtos e tatuagens militares, e tingia o cabelo daquela menina chamada Nomi", disse a mulher. "Mas desde que vocês chegaram, não são apenas vocês que vêm procurando algo um pouco mais artístico." Ela sorriu. "Dêem uma olhada e vejam o que eu posso fazer."
+	
+	-
+	
+	~set speaker = anemone
+	
+	Você e [=mem_anemoneNick] folheiam as páginas com reverência.
+	
+	"Eu estava pensando...", ela disse em voz baixa, passando os dedos por uma coroa de espinhos, "Eu quero algo que me lembre que Vertumna é minha casa, e que todos que estão aqui são meu povo. Algo que me lembre o porquê de eu lutar."
+	
+	Ela lhe lança um sorriso, com uma timidez incomum. "Eu quero algo que me conecte a _você_", ela diz, desviando o olhar enquanto suas bochechas ficam vermelhas. "De todas as pessoas aqui... você é a pessoa que mais importa para mim."
+	
+	-
+	
+	Os olhos dela se arregalam. "Não, espere! Deveríamos fazer tatuagens _combinando_!" ela exclama. "Vamos lá! O que você acha?"
+	
+	* "Sim, claro!"
+		
+		"Com certeza!" [=mem_anemoneNick] exclamou, erguendo o punho. "O que devemos comprar?"
+		
+		> choice
+	
+	* "Eu não quero fazer uma tatuagem."
+		
+		[=mem_anemoneNick] fica em silêncio por alguns segundos, e é visível que ela está perdendo o ritmo. "Ah", ela diz, eventualmente, "bem, tudo bem. É o seu corpo."
+		
+		Ela sorri. "Mas você pode segurar minha mão!"
+		
+		> notattoo
+		
+	* "O que você acha disso?"
+		~if mem_anemoneVace_date
+		
+		[=mem_anemoneNick] fecha os lábios. "Bem... ele provavelmente ficará chateado por eu não ter perguntado a ele, mas..."
+		
+		Ela pega sua mão e aperta-a gentilmente. "Ele terá que lidar com isso. Você é minha melhor amiga, não importa o que ele diga."
+		
+		>>>
+		
+	*= choice
+
+		O livro com os desenhos de tatuagens está à sua frente. O que você gostaria de fazer?
+		
+		** O logotipo da Stratospheric, cercado por facas.
+		
+			"Uau, que incrível", diz [=mem_anemoneNick]. "É... para lembrar de todos que perdemos! Isso é fantástico."
+			
+			*** "Sim, vamos fazer isso!"
+				~set mem_tattoo = strato
+		
+				> continue
+				
+			*** "Não, é outra coisa..."
+			
+				> choice
+		
+		** Os nomes um do outro.
+			
+			"Uau", [=mem_anemoneNick] exala. "Isso é _muito_ intenso. Quer dizer, _sim_, com certeza, obviamente eu quero entrar em batalha com o seu nome comigo!"
+		
+			*** "Sim!"
+				~set mem_tattoo = name
+		
+				> continue
+				
+			*** "Não, é outra coisa..."
+			
+				> choice
+		
+		** Cogumelos crescendo a partir de um crânio humano.
+			~set speaker = none
+			
+			O tatuador acena com a cabeça. "Esse estilo de arte costumava ser chamado de _memento mori_. Ele serve para lembrar a pessoa que a usa de que deve permanecer humilde, porque a morte é inevitável. É isso que você quer?"
+			
+			[=mem_anemoneNick] acena para você com entusiasmo.
+			
+			*** "Sim!"
+				~set mem_tattoo = skull
+		
+				> continue
+				
+			*** "Não, é outra coisa..."
+			
+				> choice
+			
+		** “Sóis” para representar os dois sóis de Vertumna.
+		
+			[=mem_anemoneNick] bate as mãos com força no livro de projetos. "Sim! Com certeza!" ela exclama. "Isso é perfeito! Vamos fazer!"
+			
+			*** "Sim!"
+				~set mem_tattoo = sun
+		
+				> continue
+				
+			*** "Não, na verdade, é outra coisa..."
+			
+				> choice
+			
+		** Uma espada e um escudo. 
+		
+			"Uau!" [=mem_anemoneNick] exclama. "Como cavaleiros?! Isso é incrivelmente _fantástico_! Você quer ser a espada ou o escudo?"
+			
+			*** "Eu pegarei a espada."
+				~set mem_tattoo = sword
+				
+				> continue
+				
+			*** "O escudo."
+				~set mem_tattoo = shield
+				
+				> continue
+				
+			*** "Na verdade, não importa."
+		
+				> choice
+	
+	*= continue
+		~set card = anemone3
+		
+		~set speaker = none
+		
+		Você se senta na cadeira de tatuagem e expõe seu braço direito. O tatuador, que também é barbeiro, transfere o desenho para sua pele e liga a máquina, que começa a vibrar de forma alarmante. Você e [=mem_anemoneNick] olham para a máquina, com os olhos arregalados.
+		
+		"Acho que vocês, crianças, nunca viram tecnologia terrestre, não é?", ela disse, preparando a arma. "A tatuagem é uma das artes humanas mais antigas, então não há muito que hologramas e replicadores possam melhorar. O que eu faço aqui nos lembra que, mesmo estando aqui, entre as estrelas, somos apenas seres biológicos com pensamentos."
+		
+		** Supere os desafios à sua maneira.
+			~ifd skill_toughness > 30
+			~set speaker = anemone
+			
+			É um pouco desconfortável quando o tatuador pressiona a agulha contra a sua pele e começa o trabalho, mas você é bem resistente. [=mem_anemoneNick] parece um pouco pálido enquanto o sangue começa a se acumular ao redor da agulha, e segura sua mão.
+		
+			"Isso é incrível", ela suspira, enquanto o desenho começa a se formar na sua pele.
+			
+			> continue2
+			
+		** Isso vai doer muito...
+			~set speaker = anemone
+		
+			AI! _Dói_ muito quando o tatuador pressiona a agulha contra a sua pele e começa o trabalho. Você se assusta, e [=mem_anemoneNick] ri enquanto segura sua mão para te estabilizar.
+		
+			"Isso é incrível", ela suspira, enquanto o desenho começa a se formar na sua pele.
+		
+			> continue2
+		
+	*= continue2
+	
+		Leva cerca de uma hora para o tatuador fazer os primeiros traços marcantes do seu desenho. O dispositivo [=mem_anemoneNick] permanece em contato com sua pele durante todo o processo. Quando o artista se afasta para se alongar, o dispositivo [=mem_anemoneNick] se aproxima e emite um som.
+		
+		"Isso é simplesmente incrível!", diz [=mem_anemoneNick]. "É a coisa mais legal que já fizemos. Isso é _épico_."
+		
+		-
+		
+		Ela olha para você. "Eu disse o que quis dizer", ela diz, com a voz um pouco embargada. "Você é minha melhor amiga neste mundo. Você... você sempre esteve ao meu lado. E eu sempre estarei ao seu lado, não importa o que aconteça. Nos bons e nos maus momentos."
+		
+		[=mem_anemoneNick] espirra, depois parece constrangido. "Nossa! Está muito empoeirado aqui."
+		
+		-
+		
+		~set bg = none
+		
+		A tatuadora retorna e finaliza a sua tatuagem, e então passa para o desenho [=mem_anemoneNick]. Ela suporta bem a dor, embora às vezes aperte sua mão com tanta força que quase machuca.
+
+		> continue3
+		
+	*= notattoo
+	
+		~set speaker = anemone
+		
+		[=mem_anemoneNick] folheia o livro de desenhos e, eventualmente, escolhe o que parece ser um crânio de _unisaurio_ com chamas vermelhas e amarelas saindo das órbitas dos olhos. "É _muito legal_, não é?", ela pergunta, orgulhosa de si mesma.
+		
+		É algo interessante, com certeza!
+		
+		-
+		
+		~set speaker = none
+		
+		Ela senta-se na cadeira de tatuagem e expõe seu braço direito. O tatuador, que também é barbeiro, transfere o desenho para a pele dela e liga a máquina, que começa a vibrar de forma alarmante. Você e [=mem_anemoneNick] olham para a máquina, boquiabertos.
+			
+		"Acho que vocês, crianças, nunca viram tecnologia terrestre, não é?", ela disse, preparando a arma. "A tatuagem é uma das artes humanas mais antigas, então não há muito que hologramas e replicadores possam melhorar. O que eu faço aqui nos lembra que, mesmo estando aqui, entre as estrelas, somos apenas seres biológicos com pensamentos."
+		
+		-
+		~set speaker = anemone
+		
+		Leva cerca de uma hora para o tatuador aplicar os primeiros traços marcantes no desenho da tatuagem de [=mem_anemoneNick]. [=mem_anemoneNick] segura a mão dela durante todo o processo, apertando-a quando a dor se torna muito intensa, mas ela não reclama. Quando o artista se afasta para se alongar, [=mem_anemoneNick] se aproxima e solta um suspiro.
+			
+		"Isso é simplesmente incrível!", diz [=mem_anemoneNick]. "É a coisa mais legal que eu já fiz. Isso é _épico_."
+			
+		-
+			
+		Ela olha para você. "Eu disse o que quis dizer", ela diz, com a voz um pouco embargada. "Você é minha melhor amiga neste mundo. Você... você sempre esteve ao meu lado. E eu sempre estarei ao seu lado, não importa o que aconteça. Nos bons e nos maus momentos."
+			
+		[=mem_anemoneNick] espirra, depois parece constrangido. "Nossa! Está muito empoeirado aqui."
+		
+		> continue3
+		
+	*= continue3
+	
+		~set bg = bedroom
+		~set left = anemone
+			
+		[if mem_tattoo]
+			Depois, você volta para o seu quarto para relaxar e admirar sua coragem. A [=mem_anemoneNick] se joga na sua cama e você a acompanha, tomando cuidado com o seu braço dolorido e as tatuagens recém-feitas.
+		[else]
+			Depois, você volta para o seu quarto para relaxar e admirar a coragem de [=mem_anemoneNick]. Ela se joga na sua cama e você a acompanha, tomando cuidado com a tatuagem recém-feita dela.
+		[end]
+		
+		"Não acredito que fizemos isso!", ela exclama, batendo os pés no ar. "Foi incrível!"
+		
+		-
+		
+		Ela se vira para você e empurra o cabelo _desgrenhado_ para trás do ombro. "Obrigada por ter vindo comigo", ela diz, com _seriedade_. "Provavelmente, eu não teria feito isso se você não estivesse lá, e então, provavelmente, eu teria feito algo _imprudente_."
+		
+		Ela ri, de forma desinibida e sem constrangimento. "Bem, ainda mais ousada!"
+		
+		** "Eu faria qualquer coisa por você."
+			~set mem_flirt_anemone
+			
+			[if mem_anemoneVace_date]
+				[=mem_anemoneNick] fica em silêncio. "Eu..." ela começa, mas desvia o olhar. Seu corpo está tenso. "Eu sei que você provavelmente não gosta dele, mas eu estou namorando o Vace. Ele é uma pessoa difícil de amar, mas quando você o conhece melhor... ele não é tão ruim assim."
+				
+				Ela sorri tristemente. "Eu gostaria que você parasse de dizer coisas que o fazem ficar bravo comigo."
+			[else if mem_date_anemone]
+				[=mem_anemoneNick] cora e te abraça. "Oh, [Name]..."
+			[else]
+				[=mem_anemoneNick] cora e esconde o rosto nas mãos. "[Name]!", ela exclama. "Não torne isso estranho!"
+			[end]
+			
+		** "Claro. Somos melhores amigos."
+		
+			[=mem_anemoneNick] sorri abertamente para você. "Com certeza."
+			
+
+/******************************************************************************* }*/
+/** Anemone - Low Priority ***********************************************************/
+/******************************************************************************* {*/
+
+=== anemoneRepeat ==============================================
+	~if chara = low_anemone
+	~if repeat
+
+	[if week < 10-quiet-3]
+		"Eu não quero ir para a escola", resmunga [=mem_AnemoneNick], "mas acho que temos que..."
+		
+		"Você sabe como chegar lá, certo? Pela porta no setor de engenharia, atrás de mim. Sabe, aquela construção grande com os foguetes em cima", ela ri. "Eu também fiquei confusa no começo... Nunca tinha visto a nave por _fora_ antes!"
+		
+	[else if age == 10]
+		
+		[if season = pollen && mem_dead_tammy]
+		
+			[=mem_AnemoneNick] está estranhamente quieta hoje. Ela está sentada no banco de reservas da quadra de esportes, brincando com uma boneca feia de cabelos vermelhos.
+			
+			"A Tammy me deu isso", ela suspira. "Eu meio que a mandei embora, porque eu não gosto de brincar com bonecas. Por que eu tive que ser tão má com ela?"
+		
+		[else]
+			
+			[if random!]
+				[=mem_anemoneNick] depende de você.
+				
+				"Oi - [Name]-" ela diz, ofegante, tentando recuperar o fôlego. Ela sorri.
+				
+				"No navio, os adultos sempre dizem: 'Sem correr, Anêmona! Sem correr!' Mas lá fora, há tanto _espaço_! Posso correr por 5 minutos em uma direção! E ainda mais, depois que os tratores robóticos limparem o terreno para as plantações!"
+				
+			[else]
+				[=mem_anemoneNick] está correndo pelo campo de esportes, tocando a mão no chão em cada canto.
+				
+				"Dezoito!", ela conta. "Dezenove!"
+				
+				Quando ela completa vinte anos, ela se joga na grama e verifica seu dispositivo holográfico.
+				
+				"Estou treinando!" ela explica. "Meu irmão mais velho, Kom, diz que preciso aclimatar minhas pernas ao planeta se quiser ser capitão de time como ele!"
+				
+			[else]
+				[=mem_anemoneNick] segura a barriga ao se aproximar. "O ar daqui faz _você_ sentir fome o tempo todo, ou é só comigo?", ela pergunta. "Eu sinto que poderia comer uma árvore inteira de cogumelos. É... _aaaaomph!_"
+				
+				Ela faz de conta que está colocando um cogumelo gigante inteiro na boca.
+				
+			[else if season == pollen]
+				"Você está treinando para as Festas de Vertumno?", pergunta [=mem_anemoneNick] assim que você se aproxima. "Vai ter um festival na estação das Secas, e eles estão organizando uma competição de robôs lutadores! Eu vou participar!"
+				
+			[elseif season = glow]
+				[=mem_AnemoneNick] pisca para você na escuridão. "É tão... assustadoramente incrível...", ela sussurra. "É perfeito para o jogo de esconde-esconde!"
+				
+			[else if season = dust]
+				[=mem_AnemoneNick] está caída na terra, suando e ofegante. "Está! Tão! Quente!", ela reclama. "Como é que eu vou conseguir correr nessas condições!"
+		
+			[end]
+			
+		[end]
+		
+	[elseif age == 11]
+		[if random!]
+			[=mem_anemoneNick] está correndo pelo campo de esportes. "A Kom diz que a parte mais importante do treinamento de defesa é saber quando recuar", ela resmunga enquanto corre.
+		
+			"Que bom que sou tão bom em correr!"
+			
+		[else]
+			[=mem_anemoneNick] rola uma fruta “bobber” pelo braço e a lança em sua direção com o cotovelo, e então come uma delas enquanto observa as equipes de construção trabalhando nas paredes.
+			
+			"Que legal, não é?", ela diz. "Em breve, este lugar vai parecer uma verdadeira colônia!"
+			
+		[else]
+			[=mem_anemoneNick] estende as palmas das mãos em sua direção, demonstrando entusiasmo. "[Name], olha!"
+			
+			As palmas das mãos dela estão cobertas por uma coleção de arranhões e escamas azuladas. "Estou ficando mais forte a cada dia!"
+			
+		[else if season = wet]
+			[=mem_anemoneNick] espreita por baixo da cobertura do abrigo e faz uma careta.
+			
+			"Que estação chuvosa irritante. Que planeta irritante", ela resmunga. "Eu só quero ir brincar!"
+			
+		[else if season = glow]
+			[=mem_anemoneNick] ilumina você com sua lanterna frontal enquanto você se aproxima. "Você já aprendeu código Morse?", ela pergunta, dando uma risadinha. "A Kom disse que, se eu escrever uma palavra obscena, minha lanterna vai se soltar e cair!"
+			
+		[else if season = quiet]
+			[=mem_anemoneNick] está com a boca aberta para o céu, pegando flocos da estranha 'neve' que cai do céu. "Picante!" ela ri. "Entendeu? Picante? Como Tangente? Era assim que costumávamos chamá-la, lembra?"
+			
+		[else if season = pollen]
+			[=mem_anemoneNick] ofega enquanto corre até você e se curva, apoiando as mãos nos joelhos. "Eu... _ofegante_... vou tentar bater o recorde de distância da categoria juvenil no Vertumnalia deste ano."
+		
+		[end]
+		
+	[elseif age == 12]
+		[if random!]
+			[=mem_anemoneNick] levanta os olhos do seu dispositivo holográfico e suspira dramaticamente ao te ver se aproximando. "Nossa, odeio ter que estudar!", ela exclama, cutucando a tela. "Por que eu preciso fazer isso?"
+			
+		[else]
+			Uma bola de esportes voa por cima da sua cabeça. "Atenção!" [=mem_anemoneNick] ri, enquanto corre até você. "É o que diziam na Terra quando uma bola ia em direção à multidão. Eu gostei!"
+			
+		[else]
+			Você se aproxima de [=mem_anemoneNick] no momento em que ela está prestes a morder um sanduíche do tamanho da cabeça dela. "Minha mãe diz que estou prestes a entrar em uma fase de crescimento", ela diz, mastigando com a boca aberta. "Ela diz que eu tenho um apetite enorme."
+			
+		[else]
+			Você não verá algo como [=mem_AnemoneNick]...
+			
+			...ela te vê primeiro!
+			
+			"Peguei!" ela exclama, pulando atrás de você. "Agora é você!"
+			
+		[else if season = pollen]
+			[=mem_anemoneNick] espirra oito vezes em rápida sucessão ao se aproximar. "Arggh!", exclama. "Eu odeio esse pólen! Como posso treinar nessas condições?"
+			
+		[else if season = wet]
+			[=mem_anemoneNick] faz uma careta enquanto observa a chuva cair. "Eu vou fazer isso", ela murmura. "Não me importo se meu cabelo parecer um ninho de passarinho depois. Se for isso que vai acontecer, então que aconteça."
+			
+		[else if season = quiet]
+			[=mem_AnemoneNick] está construindo algo que poderia ser um boneco de neve, se só não nevasse aqui. A massa começa a se soltar para o lado, e ela faz beicinho. "Não está grudenta o suficiente..."
+		
+		[end]
+		
+	[elseif age == 13]
+	
+		[if random!]
+			"Vinte, vinte e um, vinte e dois..." [=mem_anemoneNick] conta, batendo uma bola esportiva no joelho. "Vinte e quatro, vinte e cinco, vinte e seis... ah, olá, [Name]!"
+			
+			Ela coloca a bola esportiva sob o braço e sorri para você. "Tudo bem?"
+			
+		[else]
+			[=mem_AnemoneNick] está comendo um recipiente cheio de pedaços de melancia. "Minha mãe é meio mandona, mas ela faz um almoço delicioso", ela diz, oferecendo um pedaço para você. "É preciso manter a energia!"
+			
+		[else]
+			[=mem_AnemoneNick] está sentada no banco dos jogadores, com os pés apoiados na beirada. "Oi, [Name]! Tudo bem?"
+			
+		[else if season = pollen]
+			Você vê a [=mem_anemoneNick] carregando recipientes pesados cheios de areia. "Estou me preparando para o festival Vertumnalia deste ano!", ela diz, resmungando enquanto coloca um recipiente no ombro. "Eu vou ser a mais forte este ano, com certeza!"
+		
+		[elseif season = dust]
+			Você se aproxima de [=mem_anemoneNick] no momento em que ela está despejando uma cantimplora de água na cabeça. "Uau!" ela exclama. "Está _quente!_" 
+			
+		[end]
+		
+	[elseif age == 14]
+		
+		[if random!]
+			[=mem_anemoneNick] coça a bochecha, então faz uma careta ao ver alguns fragmentos de escamas azuis se soltando. "Que droga de espinhas", ela murmura. "Além de tudo mais, ainda tenho isso?"
+			
+		[else]
+			[=mem_anemoneNick] te agarra pelos ombros. "[Name], você tem que me ajudar", ela diz, com urgência. "Minha mãe não para de falar sobre como todos nós vamos ter que começar a ter filhos, e ela fica com essa _cara_. Eu não quero ter nenhum filho 'skungie'!"
+			
+			[=mem_AnemoneNick] estremece com todo o corpo. "Por que eu tenho que estar em um corpo de garota, afinal? Eu sou mais forte e resistente do que muitos garotos, e ninguém está dizendo a _eles_ que eles têm que ter filhos."
+			
+		[else]
+			[=mem_AnemoneNick] está prendendo seu cabelo para que não caia no rosto. "Ah, oi, [Name]", ela diz, com um elástico de cabelo na boca. "Estou prestes a sair para correr. Quer vir?"
+			
+		// [else]
+			// [=mem_AnemoneNick] shifts uncomfortably, picking at something under her shirt. "Stupid boobs," she mutters under her breath. "Who asked for 'em, really."
+			
+		[else if mem_starve]
+			"Yeeeeeeeeaaaaaaaaaaaaaaargh!" [=mem_AnemoneNick] exclama, segurando a barriga. "Estou! Com! Muita! Fome!"
+			
+		[else if season = pollen && !mem_starve]
+			"Ei, [Name]! Dá uma olhada nisso!"
+			
+			[=mem_AnemoneNick] flexiona os bíceps e olha para você. É evidente que ela tem se dedicado aos exercícios. "Eu vou _destruir_ a concorrência no Vertumnalia este ano! Este é o meu ano!"
+		
+		[else if season = pollen && mem_starve]
+			[=mem_AnemoneNick] faz beicinho enquanto empurra uma bola esportiva com o pé. "Acho que não vai ter uma festa da colheita este ano", ela diz, "mas mesmo assim, é uma pena."
+			
+		[else if season = glow]
+			[=mem_AnemoneNick] olha para o céu escuro, e seu rosto é iluminado apenas pelo brilho estranho de alguns cogumelos próximos. "Você já sente que algo ruim está prestes a acontecer?", ela pergunta. "Como se estivéssemos aqui há tanto tempo que algo inevitavelmente vai acontecer?"
+			
+			Ela pisca e olha para você, esboçando um sorriso torto. "Ah, eu só estava brincando", ela diz. "Com pessoas como meu irmão mais velho nos protegendo, não temos nada a temer, certo?"
+			
+		[end]
+		
+	[elseif age == 15]
+		[if random!]
+			[=mem_AnemoneNick] não emite nenhum som à medida que você se aproxima.
+			
+		[else]
+			[=mem_AnemoneNick] está chutando uma bola esportiva de forma apática. Depois de um tempo, ela pega a bola e simplesmente olha para as paredes da colônia, perdida em seus pensamentos.
+			
+		[else]
+			[=mem_AnemoneNick] mexe com seu cortador de plástico de defesa pessoal. "Nunca pensei que realmente usaria um desses," ela diz, baixinho. "Acho que todos nós temos que estar prontos para nos defender, agora."
+			
+		[else if !story_anemone6Defend]
+			[=mem_AnemoneNick] está examinando alguns documentos que parecem oficiais em seu dispositivo holográfico, e os ignora ao perceber sua aproximação. "Olá, [Name]", ela diz.
+			
+		[else if mem_newShip]
+			[=mem_AnemoneNick] observa todos os novos soldados que chegaram à Heliosfera. "Eles parecem tão... legais", ela murmura. "Por que não agimos mais como esses caras desde o início?"
+			
+		[else if mem_newShip]
+			Você e [=mem_AnemoneNick] observam um grupo de soldados de Helio passar correndo, com Vace na frente. "Você _viu_ aquele cara?", ela pergunta, quando eles já estão longe o suficiente para não serem ouvidos. "Ele... é meio atraente, não é?"
+			
+		[else if season = pollen]
+			"Não sei se vou fazer alguma coisa para a festa de Vertumnalia este ano", diz [=mem_AnemoneNick], cruzando os braços fortes. "Eu sei que o Kom não gostaria que eu parasse só por causa dele, mas não me sinto bem com isso."
+			
+		[else if season = glow]
+			[=mem_AnemoneNick] está na beira, olhando constantemente para as paredes. "Eu só... sabe... nós precisamos estar preparados, certo?", ela diz, com seriedade. "Eles podem aparecer a qualquer momento..."
+			
+			Uma porta se abre com estrondo em algum lugar, e [=mem_AnemoneNick] se assusta, levando a mão ao seu _dispositivo_ de defesa pessoal. "Meu _Deus_..." ela murmura. "Se controle, Nemmie."
+		
+		[end]
+		
+	[elseif age == 16]
+	
+		[if random!]
+			[=mem_AnemoneNick] se separa do seu grupo e o cumprimenta com um aceno de cabeça. "Tudo bem, [Name]?"
+			
+		[else]
+			[=mem_AnemoneNick] toma um grande gole de sua cantimplora, suspira e passa a parte de trás da mão sobre a boca. "Nossa, [Name], essa rotina de treinamento é difícil."
+			
+		[else]
+			Você vê [=mem_AnemoneNick] conversando com Vace. Ele sorri calorosamente e lhe dá um tapinha no ombro, e ela fica vermelha, gaguejando um adeus enquanto ele se afasta.
+			
+			"Oh, olá, [Name]", ela diz quando você se aproxima.
+			
+		[else]
+			[=mem_AnemoneNick] está encostada na cerca que delimita o pátio de treinamento ao ar livre, observando os soldados se exercitarem. Mais especificamente, ela está observando Vace.
+			
+			Você a cutuca no braço, e ela se assusta e ri de forma estranha. "Tudo bem, [Name]?"
+			
+		[else if season = pollen]
+			"Você sabia que o festival de Helios não tem a celebração de Vertumnalia?" diz [=mem_AnemoneNick]. "Acho que faz sentido. É um festival da colheita, imagino. Vou ter que treinar muito mais este ano para compensar toda essa competição."
+			
+		[else if season = dust]
+			[=mem_AnemoneNick] levanta a barra da camisa para limpar o rosto. "Estou treinando nesse calor há seis anos", ela diz, sorrindo de forma travessa. "Tenho a vantagem de jogar em casa!"
+		
+		[else if season = glow]
+			[=mem_AnemoneNick] permanece completamente imóvel, observando as paredes da colônia. "As coisas são muito diferentes de dois anos atrás", ela diz, "mas ainda não consigo esquecer."
+			
+		[end]
+			
+	[elseif age == 17]
+	
+		[if random!]
+			Você vê a [=mem_AnemoneNick] devorando alguns alimentos perto da guarnição. "Eu cochilei durante o intervalo do almoço e acabei sem tempo para comer", ela diz. "Tenho muito o que fazer."
+			
+		[else]
+			"Eu continuo tentando me convencer de que nem todo mundo precisa lutar contra os alienígenas", diz [=mem_AnemoneNick], olhando para a estrada que leva à colônia, aos jardins e às estufas hidropônicas. "Mas eu _não consigo suportar_ quando o Cal fala sobre como todos nós precisamos cantar e nos dar bem. Ele é tão _burro_."
+			
+		[else]
+			[=mem_AnemoneNick] está fazendo agachamentos no pátio de treinamento. "Trinta... trinta e um... ah, olá, [Name]!"
+			
+			Ela se levanta e estica as pernas. "Quer desafiar a Rainha dos Agachamentos?"
+			
+		[else]
+			Você se depara com [=mem_AnemoneNick] sentada em um banco, com seu rifle pendurado sobre os joelhos, enquanto ela observa a paisagem distante. Ela se vira e presta atenção ao te ver.
+			
+			"Olá, [Name]", ela diz. "Em que posso ajudar?"
+		
+		[else]
+			Você vê [=mem_AnemoneNick] jogando dardos com um grupo de outros soldados. Ela arremessa uma dardo e ela atinge bem no meio de um... bem, _cabeça_ não é a palavra certa, mas os soldados a aplaudem e batem palmas nas suas costas.
+			
+			Ela se afasta do grupo e coloca o braço sobre o seu ombro. "Você viu isso, [Name]?"
+		
+		[else if mem_tammyPregnant]
+			"Você acredita que a Tammy está _grávida?_" diz [=mem_AnemoneNick] enquanto você se aproxima.
+			
+			[=mem_AnemoneNick] estremece. "Prefiro que seja ela, que nojo."
+		
+		[else if mem_anemoneVace_date]
+			Você sente o peso de um olhar sobre você enquanto se aproxima de [=mem_AnemoneNick]. Ao olhar ao redor, você vê Vace te encarando com uma expressão suspeita.
+			
+			"Olá, [Name]!" diz [=mem_AnemoneNick], cumprimentando você com um sorriso. "Tudo bem?"
+			
+		[else if mem_anemoneVace_date]
+			[=mem_AnemoneNick] está sorrindo para o seu dispositivo holográfico e acena para dispensar uma mensagem holográfica enquanto você se aproxima. "Eu não acho que já conversei tanto com _ninguém_ quanto converso com Vace. Sinto que posso falar com ele sobre qualquer coisa, sabe?"
+			
+		[else if mem_date_vace]
+			[=mem_AnemoneNick] lhe lança um sorriso hesitante ao se aproximar e olha ao redor para ter certeza de que ninguém está por perto. "Oi, tudo bem? Porque... eu _sei_ como o Vace trata as pessoas com quem ele está. Se você precisar conversar, pode contar comigo."
+			
+		[else if mem_date_anemone]
+			[=mem_AnemoneNick], que geralmente tem uma expressão séria, sorri ao te ver. "[Name]! Que bom te ver", ela diz, dando-lhe um beijo rápido. "Eu estava pensando em você."
+		
+		[else if season = glow]
+			[=mem_AnemoneNick] ajusta a alça do seu rifle. "Não se preocupe, [Name]", ela diz, com uma expressão séria. "Eu vou te proteger."
+			
+		[end]
+		
+	[elseif age == 18]
+	
+		[if random!]
+			Você encontra [=mem_AnemoneNick] perto da lateral da fortaleza, encostada na parede com os olhos fechados. Você chama o nome dela e ela acorda assustada, levando a mão ao rifle. "O- o que? O que está acontecendo? Eles estão aqui?"
+			
+		[else]
+			[=mem_AnemoneNick] boceja ao se aproximar. "Hhhh... desculpe, [Name]", ela diz, cobrindo a boca. "Noite longa. Madrugada. Você sabe como é."
+			
+		[else]
+			[=mem_AnemoneNick] está observando alguns dos outros soldados praticando combate corpo a corpo. "Nossa", ela diz, "espero que nunca tenhamos que fazer isso de verdade. Parece uma ideia ruim."
+			
+		[else]
+			Você se depara com [=mem_AnemoneNick] sentada em um banco, com seu rifle pendurado sobre os joelhos, enquanto ela observa a paisagem distante. Ela se vira e presta atenção ao te ver.
+			
+			"Olá, [Name]", ela diz. "Em que posso ajudar?"
+			
+		[else if mem_tammyBaby]
+			"Acho que o filho da Tammy é bem bonitinho", diz [=mem_AnemoneNick]. "Se você for do tipo que gosta disso."
+	
+		[else if mem_anemoneVace_date]
+			[=mem_AnemoneNick] parece estar absorta em seu dispositivo holográfico quando você se aproxima. "Espere um pouco, [Name]", ela diz. "Preciso terminar essa mensagem para Vace. Ele fica tão _irritadiço_ se eu não responder imediatamente."
+			
+		[else if mem_anemoneVace_date]
+			[=mem_AnemoneNick] parece estar confusa. "Como saber se alguém ainda gosta de você?", ela pergunta. "Eu não entendo essas coisas de namoro."
+			
+		[else if mem_date_vace]
+			[=mem_AnemoneNick] lhe lança um sorriso hesitante ao se aproximar e olha ao redor para ter certeza de que ninguém está por perto. "Oi, tudo bem? Porque... eu _sei_ como o Vace trata as pessoas com quem ele está. Se você precisar conversar, pode contar comigo."
+			
+		[else if mem_date_anemone]
+			[=mem_AnemoneNick], que geralmente tem uma expressão séria, sorri ao te ver. "[Name]! Que bom te ver", ela diz, dando-lhe um beijo rápido. "Eu estava pensando em você."
+	
+		[else if season = glow]
+			[=mem_AnemoneNick] ajusta a alça do seu rifle. "Não se preocupe, [Name]", ela diz, com uma expressão séria. "Eu vou te proteger."
+			
+		[end]
+		
+	[elseif age == 19]
+		
+		[if random!]
+			[=mem_AnemoneNick] olha fixamente para as paredes, com uma expressão impassível. Ela mal demonstra reconhecer a sua presença.
+			
+		[else]
+			[=mem_AnemoneNick] está parada ao lado de alguns outros soldados. Ela acena para você quando você se aproxima.
+			
+		[else]
+			Você encontra a [=mem_AnemoneNick] perto da lateral da fortaleza, com a cabeça apoiada no braço. Ela se afasta da parede ao te ver se aproximando e esfrega os olhos. "O que aconteceu, [Name]? Alguém precisa de mim?"
+			
+		[else]
+			[=mem_AnemoneNick] lhe dedica um pequeno sorriso ao se aproximar. "Ainda há muito a ser feito antes do pôr do sol. Mas, se precisar de mim, estarei por aqui."
+			
+		[else if mem_anemoneVace_date]
+			[=mem_AnemoneNick] parece estar particularmente retraído hoje. "[Name]... como você...? o que aconteceria se..."
+			
+			Ela para e olha para o chão. "Não importa, na verdade. Eu me meti nessa confusão com ele, e posso sair dela. Só preciso me desculpar."
+			
+		[else if mem_anemoneVace_date]
+			[=mem_AnemoneNick] olha de seu holopalm enquanto você se aproxima. "[Name], você pode impedir alguém de te enviar holos? Só temporariamente", ela pergunta. Seu holopalm toca com outra mensagem chegando, e ela faz uma careta. "Eu realmente estraguei tudo, e agora Vace não consegue deixar pra lá. Eu disse que desculpa!"
+			
+		[else if mem_date_vace]
+			[=mem_AnemoneNick] lhe lança um sorriso hesitante ao se aproximar e olha ao redor para ter certeza de que ninguém está por perto. "Oi, tudo bem? Porque... eu _sei_ como o Vace trata as pessoas com quem ele está. Se você precisar conversar, pode contar comigo."
+			
+		[else if mem_date_anemone]
+			[=mem_AnemoneNick], que geralmente tem uma expressão séria, sorri ao te ver. "[Name]! Que bom te ver", ela diz, dando-lhe um beijo rápido. "Eu estava pensando em você."
+			
+		[else if season = quiet]
+			"A _maldita_ maçã de Newton", jura [=mem_AnemoneNick]. "Eu odeio este lugar. Todos os alienígenas deveriam simplesmente _morrer_, e qualquer um que simpatize com eles? Eles também."
+		
+		[else if season = glow]
+			[=mem_AnemoneNick] ajusta a alça do seu rifle. "Todos aqui estão preparados para sacrificar suas vidas para proteger a colônia."
+			
+			Ela olha para as paredes. "Espero que não cheguemos a isso."
+			
+		[end]
+		
+	[else]
+		[=mem_AnemoneNick] lhe dedica um sorriso. "Tudo bem, [Name]?"
+	[end]
+	
+	* "Tenho algo a confessar..."
+		~if !mem_date_anemone
+		// Anemone and Vace are not dating
+		~if !mem_anemoneVace_date
+		// It is after when they START dating, on your 17th birthday
+		~if story_main_birthday17
+		~if mem_flirt_anemone
+		~if mem_relationship != monogamous
+		~set mem_flirt_anemone // for the icon
+		~call story(anemoneConfess)
+		
+	* "Aqui, tenho algo para você."
+		~if mem_foundCollectible
+		~ifd call_canGift(anemone)
+		~call preventSeenSkip
+		// assigns love and unlocks like/dislike charafacts
+		~call chooseGift(anemone)
+		
+		**= card_whiteFlower
+			"Uau, isso parece realmente especial", os olhos de Anemone se arregalam quando você lhe entrega a flor. "Obrigada, [Name]. Muito obrigada!"
+		
+		**= card_egg
+			[if call_charaBirthday(anemone)]
+				[if age == 15]
+					[=mem_AnemoneNick] sorri gentilmente ao receber o ovo. "Obrigada por se lembrar do meu aniversário, [Name]. É difícil, sem a Kom por perto."
+				[else]
+					"Legal, obrigado!" diz [=mem_AnemoneNick], pegando o ovo. "Acho que _é_ a minha semana de aniversário. Eu meio que esqueci!"
+				[end]
+			[elseif age == 15]
+					[=mem_AnemoneNick] sorri levemente. "Obrigado, [Name]. Era a comida favorita de Kom também."
+			[elseif age < 15]
+				"Uau, esse ovo parece delicioso!" [=mem_AnemoneNick] exclama. "Espera... eu _posso_ comer isso, certo?"
+			[else]
+				"Você é um herói", diz [=mem_AnemoneNick], pegando o ovo. "E eu estou faminto. Vou pedir para a cozinha preparar isso imediatamente."
+			[end]
+				
+		**= card_crystal
+			// anemone hates crystals but tells you that marz likes them
+			~call charafact(marz, likes_crystal)
+			
+			[if age == 15]
+				"Eu não gosto de pedras", responde [=mem_AnemoneNick], pegando o cristal em suas mãos. "E odeio tudo neste planeta idiota. Vá e entregue isso para Marz."
+			[elseif age < 15]
+				"Uma pedra bonita?" Anemone levanta o cristal na mão. "Sem querer ofender, mas... para que serve? Deveríamos quebrá-la? Isso parece algo que a Marz gostaria..."
+			[else]
+				"Hum, olha só essa peça estranha," diz [=mem_AnemoneNick], segurando o cristal com uma mão. "Não é realmente algo que me interesse. Vocês deveriam dar isso para a Marz."
+			[end]
+			
+		**= card_cake
+			[if call_charaBirthday(anemone)]
+				[if age == 15]
+					[=mem_AnemoneNick] sorri levemente. "Obrigada por se lembrarem do meu aniversário", ela diz. "Não é a mesma coisa... sem o Kom aqui."
+				[else]
+					"Oi, é um bolo de aniversário? Muito obrigado por se lembrarem do meu aniversário!!"
+				[end]
+			[else]
+				"Obrigado!" diz [=mem_AnemoneNick]. "Qualquer desculpa serve para comer um bolo inteiro, não é?"
+			[end]
+			
+		**= card_default
+			[if call_charaBirthday(anemone)]
+				"Legal, obrigado. Acho que _é_ a minha semana de aniversário, eu meio que esqueci!"
+			[else]
+				Anemone observa a oferta. "Hum. Obrigado."
+			[end]
+			
+	* "Quer treinar junto?"
+		~ifd skill_toughness >= 20
+		~if mem_anemoneUnlock == 0 && !mem_newShip
+		~set mem_anemoneUnlock = 1
+		~set card = violentTale
+		
+		No caminho para o campo de _sportsball_, [=mem_anemoneNick] conta a história de quando o irmão dela, Kom, chutou a bola _com tanta força_ que quebrou o nariz de Utopia, quando ela também jogava _sportsball_.
+		
+		Ela descreve tudo em _detalhes_ gráficos.
+		
+		-
+		~set left = anemone_happy
+		~set love_anemone++
+		~set skill_toughness++
+		
+		"Mas não seja tão branda comigo!", ela exclama. "É por isso que temos camas de cura, certo? Além disso, eu posso até ficar com uma cicatriz legal!"
+		
+		Ela toca com o polegar uma cicatriz azulada em sua mandíbula, logo abaixo da orelha.
+		
+	* "Quer treinar junto?"
+		~ifd skill_toughness >= 40
+		~if mem_anemoneUnlock == 1 || mem_anemoneUnlock == 0 && mem_newShip
+		~set mem_anemoneUnlock = 2
+		~set card = buttKicked
+		
+		[if !mem_newShip]
+			Você _costumava_ conseguir competir diretamente com a [=mem_anemoneNick], mas ela tem se dedicado muito aos treinos.
+			
+			Você leva uma _surra_ em todos os cantos do campo de esportes.
+		[else]
+			[=mem_anemoneNick] sugere que você pratique algum combate corpo a corpo, e então te derrota de forma literal e direta.
+		[end]
+		
+		-
+		~set left = anemone_happy
+		~set love_anemone++
+		~set skill_toughness++
+		
+		Ela se inclina sobre você enquanto você está no chão, completamente exausto. "Você está bem?", ela ri. "Eu não exagerei, certo?"
+			
+	* "Quer treinar junto?"
+		~ifd skill_toughness >= 80
+		~if mem_anemoneUnlock == 2
+		~set mem_anemoneUnlock = 3
+		~set card = hurtingFriend
+		
+		[=mem_anemoneNick] sempre insiste para que você _nunca_ a poupe, então, desta vez... você não o faz. Você a enfrenta com tudo o que tem.
+		
+		-
+		~set left = anemone_happy
+		~set love_anemone++
+		~set skill_toughness++
+		
+		Quando ela finalmente desiste, vocês dois estão ofegantes. Você a ajuda a se levantar e ela toca a ponta dos dedos na sobrancelha, assustando-se ao ver que ela está vermelha.
+		
+		"Uau!" ela diz. "Você me superou completamente! Bom trabalho!"
+		
+	* "Vamos passar um tempo juntos."
+		~if mem_date_anemone
+		~if !story_date_anemone || story_date_anemone > 6
+		~if season != glow
+		~set mem_flirt_anemone // for the icon
+		~call preventSeenSkip
+		~call story(date_anemone)
+			
+	* "Podemos conversar sobre você e a Vace?"
+		~if story_anemone9VaceDefend // you have seen her L9 event
+		~if mem_anemoneVace_date // but they're still dating??
+		~if !mem_anemoneVace_support // and you haven't expressed your support
+		~if !story_anemoneVaceBreakup // you can only attempt this once
+		~call story(anemoneVaceBreakup)
+		
+	* "Eu acho que deveríamos terminar."
+		~if mem_date_anemone
+		
+		[=mem_AnemoneNick] te encara por um momento, antes de seu rosto ficar completamente vermelho. "E-então... tudo bem, mas... _por quê?_" ela pergunta, exigindo uma explicação. "D-depois... depois de tudo! Sério?!"
+		
+		** "Não, estava só brincando!"
+			Anemone revira os olhos. "Você tem o _pior_ senso de humor, [Name]."
+		
+		** "Sim..."
+			~set !mem_date_anemone
+			~set mem_relationship = single
+		
+			O queixo dela treme, e ela se afasta com raiva. "Tudo bem!", ela responde, irritada. "Faça o que quiser! Veja se eu me importo!"
+		
+	* Concluído.
+	
+		

@@ -1,0 +1,757 @@
+/*
+Priorities:
+1 - chara = high_X - blocking everything else, especially if it repeats
+2 - chara = X - only chara events can happen when talking to a chara
+3 - chara = low_X - same but lower priority than above (fallback after 1-2)
+
+1 - mapspot = high_X - pick these first, look for them even between events
+2 - mapspot = X - populates explore events when creating an explore map
+
+1 - job = high_X - specific to job, immediately even multiple in a row
+2 - location = high_X - specific to location, same as above
+2 - job = X - specific to job, every other month spent in location
+3 - location = X - general to location, every other month spent in location
+4 - job = low_X - specific to job, short repeating events (fallback after 1-2)
+- play job card battle here -
+4 - location = priority - important events that will never be missed, might even chain
+7 - location = all - if there were no other events, whenever they are eligible to happen
+(no fallback; after-battle event is skipped if there are none)
+
+*/
+
+/******************************************************************************* }*/
+/** Regular Priority ************************************************************/
+/******************************************************************************* {*/
+
+// after job battle if no other event happened
+
+=== allDelusionsWarning ==============================================
+	~if location = all
+	~if mem_delusions >= 3
+	~if age >= 11
+	
+	~set bg = medbay
+	~set sprite = instance
+	~setif mem_dead_mom && mem_dead_dad ? var_orphan = true
+	
+	Assim como todos os outros na colônia, você passa por exames médicos regulares. Além de ser um organismo em desenvolvimento (um [adolescente|mulher|homem]), é importante monitorar como o ambiente de Vertumna afeta a fisiologia humana.
+	
+	A médica realiza diversos exames e coleta amostras de pele, cabelo e sangue. Enquanto você está lambendo um pirulito de soja como recompensa por ser corajoso, ela analisa seu prontuário, suspira e desliga a tela holográfica para olhar para você.
+	
+	-
+	~set left = instance
+	
+	"[Name]... há mais uma coisa sobre a qual precisamos conversar."
+	
+	A personagem Instance não é a pessoa mais acolhedora da colônia, mas você acabou encontrando um certo conforto na sua maneira direta e objetiva de lidar com as situações. Se algo estiver errado, você sabe que ela não vai ficar batendo em volta do assunto para sempre.
+	
+	"Ouvi relatos de que você tem... tido pensamentos delirantes", ela diz, com cuidado. "Acreditando que você viu ou fez coisas em uma vida passada, ou que você consegue prever o futuro."
+	
+	-
+	
+	~setif !var_orphan ? charas = none
+	~setif !var_orphan ? right = instance
+	~setif !mem_dead_mom ? midleft = mom
+	~setif !mem_dead_dad ? speaker = dad
+	~setif !mem_dead_dad ? left = dad
+	// your living parents will come in; if your dad is alive, he will speak - if not, instance will speak for herself and/or your mom
+	
+	[if !var_orphan]
+		[if mem_dead_mom]
+			Seu pai entra na enfermaria, com uma expressão preocupada.
+		[elseif mem_dead_dad]
+			Sua mãe entra na enfermaria, com uma expressão preocupada.
+		[else]
+			Seus pais entram na enfermaria, demonstrando preocupação.
+		[end]
+	[end]
+	
+	[if !mem_dead_dad]
+		"Sinto muito te surpreender, querida," seu pai diz, "mas estamos todos preocupados com você. É normal brincar de faz de conta, mas se você realmente acredita no que está dizendo... pode ser que algo esteja errado. Você pode estar doente. Muito doente, na verdade."
+		
+		Ele se aproxima e coloca a mão no seu ombro. "Eu só me preocupo que você possa se colocar em perigo ao acreditar em algo que não é real."
+	[else if !mem_dead_mom]
+		"Sua mãe e eu estamos preocupados que essas alucinações possam ser um sintoma de um transtorno mental", continua Instance.
+	[else]
+		"Períodos breves de comportamento psicótico são comuns em momentos de grande estresse, como a perda dos pais", continua Instance. "No entanto, esses períodos mais longos podem ser um sintoma de doença mental."
+	[end]
+	
+	-
+	~set speaker = instance
+	
+	"Pode haver uma explicação simples para o motivo pelo qual você está vivenciando essas alucinações", afirma o médico. "Esquizofrenia, Alzheimer em estágio inicial, transtorno obsessivo-compulsivo – até mesmo um tumor cerebral ou algum outro tipo de trauma físico."
+	
+	"Pela sua saúde, acho que seria melhor que você fosse para a enfermaria para observação e tratamento."
+
+	* "Você está certo... Eu quero que isso pare."
+	
+		> medbay
+	
+	* "Você realmente acreditou em mim? Eu estava brincando!"
+		// you get another chance
+		~set mem_delusions--
+		~set skill_rebellion++
+		
+		[if var_orphan]
+			A entidade te observa por um longo tempo.
+		[elseif mem_dead_dad]
+			Instance e sua mãe olham para você por um longo tempo.
+		[elseif mem_dead_mom]
+			Instance e seu pai olham para você por um longo tempo.
+		[else]
+			Em um momento, você e seus pais se olham por um longo tempo.
+		[end]
+		
+		"Ao que tudo indica, você foi bastante convincente", diz Instance, aparentemente não convencido, "mas não posso forçá-lo a ficar de observação para uma pegadinha." Ela diz 'brincadeira' como se o gosto da palavra a repulsasse.
+		
+		Ela ignora o seu arquivo e se aproxima. "Pare com essa atuação, [Name]. Não tenho tempo para ficar perseguindo crianças idiotas."
+		
+	* "Tudo isso é real! Eu não estou doente!"
+	
+		Instance suspira novamente. "O fato de você não perceber que está doente é, realmente, o sintoma mais preocupante de todos."
+		
+		Ela ativa a tela holográfica e digita algumas informações. "Revoguei a permissão para que você vá ao trabalho ou à escola esta semana", ela diz. "É ordem médica."
+
+		** "Você não pode me forçar a ir para a enfermaria!"
+			~set skill_rebellion++
+		
+			"Você está certa, eu não consigo", ela diz. "Ainda _não_."
+			
+			"Se seus sintomas persistirem a ponto de você se tornar um perigo para si mesmo ou para outras pessoas, eu _posso_ tomar essa decisão", alerta Instance. "Espero, pelo seu bem, que suas alucinações sejam resultado de um estresse extremo, e que um pouco de descanso seja suficiente."
+			
+			-
+			~set bg = bedroom
+			
+			Você tira suas férias obrigatórias, dividindo o tempo entre ficar na cama, assistir a vídeos holográficos na sala de estar e sair com seus amigos quando eles terminam o trabalho ou a escola. O sistema continua realizando verificações regulares, caso as alucinações tenham uma causa física.
+			
+			Em momentos como este, a gente realmente sente falta de ter um conselheiro dedicado para a colônia. A mãe de Dys e Tang, Besk, era uma psiquiatra qualificada, mas ela faleceu quando vocês eram pequenos, e desde então, a única opção de terapia disponível é a inteligência artificial da Congruence.
+			
+			-
+			~set skill_stress - 50
+			
+			No início, você pode ficar irritado com a repouso forçado, mas isso realmente ajuda a aliviar o estresse que você tem sentido ultimamente. Isso o força a refletir sobre o que a “Instance” disse.
+			
+			Se você continuar expressando essas lembranças – essas _alucinações_ – provavelmente será internado na ala médica para tratamento, quer você queira ou não.
+			
+			O tempo passa sem grandes acontecimentos. Você se sente mais descansado do que se sentia há meses.
+		
+		** "Tudo bem! Eu vou!"
+			> medbay
+			
+		
+	*= medbay
+		~set charas = none
+		
+		Você é transferido para a ala médica para observação contínua. Seus novos aposentos não são muito diferentes da suíte familiar onde você cresceu, apenas menores e menos familiares. Você é livre para assistir a vídeos holográficos e estudar o quanto quiser durante seu tempo livre... e há muito tempo livre. É difícil se acostumar com o repouso obrigatório no início.
+		
+		É oferecido um medicamento antipsicótico, mas, como você não demonstrou nenhum sinal de colocar a si mesmo ou a outras pessoas em perigo, a decisão é sua.
+		
+		** Tome os medicamentos.
+			~set skill_rebellion--
+			~set mem_antipsychotics
+			
+			O medicamento causa uma sensação de cansaço. Não, não... de cansaço, exatamente.
+			
+			Mesmo que você esteja cheio de energia – sempre andando de um lado para o outro, batendo os pés, se mexendo – você _sente_ como se estivesse se movendo em um líquido viscoso. É preciso uma força de vontade quase sobre-humana para fazer qualquer coisa mais complicada do que levantar da cama. Na maioria dos dias, você não consegue.
+			
+			-
+			
+			A pior parte é que você não para de ter alucinações! Na verdade, elas pioram: monstros e desastres que você nunca viu antes, tanto na vigília quanto nos sonhos. Suas noites são preenchidas por pesadelos hiper-realistas, e seus dias são marcados por uma névoa que faz com que _tudo_ pareça irreal.
+			
+			> continueMedbay
+		
+		** Finja que está tomando os medicamentos.
+			~set skill_rebellion++
+			~set mem_fakedAntipsychotics
+			
+			É fácil enganar a Instance, fazendo-a acreditar que você está tomando seus medicamentos. Ela está muito ocupada e você não é uma prioridade, então ela provavelmente não vai verificar.
+			
+			> continueMedbay
+		
+		** Recuse a medicação.
+			~set skill_rebellion++
+			> continueMedbay
+			
+		**= continueMedbay
+			~set left = congruence
+		
+			Infelizmente, a colônia não possui um conselheiro dedicado. A mãe de Dys e Tang, Besk, era uma psiquiatra qualificada, mas ela faleceu quando vocês eram pequenos, e desde então, a única opção de terapia disponível é a inteligência artificial da Congruence.
+			
+			Você “participa da terapia” todos os dias, que consiste em conversar com a Congruence e realizar exercícios para ajudá-la a expressar suas emoções. O módulo de terapia dela é surpreendentemente completo. Se o seu problema fosse apenas estresse elevado ou trauma, você certamente sentiria os benefícios.
+			
+			-
+			
+			Congruence realmente não sabe como responder à sua insistência de que já viveu essa vida antes. Ela oferece algumas dicas sobre meditação, que, segundo ela, algumas culturas humanas acreditavam que poderiam ajudar a explorar o conceito de vidas passadas e como elas podem influenciar o presente.
+			
+			[if mem_antipsychotics]
+				Este medicamento transforma sua jornada de meditação em uma provação. Você _não_ quer entrar em contato com suas vidas passadas... especialmente se elas forem assim!
+			[else]
+				Se nada mais, você passa muito tempo analisando seus próprios pensamentos e seu lugar dentro da colônia. No início, pode ser estranho, mas logo você começa a perceber que todos estão tão esperançosos em relação à sua “melhora” – mesmo que você não precise dela.
+			[end]
+			
+			-
+			~set charas = none
+			~set skill_stress - 50
+			
+			Após alguns dias, você se sente... bem, mais descansado do que estava há algum tempo. Pelo menos, ter um tempo livre de todas as responsabilidades ajudou a aliviar um pouco do seu estresse.
+			
+			[if mem_antipsychotics || mem_fakedAntipsychotics]
+				O médico interrompeu a prescrição dos antipsicóticos, pois parecia que eles não estavam trazendo resultados.
+			[end]
+			
+			-
+			
+			~set bg = bedroom
+			
+			Você retorna para seus aposentos. É bom estar em casa!
+			
+			A Instance ficou feliz com sua recuperação, mesmo que... você não sinta nenhuma diferença. O que você realmente aprendeu é que agir de acordo com suas visões atrai atenção indesejada. Se você continuar preocupando as pessoas, será internado na enfermaria... quer você queira ou não.
+	
+	
+=== allDelusionsEnding ==============================================
+	~if location = all
+	// after getting a warning at 3 which could knock you back to 2 for 6 total
+	~if mem_delusions >= 5
+	~if age >= 11
+	
+	~set bg = bedroom
+	
+	Apesar de terem te alertado, você não conseguiu parar de contar para todo mundo sobre seus sonhos. É como se fosse uma compulsão.
+	
+	Por quê?
+	
+	* Eu quero que eles parem!
+		~set var_stop
+		
+		Você continua esperando que alguém, _qualquer um_, acredite em você – esperando que alguém possa ajudar a fazê-los parar.
+	
+		Mas eles não vão parar. _Eles nunca vão parar!_
+		
+		> continue
+		
+	* Eu quero que as pessoas acreditem em mim!
+		~set var_believe
+	
+		Você continua esperando que alguém, qualquer pessoa, acredite em você. Você não está fingindo, e você não está _doente_ – você está passando por uma crise legítima do contínuo espaço-tempo!
+		
+		> continue
+	
+	*= continue
+		~set left = call_mostLove(1)
+		~set midleft = call_mostLove(2)
+		
+		[if var_stop]
+			As pessoas têm sido bastante compreensivas. As coisas têm sido estressantes para você – para todos, na verdade – mas você está cansada de ouvir que deveria “ficar tranquila”. Você não precisa de descanso, você precisa que essas visões _parem!_
+		[else]
+			As pessoas têm sido bastante compreensivas. As coisas têm sido estressantes para você – para todos, na verdade – mas você está cansada de ouvir que deveria “ficar tranquila”. Você não precisa de descanso, você precisa que as pessoas a ouçam!
+		[end]
+		
+		Eventualmente, até mesmo seus amigos começam a se sentir desconfortáveis quando você menciona seus sonhos. A mensagem [=call_mostLoveName()] sugere que você deve conversar novamente com o Dr. Instance... sabe, só para ter certeza de que você não está _realmente_ doente.
+		
+		-
+		
+		~set bg = medbay
+		~set left = instance
+		
+		[if mem_antipsychotics]
+			A equipe médica insiste que você retome o uso dos medicamentos antipsicóticos. Eles estão realmente preocupados com o fato de que seus sintomas não melhoraram.
+		[elseif mem_fakedAntipsychotics]
+			A profissional insiste que você retome o uso dos antipsicóticos. Desta vez, não é possível simular que você está tomando a medicação; ela está realmente preocupada com o fato de que seus sintomas não melhoraram.
+		[else]
+			A profissional insiste que, _desta_ vez, você tome os medicamentos antipsicóticos. Ela está realmente preocupada com o fato de que seus sintomas não melhoraram.
+		[end]
+		
+		[if var_stop]
+			Nesse momento, você está disposta a tentar qualquer coisa. Qualquer coisa para que as alucinações parem. Você toma a medicação.
+		[else]
+			[if age >= 17]
+				Você protesta, afirmando que não está doente, mas o Conselho se baseia na avaliação médica da Instituição, que considera que você pode representar um perigo para si mesmo ou para outras pessoas.
+			[elseif mem_dead_mom && mem_dead_dad]
+				Você protesta – diz que não está doente! – mas, infelizmente... você ainda é menor de idade e está sob os cuidados da colônia. O Conselho confia na avaliação médica da Instância.
+			[elseif mem_dead_mom]
+				Você protesta – você não está doente! – mas, infelizmente... você ainda é menor de idade. Preocupado com a sua segurança, seu pai concorda com a decisão.
+			[elseif mem_dead_dad]
+				Você protesta – você não está doente! – mas, infelizmente... você ainda é menor de idade. Preocupada com a sua segurança, sua mãe concorda com a decisão.
+			[else]
+				Você protesta – você não está doente! – mas, infelizmente... você ainda é menor de idade. Preocupados com a sua segurança, seus pais concordam com a decisão.
+			[end]
+		[end]
+
+		-
+		
+		~set bg = attack
+		~set right = anemone3_furious
+		~set effect = dream
+		
+		O medicamento apenas agrava suas visões. Seus sonhos adquirem uma qualidade assustadora e urgente, e você é visitado todas as noites por criaturas horríveis, _futuros_ terríveis que você nunca viu antes, nem em sonhos, nem de outra forma.
+		
+		O tempo parece passar muito rápido, os dias se fundindo em um espaço vazio entre os momentos de consciência. Quando você _está_ consciente, parece que você está preso em uma resina pegajosa. Você não sente prazer ou motivação, apenas um medo informe do próximo momento em que será dominado pelos horrores que vivem em sua própria mente.
+		
+		-
+		~set bg = quarters
+		~set effect = dream
+		
+		Você perde o contato com a realidade. Está preso dentro de uma caixa de espelhos, repleta de memórias, alucinações e dessas... dessas _ilusões_. Pelo menos, você espera que pelo menos essas mais recentes sejam ilusões. Se você viveu _essas_ vidas passadas, não quer se lembrar de nada.
+		
+		E... se forem visões de vidas futuras... bem, você não vai querer pensar nisso.
+		
+		-
+		
+		~set left = instance
+		
+		O Doutor se aproxima de você. Normalmente, as pessoas tentam evitar você, então essa situação é incomum o suficiente para que você consiga se concentrar nas palavras dela por tempo suficiente.
+		
+		"...acho que posso fazer algo que vai ajudar, de uma vez por todas", ela diz. Parece algo importante.
+		
+		Ela faz um gesto para que você a siga.
+		
+		-
+		
+		~set bg = medbay
+		~set right = instance
+		~setif !mem_dead_mom ? midleft = mom
+		~setif !mem_dead_dad ? left = dad
+		
+		[if !mem_dead_dad && !mem_dead_mom]
+			Seus pais estão esperando por você no posto médico.
+		[elseif !mem_dead_dad]
+			Seu pai está esperando por você na enfermaria.
+		[elseif !mem_dead_mom]
+			Sua mãe está esperando por você na enfermaria.
+		[end]
+		
+		"...não queríamos recorrer a isso", diz Instance, conduzindo você até uma cama de tratamento.
+		
+		"...possibilidade de danos cerebrais permanentes... perda de memórias essenciais..."
+		
+		"...uma reinterpretação de [eles são|ela é|ele é ] como uma pessoa..."
+		
+		-
+		
+		~set bg = darkness
+		
+		Você não se lembra de nada depois disso.
+		
+		-
+		
+		Você dorme.
+		
+		-
+		
+		Sem sonhos.
+		
+		** O tempo passa.
+			~set effect = fadeToBlack
+			~set bg = medbay
+			~set left = instance
+			~set mem_hogsDisabled = true
+			
+			Você tem lembranças vagas de... testes. Lembra-se de alguém lhe pedindo para observar o dedo dela enquanto ela o movia de um lado para o outro. Luzes fortes que brilhavam em seus olhos. Você apontava para fotos de animais, e seu cérebro se esforçava para lembrar seus nomes.
+			
+			*** "Acabou?"
+			
+				"Essa é a oitava vez que você faz essa pergunta", responde Instance. "Vamos ver se ela finalmente pega."
+				
+				-
+				
+				Sim, acontece. Você permanece consciente e, lentamente, começa a recordar quem você é. Vertumna. Seus pais. [=call_mostLoveName()]. Tudo volta à sua memória.
+				
+				Bem... quase tudo.
+				
+				-
+				~call cheevo(story_delusions)
+				
+				Você não consegue se lembrar de nenhum sonho que já teve. Nem mesmo dos sonhos premonitórios... de _qualquer_ sonho.
+				
+				A entidade lhe diz que você teve alucinações, acreditando estar recordando vidas passadas. Você sequer consegue imaginar como isso se sentiu.
+				
+				Você se sente completamente renovado.
+	
+	
+=== allLoungeFinished ==============================================
+	~if location = all
+	// if you helped him build it
+	~if mem_rexBuild >= 10
+	~if !mem_loungeBar
+	~if age >= 17
+	
+	// can skip here via a hog in rexBuildProgress
+	// both bg = cafe (day) and bg = bar (night) now unlocked
+	
+	~set bg = bar
+	~set left = nomi
+	~set right = rex
+	~set effect = dim
+	~set speaker = rex
+
+	[if mem_allLoungeFinished_shortcut]
+		Cerca de uma semana depois, Rex se encontra diante de você e de alguns membros interessados da equipe de construção, além de Nomi, que parece muito animada. "E-eu acho que é hora de abrir o bar", diz Rex, gaguejando de forma incomum. "Obrigado, [Name], por me lembrar do que é realmente importante: que temos um lugar para nos divertir!!"
+	[else]
+		Rex convocou uma reunião para todos os interessados – como ele mesmo disse – para que pudessem participar da inauguração de seu bar. Ele conseguiu reunir uma multidão enorme; a essa altura, _todo mundo_ já tinha ouvido falar sobre o projeto dele. Nomi está aqui, claro, radiante e cheia de entusiasmo.
+		
+		"Senhoras, senhores e todos aqueles que desafiam qualquer classificação", Rex começa, piscando para Nomi, "chegou a hora de esta colônia ter o que ela _realmente_ precisa... um lugar para festejar!"
+	[end]
+	
+	-
+	~set effect = none
+	~set hog_loungeBar
+	~set mem_loungeBar
+
+	Com isso, Rex acende as luzes da casa. A multidão fica boquiaberta e pisca os olhos, maravilhada – há tantas coisas para ver! 
+	
+	[if mem_rexBuild >= 10]
+		É uma construção ambiciosa! Há um palco e uma área para dançar, ideal para apresentações musicais ao vivo. Também existem várias mesas baixas e alguns pequenos espaços aconchegantes com almofadas vermelhas, e, claro, um bar bem abastecido com diversos tipos de bebidas que, sem dúvida, Rex conseguiu “conquistar” de alguém que as mantinha como hobby.
+	[else]
+		Talvez não seja tão espetacular quanto poderia ter sido se Rex tivesse continuado a trabalhar nele indefinidamente, mas... é bom o suficiente. Tem um palco, uma pista de dança e alguns lugares onde as pessoas podem relaxar em almofadas, e, claro, há um bar. No momento, a variedade de bebidas é um pouco limitada, mas tenho certeza de que a próxima tarefa de Rex será convencer algumas lojas a fornecerem mais produtos.
+	[end]
+	
+	-
+	
+	[if mem_rexBuild >= 10]
+		Rex observa atentamente as reações de todos, radiante de orgulho. "Bem! Não fiquem parados", ele diz. "Vamos começar!"
+	[else]
+		Você está feliz por ter convencido o Rex a apresentar isso agora. Ele está obviamente um pouco nervoso por não ter certeza se está tudo perfeito, mas as pessoas estão adorando.
+	[end]
+	
+	* Suba ao palco e cante!
+		~set charas = none
+		~set left = nomi_happy
+		~set skill_creativity++
+		~set love_nomi++
+		
+		Existe um projetor holográfico de karaokê que exibe a letra das músicas que estão tocando. Você pode selecionar algumas músicas clássicas da Terra e, em seguida, se revezar para cantar junto com a Nomi.
+		
+		> continue
+	
+	* Sirva uma bebida para seus amigos!
+		~set left = nomi_sad
+		~set love_rex++
+		
+		O bar está abastecido com um tipo de vinho de cogumelos. Você serve doses para Rex, Nomi-Nomi e para você. Você se sente muito adulto ao brindar com eles.
+		
+		_Eca!_ Que azedo! Por que os adultos bebem isso? Vocês dois, junto com a Nomi, fazem caretas e tomam seus goles enquanto o Rex ri.
+		
+		> continue
+	
+	* Admire, em silêncio, o trabalho realizado por Rex.
+		~set charas = none
+		~set love_rex++
+		
+		> continue
+	
+	*= continue
+		~set charas = none
+		
+		Durante o dia, este local será um café tranquilo, onde as pessoas podem se reunir com amigos ou sentar para estudar. À noite, Marz irá comandar as noites de karaokê e Nomi garantirá que a pista de dança esteja sempre animada.
+		
+		-
+		~set left = rex
+		
+		"E eu ficarei feliz que todos os outros se divirtam aqui", Rex me diz. "É ótimo finalmente ter um lugar construído especificamente para diversão. Obrigado, [Name], por toda a sua ajuda."
+		
+		
+=== allVaceTherapy ==============================================
+	~if location = all // it'll for sure happen as soon as it can
+	~if mem_vace_therapy
+	~if story_vace9Mean >= 2 // two weeks elapsed since you spoke to Vace about being mean
+	
+	~set bg = bedroom
+	
+	Você acorda com uma mensagem de Vace no seu dispositivo holográfico. Você pisca os olhos para despertar completamente e franze a testa diante da luz intensa do holograma.
+	
+	-
+
+	~set speaker = vace
+	
+	"[Name] - 
+	
+	Eu só queria agradecer por ter me confrontado sobre meu comportamento algumas semanas atrás. Imagino que não tenha sido fácil. Felizmente, eu não te ataquei.
+	
+	Você estava certo, preciso trabalhar na minha raiva. E vou começar a fazer isso hoje.
+	
+	Eu te informo como vai acontecer.
+	
+	Váce"
+	
+	-
+	
+	// pause on the letter so you see it
+	~call preventSeenSkip
+	~set skill_stress - 20
+	~set mem_vace_therapyComplete
+	
+	Nossa, que coisa!
+	
+
+=== allMomFight ==============================================
+	~if location = all
+	~if skill_rebellion >= 75
+	// most likely after you save her life, but maybe not
+	~if age >= 13
+	~if age <= 18
+	~if !mem_dead_mom
+	
+	~set bg = bedroom
+	~set left = mom_sad
+	
+	Você está se preparando para sair do seu quarto em um dia, quando sua mãe o impede, pois ela ainda não saiu para o trabalho.
+	
+	Ela sempre foi uma pessoa que acordava cedo, indo para os campos antes do nascer do sol. O fato de ela ter ficado em casa especificamente para conversar com você... é um mau sinal.
+	
+	"Sente-se, [Name]", ela diz. "Precisamos conversar."
+	
+	* "Eu não quero falar com você."
+		~set skill_rebellion++
+		~set left = mom_angry
+	
+		Sua mãe aperta os lábios. "Não pense que você é velho demais para ouvir sua mãe, querido", ela diz, com firmeza. "Você _vai_ sentar, e você vai ficar grato por estarmos tendo uma _conversa_ e não uma punição."
+	
+		> continue
+	
+	* "Certo."
+	
+		> continue
+	
+	*= continue
+		~set left = mom
+	
+		Você se senta em frente à sua mãe. Ela te encara fixamente, apenas... observando. Como se estivesse vasculhando sua alma, como se estivesse listando cada coisa ruim que você já fez.
+		
+		[if mem_work_engineering < 5]
+			"Você está desperdiçando a sua adolescência em _nada_", ela diz, finalmente. "Você deveria estar usando esse tempo para se concentrar nos seus estudos, e não para andar por toda a colônia, trocando pontos inúteis por doces e bugigangas. Sua professora diz que você quase nunca está na sala de aula."
+		[else call_bestskillvalue < 20]
+			"Sua falta de foco e disciplina está te envergonhando", ela diz, finalmente. "O que você está fazendo? Você fica pulando de emprego em emprego, pedindo demissão quando fica entediado ou quando as coisas ficam muito difíceis. Não é assim que a vida funciona, garoto. Você precisa ser bom em _algo_."
+		[else]
+			"Eu não acho que vocês entendam o quanto eu _sei_ sobre vocês", ela disse, finalmente. "Com a liberdade que vocês têm, vocês esquecem que estão sendo observados. E eu não gosto do que estou vendo."
+		[end]
+		
+		"E a sua _atitude_," ela diz, cuspindo palavras, "é absolutamente terrível. Eu sei que você é um adolescente e que você deveria testar os limites, mas isso é ridículo. _Você_ é ridículo."
+		
+		** "Não, _você_ é ridículo!"
+			~set skill_rebellion++
+			> continue2
+			
+		** Murmurar sobre ter salvado a vida dela.
+			~if mem_newShip
+			~if hog_dead_mom
+			~set skill_rebellion++
+			> continue2
+		
+		** Mantenha-se em silêncio.
+			> continue2
+			
+	*= continue2
+		~set left = mom_angry
+		
+		Ela bate com o punho na mesa para enfatizar. "Isso não é uma novela adolescente, [Name]! Isso é a vida real! Isso é _vida ou morte!_"
+		
+		[if mem_starve or mem_starveWarn]
+			"Você está entendendo o que eu estou dizendo? As pessoas vão _morrer_ se não nos esforçarmos o suficiente!", ela grita, levantando-se da cadeira. Ela esfrega o rosto e senta-se novamente com um baque.
+		[else if mem_newship]
+			"Você entende o que estou dizendo? Nós somos os _únicos_ seres humanos aqui. Se não lutarmos pela nossa sobrevivência com tudo o que temos, não haverá _outra_ nave colônia caindo do céu para nos salvar."
+		[else]
+			"Você entende o que estou dizendo? Somos os _únicos_ seres humanos aqui. Se não lutarmos pela nossa sobrevivência com tudo o que temos, _ninguém_ virá nos salvar."
+		[end]
+		
+		-
+		~set left = mom
+		
+		"Você precisa aprender a se adaptar," ela diz, em um tom mais baixo. "Você faz parte de uma comunidade maior. De um _ecossistema_. Você deveria estar aprendendo isso, mas o tempo está acabando."
+		
+		"Em breve, você será um adulto. As pessoas precisarão contar com você."
+		
+		** "Ah, cale a boca, mãe!"
+			~set skill_rebellion++
+			~set left = mom_sad
+			
+			Sua mãe balança a cabeça. "Eu não sei por que eu esperava mais de você, [Name]. Você nunca me deu motivos para isso."
+			
+			*** "Você não faz ideia do que é estar na minha situação!"
+				~set left = mom
+			
+				O olhar da sua mãe se torna sombrio e distante. "Você está certo", ela diz, com uma voz calma. "Eu não. Quando eu era um pouco mais velha do que você, eu estava lutando uma guerra contra os habitantes da Terra. Primeiro, eles nos ignoraram, depois nos ridicularizaram, e então nos atacaram."
+				
+				Ela toca sua prótese. "E então nós vencemos. Tudo para que vocês pudessem ter a chance de crescer aqui. Não me desrespeite desperdiçando essa oportunidade."
+				
+				-
+				
+				Você não vai conseguir vantagem nessa conversa. Você se levanta abruptamente, murmura algo sobre ter que ir para a _aula_ e sai furioso.
+	
+		** "Você está me colocando muita pressão!"
+		
+			"É mesmo?", sua mãe diz, inclinando a cabeça. Seu olhar se torna sombrio e distante. "Quando eu era um pouco mais velha do que você, eu estava lutando uma guerra contra os habitantes da Terra. Primeiro, eles nos ignoraram, depois nos ridicularizaram, e então nos atacaram."
+				
+			Ela toca sua prótese. "E então nós vencemos. Tudo para que vocês pudessem ter a chance de crescer aqui. Não me desrespeite desperdiçando essa oportunidade."
+		
+			> continue3
+	
+		** "Desculpe, mãe."
+			~set skill_rebellion--
+			
+			Sua mãe acena com a cabeça, com o rosto tenso. "Estou apenas tentando lhe dar as melhores oportunidades na vida", ela diz. "Quando eu era um pouco mais velha do que você, eu estava lutando uma guerra contra os habitantes da Terra. Primeiro, eles nos ignoraram, depois nos ridicularizaram e, por fim, nos atacaram."
+				
+			Ela toca sua prótese. "E então nós vencemos. Tudo para que vocês pudessem ter a chance de crescer aqui. Eu não quero que vocês desperdicem essa oportunidade."
+	
+			> continue3
+			
+		**= continue3
+		
+			Sua mãe estende a mão e toca sua mão de forma condescendente. "Eu me lembro de ter a sua idade... cheia de raiva, pronta para lutar com qualquer um que me dissesse o que fazer. Eu gostaria que alguém tivesse me dito que eu merecia algo melhor. Eu gostaria..."
+			
+			Ela balança a cabeça. "Você pode fazer melhor do que isso, [Name]", ela diz, com solenidade. "Você só precisa se dedicar e ouvir seus mais velhos. Essa colônia precisa que você faça _parte_ dela. É por isso que você nasceu."
+			
+			-
+			~set charas = none
+			
+			Para uma pessoa que se diz uma rebelde, sua mãe tem uma relação estranha com a autoridade. Você diria que ela entenderia o que significa desejar a liberdade acima de tudo... ela é uma hipócrita.
+			
+			Você está cansado de pessoas lhe dizendo o que fazer, achando que sabem o que é melhor para você.
+			
+			Eles não sabem o que é crescer em um planeta alienígena. Eles não sabem o que é ter todos esses pensamentos e sonhos estranhos!
+			
+			
+=== allNomiStory ==============================================
+	~if location = all // it'll for sure happen as soon as it can
+	~if story_nomi2Coauthor >= 1 // one week elapsed since Nomi asked you to help with their story
+	~if mem_nomiStory
+	
+	~set bg = cafe
+	
+	Você está navegando no mural de avisos da colônia no seu dispositivo holográfico durante o café da manhã, quando percebe uma nova postagem de Nomi. Parece ser um conto.
+	
+	O título é: _XENOS AO RESGATE!!_
+	
+	* Nossa.
+		~if mem_nomiStory = good
+		~set effect = holopalm
+		
+		Você abre a história e a lê por completo...
+		
+		-
+		
+		...uau, na verdade, é bem bom! A Nomi fez um ótimo trabalho ao dar credibilidade à premissa pouco realista de mantícoras falantes, criando personagens com os quais podemos nos identificar e uma história forte e emocionante. Com sua ajuda em alguns detalhes, a Nomi escreveu algo que realmente eleva a qualidade da obra.
+		
+		-
+		
+		~set skill_kudos + 25
+		~set bg = otherQuarters
+		~set left = nomi
+		~set effect = holopalm
+		
+		Você recebe uma notificação no seu dispositivo Holopalm informando que recebeu algumas mensagens de reconhecimento, juntamente com uma mensagem de Nomi:
+		
+		-
+		
+		_thx for the help [Name]!! here are ur royalties ^_^_
+		
+	* Nossa.
+		~if mem_nomiStory = mediocre
+		~set left = nomi
+		~set effect = holopalm
+		
+		Você abre a história e a lê por completo...
+		
+		-
+		
+		Na verdade... você acha que você e Nomi se saíram bem! É verdade que a premissa de criaturas míticas falantes é um pouco instável, e Nomi não dedica tempo suficiente para desenvolver as motivações da personagem, mas ainda assim, é uma leitura divertida.
+		
+		Você percorre os comentários. A maioria é positiva, embora um pouco morna, com exceção de um: 
+		
+		-
+		
+		~set right = vace
+		~set effect = holopalm
+		
+		_kkkk, isso é horrível!!!_
+		
+		_xenos, sugue minhas bolas suadas..._
+		
+	* Nossa.
+		~if mem_nomiStory = bad
+		~set left = nomi
+		~set effect = holopalm
+		
+		Você abre a história e a lê por completo...
+		
+		-
+		
+		É...
+		
+		-
+		
+		Bem...
+		
+		-
+		
+		É terrível. No sentido de ser cômico e, de forma irreparável, ruim. Os personagens não têm personalidade nem consistência, e a descrição da cultura alienígena feita por Nomi beira o ofensivo. É tão ruim que você nem consegue terminar de ler, e só consegue ir para os comentários.
+		
+		-
+		
+		Os comentários estão cheios de Vace e seus _comparsas_, que estão simplesmente _ridicularizando_ Nomi. É claro que a história era bem ruim, mas eles realmente _se entregam_ de corpo e alma a isso. Você sente seu estômago revirar de vergonha alheia por Nomi.
+		
+		-
+		
+		Você termina o café da manhã. Ao abrir novamente seu dispositivo holográfico para deixar um comentário de apoio para Nomi, você percebe que a história foi excluída.
+		
+
+=== allNomiPicture ==============================================
+	~if location = all
+	~if story_nomi8Crush >= 1 // one week after you saw Nomi drawing
+
+	~set bg = bedroom
+	
+	Você acorda com o som do seu dispositivo holográfico, que indica a chegada de novas mensagens.
+	
+	Você, com os olhos semicerrados, navega pela sua caixa de entrada, franzindo a testa por causa da luz forte. A Dra. Instance diz que todos vocês vão prejudicar a visão até os trinta anos se ficarem olhando constantemente para seus dispositivos holográficos, mas a Dra. Instance nunca foi uma adolescente em um planeta alienígena, então, o que _ela_ sabe.
+	
+	-
+	
+	~set left = marz
+	~set effect = holopalm
+	~set speaker = marz
+	
+	"Meu Deus, é _você_ mesmo?"
+	
+	-
+	
+	~set midleft = tang
+	~set effect = holopalm
+	~set speaker = tang
+	
+	"Você é amigo da Nomi, certo? Peça para ela não entupir o fórum de mensagens da colônia com suas 'obras de arte'."
+	
+	-
+	
+	~set right = anemone
+	~set effect = holopalm
+	~set speaker = anemone
+	
+	"uuuuuuuuuuuhhhhhhhhhhhhhh hahaha hahaha hahaha"
+	
+	-
+	
+	~set left = none
+	~set right = none
+	~set midleft = none
+	
+	Your stomach sinks as you go to the colony message board and find a new post from Nomi, entitled 'you know who you are!!! <33333'
+	
+	Você clica nele.
+	
+	-
+	
+	~set left = nomi
+	~set effect = holopalm
+	
+	A publicação contém uma única imagem anexada, que mostra duas pessoas se abraçando enquanto andam em um “unisaur”. Nomi desenhou corações flutuando ao redor delas. Uma delas é claramente a personagem de Nomi em “Legends of Avamar”, e a outra...
+	
+	...bem, isso...
+	
+	... pode ser você? Mas, olhando para isso... bem, também pode ser o Rex.
+	
+	-
+	
+	Você procura por mais informações, mas não encontra nada. Estranho.
+	
+	Você fecha seu dispositivo holográfico e se prepara para começar o dia.
+	

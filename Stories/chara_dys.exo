@@ -1,0 +1,3067 @@
+
+/******************************************************************************* }*/
+/** Dys - High Priority **************************************************************/
+/******************************************************************************* {*/
+
+=== dysRebuilding ==============================================
+	~if chara = _high_dys
+	~if mem_rebuilding
+	~if repeat
+	
+	~set bg = destroyed
+	~set left = dys // regular dys is sadder
+	
+	[if random]
+		Você vê Dys olhando para um buraco nas paredes da colônia. "E se... talvez nós mereçamos isso", ele diz, em voz baixa.
+	[else]
+		Dys está sentado em cima de um monte de escombros, observando a destruição da colônia. Ele não parece particularmente triste.
+		
+		"O que _você_ quer?"
+	[else]
+		Dys está examinando alguns escombros, virando-os nas mãos. "Será que algum dia vamos encontrar... tecnologia alienígena?", ele pergunta. "Não seria incrível?"
+	[else]
+		Dys debocha de você. "Minha irmã te mandou para me encontrar? Que horror, ela é uma verdadeira _babaca_. Não me importo em consertar essa colônia idiota."
+		
+		Ele volta a jogar pedras na floresta.
+	[end]
+	
+	
+=== dysTammyDeadRepeat ==============================================
+	~if chara = _high_dys
+	~if mem_dead_tammy
+	~if story_main_tammyDie <= 2
+	~if repeat_today
+
+	// blocks happier events while mourning tammy's death
+	
+	~setif first ? midleft = dys : midleft = dys_sad
+		
+	[if first]
+		"Você consegue acreditar que a Tammy _morreu_?", pergunta Dys, com um tom macabro.
+		
+		"Eu ouvi a Chefe de Engenharia falar sobre isso com alguém." Ele abaixa a voz. "A Tammy recebeu um choque de um projetor holográfico defeituoso, aquele que tem no berçário, com o ursinho de pelúcia que dança, você se lembra?"
+		
+		"Quando ela tocou, foi arremessada para o outro lado do quarto...", ele faz um movimento com a mão como se estivesse navegando, "e _bam_! Ela morreu antes mesmo de tocar o chão."
+		
+	[else]
+		Dys olha para o chão.
+		
+		"Hum, desculpe, não quero conversar agora", ele murmura. Provavelmente, ele ainda está constrangido com o que disse sobre a Tammy.
+		
+	[end]
+	
+	* "Nossa, mesmo?"
+		~if first
+		
+		~set midleft = dys_sad
+		
+		De repente, Dys parece ficar envergonhado.
+		
+		"Sim... Quer dizer, é uma pena que ela se foi. Ela era uma pessoa boa."
+		
+		Ele puxa as mangas de sua jaqueta grande. "Mas... essa é uma maneira meio interessante de morrer..."
+	
+	* "Eca, eu não queria saber disso!"
+		~if first
+		
+		~set midleft = dys_sad
+		
+		"Ah, desculpe..." Dys responde, puxando as mangas de sua jaqueta grande demais. "Eu... vou ficar quieto agora. Desculpe."
+		
+		Ah, a Dys é tão _estranha_.
+	
+	
+=== dysMourning ==============================================
+	~if chara = _high_dys
+	// block any happier events while you're in mourning for something not caught above
+	// dys is the only one who acknowledges sym's death
+	~if status = mourning || status = mourningSym && story_dysSym
+	~if repeat
+		
+	[if status = mourningSym && story_dysSym]
+		"Sym é... quem???" Dys não acredita quando você lhe diz. "Mas eu... mas eu acabei de vê-lo. Você está _mentindo_! Ele _não pode_ estar morto!"
+		
+		Ele se recusa a ouvir e insiste em repetir que você deve estar errado.
+	
+	[else if mem_dead_dad && story_main_shimmerEnd <= 2]
+		Dys se mexe desconfortavelmente de um pé para o outro. "Hum... sinto muito pela sua situação com seu pai", ele murmura.
+		
+		Ele olha para a região selvagem. "A quantidade de pólen é muito alta no Vale da Vertigem também", ele acrescenta. "Às vezes, as pessoas que participavam de expedições ficavam... estranhas por causa disso."
+		
+		"Acho que isso não vai acontecer mais, agora que eles descobriram o Shimmer..."
+		
+	[else if mem_dead_mom && story_main_starveDeath <= 4]
+		Dys coça a nuca. "Hum... sinto muito pela sua mãe", ele diz. "Ela era uma pessoa muito rígida, mas, suponho, era suportável se você não precisasse conviver com ela."
+	
+	[else]
+		"...desculpe", murmura Dys. Ele parece desconfortável perto de você.
+		
+	[end]
+	
+	
+=== dysWeek1 ==============================================
+	~if chara = high_dys
+	//~if month == 10-quiet-1
+	~if age == 10
+	
+	// also serves as his intro
+	
+	~set bg = colony
+	~set midleft = dys
+	
+	Você vê o Dys sentado no chão, perto de alguns arbustos. Ele está se escondendo de alguém? Parece que ele está observando o portão na parede, que fica ao sul, por onde adultos entram e saem.
+	
+	"As crianças não podem passar dos muros", ele diz calmamente, sem levantar a cabeça. "Dizem que não há nada a temer, mas então, por que precisamos de muros?"
+	
+	-
+	
+	~set bg = expeditions
+	~set effect = dream
+	
+	Você fixa o olhar no portão e, de repente, uma avalanche de lembranças a invade, tão forte que você sente que pode desmaiar.
+	
+	-
+	~set midright = faceless_silhouette
+	
+	Você imagina algo quebrando a parede.
+	
+	Algo enorme, escuro e que se contorcia.
+	
+	-
+	
+	~set bg = destroyed
+	~set effect = dream
+	
+	Durante anos no espaço, você teve pesadelos vagos de monstros, da destruição de sua nave, de vasculhar os destroços que antes eram sua casa, tentando encontrar algo...
+	
+	Seu pai sempre lhe disse que os sonhos não eram reais.
+	
+	-
+	
+	~set bg = colony
+	~set midleft = dys
+	
+	Interrompendo o devaneio dela, Dys sussurra: "Eu acho que existem monstros por aí."
+	
+	* "Eu acredito em você."
+		~set midleft = dys_angry
+	
+		"Não, você _não_ está," ele diz. "Você está sendo sarcástico, eu percebo. _Ninguém_ acredita em mim."
+		
+		Ele vira as costas e te ignora.
+	
+		** "Eles são enormes, se movem de forma sinuosa e são perigosos!"
+			~set midleft = dys_sad
+			~set love_dys--
+		
+			"Pare de zombar de mim!", resmunga Dys. "Você é tão ruim quanto a Marz."
+			
+		** Deixe-o em paz.
+		
+			Bem, você tentou. A Dys é _muito_ sensível quando alguém a provoca.
+		
+	* "Pare de inventar coisas!"
+		~set midleft = dys_sad
+	
+		[if mem_dadNothingDangerous]
+			Você sacode a cabeça para se livrar daquela imagem. Era apenas um sonho. Seu pai _acabou de_ dizer que não há nada para se temer.
+		[else]
+			Você sacode a cabeça para tentar se livrar daquela imagem. Era apenas um sonho. Dys deve ter te feito imaginar aquilo com suas conversas estranhas. Por que ele sempre tem que ser assim?
+		[end]
+	
+		Você diz a ele que não existem monstros.
+		
+		"Vocês são todos iguais", diz Dys, com um tom de desânimo. "Nem devia me importar."
+	
+	* "Meu pai diz que não existe nada de ruim lá fora."
+		~if mem_dadNothingDangerous
+		> trustAdults
+	
+	* "Nossos pais nos protegerão."
+		=trustAdults
+		~if !mem_dadNothingDangerous
+		~set skill_rebellion--
+	
+		"Talvez..." murmura Dys. Ele não parece convencido.
+		
+		Ele olha para os próprios pés. "Se você acredita em tudo que dizem, acho que deveria ir para a escola agora... como um bom [criança|menina|menino]", ele diz com um tom de deboche.
+		
+		[if mem_dadNothingDangerous]
+			Você sacode a cabeça para se livrar daquela imagem. Era apenas um sonho. Seu pai _acabou de_ dizer que não há nada para se temer.
+		[else]
+			Você sacode a cabeça para tentar se livrar daquela imagem. Era apenas um sonho. Dys deve ter te feito imaginar aquilo com suas conversas estranhas. Por que ele sempre tem que ser assim?
+		[end]
+
+
+=== dysQuestSneak ==============================================
+	~if chara = high_dys
+	~if mem_quest_dysSneak = start
+	~if !mem_job_survey
+	~if age <= 13
+	
+	~set midleft = dys
+	
+	Você diz a Dys que sua irmã, Tangent, quer saber para onde ele tem ido e por que ele some.
+	
+	Seus olhos se fixam brevemente nos seus, e então ele olha vagamente para a ala de engenharia, onde sua irmã está lendo algo em seu dispositivo holográfico entre as aulas.
+	
+	Ele não diz nada.
+	
+	* "Ela está preocupada com você."
+		~set midleft = dys_sad
+	
+		"Ela não se importa _comigo_," ele diz, com um tom de desânimo. "A Tangent está apenas preocupada que ela terá problemas se eu não voltar para casa um dia."
+		
+		Ele faz uma expressão de desgosto e puxa a barra do seu suéter. "Ela não se importa com nada além dos estudos."
+		
+		>>>
+	
+	* "Para onde você vai, Dys?"
+		// managed to sneak out but not reach the first boss
+		~if mem_work_sneak
+		~if !story_sneakStartDysBoss
+		
+		~setif mem_quest_dysSneak != canceled ? mem_quest_dysSneak = done
+		~set midleft = dys_happy
+		
+		Dys olha para você novamente, depois desvia o olhar, esboçando um leve sorriso.
+		
+		"Você sabe para onde eu vou... Eu também já te vi por lá."
+		
+		Então, _era_ ele lá fora! Ele também está escapando!
+	
+	* "Para onde você vai, Dys?"
+		// you have never snuck out though you might have seen him do it and be able to yourself
+		~if !mem_work_sneak
+		~ifd love_dys >= 10 // probably befriended him during intro
+		
+		Seus olhos brilham e ele sussurra: "Tenho certeza de que você gostaria de estar lá fora, [Name]."
+
+		Ele gesticula em direção ao caminho que se estende para longe da colônia, além das muralhas. "Às vezes, eu escapo para explorar. Tem tanta coisa interessante por aqui."
+		
+		-
+		~set mem_job_sneak = true
+		// teleport player over to the drain pipe so they know where it is
+		// ~call movePlayerTo(sneak) // no players just think this is a bug they don't get it
+		~setif mem_quest_dysSneak != canceled ? mem_quest_dysSneak = done
+		
+		"Você só precisa esperar até que os adultos não estejam olhando. Eu sou pequeno, então... é fácil. Só não conta, combinado? Não quero ter problemas."
+		
+		Você o segue até um cano de esgoto, parcialmente escondido atrás dos campos de esportes. Crianças pequenas como Dys poderiam passar por ele... ou você!
+		
+		A empresa Tangent certamente gostaria de saber disso.
+	
+	* "Melhor você me contar, ou vai se arrepender!"
+		~if !story_sneakStartDysBoss
+		// you can still spy on him during wet then sneak out and confront him
+		~set midleft = dys_sad
+		
+		Dys olha para um conjunto de pequenas protuberâncias que estão brotando de uma rachadura na parede. Ele se contorce.
+		
+		"Eu... não preciso dizer a você", ele diz em voz baixa. "Apenas me deixe em paz."
+
+	* Deixe-o em paz.
+		Seus ombros relaxam em alívio quando você se vai.
+	
+	
+=== dysSneak ==============================================
+	// lower priority and no speech bubble
+	~if chara = dys
+	~if season == wet
+	~if !mem_job_sneak
+	~if !mem_job_survey
+	~if age <= 13
+	
+	~set bg = walls
+	~set charas = none
+	
+	Está chovendo torrencialmente e todos estão tentando se proteger da chuva sob as palapas com telhado de palha. Todos, exceto...
+	
+	Dys!
+	
+	Ao longe, perto do muro, na área do campo de esportes... ele definitivamente está... _escondido_.
+	
+	* Siga-o discretamente.
+		~ifd skill_perception >= 15
+		~set skill_rebellion++
+		~set skill_perception++
+		
+		Com uma expressão de desgosto, você entra na chuva para segui-lo, enquanto ele desaparece atrás da fortaleza. Ele entra em uma trilha coberta de vegetação, entre o prédio e a muralha, onde eles guardam manequins usados para treinamento.
+		
+		Quando você o vir novamente, Dys estará agachado perto da parede. Ele olha ao redor, verificando se alguém está observando... e então ele desaparece! O quê?!
+		
+		-
+		~set mem_job_sneak = true
+		// teleport player over to the drain pipe so they know where it is
+		// ~call movePlayerTo(sneak) // no players just think this is a bug they don't get it
+		
+		Com a curiosidade no auge, você corre até o local onde ele estava agachado. Escondido atrás de algumas flores, você encontra um cano de escoamento na parede, grande o suficiente para você se espremer! Há uma grade pesada sobre ele para impedir a entrada de animais, mas você pode movê-la para o lado e rastejar por dentro.
+		
+		Pelos rastros na terra, fica claro que Dys tem feito exatamente isso. Ele está escapando da colônia!
+		
+		...talvez você também possa!
+		
+	* Conte para alguém!
+		~set skill_rebellion--
+		~set skill_persuasion++
+		~set midleft = rhett
+		
+		Você informa ao chefe de segurança, Rhett, que viu Dys aprontando algo nos arredores da guarnição.
+		
+		Ele está muito distraído, tentando colocar baldes embaixo de diversos vazamentos no telhado, para prestar muita atenção em você. "Obrigado, [Name], vou verificar isso mais tarde", ele diz, acenando para que você vá embora. "Se houver algum perigo para a colônia, um dos vigias certamente o detectará."
+		
+		-
+		~set charas = none
+		
+		Você não tem muita certeza. Você conhece o Dys; ele é muito bom em se esconder quando não quer ser encontrado.
+		
+	* Simplesmente ignore-o.
+		Quando você olha para trás novamente, Dys desapareceu.
+		
+
+=== dysBffs ==============================================
+	~if chara = high_dys
+	// 11-pollen-2, too young to survey yet
+	~if story_main_bffsStart < 2
+	~if mem_bff = null
+	~if repeat
+	
+	~set midleft = dys
+	
+	[if first]
+		Você encontra Dys observando a selva por uma fresta na cerca, chutando a terra com o pé. Ele fica quieto quando você se aproxima. Ele deve estar em um de seus estados de espírito.
+	[else]
+		Dys é o último lugar onde você o viu, apenas relaxando e observando a floresta através de uma abertura na cerca.
+	[end]
+	
+	* Assista com ele.
+		~ifd skill_empathy >= 10
+		// alternate way to unlock if you haven't yet
+		~set mem_job_sneak = true
+		
+		[if !mem_work_sneak]
+			Você senta-se e observa a floresta com ele por um tempo. Você pergunta se ele já esteve do outro lado da cerca.
+		[else]
+			Você senta-se e observa a floresta com ele por um tempo. Você pergunta se ele costuma ir até lá secretamente.
+		[end]
+			
+		Dys acena silenciosamente. "Sim, algumas vezes. Existe um caminho por trás do prédio da guarnição."
+		
+		Vocês dois ficam em silêncio novamente por um longo tempo, até que ele quebra o silêncio dizendo: "Está realmente muito _agradável_ lá fora."
+		
+		** "Queremos ser melhores amigos para irritar a Marz?"
+			~set mem_bff = dys
+			~set love_dys++
+		
+			Você explica que, claro, você não está levando isso a sério, você apenas acha que seria engraçado.
+			
+			Ele olha para você e encolhe os ombros. "Claro, acho que sim", ele diz, e então volta a olhar para a floresta. "É _um pouco_ engraçado. De qualquer forma, é uma bobagem."
+		
+		** Repensando...
+			Dys não levanta a cabeça, mas ele murmura um “adeus”. Isso é um progresso!
+		
+	* "Ei, você quer ser minha melhor amiga?"
+		~set midleft = dys_sad
+		
+		Você simplesmente solta a informação do nada.
+		
+		Dys encolhe os ombros. "Não, de verdade", ele responde, sem sequer olhar para você.
+		
+		Hum... hmm. Acho que você deveria ir, então. Que situação constrangedora.
+		
+	* "Eu te vejo nos meus sonhos."
+		~if hog_love_dys
+		~set mem_flirt_dys
+		~set midleft = dys_angry // awkward blush
+		
+		No sonho, você diz a ele que vocês envelhecerão juntos. Vocês... estão... apaixonados. Dys continua olhando pela fresta na parede por um longo tempo.
+
+		Finalmente, ele fala: "Eu também tenho sonhos sobre você."
+		
+		** "Ah... então... somos melhores amigos agora?"
+			~set mem_bff = dys
+			~set love_dys++
+			~set midleft = dys_happy // awkward pose no blush
+		
+			Dys morde o lábio. "Tudo bem", ele diz, finalmente. "Sim."
+			
+			Ele ainda não olha para você. Vocês dois ficam em silêncio, observando a floresta.
+		
+	* Repensando...
+	
+		Parece que Dys nem percebe quando você vai embora.
+		
+		
+=== dysSecretAdmirer ==============================================
+	~if chara = high_dys
+	~if mem_quest_secretAdmirer
+	
+	~set bg = expeditions
+	~set left = dys
+	
+	Você vê Dys carregando alguns equipamentos em um veículo da Expeditions. Ele acena para você ao se aproximar, antes de voltar ao trabalho.
+	
+	_Alguém_ lhe deu uma pulseira de dados. Talvez tenha sido o Dys...
+	
+	* "Você é meu admirador secreto?"
+		~if mem_quest_secretAdmirer == dys
+		~set mem_quest_secretAdmirer = false
+		
+		Dys não olha nos seus olhos. "E daí se eu fosse? Não precisa fazer tanto alarde com isso."
+		
+		** "Mas eu também gosto de você!"
+			~set love_dys++
+			~set mem_flirt_dys
+			
+			Dys para e se vira para você, lentamente, como se não pudesse acreditar nas suas palavras. "O quê... _por quê?_"
+			
+			*** Vá lá e dê um beijo!
+				~set love_dys--
+			
+				Você se aproxima e beija Dys na bochecha, e ele se afasta bruscamente. "Ah, muito perto!", ele gagueja, jogando o restante dos equipamentos no veículo e se afastando rapidamente.
+				
+			*** "Eu simplesmente faço!"
+				
+				Dys olha para você com choque, depois desvia o olhar, respirando com dificuldade. "Ok", ele murmura, com as bochechas ficando rosadas. "Legal, acho."
+				
+		** "Tudo bem, eu não vou."
+			
+			"Certo", diz Dys, e joga o restante dos equipamentos no veículo. Ele se afasta rapidamente para não ter que suportar essa conversa por mais tempo.
+			
+	* "Você é meu admirador secreto?"
+		~if mem_quest_secretAdmirer != dys
+		
+		Dys te olha com desconfiança. "Hum... não?", ele diz. "Sou estranho, mas não sou um stalker."
+		
+	* Deixe-o em paz por enquanto.
+		~set charas = none
+		// run again next time you talk to the chara, 'if first' will still be true, won't log story
+		~call keep
+		
+		Você se desculpa. Sempre pode perguntar novamente mais tarde... se tiver coragem.
+		
+	* Isso não tem sentido. Eu não quero saber.
+		// end secret admirer phase
+		~set mem_quest_secretAdmirer = false
+		~set charas = none
+		
+		Você guarda a fita de dados no bolso e decide que tem coisas mais importantes para fazer do que descobrir quem a lhe entregou.
+
+
+=== dysSym ==============================================
+	~if chara = high_dys
+	~if mem_met_sym && !mem_dead_sym
+	~if !mem_councilKnowsGardeners
+	~if love_dys >= 30
+	// any age and many states
+	// dys8Aliens may be called first if you don't meet sym until late in the game
+	// required for dys' ending
+	// very similar to dys8Aliens but has simpler and more childish ideas
+	
+	~set bg = expeditionsreturn
+	~set midleft = dys
+	
+	Você e Dys estão sentados na tampa traseira de uma das caminhonetes Expedition, descascando sementes com os dentes e cuspindo as partes duras no chão. De vez em quando, um de vocês aponta algo engraçado que um topógrafo que passa faz, ou avista algo sob as árvores.
+	
+	Esta é a maneira mais fácil de se comunicar com a Dys... simplesmente não falando nada.
+	
+	-
+	
+	Dys sempre foi assim. O fato de estar isolado dos outros garotos o tornou uma pessoa mais reflexiva. De todos, você acha que Dys talvez entenda a situação de Sym... e seja capaz de guardar o segredo.
+	
+	Você vai contar para ele?
+	
+	* Eu confio nele.
+		~set love_dys++
+		
+		Você diz a Dys que viu algo interessante durante uma expedição. Dys se anima imediatamente, virando-se para olhar para você.
+		
+		"Sim?", ele pergunta. "O quê?"
+		
+		** "Eu conheci um alienígena, chamado Dys."
+			~set midleft = dys_sad // blush, cringe, or eyes downcast
+		
+			A mandíbula dele cai, e o rosto dele assume uma expressão curiosa. Por um momento, você fica preocupado, temendo que ele fique irritado com você por tê-lo provocado, mas...
+			
+			"De jeito nenhum", sibilou Dys, aproximando-se. "Mas... _eu_ também conheci um alienígena, [Name]! Como era o seu?"
+			
+			*** "Alto, moreno e charmoso..."
+				~if age > 15
+				~set mem_flirt_sym
+				
+				A cor do rosto de Dys se intensifica. Ele parece sem palavras, abrindo e fechando a boca algumas vezes.
+
+				"E-espere", ele gagueja, "você quer dizer Sym?"
+				
+				Você acena com a cabeça, e Dys de repente demonstra um interesse _intenso_ na barra de seu suéter. "Hum... Sym é mais... _bonita_ do que atraente... eu acho", ele murmura.
+				
+				> continue
+				
+			*** "Semelhante a nós, mas... um alienígena?"
+			
+				Você descreve Sym: seu cabelo longo e escuro, seus olhos grandes, sua pele levemente arroxeada, e a maneira como ele nunca parece responder a nenhuma de suas perguntas...
+				
+				Dys fixa o olhar em seu rosto. "Espere... você também conheceu a Sym?"
+				
+				Você acena com a cabeça, e as mãos de Dys se levantam em direção ao cabelo. "Ele disse que conheceu outro ser humano, um [criança|menina|menino], mas não disse quem era! Era você, o tempo todo!"
+				
+				> continue
+				
+	* Eu não confio nele.
+		Você continua passando tempo com o Dys, satisfeita em ficar principalmente em silêncio e apenas aproveitar a companhia um do outro.
+		
+		Dys tem outros planos. Ele está inquieto, movendo-se constantemente, e respira fundo como se estivesse prestes a dizer algo... mas então desiste.
+		
+		** "Certo, o que é?"
+			> sayit
+		
+		** Mantenha-se em silêncio.
+			= sayit
+			~set midleft = dys_sad // blush, cringe, or eyes downcast
+		
+			Dys mexe na barra de sua blusa, desfazendo o tecido até que consiga enfiar o polegar. "Hum...", ele começa, e então... nada.
+			
+			Você o observa fixamente até que ele fique com uma expressão estranha e desvie o olhar. "Eu sei que você sabe", ele murmura.
+			
+			-
+			
+			Você o olha com curiosidade, e Dys fica visivelmente desconfortável. "Um... O Sym me contou... ele me disse que existe outro ser humano, um [criança|menina|menino], com quem ele fala... ele descreveu o seu cabelo. Algo como flores azuis e arredondadas."
+			
+			Você puxa um fio do seu cabelo, que tem uma cor vibrante. É algo que chama a atenção.
+			
+			"Ele disse que eu poderia conversar com você sobre isso", continua Dys. "Sobre... algo que nós dois sabemos sobre ele."
+			
+			> continue
+	
+	*= continue
+		~set midleft = dys
+	
+		[if !mem_newShip]
+			"Ele me fez prometer que eu não contaria para mais ninguém", diz Dys, com sinceridade. Ele tem uma expressão estranha no rosto. "Ele disse que, se outros humanos souberem sobre ele, coisas ruins acontecerão."
+		[else if mem_war]
+			"Ele me fez prometer que eu não contaria para mais ninguém", diz Dys, com sinceridade. Ele tem uma expressão estranha no rosto. "Se a organização Helios descobrisse sobre os Jardineiros, provavelmente tentaria matá-los, assim como fazem com tudo o mais."
+		[else]
+			"Ele me fez prometer que eu não contaria para mais ninguém", diz Dys, com sinceridade. Ele tem uma expressão estranha no rosto. "Ele disse que, se outros humanos descobrissem sobre os Jardineiros, todos nós estaríamos em grande perigo."
+		[end]
+		
+		"Então... podemos falar sobre a Sym, mas temos que manter isso em segredo."
+		
+		** "Como ele consegue ser tão bom em esconder as coisas?!"
+			~if age <= 14
+			~if once
+			
+			"Eu acho que vi ele se transformar em uma árvore uma vez", diz Dys. "Isso... isso é bobagem, certo?"
+			
+			>>>
+			
+		** "O que você acha que ele come?"
+			~if age <= 14
+			~if once
+			
+			"Um..." responde Dys, coçando o queixo. "Eu nunca o vi comer. Talvez ele coma plantas e coisas assim. Ele está sempre descalço; talvez ele absorva os nutrientes pelas solas dos pés."
+			
+			>>>
+			
+		** "O que os adultos vão pensar?!"
+			~if age <= 15
+			~if once
+		
+			[if mem_toldParentsSym]
+				Você diz a Dys que você _tentou_ contar para seus pais, mas eles não acreditaram em você.
+				
+				"É _claro_ que eles não acreditaram em você", diz Dys. "Você _mesmo_ acreditaria em você?"
+				
+				Bem, sim. Provavelmente. Vocês _vivem_ em um planeta alienígena. Vocês mencionam isso, e Dys faz uma expressão de desaprovação. "Que seja! Mas não importa! Não podemos contar para eles!!"
+			[end]
+			
+			"Só receberíamos risadas", resmunga Dys. "E o Engenheiro-Chefe provavelmente só gostaria de fazer _experiências_ nele. Não podemos permitir que isso aconteça!"
+			
+		** "Por que escondê-lo?"
+			~if age > 15
+			~if once
+			
+			Dys me olha como se eu tivesse crescido uma segunda cabeça. "Não sei o que você pensa", ele murmura, "mas eu já não aguento mais as pessoas zombarem de mim por saber a verdade."
+			
+			Ele balança a cabeça e olha para a floresta. "Eu quero proteger o Sym", ele diz, em voz baixa. "Ele é uma das poucas pessoas que já tentou... me conhecer de verdade, sabe? É diferente para você. Pessoas _como_ você, [Name]."
+			
+			Ele passa a mão no rosto. "O Sym... é tudo para mim. Se ele precisa que eu guarde o segredo dele... eu farei isso."
+			
+			>>>
+			
+		** "Então, as ruínas da encosta oeste..."
+			~if mem_job_artifacts
+			~if once
+			
+			"Sim, tenho certeza de que os Jardineiros estão de alguma forma conectados a essas ruínas."
+			
+			Ele balança a cabeça. "Eu perguntei ao Sym se os Jardineiros construíram o que existia ali. Ele disse que as ruínas foram construídas pelos Jardineiros. Ele sempre fala em enigmas."
+			
+			>>>
+			
+		** "Eu conheci o supervisor."
+			~if mem_met_overseer
+			~if !mem_dys_toldOverseer
+			~set mem_dys_toldOverseer
+			~if once
+			
+			"O que é isso?", diz Dys. "O que é?"
+			
+			Dys ouve em silêncio, visivelmente chocada, enquanto você compartilha tudo o que aprendeu sobre o Domínio Convergente, os Jardineiros e a história de Vertumna.
+				
+			Para seu crédito, ele nunca diz que você está inventando coisas. De todas as pessoas na colônia... você sabe que Dys é a única pessoa em quem você pode confiar para acreditar em você sem questionamentos.
+			
+			"Uau...", ele diz, quando você termina. "Eu... preciso conversar com a Sym."
+			
+			>>>
+		
+		** "Tudo bem, isso será nosso segredo."
+			Dys acena com a cabeça, parecendo sério. "Bom", diz ele simplesmente, então repete: "Bom."
+			
+			Você volta a descascar as sementes de bobber em silêncio, observando a colônia seguir com suas atividades.
+
+
+=== dysTangVirus ==============================================
+	~if chara = high_dys
+	~if mem_tangVirus
+	// 17+
+	~if hog_tangVirus or mem_tangEvidence
+	
+	~set bg = expeditionsreturn
+	~set midleft = dys
+	
+	Dys te aborda logo em frente aos portões. Ele está coberto de poeira e sujeira; deve ter acabado de voltar de uma expedição. "Ei, [Name]", ele diz. "Você viu minha irmã? Eu fui deixar meus equipamentos nos nossos alojamentos, e tudo parece _exatamente_ como eu deixei. Eu mandei uma mensagem para ela através do comunicador holográfico, mas ela não respondeu."
+	
+	Ele franze a testa e passa a mão no cabelo. "Você trabalha com ela bastante, certo? Hum... ela está... bem? Ela não está morando no laboratório?"
+	
+	* "Bem, ela está trabalhando em algo que é, literalmente, uma praga."
+	
+		Dys olha para você com incredulidade. "Ah, sim, claro... uma praga, certo."
+
+		"Eu sei que minha irmã é uma pessoa muito desagradável", ele continua, "mas ela não é literalmente uma mente maligna. _Oh, Tang, destruidora de mundos..._ sério? Pare de me provocar, nós somos velhos demais para essas bobagens."
+		
+		** "Eu não estou brincando, Dys!"
+			~ifd love_dys >= 50
+			
+			O tom de sua voz faz com que Dys pare. "Espere... você está falando sério? _Isso_ é o que eles estão desenvolvendo lá dentro?"
+			
+			Você acena com a cabeça e oferece a Dys um resumo rápido do que você aprendeu e como. No final, ele fica tão pálido que quase parece estar com a pele esverdeada.
+			
+			-
+			~set midleft = dys_sad
+			
+			"Eu não quero acreditar nisso", ele murmura, "mas se o que você está dizendo é verdade... isso vai destruir tudo, não é? Não apenas os animais... as vias fúngicas são essenciais para _toda_ a vida em Vertumna. Tang não faz ideia, certo? Ela acha que é tão inteligente, mas sempre foi muito orgulhosa para sair e investigar a fundo, para ver o que _realmente_ está acontecendo."
+			
+			[if story_dysSym]
+				Dys parece que está prestes a vomitar. "Se eles liberarem o vírus, será o fim de tudo. Até mesmo dos Jardineiros."
+			[else]
+				Dys parece que está prestes a passar mal. "Se eles liberarem o vírus, será o fim de _tudo_."
+			[end]
+			
+			-
+			~set midleft = dys
+			
+			Dys dá alguns passos para trás e observa a paisagem selvagem, cobrindo a boca com uma das mãos enquanto pensa.
+			
+			Eventualmente, ele se volta para você. Seu rosto está inexpressivo. "Eu... vou resolver isso", ele diz, de forma enigmática.
+			
+			*** "Você vai conversar com ela?"
+			
+				"Humhum," ele diz. "Sim. Eu vou conversar com ela."
+				
+				Ele olha para você, depois para o prédio de Engenharia. "Deixe que eu cuido disso, [Name]. Obrigado por me avisar."
+				
+				> continue
+				
+			*** "O que você vai fazer?"
+				
+				"Eu..." Dys começa a dizer, mas então fica em silêncio.
+
+				Ele olha para você, depois para o prédio de Engenharia. "Deixe que eu cuido disso, [Name]. Obrigado por me avisar."
+				
+				> continue
+			
+		** "Tudo bem, pode me ignorar!"
+			~set midleft = dys_sad
+		
+			Dys revira os olhos. "Eu nem sei por que te perguntei. Você e ela são exatamente iguais."
+			
+			Ele empurra você e desaparece na colônia.
+			
+	* "Não, ela só está agindo de forma estranha."
+	
+		"Hum," diz Dys, franzindo a testa. "Tudo bem... tanto faz. Acho que ela voltará quando estiver pronta."
+		
+	*= continue
+		~set effect = fadeToBlack
+		~set bg = bedroom_newship_night
+		
+		~set mem_tangVirus = false
+		~set mem_tangStop = success
+		~set mem_dysLeft
+		// prevents medbay job but you can still see it
+		~set mem_dysBombLab // different from mem_stoppedVirusGovernor (via governor)
+		~set mem_dead_dys = Ran away to join the Gardeners.
+		
+		[if call_dating && !mem_date_dys && !mem_date_sym]
+			Você está se preparando para dormir, conversando com [=call_whodate()], quando...
+		[else]
+			Você está se preparando para dormir, navegando pelas redes sociais da colônia, quando...
+		[end]
+		
+		-
+		
+		~set effect = screenShake
+		
+		...uma explosão abala a colônia! Você é atingido por objetos e lembranças que caem das prateleiras enquanto a onda de choque percorre os alojamentos, roubando o ar de seus pulmões.
+		
+		Seus ouvidos ainda estão zumbindo quando você sai dos aposentos, passando por pessoas em diversos estados de nudez, enquanto todos vocês saem, chocados.
+		
+		-
+		
+		~set bg = attack
+		~set effect = fire
+		
+		Ao sair, você é recebido pelo cheiro forte e desagradável de plástico e metal queimados.
+		
+		O prédio de Engenharia está em chamas!
+		
+		A ala do laboratório e da enfermaria está completamente em chamas, e fumaça densa sai pela porta aberta.
+		
+		-
+		
+		O sistema de combate a incêndios da Congruence está fazendo o possível, mas tudo o que havia lá foi destruído. Os equipamentos de engenharia genética, os experimentos em andamento, o laboratório e as pesquisas pessoais do Engenheiro-Chefe, tudo foi perdido. E provavelmente também todas as amostras do vírus geneticamente modificado que eles estavam desenvolvendo.
+		
+		Você cobre a boca e o nariz com a camisa, só por precaução.
+		
+		-
+		
+		~set right = tang_happy
+		
+		Tang empurra você e se aproxima alguns metros das chamas na entrada, antes de cair de joelhos e se abraçar.
+		
+		Ela fixa o olhar à frente, como se estivesse em transe, uma silhueta escura contrastando com a luz alaranjada e intensa do fogo.
+		
+		-
+		
+		~set left = instance
+		~call cheevo(story_stop_tangent)
+		
+		Você olha ao redor e encontra o olhar do Engenheiro-Chefe. Ela parece impassível, como sempre, com a mandíbula tensa enquanto observa a destruição de seu trabalho.
+		
+		Para o bem ou para o mal, eles não pretendem liberar aquele vírus tão cedo.	
+		
+		-
+		
+		~set effect = fadeToBlack
+		~set bg = colony
+		~set mem_food--
+		~set mem_defense - 2 // trade defense for this
+		
+		No dia seguinte, o clima é de tristeza. Você se oferece para ajudar as equipes de construção a remover os escombros e separá-los para serem reutilizados ou destinados à reciclagem.
+		
+		Não restou nada do laboratório, nem dos experimentos do Dr. Instance. A perda é incalculável... obviamente, não haverá mais engenharia genética, mas também foram perdidos outros projetos mais corriqueiros, como pesquisas agrícolas e plantas medicinais. A enfermaria pode ser reparada, mas isso pode levar algum tempo.
+		
+		-
+
+		Você verifica como estão seus amigos. Todos estão chocados, e um sentimento de tristeza paira sobre a colônia.
+	
+		[if mem_leader = player]
+			O conselho deve realizar uma contagem do número de pessoas em cada uma de suas divisões. Até o meio-dia, você terá uma visão clara dos danos causados: incrivelmente, houve apenas alguns casos de queimaduras e ferimentos leves.
+			
+			No entanto... Dys está desaparecido. Ninguém encontrou um corpo até agora, mas, com grande pesar, é preciso concluir que Dys provavelmente foi atingido pela explosão. O funeral está marcado para daqui a uma semana.
+		[else]
+			Os membros do conselho fazem uma contagem de todas as pessoas em suas respectivas divisões. Ao meio-dia, eles enviam um comunicado para todos os dispositivos de comunicação: incrivelmente, houve apenas alguns casos de queimaduras e ferimentos leves.
+			
+			No entanto... Dys está desaparecido. Ninguém encontrou um corpo até agora, mas, com grande pesar, o Conselho conclui que Dys provavelmente foi atingido pela explosão. O serviço memorial em sua homenagem está programado para daqui a uma semana.
+		[end]
+		
+		-
+		
+		[if mem_date_dys]
+			Você sabe, no entanto... porque, depois que a poeira baixar, você receberá uma última mensagem de Dys no seu dispositivo holográfico:
+			
+			_[Name] -
+			
+			Adeus. Eu te amo. E, me desculpe.
+			
+			Nos encontraremos novamente, do outro lado. Não venha nos procurar antes disso.
+			
+			D_
+		[elseif story_dysSym]
+			Você sabe melhor que isso... pode ter certeza de que Dys plantou aquela bomba e saiu pelos portões principais, aproveitando a confusão.
+		[else]
+			Você sente-se responsável pela morte dele, já que ele deve ter iniciado aquele incêndio para proteger o planeta do vírus criado por sua irmã.
+			
+			Ele cuidou disso, sim.
+		[end]
+		
+		
+=== dysBomb ==============================================
+	~if chara = high_dys
+	~if mem_war
+	~if age == 18
+	~if season = wet || season = glow
+	~if !story_main_attack18
+	~if love_dys >= 70
+	~if !story_lookoutDysBomb
+	// you could have come here from lookoutDysBomb or looped back after encountering dys
+	
+	~setif mem_dysKnowPlan ? bg = walls_night : bg = expeditionsReturn
+	~setif mem_dysKnowPlan ? midleft = dys
+	~setif mem_dysKnowPlan ? effect = night
+	
+	[if mem_dysKnowPlan]
+		O que você acha?
+	[else]
+		Esta noite, quando Dys não estiver em seus aposentos ou em seu local habitual perto dos veículos da expedição, você terá uma intuição sobre onde encontrá-lo:
+		
+		Seu antigo “esconderijo secreto”, dentro do grande cano de esgoto sob a parede, para onde ele ainda vai às vezes quando precisa escapar e ficar sozinho.
+	[end]
+	
+	* ...
+		~if !mem_dysKnowPlan
+		// now when you go back to the top level, new options are available
+		~set mem_dysKnowPlan
+		~set bg = walls_night
+		~set midleft = dys
+		~set effect = night
+		
+		Com certeza, lá estava ele, na entrada do cano. Mas algo estava errado...
+		
+		Ele está mexendo em um pacote, de forma discreta. Ao se aproximar, ele levanta a cabeça e aperta o pacote contra o peito.
+			
+		[if skill_engineering > 30]
+			É difícil acreditar no que você está vendo, mas... você reconhece uma bomba quando a vê.
+		[else]
+			É difícil acreditar no que você está vendo, mas... não é preciso ser um gênio da engenharia para perceber que ele está segurando uma bomba.
+		[end]
+	
+		** "O que você está fazendo?!"
+			[if love_dys >= 70]
+				[if mem_met_noctilucent]
+					Dys te observa por alguns momentos, ponderando a veracidade do que você disse. "Eu estou indo embora", ele diz, finalmente. "A Noctilucent me fez uma proposta: sabotar a colônia durante o próximo ataque, e eles me permitirão me tornar um Jardineiro."
+				[elseif story_dysSym]
+					Dys te observa por alguns momentos, ponderando a veracidade do que você disse. "Eu estou indo embora", ele diz, finalmente. "Os Jardineiros me fizeram uma proposta: eu saboto a colônia durante o próximo ataque, e eles me permitirão me tornar um deles."
+				[else]
+					Dys te observa por alguns momentos, ponderando a verdade. "Eu estou indo embora", ele diz, finalmente. "Existe vida lá fora, [Name]. Eu os conheci. Eles querem que eu me junte a eles, e eu estou tomando medidas para garantir que ninguém venha me procurar. Nunca."
+				[end]
+			[end]
+
+			"Não me atrapalhe, [Name]", diz Dys. "Não quero ter que te machucar."	
+			
+			>>! start
+		
+	* "Por favor, não me deixe!"
+		~if mem_dysKnowPlan
+		~if mem_date_dys
+		
+		> diffuse
+		
+	* "Por favor, não faça isso!"
+		= diffuse
+		~if mem_dysKnowPlan
+		~if !mem_date_dys
+		~ifd love_dys >= 90
+		
+		Dys parece estar chocado, mas balança a cabeça. "Não se trata de você, [Name]", ele diz. "Eu vou fazer isso. Exceto por você... não há nada para mim aqui. Você é a única coisa que me faz sentir... bem..."
+		
+		Ele olha para a embalagem que está em suas mãos e suspira: "...humano."
+		
+		** "Ninguém precisa saber. Apenas me entregue a bomba."
+			~if !mem_date_dys
+			
+			> giveBomb
+		
+		** "Se você estiver indo embora, eu também vou."
+			~if mem_date_dys
+			~set skill_rebellion++
+			
+			Dys parece esperançoso. "Sério?", ele responde. "Você faria isso comigo? Deixaria a colônia?"
+			
+			Você acena com a cabeça e diz a ele _esta noite_. Dys sorri - um sorriso verdadeiro. "Tudo bem. Deixe-me fazer isso e então... podemos sair daqui."
+			
+			> bombEnd
+			
+		** "Podemos fazer isso funcionar, juntos. Por favor."
+			~if mem_date_dys
+
+			Dys observa a bomba por um longo tempo, em completo silêncio.
+			
+			"[Name], eu...", ele diz, limpando os olhos. "Eu não sei se consigo... Eu simplesmente... Odeio tanto estar aqui."
+			
+			*** "Me dá a bomba, amor."
+				= giveBomb
+				// dys will not leave and will not transform
+				~set midleft = dys_sad
+				~set mem_dysNoBomb
+			
+				Dys aperta os explosivos contra o peito com força e solta um suspiro profundo. "Tudo bem", ele diz, finalmente. "Tudo bem. Eu... eu só..."
+				
+				Ele balança a cabeça e entrega o objeto a você. "Pegue," ele diz. "Antes que eu mude de ideia."
+				
+				-
+				~set charas = none
+				
+				Você se livra daquela embalagem perigosa e agrade a todas as divindades de todas as religiões que você conhece por estar aqui hoje para impedir isso.
+				
+	* "Eu não vou permitir que você faça isso."
+		~if mem_dysKnowPlan
+	
+		~call battle(empathy_hard)
+		
+		**= win
+			> giveBomb
+			
+		**= lose
+			~set midleft = dys_sad
+			
+			"Como se você realmente se _importasse_," rosnou Dys, enquanto guardava os explosivos na mochila. Antes que você pudesse dizer mais alguma coisa, ele saiu andando, desaparecendo na escuridão.
+			
+			-
+			~set charas = none
+			
+			Você corre para alcançá-lo, mas... ele desapareceu. Você espera ter conseguido transmitir alguma mensagem a ele, mas não tem certeza.
+			
+	* "Eu não vou impedir você."
+		~if mem_dysKnowPlan
+		~set skill_rebellion++
+	
+		Dys observa seu rosto, procurando qualquer sinal de que você esteja tentando provocá-lo. "Hum", ele diz, lentamente. "Bem, tudo bem. Que bom."
+		
+		** "Certo, então."
+		
+			"Sim, tudo bem."
+			
+			*** "Estamos tudo bem?"
+			
+				Dys acena com a cabeça. "Sim, legal. Ah... tchau?"
+				
+				Vocês dois levantam as sobrancelhas e apertam os lábios um para o outro, até que recuam alguns passos e se afastam da cena.
+				
+				Você não viu nada.
+				
+	* "Comece. Vamos embora juntos."
+		~if mem_date_dys
+		~if mem_dysKnowPlan
+		~ifd skill_rebellion >= 51
+
+		Dys abre a boca como se estivesse prestes a discutir, mas então percebe o que você disse. "Espera, o quê?", ele exclama. "Agora? É sério? Hum... hum, ok, uau."
+		
+		Ele fixa o olhar na distância por um momento. "Certo", ele repete. "Isso... uau."
+		
+		** "Chega de conversa, é hora de agir."
+			
+			> bombEnd
+			
+		** "Nós deveríamos instalá-lo nas áreas de convivência."
+			~set var_livingQuarters
+			~ifd skill_rebellion >= 70
+		
+			A mandíbula de Dys cai. "O-o que, [Name], não precisamos fazer isso! Destruir a parede é suficiente!"
+			
+			*** "De qualquer forma, eles estão mortos. Isso é mais rápido."
+			
+				"Isso faz sentido...", ele diz, olhando para a bomba em suas mãos. "Os Jardineiros vão destruir a colônia de qualquer maneira... a sua forma de fazer as coisas é, na verdade, mais misericordiosa, se você pensar bem."
+				
+				Ele aperta os lábios. "Tudo bem. Me dê um minuto para ajustar. Eu te encontro lá fora, perto da colônia."
+				
+				> bombEnd
+				
+			*** "Tudo bem."
+			
+				> bombEnd
+				
+	*= bombEnd
+		~set bg = bedroom_newship_night
+	
+		[if var_livingQuarters]
+			Você e Dys vão para os alojamentos: ele para colocar a bomba, e você para arrumar sua mala.
+		[else]
+			Você retorna aos seus aposentos para arrumar uma mala.
+		[end]
+		
+		Você não esperava que estaria fugindo da colônia para sempre quando acordou hoje, mas... você tinha a sensação de que sempre chegaria a isso.
+		
+		-
+		~set bg = expeditionsReturn
+		~set midleft = dys
+		
+		Você encontra Dys na borda da floresta. Ele te abraça e te beija desesperadamente, mordendo seus lábios e pressionando seu corpo contra o dele. Você faz o possível para retribuir.
+		
+		Ele interrompe a conversa com um suspiro. "Pronto?", ele pergunta.
+		
+		** "É agora ou nunca."
+			> explosion
+			
+		** "Sim. Que se dane."
+			= explosion
+			~set effect = screenshake
+		
+			Você se vira e observa enquanto Dys aciona o detonador.
+			
+			Há um pequeno atraso, e então você vê a explosão; meio segundo depois, a onda de choque e o som passam rapidamente por você, envolvendo-o em calor.
+			
+			-
+			~set effect = fire
+			
+			A névoa da estação chuvosa evapora-se imediatamente, sendo substituída pelo cheiro de ozônio e de queimado.
+			
+			[if !var_livingQuarters]
+				Dys te abraça com força enquanto você observa as paredes desmoronarem ao redor do local da explosão.
+				
+				O sistema de supressão de incêndio é acionado e cobre tudo com espuma, mas já é tarde demais: aquela seção da parede foi completamente destruída, deixando a colônia totalmente vulnerável a ataques.
+			[else]
+				Dys te abraça com força enquanto você observa a estrutura do Stratospheric finalmente desmoronar sobre si mesma.
+				
+				Existe um limite para o que o sistema de combate a incêndios pode fazer. Você observa enquanto as chamas consomem o restante da colônia, e os gritos das pessoas que estão lá dentro são abafados pelo caos do fogo.
+			[end]
+			
+			-
+			
+			Quando você já tiver apreciado a vista o suficiente, Dys pega sua mão e, sem dizer uma palavra, o(a) guia para dentro da floresta.
+			
+			*** O fim.
+				~call endGame(bomb)
+			
+
+/******************************************************************************* }*/
+/** Dys - Direct Calls ***********************************************************/
+/******************************************************************************* {*/
+
+=== date_dys ==============================================
+	~if location = none
+	
+	~set bg = expeditions
+	~set left = dys
+	
+	"Eu estava pensando exatamente a mesma coisa", diz Dys, oferecendo a você um de seus raros sorrisos.
+	
+	* Você vai fazer uma caminhada...
+		~if random
+		~set bg = nearby
+		~set left = dys
+		
+		Após verificar seus equipamentos, você e Dys partem da colônia em uma direção aparentemente aleatória. É difícil dizer se é realmente aleatório; Dys parece tão confortável _aqui_ quanto se sente _deslocado_ na colônia. Ele facilmente encontra os caminhos escondidos entre as árvores, desgastados por gerações de fauna alienígena.
+		
+		Ele o guia até uma clareira no meio da natureza, onde há uma grande rocha com uma superfície plana. Dys sobe primeiro e estende a mão, ajudando você a subir. Vocês então espalham uma manta sob a vasta extensão do céu.
+		
+		-
+		~set skill_stress - 20
+		~set bg = nearby_close
+		~set left = dys
+		
+		Os sons da floresta de fungos se intensificam e diminuem ao seu redor enquanto vocês permanecem juntos por algumas horas, interrompidos apenas por algumas conversas reflexivas e casuais. Dys é uma presença reconfortante ao seu lado, e você se sente completamente seguro sob sua proteção.
+		
+		Dys passa o polegar sobre seus nós dos dedos. "Estou feliz de poder compartilhar isso com você", ele diz, em tom suave. "Nem muitas pessoas realmente _entendem_, mas... você entende."
+		
+	* Você sai pelos portões...
+		~if random
+		~set bg = nearby
+		~set left = dys
+	
+		Você e Dys verificam seus equipamentos e partem para uma longa caminhada em meio à natureza selvagem, com Dys na frente. Depois de algumas horas, ele os conduziu por uma trilha íngreme e sinuosa na lateral de um penhasco, e, ao se esforçar para ultrapassar a borda, você pragueja contra ele.
+		
+		Dys, que de alguma forma ainda está de pé e tão saudável e animado como sempre, apenas ri. "Vamos", ele diz, e você suspira, "só um pouco mais. A vista vale a pena."
+		
+		-
+		~set bg = nearby_close
+		~set left = dys
+		~set skill_stress - 20
+		
+		Você cambaleia até ficar de pé e envolve seus braços ao redor dele, permitindo que ele te sustente enquanto você admira a vista, que, como prometido, é impressionante, no sentido de que te enche de admiração genuína. Uma cachoeira próxima começa sua descida pela encosta íngreme, formando uma lagoa azul-turquesa na base, que brilha sob a luz do segundo amanhecer. De onde você está, a colônia é apenas uma pequena mancha de sujeira no horizonte.
+		
+		Dys respira fundo e solta o ar. "Eu gostaria que mais pessoas pudessem ver a colônia assim", ele diz, abraçando você. "Acho que eles finalmente perceberiam o quão pequenos e impotentes somos, em comparação com este planeta."
+	
+	* Ele te mostra um lugar especial...
+		~if random
+		~set bg = nearby
+		~set left = dys
+		
+		"Eu conheço um lugar por perto", diz Dys, com um sorriso travesso nos olhos. "Não vamos precisar levar muita coisa. Apenas me sigam."
+		
+		Dys te guia por aproximadamente meia hora até o interior da mata, a uma distância suficiente para que o cheiro constante de fumaça e esterco desapareça, e a floresta se abre, revelando um pequeno lago com água de um verde esmeralda cristalina e areia branca e fina. Dys tira seus sapatos e puxa a camisa sobre a cabeça, revelando o segredo bem guardado de sua pele bronzeada e músculos tonificados.
+		
+		-
+		~set skill_stress - 20
+		~set bg = nearby_close
+		~set left = dys
+		
+		Ele lhe lança um sorriso discreto. "Não há ninguém por perto, a quilômetros de distância. Somos só nós."
+		
+		Você se desfaz rapidamente das roupas e mergulha na piscina cristalina, nadando para longe o suficiente para que o único som seja a água suavemente batendo em seus ombros, enquanto Dys te beija com paixão. Suas pernas se enroscam enquanto você se mantém na superfície, afundando abaixo da linha d'água e voltando à superfície tossindo, rindo, agarrados um ao outro, na sua fantasia de serem as únicas duas pessoas que importam em todo o planeta.
+		
+	* Você o segue até os pontos de embarque...
+		~if random
+		~set bg = expeditionsReturn_day
+		~set left = dys
+	
+		"Vou pegar um veículo de transporte", Dys grita, e alguém da equipe de Expedições o acena para que ele se aproxime enquanto você entra em um dos veículos confiáveis. Dys entra facilmente no banco do motorista e lhe dedica mais um sorriso, desta vez mais travesso, enquanto o veículo de transporte ganha vida com um ronco alegre.
+		
+		O Dys lida bem com o transporte, inicialmente seguindo estradas bem conhecidas, antes de pegar uma abertura mal sinalizada entre as árvores. Mesmo em terrenos acidentados, o Dys parece completamente à vontade. Ele dirige até que a floresta abruptamente termina, e você emerge da linha de árvores para contemplar uma vista absolutamente deslumbrante que se estende à sua frente.
+		
+		-
+		~set skill_stress - 20
+		~set bg = nearby_close
+		~set left = dys
+		
+		Dys desliga o sistema de transporte e se volta para você. "Bonito, não é?", ele diz. "Eu adoro que, fora das muralhas da colônia, você pode ir praticamente para qualquer lugar e sentir... completamente sozinho."
+		
+		Você levanta uma sobrancelha, e ele cora, pegando sua mão. "Eu gosto de ficar sozinho", ele diz, "mas gosto... de ficar sozinho com _você_ ainda mais."
+	
+	
+/******************************************************************************* }*/
+/** Dys ***********************************************************/
+/******************************************************************************* {*/
+
+	
+=== dys1Touchy ==============================================
+	~if chara = dys
+	~if love_dys >= 10
+	~if age <= 13
+	~if week > 10-quiet-1
+	
+	Dys está sentado na grama, perto dos grandes portões que dão acesso à selva. Ele está apenas olhando para o horizonte, perdido em seus pensamentos, e distraidamente puxa algumas ervas daninhas.
+	
+	Ele finge não perceber quando você se aproxima.
+	
+	* "Você está bem?"
+		~if once
+		
+		Dys levanta o olhar e te observa. Ele percebe sua expressão de preocupação sincera, o que parece irritá-lo. Ele franze a testa com desgosto.
+		
+		"Que pergunta estúpida." ele murmura. "Por que as pessoas continuam me fazendo essa pergunta?"
+		
+		** "Ah, sei! Porque você está sempre tão abatido!"
+			Ele enruga o nariz e se vira para o outro lado, parecendo ainda mais abatido do que antes.
+			
+			Ele não nega a sua acusação.
+		
+			>> start
+		
+		** "Desculpe..."
+			Dys dá de ombros. "Ah, tanto faz. Não é como se as pessoas realmente se importassem."
+			
+			>> start
+			
+		** "Eu só estou tentando ser gentil!"
+			Você se sente na defensiva. Por que o Dys sempre age assim!
+			
+			Você se lembra da festa de aniversário de 8 anos dele? Naquele dia, o Dys estava agindo exatamente assim. Quando a Anemone perguntou o que estava acontecendo, ele simplesmente começou a chorar e correu para o banheiro, e não quis sair. Todo mundo teve que ir embora mais cedo, e você nem conseguiu comer bolo.
+			
+			No ano seguinte, ele se recusou até mesmo a fazer uma festa. Então, ninguém comeu bolo naquela ocasião também.
+		
+			>> start
+			
+	* "Você quer jogar?"
+		Ele levanta os joelhos em direção ao queixo.
+		
+		"Não, de jeito nenhum", ele murmura, falando para a manga da sua roupa.
+		
+		** "Que tal praticar algum esporte?"
+			~set love_dys--
+			
+			"Não." ele diz, com mais firmeza desta vez. "Eu _odeio_ esportes. Por favor, me deixe em paz."
+		
+		** "Podemos construir uma fortaleza?"
+		
+			"Não." Ele fala com mais firmeza, desta vez. "Eu só quero ficar sozinho."
+		
+		** "Que tal um jogo de holopalm?"
+		
+			"Não." Ele fala com mais firmeza, desta vez. "Simplesmente me deixe em paz."
+		
+		** Deixe-o em paz.
+			~set love_dys++
+			
+			Você diz a ele que talvez possa jogar mais tarde. Quando ele está em um desses momentos, você acha que o melhor é simplesmente deixá-lo sozinho.
+	
+	* Brinque com ele.
+		~set love_dys--
+			
+		Você chuta os pés dele e diz que ele vai ficar como uma planta se continuar sentado ali, imóvel, para sempre.
+		
+		Ele aproxima os joelhos do peito e os abraça. "Tudo bem para mim", ele diz, com um tom mal-humorado. "Eu gosto de estar aqui."
+		
+		-
+		
+		Concordando quando você o provoca? Típico do Dys. A resposta dele é dizer que ele cheira como a sujeira em que está sentado e que precisa tomar um banho.
+		
+		Ele lança um olhar rápido em sua direção, mas não quer encarar seus olhos. Ele volta a olhar para baixo e murmura: "Vá embora, [Name]."
+	
+	* Sente-se com ele.
+		Ele se mexe desconfortavelmente enquanto você se senta, mas não diz nada. Vocês dois ficam ali, sem conversar e sem fazer nada.
+		
+		[if mem_chiefSurveyor == tonin]
+			Você observa os grandes portões. A grama na colônia é aparada rente pelos robôs de jardinagem, mas lá fora ela está selvagem e alta, chegando até a altura da sua cintura. O inspetor-chefe Tonin está preparando seus equipamentos para uma expedição. Ele está levando muitas coisas – talvez ele vá passar a noite lá fora.
+		[end]
+		
+		-
+		~set love_dys++
+		
+		Você começa a se perguntar se Dys algum dia vai reconhecê-la quando ele diz: "Hum, preciso ir."
+		
+		Ao começar a descer a colina, ele faz uma pausa e diz: "Este é um bom lugar. Provavelmente voltarei aqui amanhã."
+			
+
+=== dys2Tang ==============================================
+	~if chara = dys
+	~if love_dys >= 20
+	~if age <= 13
+	
+	~set card = dys1
+	
+	Você passa pelos portões da colônia, sentindo a brisa da floresta de cogumelos bagunçar seus cabelos. Você olha ao redor para encontrar Dys, mas ele não está à vista – talvez ele tenha ido para a aula hoje?
+	
+	Provavelmente não.
+	
+	-
+	
+	Ao se preparar para retornar à colônia, você ouve o que parece ser choro vindo de um dos veículos da expedição. Você retira a lona que cobre o veículo, protegendo-o de esporos fúngicos, e encontra Dys encolhida no interior.
+	
+	Ele enxuga os olhos e se vira. "Vá embora", ele murmura.
+	
+	* "Você está bem?"
+	
+		"Estou bem", diz Dys, fungando. "Só... me deixe em paz."
+		
+		** "Este é um ótimo lugar para se esconder. Estou entrando!"
+			~ifd skill_persuasion >= 10
+			
+			Você levanta a lona e entra na cabine do veículo. Dys continua a chorar, mas de forma mais suave agora, como se estivesse tentando parar, mas não conseguisse. Seu lábio inferior treme.
+			
+			"Você tem sorte de ter uma família que se importa com você", ele diz, com a voz embargada. "Minha mãe se foi, e minha irmã acha que eu sou burro."
+			
+			-
+			
+			O Dys ficou em silêncio por um longo tempo, quase tanto que você começa a pensar em deixá-lo sozinho. Mas, momentos antes de você fazer isso, ele fala: "Eu nunca mais vou voltar para a aula", ele diz.
+			
+			"Eu detesto ficar perto de outras pessoas, odeio fazer os trabalhos da escola e _detesto ainda mais_ quando a professora me faz perguntas. Eu _não_ sou a Tang! Eu não sei as coisas como ela sabe!"
+			
+			-
+			~set effect = screenShake
+			
+			Dys chuta o painel do veículo algumas vezes – _tum tum tum_ – e então volta a chorar, puxando os cabelos. "Eu sou só um idiota, ok?! As pessoas me fazem perguntas e eu fico paralisado e digo algo i-idiota, e aí todo mundo ri de mim! Até a Tang!"
+			
+			-
+			
+			"A Tang ri _muito forte_," Dys soluça. "Ela está envergonhada de mim. Eu sei que sim. Hoje, ela me disse que as pessoas gostariam mais de mim se eu parasse de ser tão sensível e imatura."
+			
+			*** "Ela está, de certa forma, certa..."
+				~set love_dys--
+				
+				Diga a ele que ele precisa parar de levar as coisas tão pessoalmente e tentar ser mais forte.
+				
+				Dys simplesmente se afasta de você. "Q-que você sabe?", ele soluçando. "Todo mundo gosta de você. Você também deveria me deixar em paz. Todo mundo vai achar que você é estranho também se você ficar comigo."
+				
+			*** "Precisamos de pessoas que também usem a inteligência emocional."
+				~set love_dys--
+				
+				Dys se vira para longe de você. "Veja? Até _você_ acha que eu não uso meu cérebro", ele diz, fungando. "Todo mundo sempre acha que o Tang é melhor do que eu."
+				
+		** "Você quer conversar sobre isso?"
+		
+			"Por que você não vai perguntar para a minha _irmã_?", ele murmura. "A Tang é tão madura. Ela sabe de _tudo_. Eu sou apenas um bebê chorão e sensível que não sabe de nada."
+			
+	* "E aí, chorão?"
+		~set love_dys--
+		
+		Dys enxuga os olhos. "Por que vocês não vão perguntar para a _irmã_?", ele murmura. "A Tang é tão madura. Ela sabe _de tudo_. Eu sou apenas um bebê chorão sensível que não sabe de nada."
+		
+	*= end
+	
+		Dys envolve os braços ao redor das pernas e esconde o rosto nos joelhos. "Eu odeio ela", ele murmura. "Todo mundo acha que ela é tão inteligente, mas ela é só uma pessoa má."
+		
+		"Eu odeio _todas_ as pessoas daqui. Eu odeio _estar_ aqui. Eu só quero ficar sozinho!"
+	
+		[if mem_childfriend = dys]
+			Ele esfrega o nariz na manga. "Exceto você, eu acho. Às vezes, parece que você é a única pessoa que já tentou ser minha amiga."
+		[end]
+	
+	
+=== dys3Conspiracies ==============================================
+	~if chara = dys
+	~if love_dys >= 30
+	~if !mem_met_sym
+	~if age <= 12
+
+	Dys está sentado na parte interna de um dos veículos da expedição, mexendo em algum equipamento. Ele tenta escondê-lo quando te vê, mas como está desmontado em várias peças, ele só consegue empurrar algumas para trás antes de desistir e te encarar com desconfiança.
+	
+	"O que _você_ quer?"
+	
+	* "O que você está fazendo?"
+		> see
+		
+	* "Deixe-me ver o que você tem."
+		= see
+	
+		Dys te olha com desconfiança. "Promete que não vai me entregar?", ele pergunta.
+		
+		** "Promessa!"
+			~set var_promise
+			= explain
+			
+			"Eles não estavam usando...", ele começa, já soando defensivo, enquanto vira a maior parte do aparelho em suas mãos. "Ele estava ali, parado, no quartel-general. Então, quando eles não estavam olhando, eu... peguei."
+			
+			"Eu peguei... e ninguém _percebeu!_"
+			
+			Ele parece estar entusiasmado com essa informação. 
+			
+			-
+			
+			"Acho que faz parte de um dispositivo de comunicação", ele disse, pensativo. "Então, estou tentando descobrir como ele funciona. Quero falar com os alienígenas."
+			
+			*** "Não existe nada como alienígenas."
+			
+				Dys encolhe os ombros. "Como você sabe disso?", ele pergunta, em tom baixo. "Você simplesmente acredita no que te dizem. Você é como todos os outros, um rebanho."
+				
+				> continue
+			
+			*** "Você não deveria fazer isso. Estou avisando."
+				~set love_dys--
+				
+				[if var_promise]
+					"Não!" exclama Dys. "Você disse que não faria isso!!"
+				[end]
+				
+				Dys abraça a máquina contra o peito. "Tudo bem", ele diz. "Me entreguem. Eu vou simplesmente roubá-la de novo. Não me importo com o que eles fizerem comigo."
+				
+				> continue
+				
+			*** "Espere, o que aconteceria se você tentasse isso..."
+				~ifd skill_engineering >= 10
+				~set love_dys++
+				
+				Dys observa atentamente enquanto você remonta as peças do dispositivo de comunicação.
+				
+				Você devolve o aparelho para ele, e ele o liga. Imediatamente, ele ganha vida com um estrondo de ruído estático. Dys quase o deixa cair, assustado.
+				
+				-
+				
+				...................adiante............
+				....kkssh..................vá........
+				..........fora........................
+				...quantos............kksssh.........
+				..........para........................
+				....................acima de.............
+				
+				-
+				
+				Dys me olha com os olhos arregalados. Ele está... _sorrindo_? A expressão parece estranha em seu rosto, quase maníaca.
+				
+				"Você ouviu isso?!" ele disse, quase vibrando de entusiasmo. "Eu juro, eram palavras! Alienígenas são reais!! Eles estão por aí!"
+				
+				**** "É apenas comunicação de rádio da Central de Comando."
+				
+					Dys balança a cabeça. "Com quem eles estariam falando? Somos as únicas pessoas aqui!"
+					
+					> continue
+					
+				**** "Sim, provavelmente!"
+					~set var_agreeAlien
+				
+					Dys segura o dispositivo contra o peito e o acaricia. "Eu sabia...", ele sussurra. "Eu sabia."
+					
+					> continue
+
+			*** "Tenha cuidado, tudo bem?"
+			
+				Dys acena com a cabeça e manipula o aparelho. "Quem se importa?", ele diz.
+				
+				> continue
+				
+		** "Me diga ou você vai se meter em problemas!"
+			~set love_dys--
+			~set skill_rebellion--
+			
+			Dys faz uma careta. "Tudo bem", ele diz.
+			
+			> explain
+		
+	* Tente pegar uma das peças dele.
+		Ele desvia e a afasta de você.
+	
+		Dys te olha com desconfiança. "Promete que não vai me entregar?", ele pergunta.
+		
+		>> see // skip the text go right to the options
+		
+	*= continue
+	
+		"As pessoas na Terra costumavam usar coisas como essa, pensando que poderiam captar as vozes de fantasmas", diz Dys. "Mas provavelmente eram apenas ondas de rádio. Então, eu pensei... se eu estiver _procurando_ ondas de rádio..."
+		
+		"Alienígenas têm que existir", ele continua, em tom baixo, mas com grande convicção. "Eles têm que existir. É impossível ter tanta vida em um planeta sem que parte dela seja inteligente, como nós."
+		
+		-
+		
+		Ele suspira. "Eu só quero conversar com eles", ele diz. "Talvez eu me sinta mais à vontade com alienígenas do que aqui."
+		
+		** "Alienígenas existem! Eu os vi!"
+			~if hog_overseer
+			~set mem_delusions++
+			~set card = delusions
+			
+			[if var_agreeAlien] 
+				Dys te observa atentamente. "Então, por que você não contou para ninguém?", ele pergunta. "Se as pessoas soubessem sobre os alienígenas, talvez não achassem que eu sou tão estranho."
+			[else]
+				Dys faz uma careta. "Não faça piada de mim, [Name]."
+			[end]
+			
+		** "Você deveria fazer algumas amizades de verdade..."
+		
+			Dys se vira para você. "Já é tarde demais", ele murmura. "Todo mundo aqui me odeia. Por que eu me esforçaria? Eles só vão me ridicularizar ainda mais por eu ser carente e estranho."
+			
+		** "Bem, você _realmente_ não se encaixa aqui."
+			~set love_dys--
+			
+			Dys se vira para você. "Confie em mim, eu sei do que estou falando", ele murmura. "Por favor, me deixe em paz. Em breve, eu irei embora, e não mais incomodarei ninguém."
+			
+		** "Tudo é possível."
+		
+			Dys acena com a cabeça e olha para fora, em direção à floresta de cogumelos.
+			
+			"Eu sei que você está apenas tentando ser gentil", ele disse, em tom baixo. "Mesmo que você pense que estamos realmente sozinhos aqui e que você está apenas mentindo para me fazer sentir melhor, ainda assim, é gentil da sua parte."
+	
+	
+=== dys4Slight ==============================================
+	~if chara = dys
+	~if love_dys >= 40
+	~if season != wet
+	~if age < 17
+	
+	Você encontra Dys sentado na entrada de um dos sistemas de drenagem da parede. Durante a estação chuvosa, o excesso de água da chuva é desviado para cá, para evitar inundações dentro das paredes. Enquanto isso, parece que Dys montou uma pequena base ali, com almofadas e um estoque de lanches. O “dispositivo de comunicação alienígena” dele emite ruídos estáticos.
+	
+	Ele levanta os olhos da tela holográfica ao ver sua cabeça aparecer dentro do ralo. "Olá, [Name]", ele diz baixinho, antes de voltar ao jogo que estava jogando.
+	
+	* "O que você está jogando?"
+	
+		"Você não conhece?", ele diz, sem levantar os olhos. "Eu mesmo fiz isso."
+		
+		-
+		
+		Você se espreme na estreita abertura do ralo e senta-se ao lado de Dys. No seu dispositivo holográfico, há uma foto de Marz, e você o observa arrastando um ícone de um menu lateral e colocando-o sobre o rosto da imagem. Pequenas chamas animadas tremeluzem sobre a foto, fazendo com que algumas partes pareçam queimadas. É algo bastante grosseiro, mas você acha que entendeu a mensagem.
+		
+		** "Onde você aprendeu a fazer isso?"
+			~set var_coding
+			
+			"É bem simples", diz Dys. A luz da sua tela holográfica reflete em seus olhos enquanto ele te observa na penumbra. "As pessoas na Terra costumavam fazer coisas assim o tempo todo. E eu tenho muito tempo para aprender coisas novas."
+			
+			>>>
+			
+		** "O que aconteceu com a Marz?"
+			~set var_mad
+			
+			Dys encolhe os ombros. "Acontece sempre a mesma coisa", ele diz. Ele reinicia o jogo e, em seguida, arrasta uma bomba da barra lateral para a imagem de Marz. A bomba explode, e a imagem se desintegra.
+			
+			"Ela anotou meu nome para todos os horários de uso da impressora de nanopartículas, porque ela acha que minhas roupas estão sempre rasgadas e sujas", ele continua. "Então, eu fui repreendido por desperdiçar recursos."
+			
+			-
+			
+			"Eu tentei explicar para eles que era ela, mas a Marz nunca se mete em confusão. Todo mundo gosta _dela_," ele murmura. "Mas tudo bem. Eu não preciso que ninguém goste de mim. Não me importo se eles _me odeiam_. Eu os odeio."
+			
+			>>>
+			
+		** "Ah, entendi."
+			~if var_mad && var_coding // you have to read both before you can move on
+			
+			Dys volta a jogar seu jogo, preferindo não conversar com você.
+			
+			*** "Eu quero tentar."
+			
+				"Claro", responde Dys. Ele conecta seu dispositivo holográfico ao seu, e você sente a vibração enquanto os arquivos do jogo são transferidos. Você abre o jogo e é apresentada com uma opção: qual foto você escolhe?
+				
+				**** Marz, com certeza Marz.
+					~if love_marz < 30
+				
+					Você carrega uma foto de Marz. Que se dane ela. Ela é tão mandona e malvada. O Dys está certo, ela é a pior.
+				
+					> participate
+					
+				**** Tangente.
+					~if love_tang < 30
+				
+					Aquela santinha. Ela acha que é muito mais inteligente e melhor do que todo mundo.
+				
+					> participate
+					
+				**** Anêmona.
+					~if love_anemone < 30
+				
+					Ah, ela não fala de _nada_ além de esportes. Exceto sobre como o irmão dela, que é idiota, é bom em esportes. Ela é horrível!
+					
+					> participate
+					
+				**** Professor Hal.
+					~if !mem_dead_hal
+				
+					Você carrega uma foto do seu professor. Ele está sorrindo de uma forma irritante na foto. Provavelmente está prestes a dar uma tonelada de trabalhos de casa para todo mundo. Ele é horrível.
+				
+					> participate
+					
+				**** Minha mãe.
+					~if !mem_dead_mom
+					
+					Ela está sempre te dizendo para estudar muito na escola, mesmo que a escola seja difícil e chata! E ela te impede de se divertir quando você tenta fazer alguma coisa legal.
+				
+					> participate
+				
+				****= participate
+					~set skill_rebellion++
+					~set love_dys++
+					
+					Você arrasta uma faca da caixa de ferramentas para a imagem. _THWUNK_, direto no rosto. Que sensação boa!
+
+					...de uma maneira estranha. Provavelmente, você não deveria pensar muito a respeito disso.
+					
+					-
+					
+					~set bg = none
+					
+					Você passa algumas horas conversando com Dys, mostrando diferentes fotos dos seus colegas e lamentando a vida na colônia. Depois de um tempo, ele até começa a sorrir um pouco!
+					
+					-
+					
+					~set bg = expeditions
+					~set left = dys
+					
+					"Eu realmente não quero machucar ninguém", confidencia Dys. "Às vezes... parece que tenho tantos pensamentos raivosos na minha cabeça que não sobra espaço para mais nada."
+					
+					Ele desliga seu dispositivo de comunicação e olha para as mãos. "Mesmo que isso me deixe com uma sensação estranha depois, é melhor do que sentir-se entorpecido."
+					
+			*** "Isso é realmente muito estranho. Você precisa de ajuda."
+				~set love_dys--
+			
+				Dys encolhe os ombros. "Tudo bem."
+				
+				"Não é como se eu realmente fosse machucar alguém", ele diz, e volta para o seu jogo.
+				
+			*** "Por que você não simplesmente _conversa_ com a Marz?"
+			
+				Dys solta um pigarro. "É, claro", ele diz. "Falar com a Marz? Nem pensar. Ela só vai me ridicularizar ainda mais."
+				
+				"Por que eu deveria me importar?", ele disse, voltando para o seu jogo. "Não me interessa."
+	
+	
+=== dys5Music ==============================================
+	~if chara = dys
+	~if love_dys >= 50
+	~if age >= 14
+	
+	~set bg = colony_wet
+	~set midleft = dys_sad // cringe or eyes downcast
+	~set effect = silence
+	
+	Você encontra Dys em uma encosta com vista para a região selvagem, e ele está balançando a cabeça ao som de algo que está tocando em seus fones de ouvido. Ele não percebe que você se aproximou.
+	
+	Ele se assusta quando você toca em seu ombro e se apressa para desligar seu dispositivo holográfico. "Não me assuste assim", ele resmunga, antes de se jogar para trás na grama para olhar para você. "Cara... eu estava chegando na melhor parte da música."
+	
+	* "O que você está ouvindo?"
+		~set midleft = dys
+	
+		Dys desvia o olhar. "É apenas música antiga da Terra. Provavelmente você não gostaria."
+		
+		** "Experimente."
+			~call playMusic(ending_theme_short)
+		
+			Você senta-se ao lado de Dys e estende a mão para conectar suas palmas holográficas.
+			
+			Dys te observa por alguns segundos antes de colocar a palma da mão sobre a sua, e a música invade seu cérebro através do seu “ouvido mental”.
+			
+			-
+			
+			Dys retira a mão e entrelaça os dedos, de forma hesitante. "Eu... ouço muita música da Terra", ele diz. "V-você gosta?" ele pergunta.
+	
+			*** "Eu adoro essa banda!"
+			
+				Dys esboça um pequeno sorriso, aliviada.
+				
+				"Bom...", ele diz, "é a minha favorita no momento. Eu sempre ouço o mesmo álbum repetidamente. É... uma música que me traz conforto. Eu realmente... gosto da voz dela."
+				
+				Ele fixa o olhar no próprio colo. "Às vezes, sinto que as letras falam sobre mim", ele admite. "Elas são tão... profundas. É como se a minha alma realmente _compreendesse_ esse tipo de música."
+				
+				-
+				
+				"Mas, por favor... não conte para ninguém, tudo bem? Me sinto melhor, pensando que alguém conhece a minha dor. Mesmo que seja apenas uma mulher da Terra, que já faleceu."
+				
+				>! react
+				
+			*** "...você está ouvindo _isso_?"
+				~set love_dys--
+				
+				Dys faz uma expressão de descontentamento e se encolhe. "Bem, sim...", ele diz. "É meu álbum favorito."
+				
+				"A letra é muito boa", ele murmura. "Faz com que eu sinta que alguém me entende. Mesmo que seja apenas uma mulher da Terra que já faleceu."
+				
+				>! react
+				
+			***= react
+					
+				**** "Parece profundo, cara."
+				
+					Dys acena com a cabeça e fecha os olhos. "Sim", ele responde, "tenho muito tempo para pensar, diferente de todo mundo _aqui_."
+					
+					> continue
+				
+				**** "Provavelmente, ela escreveu isso apenas por dinheiro."
+					~set love_dys--
+					
+					Dys faz uma careta. "O que _você_ sabe?", ele rebate. "Você simplesmente não entende. É algo muito _complexo_ para você. Assim como todo mundo nesta colônia idiota."
+					
+					Dys desliga a conexão com seu dispositivo de comunicação e fecha os olhos, ignorando você até que você se afaste.
+			
+	*= continue
+		~set bg = pinup_dys_field
+	
+		Você se deita na grama e ouve a música de Dys por um tempo.
+	
+		** Apresente-o a algumas músicas novas.
+			~ifd skill_creativity >= 30
+			
+			Você levanta seu dispositivo holográfico e seleciona algo diferente. Quando a reprodução começa, Dys franze a testa.
+			
+			"Eu não gosto de ouvir coisas novas", ele diz. "Eu só quero ouvir a minha própria música."
+			
+			*** "É importante expandir seus horizontes."
+			
+				Uma expressão estranha e reservada cruza o rosto de Dys. "Meus horizontes já são bem amplos", ele murmura, com o rosto levemente avermelhado.
+				
+				>>>
+				
+			*** "Eu gosto tanto desta música quanto gosto de você."
+				~set mem_flirt_dys
+				
+				Os olhos de Dys se arregalam. "O-oh..." ele gagueja, desviando o olhar. Um leve sorriso surge em seu rosto. "E-essa música _é_ bem boa..."
+				
+				**** Segure a mão dele.
+				
+					Você se aproxima timidamente e entrelaça apenas as pontas dos dedos com Dys, sentindo-o ficar tenso ao seu lado. Ele lança um olhar nervoso em sua direção, e então volta a olhar para o céu quando percebe que você está olhando para ele. Suas bochechas ficam completamente vermelhas.
+			
+					Ele não te guia passo a passo. Mas também não afasta a mão.
+					
+				**** Não force a situação.
+				
+					Você e Dys estão deitados na grama, ouvindo música, trocando diferentes canções um com o outro até que escurece e o sino toca, sinalizando o fechamento dos portões para a noite.
+					
+			*** "Isso é muito chato!"
+				~set love_dys--
+			
+				Dys encolhe os ombros e interrompe a conexão entre seus dispositivos holográficos. "Eu já disse, não me importo."
+				
+				Ele se deita na grama, ouve sua própria música e te ignora até você desistir e ir embora.
+			
+		** Segure a mão dele.
+			~set mem_flirt_dys
+			
+			Você se aproxima timidamente e entrelaça apenas as pontas dos dedos com Dys, sentindo-o ficar tenso ao seu lado. Ele lança um olhar nervoso em sua direção, e então volta a olhar para o céu quando percebe que você está olhando para ele. Suas bochechas ficam completamente vermelhas.
+			
+			Ele não te guia passo a passo. Mas também não afasta a mão.
+			
+		** Aproveite o tempo com o Dys.
+		
+			Você e Dys estão deitados na grama, ouvindo música, trocando diferentes canções um com o outro até que escurece e o sino toca, sinalizando o fechamento dos portões para a noite.
+			
+		
+=== dys6Explore ==============================================
+	~if chara = dys
+	~if love_dys >= 60
+	~if age >= 14
+	~if mem_work_survey
+	
+	Você sai pelos portões principais e vê Dys conversando com um dos técnicos seniores. Ele ouve atentamente as instruções deles, e o técnico entrega a ele uma bolsa com instrumentos e lhe dá um tapinha no ombro antes de se afastar. Dys se vira para você.
+	
+	"Olá, [Name]", ele diz. Ele ajusta a bolsa no ombro e lhe oferece um sorriso tímido. "Ainda é meio estranho poder estar _permitido_ a estar fora das muralhas..."
+	
+	* "Lembra de quando a gente costumava escapar?"
+		~if mem_work_sneak
+		
+		Os olhos de Dys se enrugam nos cantos. "Foi tão, tão fácil evitar o Chefe de Levantamento, Tonin...", ele diz, com um tom melancólico.
+		
+		[if mem_dead_tonin]
+			Ele abaixa a cabeça. "É uma pena que ele esteja morto. Ele sempre foi muito gentil comigo."
+		[end]
+		
+		>>>
+		
+	* "Qual foi a coisa mais estranha que você já viu?"
+		~set mem_happyRock
+	
+		Dys olha para o céu com uma expressão pensativa. "Tem uma grande rocha nas encostas a oeste que é quase completamente plana no topo. Quando me aproximo dela, sinto... felicidade?"
+		
+		Ele sorri. "É muito estranho. E é realmente difícil ir embora. Da primeira vez que fui lá, fiquei tanto tempo em cima dele que quase perdi o transporte de volta."
+
+		-
+		
+		"Eu sei que faz parte do meu trabalho, mas ainda não contei isso para ninguém", ele disse. "Não sei como explicar, mas... é quase como se, de alguma forma, _quisesse_ ser mantido em segredo."
+		
+		** "Eu adoraria ver isso algum dia."
+		
+			Uma expressão estranha cruza o rosto de Dys antes que ele a disfarce, voltando à sua expressão neutra característica. "Talvez", ele responde. "Não sei. Não acho que seja isso que ele quer."
+			
+			> continue
+			
+		** "Parece meio romântico..."
+			~set mem_flirt_dys
+			
+			Um lugar isolado que te faz _sentir bem_? Sim.
+			
+			Dys pisca para você, como se a ideia não tivesse sequer passado pela cabeça dele. Ele franze a testa. "Acho que sim", ele diz, como se as palavras fossem amargas em sua boca.
+			
+			> continue
+			
+		** "Isso é normal e faz todo o sentido."
+		
+			Dys faz uma expressão de descontentamento. "Eu sei que você está me provocando."
+			
+			> continue
+			
+		** "Que legal! Eu não vou contar para ninguém."
+			> continue
+			
+	* "Por que você gosta de explorar?"
+	
+		"O que não há para gostar?", diz Dys. "Posso ficar ao ar livre, sem supervisão, posso ver coisas que ninguém mais viu antes... e posso ficar sozinha."
+		
+		"Eu adoro que não haja mais ninguém por perto. Outras pessoas só me atrapalham quando estou tentando trabalhar, e eu detesto isso."
+		
+		** "Você não tem medo de se machucar?"
+			// if you haven't learned about his enhancement yet
+			~call charafact(dys, enhancement)
+			
+			Ele esboça um pequeno sorriso. "Eu não sinto esse tipo de medo", ele diz. "É o nome que minha mãe escolheu para mim quando eu nasci. Eu não tenho medo de coisas assim. Dor, monstros, a escuridão, alturas... até mesmo da morte."
+			
+			"Quando estou em perigo, é como se... meu _cérebro_ soubesse que eu deveria estar com medo, mesmo que meu _corpo_ não sinta isso. Então, é como se tudo o mais que estava ocupando minha mente simplesmente desaparecesse, e eu me sinto extremamente concentrada e calma. É uma sensação muito boa."
+			
+			-
+			
+			Ele arrasta o pé na terra. "Queria que isso funcionasse para coisas como discursos em público..."
+			
+			> continue
+			
+		** "Não é tão ruim quando somos só nós, certo?"
+		
+			Dys sorri levemente. "Sim," ele diz, "não é tão ruim se for só você e eu."
+			
+			> continue
+	
+	* Deixe-o trabalhar em paz.
+		= continue
+		// always runs at the end, card is called Dys' Secret
+		~set card = dys2
+		// Often sneaks away to who knows where.
+		~call charafact(dys, more)
+
+		Dys parece estar muito ocupado, então você se despede e o deixa voltar ao trabalho.
+		
+		Você terá que deixá-lo guardar alguns de seus segredos... por enquanto.
+		
+	
+=== dys7Mope ==============================================
+	~if chara = dys
+	~if love_dys >= 70
+	~if mem_newShip
+	
+	~set left = rhett
+	~set midleft = utopia_angry
+	~set right = dys_sad // cringe or eyes downcast
+	~set speaker = utopia
+	
+	Você sai da colônia na esperança de encontrar Dys, e você o encontra... assim como Rhett e Utopia, que se uniram para conversar com Dys sobre algo que o deixa visivelmente irritado.
+	
+	-
+	
+	"Era diferente antes dos ataques", você ouve Utopia dizer. "Mas você é mais velho agora, e quando você está em uma expedição, pode se envolver em muito mais perigo do que quando era apenas uma criança pequena explorando! Quando você está na minha equipe, conto com você para seguir as instruções e para _estar_ onde você disse que estaria."
+	
+	Ela gesticula, implorando. "O que eu vou fazer se algo acontecer com você lá fora, garoto? E se você desaparecer um dia, e se você se machucar, e ninguém souber onde te encontrar? E se..."
+	
+	-
+	
+	~set speaker = dys
+	
+	"Eu vou ficar bem", interrompe Dys. "Eu consigo me cuidar. E, se não conseguir, a responsabilidade será minha."
+	
+	-
+	
+	~set speaker = rhett
+	
+	"Não é assim que as coisas funcionam aqui", diz Rhett, com a voz firme. "Você não está apenas se colocando em perigo, mas também colocando toda a colônia em risco. Sei que você é um pouco solitário, filho, mas você tem _família_ aqui... todos nós. Somos todos sua família."
+	
+	"Vamos enviar pessoas para procurá-lo, e o que aconteceria se elas se metessem nos mesmos problemas que você enfrentou?", ele continua. "Estamos contando com você para seguir as instruções, para manter todos seguros. Não apenas você mesmo."
+	
+	-
+	
+	~set right = dys_angry // blush-cringe or wide eyed
+	~set speaker = dys
+	
+	"E se eu não quiser ser encontrado!" Dys explode, gesticulando com os braços. "E se eu quiser ficar completamente sozinho!?"
+	
+	Rhett e Utopia ficam chocados com a explosão de Dys. Rhett abre a boca para responder, mas Dys o interrompe: "Se eu não voltar, apenas me deixem lá", ele dispara. "Se este planeta quer que eu morra, talvez eu mereça. Entendem? Vocês nunca pensam nisso? Talvez eu _mereça_ morrer lá! Talvez todos nós mereçamos!"
+	
+	Com isso, Dys se afasta, batendo os pés com força. Rhett e Utopia parecem estar chocados.
+	
+	-
+	~set bg = expeditionsReturn
+	~set midleft = dys
+	
+	Você segue Dys pelos muros externos da colônia, até onde ele está, visivelmente irritado, retirando coisas do cano de esgoto, um esconderijo que ele já não consegue mais usar.
+	
+	"Que humanos estúpidos...", ele resmunga, colocando o que parece ser um saco de dormir em uma bolsa. "Eles nunca pensam em nada além de... ah", ele continua, interrompendo a frase ao me ver. "O que você quer?"
+	
+	* "Você está bem?"
+	
+		"Estou ótimo", murmura Dys. "Na verdade, estou sensacional. Sim. Obrigado por perguntar."
+		
+		Você o observa pegar objetos de seu esconderijo e jogá-los em duas pilhas. "Que se dane essa colônia", ele diz. "Eu não pedi para fazer parte dela. Não preciso dela. Não preciso de _ninguém_. Estaria melhor vivendo na floresta, como um animal. Pelo menos, isso seria _real_."
+		
+		-
+		
+		Ele estende a mão e tira um dispositivo mecânico que parece quebrado: seu antigo 'comunicador alienígena' que ele fez usando equipamento que roubou do Comando. "Nossa..." ele ri, "Acho que não preciso mais disso."
+
+		** "O que você quer dizer?"
+		
+			[if story_dysSym]
+				Dys sorri enquanto examina o aparelho nas mãos. "Bem... eu já tenho o Sym", ele diz, em tom baixo. "Nem precisei disso, antiguidade, não é?"
+			[else]
+				Dys sorri enquanto examina o aparelho com as mãos. "Não tem nada...", ele diz, em voz baixa. "Não importa. Não é nada."
+			[end]
+			
+			Ele joga o objeto na pilha de descarte. "De qualquer forma, não vou precisar dele para onde eu estou indo."
+			
+			>>>
+			
+		** "Leve-me com você."
+			~set mem_flirt_dys
+			
+			Dys leva um segundo para considerar isso antes que o seu significado se torne claro. "O quê... _por quê?_" ele responde, perplexo. "Vamos lá, [Name], você tem uma... uma vida inteira aqui. Um futuro. Você tem amigos... pessoas que te amam. Não jogue tudo isso fora só para ficar comigo. Eu não valho a pena."
+			
+			O rosto dele suaviza. "Olha... talvez, quando eu estiver tudo certo, tudo resolvido, ok? Eu... eu te mando uma mensagem. Se você realmente quiser."
+			
+			> continue
+			
+		** "Por favor, não vá!"
+			
+			"Por quê?", pergunta Dys, de forma direta. "Não há... não há nada para mim aqui, [Name]. Minha mãe faleceu, eu nunca tive um pai; minha própria irmã gêmea me odeia e acha que sou um idiota. Eu não tenho amigos, exceto você. Ninguém se importa comigo e com o que eu quero."
+			
+			"Todos aqui ficarão melhores sem mim, e... sinceramente? Eu também ficarei melhor sem eles."
+		
+			> continue
+			
+		** "Entendo. Faça o que for necessário."
+			~set love_dys++
+		
+			Dys acena com a cabeça. "Obrigado, [Name]. Eu esperava que você entendesse."
+			
+			> continue
+			
+	*= continue
+	
+		Dys termina de arrumar as coisas que ele vai guardar, que mal chegam a encher uma mochila. Ele coloca a mochila nas costas e acena para você, com determinação.
+		
+		"Eu já te falei meu nome completo alguma vez?", ele pergunta, aparentemente de forma aleatória.
+		
+		** "Eu sei: distimia."
+			~if hog_dysName
+			
+			A expressão de Dys é de surpresa, por um breve momento, antes de voltar a ficar neutra. "Sim. Significa... _estar triste_. Que piada, não é? Quem daria esse nome para um filho?"
+			
+			>! sad
+			
+		** "Não, você não fez isso."
+			~set hog_dysName
+			~call charafact(dys, name)
+			
+			Dys sorri levemente, apenas com os cantos da boca, enquanto solta uma risada irônica. "Sim, provavelmente não teria. É horrível, para ser honesto. É distimia."
+		
+			*** "O que isso significa?"
+				Dys respira fundo e solta o ar, seus ombros caindo. "Significa _estar triste_. Que piada, não é? Quem daria esse nome para um filho?"
+				
+				>! sad
+			
+			*** "Isso não significa que..."
+				~ifd skill_reasoning > 30
+				
+				"Sim," diz Dys. "Significa _estar triste_. Que piada, não é? Quem daria esse nome para um filho?"
+				
+				>! sad
+				
+	*= sad
+	
+		Ele balança a cabeça. "Minha tia Anne sempre fala sobre como os bebês tornam todos mais felizes. Minha mãe era infeliz antes de ter a mim e a Tang? Ou ter nós a deixou mais infeliz?"
+		
+		O sorriso dele se contorce. "...foi eu? Fui eu o motivo...?"
+		
+		-
+		
+		Dys arrasta a bota na terra. "Que seja", ele murmura. "Ninguém nunca se importou comigo... basicamente, nunca. Desde antes de eu nascer. Minha própria mãe não me amava. A pessoa, aquela única pessoa, que você imagina que poderia..."
+		
+		-
+		
+		Ele olha para o céu e pisca rapidamente. "Que seja", ele repete. "Eu vou embora."
+		
+		"Obrigado por tudo, [Name]. Você é a única coisa boa nesse lugar horrível. Vou sentir sua falta."
+		
+		** Acene para se despedir.
+		
+			Você acena para se despedir, e Dys retribui o gesto, virando-se para você enquanto se afasta em direção à mata.
+			
+			>! leaving
+			
+		** Dê um abraço nele.
+		
+			Você abraça Dys, que resmunga e bate nas suas costas de forma desajeitada. Ele não relaxa até que você finalmente ceda e o deixe ir.
+			
+			>! leaving
+			
+		** Cruze os braços e faça uma expressão de desaprovação.
+		
+			Dys vai embora sem sequer lhe dar uma segunda olhada.
+			
+			>! leaving
+			
+		** Chore muito.
+		
+			Você se ajoelha e começa a chorar, implorando para que ele fique. Dys hesita por um momento, mas quando você levanta a cabeça novamente, ele já está se afastando em direção à mata.
+			
+			>! leaving
+		
+	*= leaving
+		~set charas = none
+	
+		Você o observa desaparecer entre as árvores cobertas de fungos. Em poucos minutos, ele some de vista.
+		
+		-
+		
+		~set bg = bedroom_newship_night
+		
+		Você está se preparando para dormir naquela noite, quando recebe um comunicado para toda a colônia através do seu dispositivo holográfico. A mensagem diz o seguinte:
+		
+		-
+		
+		~set speaker = lum
+		~set midright = lum
+		~set effect = holopalm
+		
+		AVISO IMPORTANTE.
+		
+		Lembre-se que NÃO são permitidas saídas sem autorização prévia da equipe de expedição. Qualquer pessoa que violar essa regra será punida.
+		
+		ISSO INCLUI “realizar patrulhas a pé” - é PERIGOSO fora das muralhas e só deve ser feito por pessoal TREINADO e ARMADO.
+		
+		Obrigado(a).
+		
+		Comando.
+		
+		-
+		
+		~set midright = none
+		~set effect = none
+		
+		Hum. Que interessante.
+		
+		Você envia uma mensagem para Dys: ????????
+		
+		-
+		
+		~set midright = dys
+		~set effect = holopalm
+		
+		O Dys responde imediatamente com apenas uma foto de uma faca.
+		
+		Você está presumindo que ele não chegou muito longe.
+		
+		
+	
+=== dys8Aliens ==============================================
+	~if chara = dys
+	~if love_dys >= 80
+	~if age >= 16
+	~if !mem_dead_sym
+	
+	Dys está relaxando no banco de trás de um dos veículos da expedição, completamente imerso em um romance holográfico. Você pigarreia, e ele se assusta, dando-lhe um sorriso um pouco estranho, mas sincero.
+	
+	"Olá, [Name]", ele diz, afastando as pernas para que você possa entrar ao lado dele. "Está cada vez mais difícil encontrar lugares para ficar sozinho por aqui, não acha? Eu daria tudo para estar explorando, mas Utopia insistiu que tivéssemos um _dia de descanso_." Ele revira os olhos.
+	
+	-
+	
+	Dys revela seu romance holográfico e suspira. "Está tão cheio aqui", ele reclama. "E é _muito chato_."
+	
+	[if story_dysSym]
+		"Eu preferiria estar lá fora com o Sym, aprendendo sobre este planeta", continua Dys, com um olhar melancólico. Ele cruza as mãos sobre o peito. "Ele é tão interessante. Eu poderia conversar com ele para sempre, sabe? É como se nós realmente _nos conectássemos_."
+	[else]
+		"Por que estamos parados quando poderíamos estar _lá fora_? Ainda há tanto para descobrir, e eu estou aqui, sentado, lendo romances de ficção científica antigos da Terra, em vez de viver uma experiência real."
+		
+		Ele olha você nos olhos e diz: "Seja sincero comigo, [Name]," _ele_ diz, "você acha que existe vida consciente por aí?"
+	[end]
+	
+	* "Não há nada além de animais perigosos e violentos."
+		~if !story_dysSym
+		~set love_dys--
+		
+		Dys faz uma careta, e você quase sente a temperatura cair alguns graus. "Eu não imaginei que você fosse _um desses_ caras", ele murmura. "Não importa. Esqueça o que eu disse."
+	
+	* "Se existe, eu nunca o conheci."
+		~if !mem_met_sym
+		// you haven't met Sym. you probably won't get this because love w/ dys is likely while exploring
+		
+		"Mesmo?" Dys pergunta, com um sorriso misterioso.
+		
+		"Existem coisas incríveis por aí, [Name]. Você só precisa ter uma mente aberta. Você deveria me acompanhar em alguma expedição algum dia... Posso te mostrar os lugares."
+		
+		** "Você... está me paquerando?"
+			~set mem_flirt_dys
+			
+			Dys pisca para você, depois fica vermelho e olha para o chão da cabine. "Eu... não... não... hum..." ele gagueja.
+			
+			Ele coça a parte de trás do pescoço. "N-não importa, esqueça o que eu disse", ele continua. "Mas v-você deveria aparecer, algum dia."
+			
+		** "Você está dizendo que alienígenas existem?"
+		
+			Dys lambe os lábios. "Bem, se eles vivem aqui, então não são realmente alienígenas", ele diz, lentamente. "Tecnicamente, nós somos os alienígenas."
+			
+			Ele coça a parte de trás do pescoço. "Não importa, esqueça o que eu disse", ele continua. "Mas você deveria sair, um dia. O que você pode ver... pode te surpreender."
+		
+	* "Você conseguiu obter muitas informações dele?"
+		// if you both know you know about sym
+		~if story_dysSym
+
+		"Sim!" exclama Dys, sentando-se de forma mais ereta. "Quer dizer, mais ou menos... ele ainda diz que existem coisas que eu não deveria saber ainda, mas... eu descobri muitas coisas por conta própria."
+		
+		-
+		
+		"O mais importante é que o planeta está fundamentalmente conectado, como uma rede fúngica tão antiga e complexa que é praticamente como um computador", ele diz, falando rapidamente e com entusiasmo. "E não apenas os cogumelos: as árvores, os animais... até mesmo as rochas e a água!"
+		
+		Dys sorri. "Ele não queria que eu soubesse disso", ele confidencia. "Mas eu advinhei. Lembra como seu pai ficava doente todos os anos por causa do pólen, e na verdade era esporos de fungos? Bem, eu comecei a pensar a partir daí, e sim, é como se, a cada ano, o planeta renovasse sua rede de comunicação com esporos frescos. É _muito_ interessante."
+		
+		** "Eu já sabia disso!"
+			"Sério?", diz Dys.
+			
+			>! facttwo
+		
+		** "Eu não sabia disso!"
+			= facttwo
+		
+			"Bem, o que dizer do fato de que o Sym é _muito_ antigo? Tipo, _muito, muito_ antigo", continua Dys. "Provavelmente com milhares de anos? Às vezes, ele fala sobre eventos da história antiga como se estivesse realmente lá... e ele realmente estava."
+
+			Dys solta uma risadinha. "Mas, às vezes, ele ainda age como uma criança, sabe? Ele adora vídeos em realidade virtual, doces e fazer brincadeiras."
+
+			*** "Eu já sabia disso!"
+				~if mem_symGaveData
+				
+				"Ah, certo!", diz Dys. "Ele disse que você o ajudou a ter acesso ao arquivo de vídeos. Bom trabalho, a propósito."
+				
+				>! factthree
+				
+			*** "Eu não fazia ideia!"
+				= factthree
+				~if !mem_symGaveData
+				
+				"Ah, e... eu já vi outros Jardineiros", diz Dys, em voz baixa. "Eles não se parecem nem um pouco com Sym. Eles parecem... bem... eles parecem assustadores."
+				
+				**** "Eu também vi um!"
+					~if mem_met_noctilucent
+					
+					Os olhos de Dys se arregalam. "Você também conheceu a Noctilucent?" Ele passa a mão no cabelo, enrolando as pontas nos dedos. "Elas são tão diferentes da Sym..."
+					
+					>! factfour
+					
+				**** "Nossa, nem pensar!"
+					= factfour
+					~if !mem_met_noctilucent
+					
+					"Ok, mais uma...", diz Dys, com o rosto ficando vermelho. "Os Jardineiros não usam roupas! O Sym estava _nu_ quando eu o conheci... Eu tive que levar roupas para ele da colônia!"
+					
+					***** "Você _está corando?_"
+					
+						"N-não!" Dys gagueja, ficando ainda mais vermelho. "Foi... muito constrangedor, ok! Ele estava nu! Eu não sabia para onde olhar!"
+						
+						> continue
+						
+					***** "Uau..."
+					
+						> continue
+					
+	*= continue
+	
+		"E você? O que ele te disse?" pergunta Dys. "O que ele te contou?"
+		
+		** "Bem..."
+		
+			Dys está prestando muita atenção.
+			
+			*** "O cabelo de Sym parece estar cheio de vida."
+				~set love_dys++
+				
+				Dys revira os olhos. "Ora, isso é óbvio, qualquer um que o veja sabe disso", ele diz. "É como se estivesse se movendo, certo? Eu pensei que estava imaginando, mas é meio parecido com a forma como as plantas se movem para receber a luz do sol."
+				
+				>>>
+			
+			*** "Sym não pode morrer."
+				~if story_sym7Alive
+				~set love_dys++
+				
+				Você conta para Dys sobre como você viu Sym “morrer”, mas que ela voltou mais tarde, em um corpo diferente. Dys ouve atentamente.
+				
+				"Isso explica muita coisa", ele disse. "Ele me contou que não tem medo da morte, assim como eu, mas... isso é incrível. Eu também quero conseguir fazer isso..."
+				
+				>>>
+			
+			*** "O Domínio Convergente _criou_ os Jardineiros."
+				~if story_sym8Overseer
+				~set love_dys++
+				
+				Dys ouve em silêncio, visivelmente chocada, enquanto você compartilha tudo o que aprendeu sobre o Domínio Convergente, os Jardineiros e a história de Vertumna.
+				
+				Para seu crédito, ele nunca diz que você está inventando coisas. De todas as pessoas na colônia... você sabe que Dys é a única pessoa em quem você pode confiar para acreditar em você sem questionamentos.
+				
+				Quando a viagem termina, Dys apenas observa a paisagem pela janela do táxi. Finalmente, ele pisca os olhos e pigarreia, como se estivesse saindo de um transe. "Preciso conversar com a Sym sobre isso", ele diz. "Isso muda... tudo."
+				
+				> whatdo
+			
+			*** "Eu e a Sym... estamos apaixonados."
+				~if mem_date_sym
+				~set love_dys--
+				
+				Dys olha para você, como se estivesse esperando a continuação da história. Quando ela não vem, ele te observa com desconfiança. "Hum... ok", ele diz, lentamente. "Isso... você tem certeza?"
+				
+				Você simplesmente encolhe os ombros, e Dys faz uma expressão de descontentamento. "Bem, eu pensei... mas... ah, não importa. Esqueça."
+				
+				Ele desvia o olhar e começa a roer a unha.
+				
+				>>>
+				
+			*** "É tudo o que eu sei."
+			
+				> whatdo
+				
+		** "Nada."
+		
+			"Hum," diz Dys. "Tudo bem. Bom, talvez você não o conheça tão bem quanto eu..."
+			
+			Pode ser que você esteja imaginando coisas, mas parece que a Dys está um pouco orgulhosa disso.
+			
+			> whatdo
+				
+	*= whatdo
+	
+		"Eu gostaria que pudéssemos contar às pessoas sobre o Sym", diz Dys. "Sinto que... se as pessoas o conhecessem como nós o conhecemos, elas perceberiam que o que estamos fazendo aqui está errado. Mas tenho medo que, se eu contar a alguém, o Sym nunca mais converse comigo."
+		
+		"Ele diz que nós 'não estamos prontos'."
+		
+		** "Não podemos contar para ninguém o que sabemos."
+		
+			"Eu sei", murmura Dys, suspirando enquanto bate a cabeça contra a janela do táxi. "Não quero atrapalhar... o que quer que seja o plano deles. Eu só quero ajudar, sabe?"
+			
+			*** "Eu sei."
+			
+				Dys acena com a cabeça e se afasta, encerrando a conversa.
+				
+			*** "Não podemos confiar nos Jardineiros."
+			
+				> dangerous
+				
+		** "Os Jardineiros são perigosos."
+			= dangerous
+			
+			"Bem..." diz Dys, com uma expressão hesitante. "Talvez não, mas... podemos confiar na Sym, certo?"
+	
+
+
+=== dys9Notes ==============================================
+	~if chara = dys
+	~if love_dys >= 90
+	~if mem_newShip
+	
+	Você vê Dys prestes a sair para uma expedição. Ele está carregando uma mochila cheia, e outra ao seu lado, aos seus pés, repleta de equipamentos de topografia. Ao se aproximar, você percebe que ele está escrevendo em um caderno – um caderno de verdade, com papel e tudo! – apoiado no joelho, com um pé sobre seus equipamentos.
+	
+	Ele levanta a cabeça ao me ver e fecha o caderno, guardando-o no bolso da jaqueta, perto do coração. "Ah, olá, [Name]", ele diz, e coloca a caneta atrás da orelha. "Você também vai? Que legal, talvez sejamos designados para áreas próximas."
+	
+	* "Não, eu só vim dar um “oi”."
+	
+		Dys sorri, um breve e rápido sorriso que mostra os dentes. "Ah, obrigado", ele diz. "Eu só vou ficar fora por alguns dias. Não é nada demais."
+		
+		>>>
+	
+	* "O que você estava escrevendo?"
+	
+		"São apenas coisas," diz Dys, de forma desdenhosa. "Eu gosto de escrever em papel. Parece mais real, sabe? E é mais privado do que ter tudo no seu dispositivo holográfico, onde as pessoas poderiam encontrar."
+		
+		Você implora por mais detalhes. Dys resmunga pelo nariz, mas parece divertido. "São apenas _coisas_," ele repete. "Como estou me sentindo, qual é o clima, o que as pessoas estão fazendo na colônia. Eu gosto de observar as pessoas."
+		
+		-
+			
+		"Às vezes, finjo que sou um alienígena", ele continua, "e estudo como as pessoas se comportam, para que eu possa me integrar."
+
+		** "Você é humano, afinal."
+			
+			Dys enruga o nariz. "Sim, acho que sim", ele responde. "Talvez. Todo mundo sempre diz que eu sou estranho."
+			
+			>>>
+				
+		** "Posso ver?"
+			
+			Dys pensa sobre isso por um momento. "Hum... ok", ele diz, tirando o caderno do bolso. Ele envolve a faixa elástica que o mantém fechado em uma parte da parte de trás e entrega.
+			
+			"Apenas não olhe para a parte de trás. É um espaço privado."
+				
+			-
+				
+			Você folheia a primeira metade. Como o Dys disse, são principalmente anotações sobre coisas que estão acontecendo na colônia: quem está indo para onde em expedições, o que está sendo servido no refeitório, diversos trechos de fofocas.
+			
+			Existem várias páginas de esboços, que parecem ser diagramas dos edifícios e muros da colônia. Você se surpreende; você não sabia que Dys sabia desenhar.
+			
+			*** "Isso pode ser perigoso se alguém..."
+				Dys faz uma expressão de descontentamento e pega seu livro de volta, guardando-o no bolso da jaqueta. "São apenas algumas anotações e desenhos aleatórios", ele diz, com desdém. "As pessoas podem ter _diários_, [Name]."
+				
+				Você está prestes a responder, mas é interrompido por Utopia, que chama todos para embarcarem nos veículos da expedição. Dys se abaixa para pegar os equipamentos de topografia e, em seguida, vai embora sem dizer mais nada.
+				
+			*** Devolva.
+				Você devolve o objeto, e Dys o guarda secretamente no bolso da jaqueta. "Veja? Eu só gosto de saber as coisas", ele diz, timidamente.
+					
+				Ele se abaixa para pegar os equipamentos de topografia, e então, quando a voz de Utopia anuncia que todos devem embarcar nos veículos da expedição, ele desaparece sem dizer mais nada.
+					
+			*** Vá para a seção secreta.
+				~set skill_rebellion++
+				
+				Você rasga a parte elástica da metade traseira, que está proibida, e Dys grita e te derruba, lutando pelo controle do livro. Ele acaba vencendo, mas não antes de você ter uma visão do que está contido nessas páginas:
+				
+				[if mem_met_Sym]
+					O rosto de Sym te encara, belo e estranho. Dys o retratou com detalhes impressionantes.
+				[else]
+					Um rosto belíssimo: humanoide, mas estranhamente alienígena, com um nariz longo e maçãs do rosto proeminentes. Seus cabelos são longos e negros. Seja quem for, Dys retratou essa pessoa com detalhes requintados. É impossível que seja uma figura imaginária.
+				[end]
+				
+				-
+				~set love_dys--
+				
+				"Dickweed," murmura Dys, empurrando o livro de volta para dentro do casaco. "Me deixe em paz se você só vai me provocar."
+				
+				Ele se abaixa para pegar os equipamentos de topografia, e então, quando a voz de Utopia anuncia que todos devem embarcar nos veículos da expedição, ele desaparece sem dizer mais nada.
+				
+		** "Você já escreveu sobre mim alguma vez?"
+			~set mem_flirt_dys
+			~set midleft = dys_sad // cringe or eyes down
+			
+			[if mem_date_dys]
+				Dys sorri e abaixa a cabeça. "Sim, claro", ele diz. "Hum, na verdade, bastante. Acho que você é minha musa inspiradora."
+			[else]
+				Dys fica vermelho e abaixa a cabeça. "B-bem, claro", ele diz. "Você faz parte da colônia, certo? E você é meu amigo. Então, é claro que eu escrevo sobre você."
+			[end]
+			
+			Você está prestes a pedir para ver, mas é interrompido por Utopia, que chama todos para embarcarem nos veículos da expedição. Dys se abaixa para pegar os equipamentos de topografia e, em seguida, vai embora sem dizer mais nada.
+			
+			-
+			~set charas = none
+			
+			Hum. Ele deve não querer que você saiba sobre o que ele está escrevendo em relação a você. Interessante...
+	
+
+	
+=== dys10Ultimate ==============================================
+	~if chara = dys
+	~if love_dys >= 100
+	~if age >= 17
+	
+	~set bg = expeditions
+	~set charas = none
+	
+	Você não consegue encontrar Dys fora dos muros, mesmo que a escala de trabalho indica que ele deveria estar trabalhando nos veículos da expedição hoje. Depois de perguntar, um de seus colegas de equipe aponta para o local onde ele desapareceu na floresta há apenas dez minutos.
+	
+	Você agradece a ela e parte em direção ao interior selvagem.
+	
+	-
+	
+	~set bg = nearby
+	~set speaker = dys
+	
+	Depois de tanto tempo convivendo com Dys, você aprendeu algumas coisas sobre rastreamento, então você segue seus rastros até a floresta de arbustos próxima, até ouvir sua voz, calma e pausada:
+	
+	"Shhh, vai ficar tudo bem... deixa eu te ajudar..."
+	
+	-
+	~set right = dys
+	
+	Você segue a voz dele e o encontra ajoelhado no chão, ao lado de um hopeye ferido. O cheiro de sangue e o medo animal impregnam o ar.
+	
+	A faca de Dys brilha enquanto ele a retira da bainha. "Não se preocupe", ele diz à criatura, "eu estou aqui. Isso vai acabar logo, e não vai doer mais."
+	
+	-
+	
+	Um galho estala sob seus pés e a cabeça de Dys se levanta bruscamente. Seus olhos se arregalam, mas ele não lhe dirige a palavra; em vez disso, ele faz um gesto para que você se aproxime e observe o peixe-olho.
+	
+	-
+	~set charas = none
+	~set left = hopeye
+	~set speaker = dys
+
+	Sua única perna está terrivelmente ferida, irreconhecível devido a uma armadilha de caça, e está sangrando abundantemente. A criatura só consegue olhar para cima, para Dys, com a derrota estampada em seus quatro olhos. Ela se debate mais uma vez e, então, fica imóvel, exausta, emitindo gemidos de sofrimento.
+	
+	"Eles dizem a todos que são armadilhas humanas", murmura Dys, "mas... humanos mentem, não é? Eles mentem o tempo todo."
+	
+	-
+	
+	"Os caçadores não voltarão para verificar as armadilhas antes de amanhã", continua Dys, olhando para o animal com uma expressão sombria. "Eu preciso acabar com o sofrimento dele."
+	
+	* "É a coisa mais gentil que você poderia fazer."
+	
+		Dys acena com a cabeça, uma única vez, e se prepara.
+		
+		Com um corte preciso, ele corta o pescoço do peixe-olho. O animal se contorce, tremendo por reflexo de medo, e então fica flácido nos braços dele.
+		
+		> continue
+		
+	* "Eu farei isso."
+	
+		Dys entrega a faca para você e se afasta. Você se ajoelha e pega a pequena criatura, aterrorizada, em seus braços, e, com um corte preciso, corta o pescoço dela. Ela se contorce, tremendo por reflexo de medo, e fica flácida.
+		
+		Você entrega a faca de volta para Dys.
+		
+		> continue
+		
+	* "Você não pode!"
+	
+		Dys balança a cabeça. "Você não sabe de nada, [Name]?", ele responde, com a voz monótona. "Eu posso fazer o que eu quiser."
+		
+		Com um movimento preciso, Dys corta o pescoço do peixe-olho. A criatura se contorce, tremendo por reflexo de medo, e então fica flácida nos braços dele.
+		
+		> continue
+		
+	*= continue
+		~set charas = none
+		~set midleft = dys
+	
+		Dys permanece em silêncio ao seu lado por um longo tempo, respirando de forma ritmada, inspirando pelo nariz e expirando pela boca, como se estivesse meditando.
+		
+		"É melhor morrer rapidamente do que sofrer em uma armadilha, mas não deveria ter havido uma armadilha em primeiro lugar", ele diz, finalmente. Ele bate a língua contra os dentes. "É inútil. Isso ia morrer eventualmente, mas não aqui. Não é natural."
+		
+		"Não é a morte em si que me incomoda, mas a nossa vaidade. Os seres humanos têm tanto medo da extinção que estão dispostos a matar indiscriminadamente para evitá-la."
+		
+		-
+		
+		Dys pega um pano e limpa o sangue do “hopeye” de sua lâmina, seus movimentos são lentos e respeitosos.
+			
+		"Eu também costumava deixar que isso me controlasse. Achava que _morrer_ significava que _viver_ era inútil", ele continua. "Mas agora eu conheço a verdade... a vida é curta, brutal e difícil... Cabe a nós preenchê-la com o máximo de experiências possível. Vamos passar a vida inteira trancados na colônia? Subjugando a natureza porque ela nos causa medo em nossos cérebros animais?"
+		
+		Ele sorri, timidamente. "...ou vamos sair daqui e viver a única vida que nos foi dada?"
+		
+		-
+		
+		Ele olha para o corpo da criatura e coloca a mão suavemente em sua cabeça. "Todos nós vamos acabar assim, no final. Não adianta negar isso, e deixar que o medo disso controle nossas ações."
+		
+		** "Eu não quero morrer."
+		
+			"Você acha que eu quero morrer?", pergunta Dys, olhando para você. "Porque eu não quero. Não é como se eu estivesse pulando de penhascos. Mas não é algo que eu permito que me controle."
+			
+			Ele sorri, de forma sincera. "E, como eu não tenho medo da morte... eu vivo muito mais. Vocês deveriam experimentar isso algum dia."
+			
+			> continue2
+			
+		** "Eu nunca tinha pensado nisso dessa forma."
+		
+			"Não é óbvio?", pergunta Dys, olhando para você. "Não é como se eu estivesse pulando de penhascos. Mas não é algo que me controla."
+			
+			Ele sorri, de forma sincera. "E, como eu não tenho medo da morte... eu vivo muito mais. Vocês deveriam experimentar isso algum dia."
+			
+			> continue2
+			
+		** "Eu concordo totalmente."
+		
+			"Você provavelmente é a única outra pessoa aqui que faz isso", responde Dys. "É por isso que nos damos bem, acho."
+			
+			> continue2
+			
+	*= continue2
+	
+		Dys levanta o corpo de Hopeye e se levanta. "O cheiro de morte atrairá animais para as outras armadilhas", ele diz, "e eu não vou levar isso de volta para a colônia para ser jogado em um reciclador."
+		
+		"Temos que levar isso para a floresta e devolvê-lo à natureza."
+		
+		-
+		
+		~set bg = nearby_close
+		~set left = dys
+		
+		Você e Dys avançam mais fundo na floresta em um silêncio respeitoso, com Dys segurando o corpo da criatura morta contra o peito. Eventualmente, ele pede que você espere enquanto ele procura por rastros de um predador e coloca o corpo da criatura perto dali, uma oferenda que a floresta aceita sem demonstrar reconhecimento.
+		
+		Ele retorna para você, coberto de sangue e com uma expressão séria. "Está feito", ele diz.
+		
+		-
+		
+		Você começa a caminhada de volta para a colônia, embora seja evidente que Dys está demorando. Depois de alguns minutos, ele se vira para você e agarra seu braço, forçando você a parar e olhar para ele.
+		
+		"[Name]", ele diz, com os olhos brilhando, "prometa que não vai me deixar acabar como aquele 'hopeye'."
+		
+		Ao ver sua expressão de dúvida, ele aperta seu braço com tanta força que quase dói. "Se eu estiver preso aqui... por favor, apenas me deixe ir, tudo bem?"
+		
+		** "Eu prometo."
+			~set midleft = dys_sad // eyes downcast
+		
+			Dys suspira aliviado. "Obrigado, [Name]."
+			
+			> continue3
+			
+		** "Dys... você está me assustando."
+			~set midleft = dys_sad // eyes downcast
+		
+			Dys solta minha mão e dá um passo para trás. "Me desculpe", ele murmura. "Não importa. Esqueça o que eu disse."
+			
+			> continue3
+			
+	*= continue3
+		~set midleft = dys
+		
+		Ele fixa o olhar em você por alguns segundos, em um silêncio que causa certa apreensão, permanecendo completamente imóvel, antes de se mover repentinamente e tirar um colar com um pingente das roupas. Ele desabotoa o colar do pescoço e o oferece a você.
+		
+		"Aqui," ele diz, "você deveria ter isso. Eu quero que você fique com isso."
+		
+		-
+		~set card = dys3
+		
+		[if mem_xeno_unisaur]
+			Você se vira e permite que ele coloque o colar ao seu redor do pescoço. O pingente é grande, mas surpreendentemente leve. Você o reconhece como um fragmento de chifre de unisauro, com sua cor perolada que brilha na luz.
+		[else]
+			Você se vira e permite que ele coloque o colar ao seu redor do pescoço. O pingente é grande, mas surpreendentemente leve. Você não reconhece o material nacarado.
+			
+			"É um pedaço de chifre de unisauro", murmura Dys.
+		[end]
+		
+		** "Obrigado(a). É lindo(a)."
+		
+			"Eu não consegui," responde Dys. "Foi o dinossauro unicórnio que conseguiu. Eu apenas coloquei-o em uma corda. Mas obrigado."
+			
+			> continue4
+			
+		** "...você está me paquerando?"
+			~set mem_flirt_dys
+			~if mem_relationship != monogamous
+		
+			As mãos de Dys param em seu pescoço. "Talvez", ele sussurra, tão baixo que quase não se ouve. "Is-isto... está tudo bem?"
+			
+			A voz dele está tremendo. Será que ele está... com medo?
+			
+			*** "Acho que seria melhor sermos amigos."
+				
+				Dys fica em silêncio por um tempo antes de responder. "Tudo bem. Desculpe. Eu não queria tornar a situação... estranha."
+				
+				"Não tem problema, no entanto", ele acrescenta rapidamente. "Eu... eu ainda quero que você tenha o colar, se estiver tudo bem para você."
+				
+				> continue4
+				
+			*** "Dys... Eu sinto o mesmo."
+				~set mem_date_dys = true
+				~set hog_love_dys
+				~set mem_relationship = monogamous
+			
+				"Você... você está dizendo isso?", diz Dys. "Você não está dizendo isso apenas porque sente pena de mim, certo?"
+				
+				Você se vira e balança a cabeça. Você esperou muito tempo para que Dys estivesse pronto, e ele finalmente veio até você por conta própria – um pássaro que você teve que deixar ir para que ele pudesse ser livre.
+				
+				> continue4				
+			
+		** "Eu não consigo usar isso."
+		
+			"Não se preocupe", responde Dys. "Ele já estava morto quando eu o encontrei."
+			
+			> continue4
+			
+	*= continue4
+	
+		Dys olha para você com uma expressão séria. "Você é a única pessoa nesta colônia por quem eu... por quem eu realmente me importei", ele diz. "Eu... não sei por que você se esforçou para ser meu amigo, quando eu estava tentando afastar todo mundo."
+		
+		[if mem_date_dys]
+			Seus olhos se fixam em seus lábios e permanecem ali por um instante. "Eu... eu sinto muito por você, [Name]", ele diz, em um tom suave. "Isso chega a me assustar, às vezes. Nunca me senti assim antes, em relação a nada."
+			
+			Ele envolve seu rosto com as mãos e se inclina para beijá-la, um beijo doce e lento que te faz suspirar. "Você nem imagina o que eu faria para te proteger."	
+		[else]
+			Seus lábios se curvam em um sorriso tímido. "Obrigado por não desistir", ele diz, em tom suave. "Você não imagina o quanto eu aprecio ter um amigo aqui."
+		[end]
+		
+		-
+		
+		Ele se afasta e olha para o chão, tornando-se repentinamente evasivo. "Escute. Eu... não sei por quanto tempo ainda vou ficar aqui", ele diz em voz baixa.
+		
+		"Eu só queria que você soubesse que... quero aproveitar ao máximo o tempo que tenho com você."
+		
+	
+/******************************************************************************* }*/
+/** Dys - Low Priority ***********************************************************/
+/******************************************************************************* {*/
+
+=== dysRepeat ==============================================
+	~if chara = low_dys
+	~if repeat
+	
+	~set left = dys
+	
+	[if season == glow]
+		[if age == 10]
+			Dys está olhando fixamente para a vastidão que se estende além dos portões. "Está diferente", ele murmura. "Não sei como. É só... diferente."
+			
+			Você pergunta o que ele quer dizer, mas ele apenas balança a cabeça e enfia as mãos nos bolsos.
+			
+		[else if age <= 13]
+			[if random!]
+				Você encontra Dys iluminado apenas pelo brilho da sua tela holográfica. "É mais fácil ler quando está escuro", ele explica. "Há menos reflexo. Esta é a melhor época."
+			[else]
+				Dys cutuca com o pé uma bolha luminosa. A estrutura que contém as sementes se desprende e sobe lentamente na escuridão de Glow, fragmentando-se em pequenas partículas luminescentes.
+				
+				"Faça um pedido", ele diz.
+			[end]
+			
+		[else if age == 14]
+			Dys parece ainda mais nervoso do que o normal. "Algo está para acontecer", ele diz, enquanto verifica seus equipamentos de aventura. "Não consegue sentir? A floresta está muito silenciosa."
+		
+		[else if age == 15]
+			Dys olha para o céu escuro, iluminado pelo brilho emitido pelos fungos que vêm da floresta. "Você acha que isso vai fazer alguma diferença?", ele pergunta, sem olhar para você. "Os soldados, as paredes, os explosivos. Eles continuarão vindo, cada vez mais forte, até que estejamos mortos."
+		
+		[else if age >= 16]
+			[if random!]
+				Dys está completamente imóvel, olhando fixamente para a vastidão selvagem. "Não importa o que façamos ou o quão arduamente lutemos", ele murmura. "A natureza vai vencer no final. Sempre vence."
+			[else]
+				"É como se fosse um planeta completamente diferente em Glow", diz Dys, sorrindo suavemente para a paisagem iluminada. "É a minha estação favorita... cheia de segredos e perigos."
+			[end]
+		[end]
+		
+	[else if week < 10-quiet-3]
+		Dys olha para os pés e finge não perceber sua presença.
+		
+	[else if age == 10]
+		[if random!]
+			Dys estava perto dos portões sul, com as mãos nos bolsos, olhando fixamente para o chão e enterrando as pontas das botas na terra.
+			
+			Ele acena com a cabeça para você, mas não diz nada.
+			
+		[else]
+			"Ah, você me encontrou."
+			
+			Dys está se adaptando melhor do que se esperava à vida na superfície. Ele já encontrou novos lugares para se esconder e fazer... o que quer que faça sozinho por aqui.
+				
+		[else]
+			Dys está sentado no chão, logo em frente ao portão, sob o olhar atento de alguém que trabalha na seção de Expedições. "Estamos tão presos aqui quanto estávamos no navio...", ele murmura, mas não diz mais nada depois disso.
+			
+		[else if mem_childfriend != dys]
+			Dys está ouvindo seus próprios pensamentos, ignorando completamente você. Você se coloca no campo de visão dele e ele faz uma expressão de descontentamento. "O que _você_ quer? Me deixe em paz."
+			
+		[else if season == dust]
+			Apesar do calor, Dys continua vestindo roupas pretas do cabelo aos pés. "Não está _tão_ quente assim", ele murmura.
+			
+		[end]
+	
+	[elseif age == 11]
+	
+		[if random!]
+			Você vê Dys discutindo com alguém que trabalha na seção de Expedições. A pessoa aponta furiosamente para os portões, e Dys se aproxima de você, com raiva nos olhos. "Estamos presos aqui", ele resmunga. "Eu odeio isso. Eu odeio estar aqui."
+		
+		[else]
+			Dys está empoleirado em uma grande rocha, observando a floresta em silêncio. Ele mal se move enquanto você se aproxima. "Quanto mais você observa, mais você vê", ele diz, de forma enigmática.
+			
+		[else]
+			No início, você não vê o Dys, mas ouve um barulho de folhas secas seguido pelo som de metal raspando em metal. Depois de alguns minutos de busca, você o avista, colocando pedras grandes em frente a uma chapa de metal corrugado encostada na parede. Ele para e olha para você. "Você não viu nada", ele diz, voltando a esconder seus rastros.
+			
+		[else]
+			Dys está sentado em frente a uma coleção de pedras, organizadas por cor e textura. Enquanto você observa, ele tira mais uma pedra dos bolsos e a coloca em cima das outras, formando uma pilha.
+			
+			Ele olha para você. "O quê", ele diz, com um tom monótono, "você nunca viu pedras antes?"
+			
+		[else]
+			Dys enxuga os olhos e esconde o rosto ao se aproximar. "P-por favor, vá embora", ele soluça. "Eu só quero ficar sozinho. Por que as pessoas não me deixam em paz?! Eu não _quero_ fazer parte dessa colônia idiota!"
+			
+		[else if season == wet]
+			Dys está parado do lado de fora, à sombra das paredes, com o rosto voltado para a chuva e os braços estendidos. Ele está encharcado até os ossos, e suas roupas grudam em seu pequeno corpo.
+			
+			"Este planeta é selvagem!", ele grita, acima do ritmo incessante da chuva. "Você não pode pará-lo! Ele simplesmente é assim!"
+			
+		[else if season = quiet]
+			"Por que os animais nos atacaram, você acha?", pergunta Dys, em tom suave. "Provavelmente porque não deveríamos estar aqui. Essa é a minha hipótese."
+		
+		[end]
+	
+	[elseif age == 12]
+	
+		[if random!]
+			Dys praticamente ignora você, preferindo jogar um jogo em seu dispositivo holográfico. "Só... mais um...", ele murmura, antes de resmungar e bater os pés quando o jogo emite um alegre sinal de derrota. "Que jogo idiota!", Dys sibila. Ele parece que ia jogar o dispositivo no lixo, se não fosse literalmente preso à sua mão.
+		
+		[else]
+			Leva um tempo para encontrar Dys, mas quando você finalmente o encontra, quase se arrepende de ter feito isso. Ele está parado sobre o corpo inchado de um peixe-olho morto, empurrando-o com um galho. Quando ele te vê, seus olhos se arregalam.
+			
+			"Eu não fiz isso!" ele resmunga. "Já estava assim quando eu encontrei! Juro!"
+			
+		[else]
+			Você vê o Dys sentado na carroceria aberta de um dos veículos da expedição, balançando as pernas para fora. "Eles não me deixam participar das expedições ainda", ele resmunga. "Dizem que é perigoso demais para crianças pequenas."
+			
+			Ele faz uma careta. "Eu não sou pequeno. E não é tão perigoso assim. Eles estão apenas com medo."
+			
+		[else]
+			Dys está navegando em um romance em seu dispositivo holográfico, completamente alheio ao mundo ao seu redor. Ele se assusta quando você toca em seu ombro. "Nossa, [Name]!", ele resmunga, gesticulando para fechar o livro. Você consegue ler algumas linhas sobre um dragão antes que a tela desapareça.
+			
+			Dys levanta a gola da camisa e se vira, indo embora. "Não consegue perceber quando alguém está ocupado?"
+			
+		[else]
+			Você pode ouvir Dys fungando e o encontra encolhido em um recanto protegido das paredes. Ele se levanta quando o vê se aproximando. "O que você quer?", ele resmunga. "Foi Marz quem te enviou? Tang? Eu não vou voltar. Eu não vou simplesmente fazer o que as pessoas me dizem."
+			
+		[else]
+			"Nem todo mundo na colônia está feliz", murmura Dys, com os braços envolvendo o corpo. "Todos agem como se estivessem, porque não querem parecer ingratos, mas vamos ser sinceros: a situação aqui é ruim."
+			
+		[end]
+		
+	[elseif age == 13]
+	
+		[if random!]
+			"Todo mundo está tão exagerado ultimamente", resmunga Dys, chutando uma pedra com as mãos nos bolsos. "Quem se importa com o que quem disse a quem, ou qualquer outra coisa? É muito bobagem."
+		
+		[else]
+			Dys está jogando pedrinhas numa superfície plana de pedra. "Conversei com minha irmã hoje", ele diz. _Ploc, ploc, plocplocploc_. "Ela está fazendo algum tipo de projeto extra secreto em Engenharia. Acho que ela queria se gabar."
+			
+			Ele joga uma pedra para o alto e a pega. "Não importa. Ela só gosta quando as pessoas prestam atenção nela."
+			
+		[else]
+			Dys está mexendo nos botões da jaqueta, observando a movimentação das expedições. "Eu queria ir com eles", ele murmura. "Mas... não _com_ eles, sabe? Quero apenas ficar sozinho na natureza por um tempo."
+			
+			Um leve sorriso surge no canto de seus lábios. "Parece bom."
+			
+		[else]
+			Dys está de mau humor, encostado na parede externa da colônia, com os braços cruzados. "Hoje, a Marz me chamou de um _degenerado inadequado_", ele diz. "E depois me disse que está apenas tentando _ajudar_. Como se tudo estivesse bem se eu simplesmente agisse como todos os outros."
+			
+			Ele faz uma careta. "Todo mundo acha que somos muito superiores às pessoas que deixamos na Terra, mas eles são tão preconceituosos e ignorantes quanto."
+			
+		[else]
+			"Você vai me dizer que sou um nerd?", pergunta Dys, mal levantando os olhos do seu dispositivo holográfico. "Pode poupar esse discurso. Eu já sei."
+		
+		[else]
+			"Eu não quero ser como todo mundo", diz Dys, franzindo a testa enquanto observa as pessoas se movimentando pela colônia. "Eu _não_ sou como todo mundo. Eu sou apenas... diferente. Eu consigo sentir isso."
+			
+		[else]
+			"Você já ouviu histórias sobre changelings?" Dys medita, folheando um livro de mitologia em seu holopalm. "Os humanos da Velha Terra costumavam pensar que as fadas roubariam bebês humanos e os substituiriam pelos seus."
+			
+			Ele coça a bochecha. "Você acha que isso aconteceu comigo e com Tang? Acho que isso explicaria muita coisa. Às vezes, parece... que eu nem sou realmente humano."
+			
+		[end]
+		
+	[elseif age == 14]
+	
+		[if random!]
+			Dys está revirando sua mochila, e ao se aproximar, ele tira um punhado de raízes secas e pedaços de fungos. "Na verdade, há muito o que comer por aqui", ele diz, olhando para a natureza ao redor. "É preciso apenas prestar atenção e observar."
+			
+		[else]
+			Dys está examinando com curiosidade o crânio de um pequeno animal, de cor branca e desbotada. "Olha isso", ele diz, e o mostra para você. "Tem cogumelos crescendo nele. Eu não sabia que fungos podiam crescer em ossos. É como se tudo neste planeta tivesse sido projetado para funcionar em conjunto."
+			
+			Ele joga o crânio de volta para a natureza selvagem. "Bem... exceto nós."
+			
+		[else]
+			"Tenho estado coletando muitos alimentos na natureza", diz Dys, ajustando sua mochila volumosa no ombro. "Há muita coisa para comer, se você não se importar em comer insetos e cogumelos."
+			
+		[else]
+			"Eu estava vendo vídeos no meu dispositivo holográfico", disse Dys, franzindo a testa. "Eu costumava assistir muitos vídeos, mas não sei por quê. É tudo lixo. Quem se importa com essas coisas? Não é nada de verdade."
+			
+			Dys gesticula em direção à natureza selvagem. "Aquilo? _Isso_ é o que é real."
+			
+		[else]
+			"Tenho aprendido muito sobre sistemas", diz Dys, enquanto escreve em seu dispositivo holográfico. "Por exemplo, o ciclo da água e o ciclo do nitrogênio. Cadeias alimentares e decomposição. Coisas assim. É bem interessante, mesmo que tudo seja tirado de livros didáticos da Terra."
+			
+			Ele olha com nostalgia para a vastidão da natureza. "Há tanto que ainda não sabemos sobre _este_ lugar."
+			
+		[else if mem_starve]
+			"Estou economizando energia", diz Dys, de seu ponto de observação no topo de uma rocha com vista para a floresta. "Os humanos não estão acostumados a passar fome. Na natureza, os animais morrem de fome constantemente. Isso ajuda a manter o equilíbrio da cadeia alimentar."
+			
+			Ele coça o nariz. "Talvez estejamos destinados a morrer aqui. Não seria tão ruim, se for o que merecemos."
+			
+		[else if mem_starve]
+			"Eu não gosto de sentir fome", diz Dys, esfregando a barriga. "É que ainda _dói_. Mas acho que eu não sinto a fome da mesma forma que outras pessoas."
+			
+			"Eu sei que posso morrer de fome, mas...", ele continua, e então encolhe os ombros. "Eu não tenho medo de morrer, então, de certa forma... não seria bom simplesmente adormecer e nunca mais acordar? Todos nós vamos morrer eventualmente, e não é uma má maneira de partir."
+			
+		[else if story_dys4Slight && season != wet]
+			Dys está em seu esconderijo, dentro de um cano de esgoto, ouvindo música através de seu dispositivo de áudio. "Ei, [Name]", ele diz, gesticulando para desligar o aparelho. "O que está acontecendo?"
+		
+		[end]
+		
+	[elseif age == 15]
+	
+		[if random!]
+			Dys parece mais inquieto do que o normal, observando as novas defesas. "Tem muita gente aqui agora", ele murmura. "Muito barulho. Muitas bocas para alimentar. O que quer que esteja lá fora não vai ficar feliz conosco."
+		
+		[else]
+			"Talvez nós merecêssemos disso", murmura Dys. "A nova nave não nos salvou... ela apenas adiou o inevitável. Quando a comida e as armas deles acabarem, estaremos de volta ao ponto de partida. Será que eles não aprenderam nada?!"
+			
+		[else]
+			"Tudo morre", diz Dys, puxando algumas folhas secas e soprando-as para o vento. "Plantas, pessoas, civilizações... até mesmo este planeta vai morrer, se considerarmos um período de tempo suficientemente longo..."
+			
+			Ele sacode as mãos para tirar a poeira e apoia o queixo nos joelhos. "Por que sequer se dar ao trabalho de lutar contra isso? Por que tentar fazer qualquer coisa?"
+			
+		[else]
+			Dys parece assombrado, com olheiras profundas marcadas sob seus olhos. "Para que se importar?", ele murmura, puxando as mangas sobre as mãos de forma nervosa. "Por que estamos aqui... eles só vão voltar. É inútil. _Viver_ é inútil."
+			
+		[else]
+			Leva _muito_ tempo para encontrar Dys hoje. Quando você o encontra, ele está escondido no compartimento de uma das transportadoras usadas pelas Expedições. "Não me faça voltar para casa", ele diz, puxando a lona empoeirada para cobrir a si mesmo. "Está tão cheio. Eu não consigo nem pensar."
+		
+		[else if story_dys4Slight]
+			Dys está à entrada do seu esconderijo, um túnel de esgoto, com os braços cruzados, observando-o por fora. "Você acha... você acha que eles entraram por aqui?", ele pergunta, em voz baixa.
+			
+			"Há uma grade mais adiante. Ainda não fui até lá para verificar."
+			
+		[else if season == wet]
+			"Ainda há uma grande rachadura na parede dos nossos alojamentos, e ela vaza muito," diz Dys, enquanto se protege sob a estrutura de andaimes. "Não era um grande problema em Dust, mas agora chove o tempo todo, e..."
+			
+			Ele suspira. "E, imagino, ninguém se importa o suficiente para consertar isso. Tudo bem. Todo mundo está fazendo coisas mais importantes."
+			
+		[end]
+
+	[elseif age == 16]
+	
+		[if random!]
+			Dys arrasta os pés na terra. "É _horrível_ aqui", ele murmura. "Tem muito barulho... muita gente... não há lugar onde você possa ficar _sozinho_. Eu queria poder viver na floresta."
+			
+		[else]
+			Dys levanta os olhos do seu dispositivo holográfico, piscando para recuperar o foco da visão. "Hum... o que?", ele pergunta. "O que você quer?"
+			
+		[else]
+			Dys está sentado à beira da colônia, olhando para a vastidão com os braços envolvendo os joelhos. "Não importa", ele murmura. "Em breve, eu irei embora. E então, _vocês_ também."
+			
+			Ele coloca uma mão no chão. "Todos _nós_ desapareceremos, eventualmente. Mas este planeta ainda estará aqui."
+		
+		[else]
+			"Olhem para eles", diz Dys, gesticulando em direção a um grupo de soldados que corriam ao redor do perímetro da colônia. "Eles nem sequer sabem que já estão mortos."
+			
+			Ele ri sem sorrir. "Que bobagem... por que se incomodar em lutar..."
+			
+		[else]
+			"Esses soldados são um bando de idiotas", resmunga Dys, envolvendo os braços em volta do corpo. "Tudo o que eles querem fazer é atirar em coisas e destruir a vegetação. É terrível. Eles só estão piorando a situação."
+			
+		[else]
+			Dys está ajoelhado na beira da área de preparação das expedições, verificando o conteúdo de sua mochila. "Mal posso esperar para voltar para lá", ele diz. "Detesto ficar preso na colônia, com todos os dramas. E tudo sempre cheira mal."
+			
+			Ele respira fundo, para enfatizar. "Sim, eu não vou sentir falta disso quando eu partir."
+			
+		[else]
+			Dys salta da carroceria de um veículo de transporte da Expeditions, dando um tapinha carinhoso no teto antes de se virar para você. Ele parece incrivelmente à vontade. "Olá, [Name]", ele diz. "Foi um bom dia."
+			
+			Ele não entra em detalhes.
+		
+		[end]
+		
+	[elseif love_dys < 50] // if you haven't made friends with him by the time Lum declares war, he doesn't want to talk to you
+	
+		[if random!]
+			Dys encontrou uma pedra de tamanho perfeito para sentar e está aproveitando-a ao máximo. Ele ignora você enquanto você se aproxima, balançando a cabeça ao som da música que sai de seus fones de ouvido. Quando ele te vê, ele faz uma careta. "O que você quer, [Name]?"
+		
+		[else]
+			"Não está claro o suficiente?" Dys explode. "Simplesmente me deixe _em paz_, [Name]. Eu só quero ficar sozinho."
+			
+		[else]
+			Os olhos de Dys se fixam em você com desinteresse. "O que você quer? Você está aqui para zombar de mim também?"
+			
+		[else]
+			"Eu não tenho medo de morrer", diz Dys, com os olhos fixos na floresta. "Será apenas mais uma aventura."
+			
+		[else]
+			Dys está sentado à beira da colônia, olhando para a vastidão com os braços envolvendo os joelhos. "Não importa", ele murmura. "Em breve, eu irei embora. E então, _vocês_ também."
+			
+			Ele coloca uma mão no chão. "Todos _nós_ desapareceremos, eventualmente."
+			
+		[else]
+			"Se você veio aqui para me dizer o que fazer, vá embora", resmunga Dys, franzindo a testa e olhando para a vastidão ao redor. "Eu não preciso te ouvir."
+			
+		[else]
+			"Eu odeio estar aqui", diz Dys. "Eu queria que todo mundo morresse. Aí, tudo voltaria ao normal."
+			
+		[else]
+			"_Nós_ somos aqueles que não pertencem a este lugar", diz Dys. "Essa guerra contra a natureza... é uma bobagem. Você não pode simplesmente aparecer em uma festa, pegar a melhor comida, fazer cocô na mesa e esperar que as pessoas que estavam lá antes não queiram te dar um soco na sua cara idiota."
+			
+		[else if mem_tammyPregnant]
+			"Ter filhos..." Dys faz uma careta. "Que ideia idiota. Por que trazer alguém para um mundo onde você sabe que essa pessoa vai morrer? É egoísmo. A Tammy é egoísta."
+			
+		[else if age == 18]
+			Dys está examinando alguns diagramas em seu dispositivo holográfico que você não reconhece. Ele os ignora ao se aproximar e faz uma expressão de descontentamento. "O que você quer?"
+			
+		[end]
+		
+	// everything after this point presupposes dys likes you (love > 5)
+		
+	[elseif age == 17]
+	
+		[if random!]
+			"Esta guerra..." diz Dys, olhando para o deserto. "Não faz sentido algum. Pelo que estamos realmente lutando, afinal? _A natureza?_ Então, quando vai acabar? Quando o planeta estiver vazio, exceto pelos humanos?"
+			
+			Dys balança a cabeça. "Parece terrível."
+		
+		[else]
+			"Esses soldados são uns idiotas", diz Dys, franzindo a testa ao observar um grupo deles que está logo ali, ao alcance da audição. "Eles invadem a floresta como se fossem donos dela... matam tudo o que não entendem... eles falam sobre como estão nos protegendo, mas na verdade só estão piorando a situação."
+			
+		[else]
+			"Uma guerra contra vida extraterrestre..." Diz Dys, balançando a cabeça. "Será que sou a única pessoa nesta colônia inteira que percebe que nós somos, _literalmente_, os alienígenas aqui?"
+			
+		[else]
+			"Tenho a sensação de que todo mundo enlouqueceu", diz Dys, olhando ao redor para a atividade crescente do lado de fora. "Não sou apenas eu que consegue perceber isso, certo?"
+			
+			"Este planeta é maior e mais antigo do que podemos sequer imaginar. Se agirmos de forma agressiva, ele simplesmente nos derrubará com ainda mais força!" Dys estende as mãos. "Ninguém está ouvindo! Precisamos ouvir o planeta!"
+		
+		[else]
+			Dys está ajoelhado, com a mão apoiada no chão. "Às vezes, juro que consigo ouvir o planeta falando", ele diz. "Todo mundo sempre me dizia que eu era estranho... talvez eles estivessem certos."
+			
+		[else]
+			Dys está sentado no telhado de uma das naves de transporte da Expedição, mexendo em algo que tem nas mãos. Ao se aproximar, você pode ver o brilho de uma faca de bolso que ele segura.
+			
+			Ele levanta o olhar da escultura que está fazendo. "Ah, olá, [Name]", ele diz, com um certo constrangimento. "Preciso de um novo fecho para a minha mochila. Quer dizer, nós não poderemos depender da nanotecnologia para sempre."
+		
+		[else if mem_tammyPregnant]
+			Dys arrasta o pé na terra. "É estranho que a Tammy esteja grávida...", ele murmura. "Acho que faz sentido. Ela sempre foi a mais gentil de todas."
+			
+			Ele suspira. "Pelo menos, ela será uma boa mãe. Nem todo mundo consegue."
+			
+		[else if mem_date_dys]
+			Você se aproxima de Dys e coloca sua mão na dele, e ele se assusta antes de relaxar ao perceber que é você. "O-olá", ele diz, corando. "O que está acontecendo?"
+			
+		[else if season == dust]
+			Dys pega um gole longo da sua cantimplora, enxágua a boca e cospe. "Se você bebe muita água antes de correr, pode ficar doente", ele diz. "Aprendi isso da pior maneira."
+			
+			Você pergunta a ele de o que ele estava fugindo, mas ele apenas encolhe os ombros.
+			
+		[end]
+		
+	[elseif age == 18]
+	
+		[if random!]
+			"Estar fora das paredes é... incrível", diz Dys, antes de soltar um suspiro profundo. "Existe uma liberdade lá fora que eu nunca senti antes, em toda a minha vida."
+			
+			Ele coloca a mochila nas costas e observa a paisagem selvagem. "Quando volto para a colônia, tudo o que me importa é quando poderei voltar para cá novamente."
+			
+		[else]
+			Dys chuta um pedaço de lixo, que voa pela terra seca e árida do lado de fora da colônia. "Tch," ele sibila. "Típico. Em todo lugar que vamos, só encontramos... lixo. Os humanos são lixo."
+			
+		[else]
+			"O que ninguém aqui entende é que nós fazemos _parte_ deste planeta", diz Dys, olhando para as paredes da colônia. "Queremos ou não... este planeta é um sistema. Não podemos simplesmente tomar o controle dele."
+			
+			"Foi isso que os humanos fizeram na Terra", continua Dys, "e veja aonde isso nos levou?"
+			
+		[else]
+			"Todo mundo aqui tem tanto medo de morrer que nem se dá ao trabalho de viver", diz Dys, mexendo em uma alça da mochila. "Eu não tenho medo da morte. Eu sei que vou morrer eventualmente, e essa ideia não me assusta nem um pouco."
+			
+			"Eu costumava pensar que a inevitabilidade da morte significava que a vida não tinha sentido", ele continua. "Mas agora eu penso... eu acho que isso é reconfortante. Nada do que você faz pode mudar o fato de que sua vida _não importa_, então... você pode fazer o que quiser. E se as pessoas não gostarem, ou se zombarem de você... quem se importa? Elas também vão morrer em breve."
+			
+			Ele encolhe os ombros, parecendo mais relaxado do que o normal. "Não sei. Acho que isso é libertador."
+			
+		[else]
+			"Os soldados continuam tentando me recrutar para caçar animais", diz Dys, revirando os olhos. "Eles acham que a única razão para alguém ir para a fronteira é matar tudo o que já está lá e fincar uma bandeira. Que idiotas."
+			
+			Ele passa os dedos pela empunhadura da faca na sua cintura. "Quer dizer, sim... eu matei animais lá fora, mas..." ele encolhe os ombros, "foi só porque eu _tinha_ que. 'Matar ou ser morto' não significa _matar tudo indiscriminadamente_."
+			
+		[else if !mem_date_dys]
+			Você vê Dys em uma conversa animada com uma das outras pessoas que trabalham no departamento de Expedições, enquanto eles examinam um grande mapa holográfico. Dys aponta um local no mapa, e o explorador faz uma anotação em seu próprio dispositivo holográfico antes de se afastar.
+			
+			Dys fecha o mapa holográfico com um gesto e acena com a cabeça em reconhecimento. "Olá, [Name]."
+			
+		[else if mem_date_dys]
+			Você vê Dys em uma conversa animada com uma das outras pessoas que trabalham no departamento de Expedições, enquanto eles examinam um grande mapa holográfico. Dys aponta um local no mapa, e o explorador faz uma anotação em seu próprio dispositivo holográfico antes de se afastar.
+			
+			Dys revela o mapa completo e percebe que você está ali. Ele olha ao redor, hesitante, como se estivesse verificando se alguém está observando, antes de lhe dar um beijo discreto. "Oi, [Name]", ele murmura.
+		
+		[else if mem_tammyBaby]
+			"A Tammy me pediu para segurar o bebê dela", diz Dys, franzindo a testa. "Foi horrível. Eu não sei como segurar bebês. Eles se mexem tanto. E se eu o deixasse cair?"
+			
+			Ele coça o nariz. "Eu sentia que todos estavam me observando, como se eu fosse cometer algum erro. Então, devolvi a criança imediatamente."
+		
+		[end]
+		
+	[elseif age == 19]
+	
+		[if random!]
+			Dys ajusta a mochila nos ombros e olha com saudade para a vastidão da natureza. "Todo mundo tem tanto medo do que existe lá fora", ele diz. "Por quê? É maravilhoso... Nunca me senti tão livre na minha vida."
+			
+		[else]
+			Dys fecha os olhos e olha para o sol. "Esta colônia nunca foi o meu lar", ele diz. "Sinceramente, não me importo com o que aconteça com ela."
+			
+			Seus lábios se curvam em um sorriso rápido. "Toda a região de Vertumna é o meu lar."
+			
+		[else]
+			"Aniquilação..." Dys murmura, olhando para você com uma expressão calma. "Parece assustador, não é? A ideia de... inexistência?"
+			
+			Ele observa a vastidão da natureza. "Não acho que seja. Se você não tem medo da morte... a aniquilação total parece maravilhosa. Sem mais dor. Sem mais dramas. Sem mais emoções. Apenas paz. Sinceramente... mal posso esperar."
+			
+		[else]
+			Você vê Dys voltando para casa após uma de suas longas expedições. Ele está coberto de suor e sujeira, o cabelo grudado em um lado da cabeça, mas ele parece... feliz. Mais feliz do que você imaginava que ele pudesse estar, estando aqui.
+			
+			"Ei, [Name]", diz Dys, saindo do veículo de transporte e dando um tapinha carinhoso no teto. "O que eu perdi?"
+			
+		[else if mem_tammyBaby]
+			Dys está à beira da região selvagem, olhando para a colônia com um olhar melancólico. "Espero que o filho da Tammy fique bem", ele diz. "Ela não fez nada de errado. Sim, ela é humana, mas isso não significa que ela tenha que carregar o peso de todos os nossos pecados, certo? Talvez as coisas sejam diferentes quando ela for mais velha. Talvez nós sejamos melhores."
+			
+		[else]
+			Dys está descalço, com os dedos dos pés fincados no chão, e o rosto voltado para o céu. "Às vezes, ainda sinto que consigo ouvir o planeta", ele diz, em tom baixo. "É estranho? Mesmo que seja... isso me traz uma sensação de conforto. Como se eu fizesse parte de algo maior do que apenas eu. Maior do que a colônia."
+			
+			Um leve sorriso surge em seu rosto, mas logo desaparece, como se ele tivesse dito algo engraçado. "Ainda maior do que a humanidade."
+			
+		[else if mem_date_dys]
+			Dys está tirando suas roupas de expedição quando te vê e sorri. "Olá, linda", ele murmura, enquanto você se aproxima e lhe dá um beijo. "Eu amo voltar para casa para você. Você faz com que valha a pena estar aqui."
+		
+		[else if mem_dysNoBomb && !mem_wallGoBoom]
+			"Não importa o que eu faça...", diz Dys, olhando para a destruição que ainda cobre a colônia, resultado do último ataque. "Todos os anos, é a mesma coisa. Às vezes, eu gostaria mesmo de ter explodido aquela parede... pelo menos, assim não estaríamos nessa situação de impasse."
+		
+		[else if mem_wallGoBoom]
+			Dys observa a cratera na parede, o local onde a bomba explodiu. "Eu não imaginei...", ele diz, e então balança a cabeça. Ele não diz mais nada.
+		
+		[end]
+		
+	[else]
+	
+		Dys olha para os próprios sapatos.
+	
+	[end]
+	
+	* "Isso desperta o seu interesse?"
+		~if mem_foundCollectible
+		~ifd call_canGift(dys)
+		~call preventSeenSkip
+		~call chooseGift(dys)
+		
+		**= card_whiteFlower
+			"Aquela é uma das flores da sua mãe? Você tem certeza...?"
+			
+			"Obrigado(a), [Name]."
+		
+		**= card_roots
+		
+			[if age < 15]
+			
+				[if call_charaBirthday(dys)]
+					"Para o meu aniversário?", ele murmura. "Ah. Obrigado. Parece que veio de uma planta muito rara. Você encontrou isso enquanto explorava?"
+				[else]
+					"Uau!" Dys demonstra um entusiasmo incomum em relação às raízes. "Elas são tão coloridas! Nunca vi raízes como essas antes. De qual planta elas são?"
+				[end]
+			
+			[else]
+			
+				[if call_charaBirthday(dys)]
+					Ele cutuca as raízes por um momento, mas então seus ombros caem. "Você me deu isso porque é meu aniversário?", ele pergunta. "Eu... na verdade, não gosto quando as pessoas fazem muito alarde sobre meu aniversário. É, hum... olha, talvez você devesse simplesmente fazer algo legal para a Tang. Ela, na verdade, _gosta_ de receber atenção."
+				[else]
+					Os olhos de Dys se iluminam ao ver seu presente. "Uau!", ele exclama, pegando-o de você com um entusiasmo incomum. "Isso são... fragmentos de uma rede de raízes de planta gelatinosa? Ou é um arbusto de borboletas em estado latente? Onde você encontrou isso?"
+				[end]
+				
+			[end]
+			
+		**= card_device
+		
+			[if age < 15]
+			
+				[if call_charaBirthday(dys)]
+					"Para o meu aniversário?", ele murmura. "Ah. Obrigado. Está lindo! O que é isso? Você encontrou isso enquanto explorava?"
+				[else]
+					"Uau!" Dys aproxima o dispositivo estranho do rosto. "Eu consigo sentir a vibração... parece ser uma espécie de fonte de energia... você o encontrou enquanto explorava?"
+				[end]
+			
+			[else]
+			
+				[if call_charaBirthday(dys)]
+					Ele examina o aparelho por um momento, mas então seus ombros caem. "Você me deu isso porque é meu aniversário?", ele pergunta. "Eu... na verdade, não gosto quando as pessoas fazem muito alarde sobre meu aniversário. É, hum... olha, talvez você devesse simplesmente fazer algo legal para a Tang. Ela, na verdade, _gosta_ de receber atenção."
+				[else]
+					Os olhos de Dys brilham quando ele vê seu presente. "Uau!" ele diz, pegando-os de você com um entusiasmo incomum. "É isso...? Onde você encontrou isso? Parece algum tipo de... artefato alienígena! Tem que ser!"
+				[end]
+				
+			[end]
+				
+		**= card_cake
+			[if call_charaBirthday(dys)]
+				"Não, não, não, não." Dys balança a cabeça, frustrado. "Ninguém nunca me pergunta o que _eu_ quero. Não é bolo. Não no meu aniversário, e nunca mais."
+			
+				Você tenta perguntar a ele o que ele _realmente_ quer, mas ele faz beicinho e não quer responder. O que está acontecendo com esse cara e o bolo?
+			[else]
+				Dys olha para o bolo com uma expressão de nojo quase incontrolável. "Você... fez isso?", ele pergunta. "Que desperdício..."
+			[end]
+			
+		**= card_default
+			[if call_charaBirthday(dys)]
+				Dys pisca os olhos, surpresa com o presente. "É... é o meu aniversário? Quase esqueci... Eu não gosto quando as pessoas fazem muito alarde sobre o meu aniversário, mas... isso é muito legal. Hum, obrigada."
+			[else]
+				"Hum, obrigado", diz Dys, visivelmente inseguro sobre como reagir. "Eu... vou, hum... encontrar algo para fazer com isso."
+			[end]
+			
+	* "Eu te desafio a comer essa minhoca!"
+		~ifd skill_bravery >= 20
+		~if mem_dysUnlock == 0 && !mem_newShip
+		~set mem_dysUnlock = 1
+		~set card = carnivore
+		~set left = dys_happy
+		
+		"Ah, é mesmo?" responde Dys. "Então, eu te desafio, _duplamente_, a comer uma minhoca!"
+		
+		Você não pode simplesmente _recusar_ um _desafio duplo_. Você não é uma criaturinha tímida!
+		
+		-
+		~set love_dys++
+		~set skill_bravery++
+		
+		Viscoso, insatisfatório. Extremamente desagradável. Dys come como se fosse um macarrão, sugando e fazendo uma careta enquanto a comida se move em sua boca.
+		
+		"Que nojo", ele diz, engolindo tudo de uma vez, e então mostra a você sua boca vazia. Você deveria ter sabido que não se deve desafiar uma pessoa que não tem medo de nada.
+		
+	* "Eu te desafio a entrar em uma área restrita!"
+		~ifd skill_bravery >= 40
+		~if mem_dysUnlock == 1 || mem_dysUnlock == 0 && mem_newShip
+		~set mem_dysUnlock = 2
+		~set card = scaryFace
+		
+		Você ousa desafiar Dys a explorar a parte mais assustadora e obscura da engenharia, nas profundezas onde nem mesmo o Engenheiro-Chefe mais experiente se aventura, abaixo da sala de reciclagem, onde dizem que existem _fantasmas_.
+		
+		Você cria o clima, depois se esconde atrás dele, coloca sua lanterna holográfica sob o rosto e grita: _boo_!
+		
+		-
+		~set love_dys++
+		~set skill_bravery++
+		
+		Ele revira os olhos. "[Name], pense bem. Se houvesse fantasmas nesta nave espacial, um deles seria a minha _mãe_."
+		
+		Ah. Sim, imagino que isso assustaria uma pessoa comum, mas Dys _ainda_ não tem medo de nada.
+		
+	* "Eu te desafio a..."
+		~ifd skill_bravery >= 80
+		~if mem_dysUnlock == 2
+		~set mem_dysUnlock = 3
+		~set love_dys++
+		~set skill_bravery++
+		~set card = stressfulMoment
+		
+		Você engole em seco e, com coragem, o desafia a contar... qual é a relação entre ele e sua irmã?
+		
+		-
+		
+		"E ela?", Dys resmunga, enterrando a ponta da bota na terra. "Ela é inteligente, perfeita, e todo mundo a ama."
+		
+		Você espera pacientemente. Às vezes, ser corajoso significa permanecer em silêncio.
+		
+		-
+		
+		Eventualmente, Dys cruza os braços e se encolhe. "Quando Tang recebeu a terapia genética, tudo o que as pessoas queriam falar era sobre como eu não deveria ficar triste por 'perder' meu irmão."
+		
+		"Eles tiveram que me dizer isso?", diz Dys, bufando indignado. "Mas, eu sou a _irmã gêmea_ dela...? Eu já sabia que ela era uma menina, tipo, cinco minutos depois que ela descobriu. Ela sempre foi minha irmã", ele explica.
+		
+		-
+		
+		"Ela sempre soube quem ela é. Mas... era justamente _aquele_ o problema...", diz Dys. Ele puxa um fio solto da manga da camisa. "Ela é tão... madura, sabe? E eu... não. Então, ela me trata mais como um bichinho bobo do que como seu irmão, me dizendo o que fazer e agindo como se fosse muito mais inteligente do que eu."
+		
+		Ele esfrega o rosto. "Quer dizer, ela _é_ mais inteligente do que eu. Ela é mais inteligente do que todos, até mesmo os adultos. Mas isso não significa que ela saiba o que é melhor para todos."
+		
+		-
+		
+		Dys fica em silêncio. Você espera um pouco mais para ver se ele quer compartilhar algo mais, mas parece que Dys está determinado a apenas continuar olhando para a vastidão novamente.
+		
+	* "Ei... vamos sair daqui."
+		~if mem_date_dys
+		~if !story_date_dys || story_date_dys > 6
+		~if season != glow
+		~set mem_flirt_dys // for the icon
+		~call preventSeenSkip
+		~call story(date_dys)
+		
+	* "Eu não acho que estamos dando certo."
+		~if mem_date_dys
+		
+		Dys parece sem palavras, e então sua expressão se endurece. "Tudo bem", ele diz, dando um passo para trás e cruzando os braços. "Você veio até aqui só para me dizer isso?"
+		
+		** "Estou brincando!"
+			Dys parece tão aliviado que quase chora. Ele rapidamente se vira para o outro lado.
+			
+			"Ah, ha-ha", ele diz.
+		
+		** "_Aqui_ é o único lugar onde posso encontrá-la..."
+			~set !mem_date_dys
+			~set mem_relationship = single
+			
+			Ele apenas debocha e faz um gesto para que você se afaste. É evidente que ele quer ficar sozinho.
+		
+	* Concluído.
+	

@@ -1,0 +1,2713 @@
+
+/******************************************************************************* }*/
+/** Vace - High Priority ***********************************************************/
+/******************************************************************************* {*/
+
+=== vaceMourning ==============================================
+	~if chara = _high_vace
+	// block any happier events while you're in mourning for something not caught above
+	~if status = mourning
+	~if repeat
+	
+	[if mem_dead_dad && story_main_shimmerEnd <= 2]
+		Vace acena com a cabeça, demonstrando compreensão. "Sinto muito pelo seu pai", ele diz. "Ele parecia ser uma boa pessoa. Você teve muita sorte."
+		
+	[else]
+		"Você olha para mim e faz uma expressão de desaprovação. 'O que foi, cara? Você deveria sair para correr ou fazer alguma atividade. Isso sempre funciona para mim'."
+		
+	[end]
+	
+
+=== vaceIntro ==============================================
+	~if chara = high_vace
+	~if story_main_newShip < 12
+	~if mem_newShip
+	
+	~set bg = colony
+	~set left = vace
+	
+	~call charafact(vace, name)
+	
+	Este novo rapaz, vindo da Heliosfera, é alguns anos mais velho que você. Ele é muito bonito, e o braço que falta lhe confere uma aura de herói marcado por batalhas. Ele permanece ereto e pronto para a ação, mesmo que seja um dia normal e sem graça. Os outros recrutas que circulam pela base militar lhe dão espaço, demonstrando respeito.
+	
+	// set in code after any time their sprite appears in a story
+	[if !mem_met_vace]
+		Ele percebe que você está olhando para ele e faz um aceno de cabeça curto. "Meu nome é Vace. Tenente Olivaceous", ele diz, observando você com um brilho de desafio no olhar. "E você é...?"
+	[else]
+		Ele acena para você em sinal de reconhecimento. "Já nos encontramos antes. Meu nome é Vace. Tenente Olivaceous." Ele o observa com um brilho de desafio no olhar. "E você é...?"
+	[end]
+	
+	-
+	
+	Como você se apresenta?
+	
+	* "Eu sou apenas uma criança."
+		> continue
+	
+	* "Eu praticamente sou quem comanda este lugar."
+		> continue
+	
+	* "Eu sou um soldado, assim como você."
+		> continue
+	
+	* "Eu gosto muito de ciência."
+		> continue
+	
+	* "Eu sou um explorador."
+		> continue
+	
+	* "Sou uma pessoa muito dedicada ao trabalho."
+		> continue
+	
+	* "Eu só quero me divertir um pouco antes de morrer."
+		> continue
+		
+	*= continue
+		A expressão dele não muda.
+		
+		"É isso mesmo?", ele pergunta, com a atitude de alguém que não é fácil de impressionar. "Prazer em conhecê-lo, [Name]."
+		
+		"Ouvi dizer que os últimos dois anos foram difíceis para a colônia. Que bom que nossa Heliopause chegou a tempo," ele continua. "Não se preocupem, temos alguns dos melhores soldados. Os _melhores_ de todos. Vamos manter a colônia segura."
+		
+		** "Nós estávamos indo muito bem antes de você chegar."
+			~set left = vace_angry // nose up
+		
+			Ele levanta uma sobrancelha.
+			
+			"Quando pousamos", ele ironiza, "este lugar parecia ter sido invadido por animais selvagens. Ou... será que era exatamente essa a estética que vocês estavam buscando?"
+			
+			> continue2
+		
+		** "Você é um daqueles soldados _melhores_?"
+		
+			"Nós treinamos como uma equipe, mas," diz Vace, limpando a garganta. "Sim, eu venci mais do que minha parte de lutas de judô em gravidade zero e torneios de tiro virtual."
+			
+			"Até mesmo competindo contra adultos", ele acrescenta.
+			
+			> continue2
+			
+		**= continue2
+		
+			*** "Estar na superfície de um planeta é completamente diferente."
+				~set left = vace
+			
+				Você diz a Vace que atirar com uma arma virtual não se compara a correr por sua vida na selva enquanto um dinossauro selvagem o persegue.
+				
+				"Um 'unisaur'?" Vace pergunta, inclinando-se um pouco para frente. Suas sobrancelhas se elevam – você realmente disse algo que despertou o interesse dele? "Parece um esporte divertido. Gostaria de experimentá-lo algum dia."
+				
+			*** "Eu aposto que conseguiria te vencer."
+				~set left = vace
+			
+				"Hum," diz Vace, com uma expressão de dúvida. "Bem, você pode tentar. Espero vê-la nas aulas de defesa pessoal."
+				
+			*** "Nossa, você é muito legal!"
+				~set mem_flirt_vace
+				~set love_vace++
+				~set left = vace
+				
+				Você age como se estivesse impressionada e dá sinais, de forma um tanto exagerada, de que o acha atraente.
+				
+				"Bem..." ele diz, assentindo como se entendesse. "Você é _muito_ interessante. Talvez nos vejamos mais nas aulas de defesa pessoal."
+	
+	
+=== vaceSecretAdmirer ==============================================
+	~if chara = high_vace
+	~if mem_quest_secretAdmirer
+	
+	~set bg = garrison
+	~set left = vace
+	
+	"Mantenham as costas retas!", ele diz, com um tom firme, embora pareça orgulhoso deles. Ele vê você se aproximando e corre para cumprimentá-la.
+	
+	"Olá, [Name]", ele diz. "Está fazendo algum treinamento?"
+	
+	_Alguém_ lhe deu uma pulseira de dados. Talvez tenha sido o Vace...
+	
+	* "Você é meu admirador secreto?"
+		~if mem_quest_secretAdmirer == vace
+		~set mem_quest_secretAdmirer = false
+		
+		Quando ele sorri, os dentes de Vace estão perfeitamente alinhados e brancos. "Eu sempre soube que você é mais inteligente do que as pessoas imaginam."
+		
+		** "Eu também gosto de você!"
+			~set love_vace++
+			~set mem_flirt_vace
+			
+			Ele coloca um braço sobre o seu ombro. "Sem surpresas por aqui, gata. Eu só aposta em coisas que tenho certeza que vão acontecer."
+			
+			*** Vá lá e dê um beijo!
+				~set left = vace
+				~set right = anemone
+			
+				Você se inclina para beijá-lo, mas ele se afasta. "Não na frente dos meus homens", ele diz. "Eu preciso manter uma certa imagem, sabe como é."
+				
+				Você percebe que o [=mem_anemoneNick] está olhando para você com desconfiança.
+				
+			*** Deixe o momento passar.
+				~set left = vace
+				~set right = anemone
+				
+				Você passa um tempo com Vace enquanto ele supervisiona seus jovens protegidos.
+				
+				De vez em quando, você percebe que o [=mem_anemoneNick] está te observando – inicialmente com curiosidade, mas com uma crescente desconfiança, e, finalmente, com raiva.
+								
+		** "Eu não sinto o mesmo."
+			
+			Vace parece surpreso por uma fração de segundo, mas logo se recompõe. "Hum... não", ele diz, com um sorriso de superioridade. "Você simplesmente não viu o que eu sou capaz de fazer."
+			
+	* "Você é meu admirador secreto?"
+		~if mem_quest_secretAdmirer != vace
+		
+		Você parece confusa. "O quê...? Não tenho tempo para brincadeiras infantis."
+		
+		Hum... parece que não.
+		
+	* Deixe-o em paz por enquanto.
+		~set charas = none
+		// run again next time you talk to the chara, 'if first' will still be true, won't log story
+		~call keep
+		
+		Você se desculpa. Sempre pode perguntar novamente mais tarde... se tiver coragem.
+		
+	* Isso não tem sentido. Eu não quero saber.
+		// end secret admirer phase
+		~set mem_quest_secretAdmirer = false
+		~set charas = none
+		
+		Você guarda a fita de dados no bolso e decide que tem coisas mais importantes para fazer do que descobrir quem a lhe entregou.
+
+
+=== vaceAnemoneDumped ==============================================
+	~if chara = high_vace
+	~if mem_anemoneVace_vaceDumped
+	~if story_anemone9VaceDefend < 2 // has to be within 2 weeks of talking to Anemone about it
+
+	~set bg = garrison
+	~set chara = none
+
+	No caminho para a guarnição, você passa por alguns jovens soldados que conversam em tom baixo. Parece que eles estão comentando sobre a atitude de Vace durante o treinamento de hoje.
+	
+	Nossa. Vocês provavelmente sabem do que se trata.
+	
+	-
+	
+	~set left = vace_sad
+	
+	Você vê Vace supervisionando um grupo de soldados que estão realizando um percurso de obstáculos. "Vamos, mais rápido! Concentrem-se!", ele ordena. Você se aproxima com cuidado, e ele lhe dedica um olhar antes de voltar a observar os recrutas com uma expressão sombria.
+	
+	* "O que entrou na sua cabeça?"
+		~set love_vace--
+		
+		> continue
+	
+	* "Por que essa cara, amigo?"
+		= continue
+	
+		Vace faz uma careta e cruza os braços. "Nada. Só um monte de besteira."
+		
+		** "Tudo bem, faça como quiser."
+		
+			"Eu farei", Vace resmunga, e volta a ignorá-la.
+			
+		** "Eu adoro besteiras."
+			~ifd love_vace >= 50
+			
+			Vace sorri de canto, e bate a língua contra os dentes. Ele fica em silêncio por um momento.
+			
+			"A Nemmie terminou comigo", ele disse, finalmente. "Me disse que não achava que éramos compatíveis, ou algo parecido."
+		
+			*** "Que pena, sinto muito."
+				~ifd skill_persuasion >= 40
+				
+				"Sim, obrigado", diz Vace, já voltando a observar os trainees. "A vida é uma droga, não é?"
+				
+			*** "Ela é uma idiota, de qualquer forma."
+				~set love_vace++
+				
+				"Ela com certeza é assim", Vace concorda, batendo nas suas costas. "Você tem que tomar cuidado com essas mulheres problemáticas, cara."
+				
+				Ele volta a observar os trainees.
+				
+			*** "Talvez você devesse procurar ajuda para lidar com seus problemas de raiva."
+				// same conversation is in vace9Mean
+				~if !mem_vace_therapy && mem_vace_dad
+				
+				> angerIssues
+				
+	*= angerIssues
+		// same conversation is in vace9Mean except very end
+		
+		Ele franze a testa para você. "Eu não tenho _problemas de raiva_, seus idiotas", ele resmunga. "Na verdade, essa colônia é muito fraca. Todos vocês estariam mortos há muito tempo se não fosse pelos meus... _problemas de raiva_."
+	
+		** "Não se trata de lutar, Vace."
+		
+			Você diz a ele que o problema é a forma como ele trata as outras pessoas.
+		
+			"Como assim?", pergunta Vace.
+			
+			*** "Assim como eles controlam as pessoas através do medo."
+			
+				O rosto de Vace fica vermelho, e ele fecha o punho. "Não se pode confiar em ninguém", ele diz, mostrando os dentes. "Eventualmente, todos vão ou te machucar, ou morrer antes de poderem." Como a Nemmie.
+				
+				**** "E como seu pai?"
+					~set left = vace_angry
+				
+					"_Idiota_", Vace engasga. "Entrando aqui, _estúpido_... me analisando psicologicamente. Me derrubando quando eu já estou no chão. Quem você pensa que é, seu _imbecil_?!"
+					
+					***** "Eu sou alguém que se importa com você, Vace."
+						// in a couple weeks you'll get a message saying thanks
+						~set mem_vace_therapy // 1/2 of what's needed for them to reconcile
+						~set left = vace_sad
+					
+						A expressão severa de Vace se desfaz, e ele volta a observar os trainees. "Eu... não... preciso que ninguém se _importe_ comigo", ele consegue dizer.
+						
+						"Eu sou um _herói_", ele diz, endireitando-se e alcançando sua altura máxima. "Não preciso que vocês me protejam."
+
+	
+=== vaceReconcile ==============================================
+	~if chara = high_vace
+	~if mem_vace_therapyComplete && mem_rex_reconcileVace
+	~if story_allVaceTherapy > 4 // at least four weeks elapsed since you learned Vace started therapy
+	
+	~set bg = sportsball
+	~set left = vace
+	~set right = rex_sad
+	
+	~set mem_vaceRex_reconciled
+	
+	Você se surpreende ao ver Rex na guarnição; ele se destaca como uma nuvem em meio à poeira. O que é ainda mais surpreendente é que ele está conversando com Vace, e ninguém sequer está sangrando.
+	
+	* Ouça o que eles estão dizendo.
+		~set speaker = vace
+	
+		Você se aproxima deles com cuidado, na esperança de ouvir um pouco da conversa deles sem que percebam que você está por perto.
+		
+		-
+		
+		"...então, basta aparecer no nascer do sol amanhã, e eu te mostrarei tudo", diz Vace.
+		
+		Ele parece... simpático? Isso é bem estranho.
+		
+		-
+		~set speaker = rex
+		
+		Rex coça a nuca. "Certo, parece bom! Mas... e não estou reclamando... ainda não tenho certeza do porquê vocês estão fazendo isso?"
+		
+		-
+		~set speaker = vace
+		
+		Vace permaneceu em silêncio por um longo tempo, permitindo que os sons da guarnição preenchessem o seu silêncio.
+		
+		Finalmente, ele suspira e abre os braços. "Olha, Rex... Eu te tratei muito mal, cara. Eu fui uma pessoa desprezível. Eu te usei para me sentir melhor, porque se as pessoas te machucavam, não estavam me machucando. E você sempre foi tão... incrivelmente _feliz_ o tempo todo, como se não te importasse. Então, eu continuei permitindo que isso acontecesse."
+		
+		-
+		~set speaker = rex
+		
+		Rex solta uma risada curta e sem humor, e cruza os braços. "Você não apenas permitiu que isso acontecesse, Vace. Você me espancava regularmente."
+		
+		-
+		~set left = vace_happy
+		~set speaker = vace
+		
+		"Deixe-me resolver isso, então", diz Vace. "Não posso voltar atrás e desfazer todo o sofrimento que te causei. Mas, posso te oferecer uma coisa: se as pessoas virem você comigo, elas nunca mais te incomodarão. E eu vou deixar _muito_ claro que se alguém te tocar, essa pessoa terá que prestar contas a mim."
+		
+		Vace fecha os punhos e os mantém ao lado do corpo. "Eu não espero que você seja meu amigo, ou mesmo que me perdoe. Eu só estou dizendo... Sinto muito, e quero tentar fazer com que as pessoas parem de te pressionar."
+		
+		-
+		~set right = rex
+		~set speaker = rex
+		
+		Rex pondera essa questão com muita atenção.
+		
+		"Certo", ele diz com um sorriso discreto, mas esperançoso. Ele estende a mão, e Vace a observa com cautela antes de apertá-la. "Amanhã teremos o primeiro dia de sol. Você melhor não tentar me colocar em um uniforme, cara."
+		
+		-
+		~set speaker = vace
+		
+		"Combinado", diz Vace, aliviado. "Mas, hum... você poderia tentar disfarçar... um pouco."
+		
+		As risadas de Rex ecoam nos altos tetos.
+		
+		-
+		
+		Você decide voltar sorrateiramente pelo mesmo caminho de antes, para que não te notem enquanto você estava ouvindo.
+		
+	* Deixem-nos em paz.
+	
+		Eles... eles parecem ser educados, até mesmo amigáveis. Ao sair, você ouve a risada leve de Rex ecoando nos altos tetos.
+		
+		Uau, você realmente parece estar tentando compensar. Estou impressionado(a).
+	
+	
+=== vaceFight ==============================================
+	~if chara = high_vace
+	~if mem_fight_vace > 2
+	~if age >= 17
+	
+	~set bg = garrison
+	~set mem_anemoneVace_psychopath // can be used as evidence to break them up
+	
+	Você está se sentindo destrutivo hoje, então decide procurar por Vace.
+	
+	Ele te encontra primeiro.
+	
+	-
+	
+	~set effect = screenShake
+	~set left = vace_normal
+	
+	CLANG!
+	
+	Vace te surpreende, agarrando você pelo pescoço e te jogando contra a parede de metal. Você é arrastado sem cerimônia para uma sala lateral, com a mão de Vace pressionada sobre sua boca.
+	
+	-
+	
+	Ele te joga no chão, e você rapidamente avalia o ambiente ao seu redor. Parece ser um depósito de munições, embora esteja quase vazio, exceto por algumas pilhas de caixas. Não há ninguém aqui além de você e Vace.
+	
+	Vace está sobre você, pressionando sua bota pesada em seu peito para mantê-lo preso ao chão.
+	
+	"É hora de nós dois conversarmos um pouco, [Name]."
+	
+	* "Eu não sei do que você está falando."
+	
+		"Não?" Vace zomba. "Estou farto da sua atitude, [Name]. Você pensa que pode me desrespeitar, e estou aqui para mostrar que você está enganado."
+		
+		> continue
+	
+	* "Saia de cima de mim e lute de forma justa, seu idiota."
+	
+		"Viu?" Vace zomba, pressionando a sola da bota contra o seu peito. "É disso que estou falando. A falta de respeito."
+		
+		> continue
+		
+	*= continue
+	
+		"É o que vai acontecer", diz Vace, com uma calma assustadora.
+		
+		"Primeiro, vou te dar uma surra tão forte que você vai desejar nunca ter saído da cama da sua mãe."
+		
+		"Dois, você vai ficar ali e aguentar."
+		
+		"E terceiro, você vai acordar em outro lugar, sabendo que, se você _alguma vez_ ousar me desafiar na frente dos meus homens novamente, da próxima vez você não vai acordar."
+		
+		** "Espere, não! Podemos resolver isso de outra forma!"
+		
+			Vace me agarra pela gola da camisa, levantando minha cabeça e meus ombros do chão. "Não estou interessado", ele diz. "Só tenho mais duas coisas para dizer: vá para o inferno."
+		
+			*** "Faça você mesmo, covarde."
+				~if age <= 17
+				// don't want this to be able to trigger before Anemone and Vace hook up at your 17th birthday dance
+				~set mem_flirt_vace
+			
+				Vace balança a cabeça, confuso. "...o quê?"
+				
+				**** "Você me ouviu."
+					~if mem_anemoneVace_date
+					~set mem_anemoneVace_cheat
+					~set !mem_anemoneVace_date
+					~set mem_anemoneVaceBreakup
+					~call cheevo(love_break_up_anemone_vace)
+					
+					> enemiestolovers
+					
+				**** "Você me ouviu."
+					~if !mem_anemoneVace_date
+					~set mem_date_vace
+					~set hog_love_vace
+					~set mem_relationship = monogamous
+					= enemiestolovers
+					
+					Você se posiciona diante de Vace da maneira mais convidativa possível, apreciando a expressão que se forma em seu rosto, desde a raiva inicial, passando pela confusão, até finalmente se fixar em uma expressão de curiosidade.
+					
+					"Você é uma mulher muito ousada, você sabe disso?", diz Vace, impressionada. "Eu gosto disso em uma [pessoa|menina|cara]."
+					
+					-
+					
+					Ele se posiciona sobre o seu peito. O chão de metal ondulado pressiona suas costas.
+					
+					"Eu vim aqui procurando uma briga", ele diz, segurando sua mandíbula e girando seu rosto de um lado para o outro, como se estivesse te examinando. "Mas vou aproveitar isso, em vez disso."
+					
+					-
+					
+					~set effect = fadeSexy
+					
+					Bem, [Name]... essa é, sem dúvida, uma escolha interessante.
+					
+			*** "Um golpe que me deixe inconsciente pode me matar!"
+				~ifd skill_biology >= 30
+		
+				"Vou arriscar", ele diz, levantando o punho para te atacar. "Eu sou _muito_ bom em violência."
+				
+				-
+				
+				~set bg = darkness
+				= release
+				
+				Você fecha os olhos e espera que o golpe acerte.
+				
+				-
+				
+				Não, não é.
+				
+				-
+				
+				~set bg = garrison
+				~set left = vace
+				~set speaker = vace
+				
+				"Droga", Vace murmura, abaixando a mão. Ele te coloca de volta no chão e se afasta. "Vá embora daqui antes que eu mude de ideia."
+				
+				-
+				
+				Você faz isso, lutando contra a sensação nauseante de que seus olhos estão queimando em suas costas. Só quando você está de volta ao ar livre, respirando profundamente o ar fresco, é que você para de tremer.
+			
+			*** "Você tem muito mais a perder com isso do que eu."
+				~ifd skill_persuasion >= 30
+			
+				"Ah, duvido muito disso", ele diz, levantando o punho para te atacar, "considerando que um de nós ainda estará vivo, e o outro não."
+				
+				> release
+					
+			*** "Por favor, não me machuque."
+			
+				"Eu não estou te machucando", diz Vace. "Estou te tornando mais forte."
+				
+				> lose
+					
+		** "Você não é nada além de um valentão, Vace."
+			~set left = vace_happy
+		
+			"'_Bullying_ é apenas uma palavra que os fracos usam para descrever os fortes", diz Vace, agarrando você pela gola da camisa e levantando sua cabeça e ombros do chão. Ele levanta o punho para te acertar.
+			
+			*** Lute de volta!
+				~ifd skill_combat >= 50
+				~set skill_stress + 10
+				
+				~set left = vace_angry
+				
+				Você bloqueia o soco de Vace com seus antebraços, protegendo sua cabeça enquanto ele te ataca impiedosamente. Devido ao seu treinamento de defesa, ele só consegue acertar alguns golpes próximos às suas orelhas antes de rosnar de frustração, te derrubando no chão para poder te chutar.
+				
+				Essa é a sua chance: você se esgueira por baixo dos pés dele, tocando apenas a ponta da bota enquanto ela roça suas costelas. Você se levanta rapidamente e se posiciona frente a frente com Vace.
+				
+				"Ah, interessante", diz Vace, estalando o pescoço. "Tudo bem. Posso lutar de forma justa."
+				
+				**** Contra-ataque!
+					~ifd skill_combat >= 70
+					~set love_vace = 0
+					
+					~set left = vace_normal
+					
+					Não importa o que Vace esteja esperando de você, não é o grito de guerra que escapa da sua garganta. Ele fica momentaneamente atordoado, tempo suficiente para você desferir um golpe certeiro. Vace cai no chão.
+					
+					Sua mãe sempre te disse que, se você tivesse que lutar, era melhor derrotar seu oponente no primeiro golpe.
+					
+					-
+					
+					Você não está morto, mas por um momento de silêncio aterrador... você sente um certo desconforto.
+					
+					Ele geme, com sangue _jorrando_ do nariz sobre o chão de metal ondulado. "Que _merda_...", ele murmura.
+					
+					***** "E não se esqueça disso."
+						= taunt
+					
+						Vace, com os olhos turvos, leva a mão ao rosto e olha para você com horror.
+						
+						Parece que vocês finalmente estão falando a mesma língua: o medo.
+						
+					***** "E tem muito mais por onde começar."
+						> taunt
+				
+				**** De jeito nenhum! Vá embora!
+				
+					Você derruba uma pilha de caixas entre você e Vace, o que lhe dá alguns segundos para chegar à porta.
+					
+					Você foge pela guarnição, lutando contra a sensação nauseante de que seus olhos estão queimando em suas costas, enquanto ele opta por não persegui-lo e evitar um confronto. Só quando você está de volta ao ar livre, respirando profundamente o ar fresco, é que você consegue parar de tremer.
+			
+			*** Feche os olhos.
+				= lose
+				~set bg = darkness
+				
+				Você fecha os olhos.
+				
+				Não ajuda.
+				
+				-
+				
+				~set bg = medbay
+				~set skill_stress + 1000
+				~set skill_toughness++
+				~set card = headache
+				
+				Como previsto na profecia, você acorda na enfermaria algum tempo depois.
+				
+				Sua cabeça parece estar cheia de pequenos insetos zumbindo.
+				
+				-
+				~set midleft = congruence
+				
+				Um dos monitores de Congruence se acende e ela se aproxima da sua cama. "Bem-vinda de volta", ela diz, tentando usar um tom reconfortante. "Não se assuste, é bastante comum sentir-se desorientado após uma lesão na cabeça. Como você está se sentindo?"
+				
+				**** "Foi como se eu tivesse levado vários socos na cabeça."
+				
+					Congruence responde. "Sim, de acordo com o relatório de Vace, você sofreu um acidente durante um treinamento", ela diz. "Você deve ter mais cuidado durante os treinos de combate, [Name]. Concussões não são uma parte recomendada de um programa de treinamento saudável."
+					
+				**** "Legal."
+				
+					Congruence fala rapidamente. "De acordo com o relatório da Vace, você sofreu um acidente durante um treinamento", ela diz. "Você deve ter mais cuidado durante os treinos de combate, [Name]. Concussões não são uma parte recomendada de um programa de treinamento saudável."
+	
+	
+	
+/******************************************************************************* }*/
+/** Vace - Direct Calls ***********************************************************/
+/******************************************************************************* {*/
+
+=== date_vace ==============================================
+	~if location = none
+	
+	~set bg = garrison
+	~set left = vace
+	
+	Vace olha ao redor e lhe lança um sorriso discreto. "Claro", ele responde, colocando o braço em volta de você. "Eu sei exatamente o que fazer."
+	
+	* Os dois podem relaxar um pouco...
+		~if random
+		
+		Você tem sentido muita pressão ultimamente, então desafia Vace para um treino de luta para aliviar o estresse. Vace intimida todos para que saiam do ringue, tira a camisa e, com um ar de superioridade, o convida a entrar no ringue com ele.
+		
+		[if skill_toughness > 40]
+			O Vace é um adversário difícil, mas você tem se dedicado muito ao treinamento... e isso está evidente. Você corresponde a cada golpe dele. Após um combate intenso, você o derruba no chão e o imobiliza por baixo de você.
+		[else]
+			Você não está ali para vencer, o que é bom, porque Vace é um adversário difícil. Ele não te menospreza facilitando a luta, sabendo instintivamente que, às vezes, você precisa levar alguns golpes para sair da sua zona de conforto. Você consegue acompanhar o ritmo dele por um tempo, mas não demora muito para que ele te derrote no chão.
+		[end]
+		
+		-
+		~set left = vace_happy
+		~set skill_stress - 20
+		
+		[if skill_toughness > 40]
+			Ele luta por um momento, mas sua pegada é impecável. Eventualmente, ele se rende, olhando para você com uma mistura de respeito e raiva que é intensa e cativante.
+			
+			"Que se dane _eu_," ele pragueja, e você sorri. Você pretende sorrir.
+		[else]
+			O domínio de Vace é implacável e inabalável. Você toca em sua coxa e ele o solta, embora o calor em seus olhos penetre em seus ossos. "Boa luta", Vace murmura, e então desliza a mão pelo seu pescoço para te segurar enquanto te beija profundamente.
+			
+			Você consegue retornar aos aposentos dele antes que a situação se torne inadequada, mas por pouco.	
+		[end]
+	
+	* Você se aproxima das paredes...
+		~if random
+		~set bg = walls
+		~set left = vace_happy
+		~set skill_stress - 20
+		
+		Você e Vace fazem uma caminhada pelas muralhas da colônia, apenas conversando sobre coisas banais. Vace te diverte com histórias de além das muralhas, demonstrando claramente estar gostando do som da própria voz.
+		
+		-
+		~set left = vace
+		
+		Depois de caminhar por um tempo, Vace interrompe a frase e olha para a vastidão da natureza. "Ali, veja?", ele diz, apontando. "É uma mantícora jovem. Uma fêmea. Você pode identificar porque a juba dela não tem as brânquias fúngicas abertas – ela ainda não teve seu primeiro cio."
+		
+		Ele destrava a arma que estava presa na cintura e a entrega para você. "Pode usar", ele diz, "eu vou deixar você fazer o primeiro disparo."
+		
+		-
+		
+		[if skill_empathy > 50]
+			Sua consciência e sua empatia o impulsionam a recusar. Ele encolhe os ombros e guarda a arma de volta na bainha. "Tudo bem", ele diz, encolhendo os ombros. "Tenho certeza de que vou conseguir da próxima vez que for caçar."
+		[elseif skill_combat > 30]
+			Você pega a pistola a laser e mira com precisão, abrindo um buraco limpo no peito da mantícora. Ela cai no chão, e Vace exulta de alegria. "Que tiro!", ele diz, te puxando para um beijo. "Você é uma verdadeira guerreira, não é?"
+		[else]
+			Você pega a pistola a laser e mira, mas o disparo falha, passando por cima da cabeça da manticora. Assustada, a manticora salta graciosamente para a vegetação rasteira e desaparece.
+			
+			Vace bufa e pega sua arma de volta. "Bom, que bom que eu estou por perto", ele diz. "Você pode ficar com o que você faz bem."
+		[end]
+		
+	* Você relaxa na guarnição...
+		~if random
+		
+		Vace te leva até a área de descanso da guarnição, onde alguns soldados estão relaxando e jogando cartas. Vace te desafia para uma partida de dardos.
+		
+		-
+		~set left = vace_happy
+		
+		[if skill_perception > 40]
+			Vace é um oponente astuto na maioria das coisas, mas você tem uma vantagem sobre ele em termos de percepção. Você joga algumas rodadas, e o derrota completamente a cada vez. No início, Vace leva isso com bom humor, mas, após a terceira partida, fica claro que ele está disposto a usar táticas desleais.
+		[else]
+			É evidente que dardos é uma das especialidades de Vace, pois ele te vence facilmente em algumas rodadas antes de perceber sua frustração crescente. "Não se preocupe, meu amor", diz Vace, com um sorriso, "a próxima rodada pode ser de qualquer um."
+		[end]
+		
+		-
+		~set skill_stress - 20
+		
+		Você está se preparando para o seu próximo arremesso quando Vace se aproxima sorrateiramente por trás, enfia as mãos nos seus bolsos e te puxa para perto do corpo dele. A respiração dele está quente perto do seu ouvido enquanto ele murmura algo _absolutamente_ inenarrável, e seu arremesso erra o alvo.
+		
+		"Acabou o jogo", Vace anuncia, beijando seu pescoço. "Vamos sair daqui, certo?"
+		
+	* Ele te leva para um esconderijo de Helio...
+		~if random
+		
+		Vace assume uma aura de mistério enquanto o guia para um dos muitos cômodos a bordo da nave Helio que permanecem inutilizados, já que a maioria das pessoas se mudou para alojamentos mais espaçosos em outras áreas da colônia. Uma única lâmpada pendurada ilumina uma mesa verde e os rostos de alguns soldados que você já viu por perto com Vace. 
+		
+		A mesa está repleta de cartas, fichas de pôquer e copos do que _parece_ ser bebida alcoólica ilegal.
+		
+		-
+		~set skill_stress - 20
+		~set left = vace_happy
+		
+		[if skill_empathy > 40] 
+			Vace puxa uma cadeira para você, e ambos participam da próxima rodada. Leva algumas rodadas para você se acostumar, mas, com o tempo, você começa a perceber que não se trata tanto de sorte, mas sim de entender seus oponentes. Felizmente, você é uma pessoa muito empática, e isso se torna fácil para você. Você supera todos os outros jogadores na mesa, para grande satisfação de Vace.
+		[else]
+			Vace puxa uma cadeira para você, e ambos são incluídos na próxima rodada. Você se esforça para acompanhar, primeiro as regras, e depois para entender seus oponentes; a sorte é uma coisa, mas depois da sorte... bem, o poker é, em grande parte, um jogo de empatia, e você simplesmente não tem essa habilidade. Vace, por outro lado, vence a rodada com facilidade.
+		[end]
+		
+		"Foi um bom jogo", ele diz, apertando sua mão, que estava apoiada na parte superior da sua coxa há algumas rodadas. "Estou feliz por ter vindo... você me faz parecer bom." Ele pisca e se inclina para beijá-la, de forma possessiva.
+	
+	
+/******************************************************************************* }*/
+/** Vace ***********************************************************/
+/******************************************************************************* {*/
+
+=== vace1Vain ==============================================
+	~if chara = vace
+	~if love_vace >= 10
+	// age 15+
+	
+	~set bg = garrison
+	~set midleft = vace
+	
+	Você encontra Vace no salão da guarnição, cercado por um pequeno grupo de jovens soldados que o ouvem contar uma história sobre sua última expedição. Ele gesticula de forma animada com os braços e rosna como uma fera.
+	
+	"...e então eu derrubei aquela coisa do céu! Bum, bum!" Vace termina enquanto você se aproxima. A multidão reunida o aplaude e grita, o que ele recebe com grande generosidade. Olhando ao redor, você percebe que a maioria são membros da sua equipe Helio – é possível identificar pelo corte uniforme do cabelo e pela postura impecável – mas também há alguns rostos que você reconhece da colônia.
+	
+	Anemone está aqui e ela acena para você.
+	
+	* Conte sua própria história heroica!
+		~ifd skill_bravery > 20
+		~set card = violentTale
+		
+		~set speaker = sol
+		
+		Você proclama em voz alta que a história de Vace não vale nada e entra diretamente na multidão de ouvintes. Todos os olhares se voltam para você, incluindo os de Vace, que o observa com uma mistura curiosa de irritação e interesse.
+		
+		Você conta para eles sobre a vez em que você...
+		
+		** "Eu salvei o Professor Hal quando eu tinha apenas onze anos!"
+			~if mem_halSaved
+			~set var_brave
+			
+			Você conta a história de como salvou o Professor Hal quando ele foi encurralado em uma sala de aula por um alienígena. Não é preciso exagerar muito; todos estão completamente absortos enquanto você descreve como o encontrou, com a garganta já cortada, coberto de sangue, e a intensa batalha que se seguiu contra a criatura.
+			
+			> boastSuccess
+		
+		** "Lutou durante a queda de Strato."
+			~if mem_attack14Fight
+			= attack14fight
+			
+			Você conta a história do ataque que destruiu a colônia original quando você tinha catorze anos, e como você enfrentou a batalha com bravura, em vez de se esconder com as outras crianças. Todos ouvem atentamente enquanto você descreve a batalha intensa, especialmente quando você detalha os momentos mais sangrentos.
+			
+			[if mem_killedFaceless]
+				O silêncio toma conta do ambiente quando você descreve como derrotou o poderoso e temível Faceless.
+				
+				Você executa sua estratégia, agachando-se e desviando. Ao descrever o ataque preciso que finalmente eliminou a criatura, você avança em direção a Vace com um rosnado. Algumas pessoas gritam e riem, mas Vace não se abala.
+			[endif]
+			
+			> boastSuccess
+
+		** "Eliminei um “Faceless”!"
+			~if mem_attack14Fight && mem_killedFaceless
+			
+			O silêncio toma conta do ambiente quando você descreve como derrotou o poderoso e temível Faceless.
+				
+			Você executa sua estratégia, agachando-se e desviando. Ao descrever o ataque preciso que finalmente eliminou a criatura, você avança em direção a Vace com um rosnado. Algumas pessoas gritam e riem, mas Vace não se abala.
+				
+			> boastSuccess
+
+		** "Eliminei um “Faceless”!"
+			~if hog_killedFaceless && !mem_killedFaceless
+			
+			Você conta a história do ataque que destruiu a colônia estratosférica original quando você tinha catorze anos, de como você enfrentou sozinho um ser imponente e sem rosto, e...
+			
+			> lying
+
+		** "Derrotei o terrível Monstro de Rocha."
+			~if hog_killedRockmonster && !mem_killedRockmonster
+			~set mem_delusions++
+			~set card = delusions
+
+			Você conta a história de quando você tinha 13 anos e uma criatura feita de pedra viva atacou a colônia. Você descreve como lutou sozinho contra ela e...
+			
+			-
+			= lying
+			
+			~set right = anemone
+			~set speaker = anemone
+			
+			Anemone, que havia estado prestando muita atenção até então, parece confusa. "Espere...", ela diz. "Não é assim que aconteceu. Por que você está mentindo?"
+			
+			-
+			
+			~set speaker = vace
+			~set love_anemone--
+			
+			Vace olha para vocês dois com desconfiança, como se estivesse esperando a piada. Quando ela não vem, ele começa a rir. "Típicos garotos da colônia", Vace zomba. "Vocês só sabem mentir e sujar o lugar. Cheiram a esterco de animal e medo."
+			
+			Anemone faz uma expressão de desaprovação por você a fazer com que ela pareça mal por associação.
+			
+			-
+			
+			Você _achava_ que se lembrava disso... será que foi apenas um sonho de outra vida?
+			
+			> continue
+			
+		** "Enfrentei a poderosa Flor da Mentira!"
+			~if story_nearbyBossLiarFlower
+			
+			Você conta a história de como quase foi devorado por uma planta mentirosa, descrevendo em detalhes (e com gestos acompanhantes) suas centenas de dentes terríveis e o odor nauseante de sua boca aberta.
+			
+			[if mem_met_Sym && !mem_dead_sym]
+				Você omite a parte em que é resgatado por Sym, pois pode perceber que esse grupo _não_ reagiria bem a essa ideia. No entanto, eles ficam extremamente impressionados com a descrição de como você abriu caminho com uma faca para sair da barriga da criatura e deslizou para fora em meio a um jato de vísceras.
+			[else]
+				Você omite a parte em que é resgatado por aquele estranho misterioso, insinuando, em vez disso, que você abriu caminho sozinho dentro da “flor mentirosa” e escapou em meio a um turbilhão de vísceras. É uma história melhor assim.
+			[endif]
+			
+			> boastSuccess
+		
+		** "Hum. Na verdade, não importa."
+			~set speaker = vace
+		
+			Vace te olha com desconfiança, como se estivesse esperando a piada. Quando ela não vem, ele começa a rir. "Típico de alguém que nasceu nas colônias", Vace zomba. "Tudo o que vocês fazem é piorar as coisas. Cheiram a esterco e medo."
+			
+			> continue
+			
+		**= boastSuccess
+			~set var_brave
+			~set love_vace++
+		
+			"Nossa," diz Vace, visivelmente impressionado. "Você deve ser a pessoa mais legal de todo este planeta esquecido."
+		
+			> continue
+		
+	* Junte-se à multidão em silêncio.
+		A ideia de interromper o show individual de Vace é algo tão angustiante que é difícil de imaginar. Em vez disso, você se junta à multidão de ouvintes.
+		
+		-
+		
+		Vace, no entanto, não parece ser do tipo que deixa escapar muita coisa. Seus olhos se fixam em você, e um sorriso malicioso se espalha por seu rosto. "Mais um veio prestar homenagem", ele diz, gesticulando em sua direção. A atenção de todos se volta para o lugar onde você está sentado.
+		
+		"É possível identificar quando uma criança de colônia entra em um cômodo", continua Vace. "Vocês todos cheiram a esterco de animais e a medo."
+		
+		> continue
+		
+	*= continue
+		
+		Os amigos de Vace riem, enquanto os colonos se entreolham e sorriem de forma desconcertada, já não querendo discordar de Vace. Todos, exceto Anemone, que se junta à risada e gargalha mais alto que todos.
+		
+		[if var_brave]
+			Vace empurra outra cadeira da mesa. "Então, herói... venha sentar-se ao lado do rei."
+		[else]
+			Vace empurra outra cadeira para longe da mesa. "Venha se sentar ao lado do rei", ele diz, dirigindo-se a você. "Talvez você aprenda algo."
+			
+			Parece que ele quer dar um exemplo com você.
+		[endif]
+		
+		-
+		
+		[if var_brave]
+			Você senta-se ao lado de Vace. Ele cruza os braços e se recosta, observando você com atenção. "Eu não imaginei que esta colônia produzisse pessoas como você", ele diz. "Eu achava que vocês eram todos agricultores e hippies, mas você..."
+			
+			"...você, eu gosto. Você tem a alma de um guerreiro."
+			
+			Os outros adolescentes do programa Heliopause olham para você com aprovação.
+		[else]
+			Você senta-se ao lado de Vace. Ele cruza os braços e se recosta, observando você com atenção. O que quer que ele veja em você o faz soltar um riso desdenhoso. Você sente como se tivesse reprovado em uma prova.
+			
+			Seus ouvidos queimam enquanto os outros adolescentes de Heliopause te julgam, e, por extensão, o restante da colônia.
+		[endif]
+		
+		-
+		
+		"A única utilidade que essa colônia tem é para esportes. Mal posso esperar para sair e atirar em alguns alienígenas", diz Vace. Ele bate na mesa com o punho. "Aqueles seres insignificantes não vão saber o que os atingiu!"
+		
+		** "Você se acha um _verdadeiro_ expert, não é?"
+		
+			Vace levanta uma sobrancelha ao te ver. Ele gesticula para... para si mesmo, em sua totalidade. "Obviamente", ele diz com um tom de deboche. "Sobre o que eu deveria ser humilde?"
+			
+			Um de seus amigos lhe dá um tapa no braço, e Vace aceita a brincadeira com um sorriso de superioridade.
+			
+		** "Eu adoro um homem que consegue o que quer..."
+			~set love_vace++
+			~set mem_flirt_vace
+			
+			Ele inclina a cabeça para o lado e lança um sorriso provocador. Você sente o peso do olhar dele percorrendo seu corpo. "Eu _sempre_ consigo o que quero..."
+			
+		** "Não é possível matar alienígenas. Este é o lar deles."
+			~set love_vace--
+			~set mem_fight_vace++
+			
+			Os lábios de Vace se contraem enquanto ela solta um resmungo. "Vocês, seus teimosos, querem morar aqui ou não? Não será a casa de vocês a menos que vocês a _transformem_ em algo seu."
+			
+			Ele parece insatisfeito por você ter o desafiado na frente dos amigos dele.
+				
+	*= end
+		
+		Você e Vace conversam por mais um tempo – bem, na verdade, ele fala mais, enquanto você e seus amigos ouvem. Eventualmente, o pequeno grupo se dispersa, pois as pessoas precisam seguir para outras atividades. Vace se despede de todos os soldados da Heliopause, chamando-os pelos nomes – e também de alguns dos colonos.
+		
+		-
+		
+		~set right = anemone
+		~set speaker = vace
+		
+		[if mem_anemoneVace_date]
+			Anemone demora um pouco mais do que os outros. Ele se aproxima dela e eles seguram os antebraços, e ele a puxa para um beijo. "A gente se vê mais tarde, querida", ele diz.
+		[else]
+			Anemone permanece um pouco mais, chamando a atenção de Vace. Ele se aproxima dela e eles se tocam, segurando os antebraços. "É bom ter você por perto, Anemone", ele diz. "Para uma garota criada na colônia... você é bem legal."
+		[endif]
+		
+		-
+		
+		~set speaker = anemone
+		
+		[if mem_anemoneVace_date]
+			Anemone o supera, sentando-se em seu colo e beijando-o apaixonadamente. "Não, a menos que eu te encontre primeiro."
+			
+			Ela ri e dá um tapa na própria bunda ao se levantar para ir embora.
+		[else]
+			"O-obrigada!" responde Anemone, com os olhos arregalados. "Você também é muito legal!"
+			
+			Após isso, Anemone se afasta rapidamente. Seu rosto está vermelho.
+		[endif]		
+		
+		-
+		~set charas = none
+		~set left = vace_happy
+		
+		Eventualmente, restam apenas vocês dois. Vace levanta-se e cruza os braços, observando a guarnição – seu reino.
+		
+		"Tudo o que fizemos na heliopausa foi treinamento para este exato momento", ele afirma. "Nós fomos literalmente feitos para isso. Somos os melhores dos melhores."
+		
+		Ele se aproxima do seu espaço e fixa um olhar em você com um sorriso predador. "Isso significa que _eu_ sou a melhor coisa que aconteceu a este planeta desde que ele começou a liberar oxigênio. Não se esqueça disso."
+		
+		
+=== vace2Effortless ==============================================
+	~if chara = vace
+	~if love_vace >= 20
+	
+	Você chega à frente da guarnição e, naquele momento, avista um pequeno grupo de jovens cadetes da Helio, que estão terminando sua corrida diária ao redor da colônia. Vace está claramente na liderança.
+
+	Você se impulsiona e sobe para o muro, observando enquanto o grupo se divide em duplas para o próximo exercício. Como líder da unidade, Vace percorre o grupo, corrigindo a postura de todos e verificando como estão se saindo, antes de te notar e se aproximar.
+	
+	-
+	
+	"E aí, garoto da colônia", ele diz, limpando a testa. A camiseta de treino está grudada no peito, úmida de suor e revelando seus músculos. "Senti sua falta hoje. Você deveria vir correr conosco algum dia."
+	
+	* "Você não conseguiu me impedir."
+		~ifd skill_toughness >= 30
+		
+		"Com certeza!", diz Vace, batendo o punho no seu. "Todos os dias, logo ao nascer do sol. Se você se atrasar, terá que fazer duas vezes."
+			
+		> continue
+		
+	* "Claro, talvez eu possa ir com vocês."
+		[if skill_toughness < 30]
+			Vace inclina a cabeça em sua direção, observando sua aparência. "Sim, boa ideia", ele provoca. "Você poderia se beneficiar de um treinamento extra."
+		[else]
+			Vace inclina a cabeça para observar você, analisando sua aparência física. "Acho que você conseguiria acompanhar", ele diz. "Nós corremos todos os dias, logo ao nascer do sol."
+		[end]
+		
+		> continue
+	
+	* "Atividade física não é muito a minha praia."
+		[if skill_toughness >= 50]
+			Vace inclina a cabeça em sua direção, observando sua impressionante forma física. "Hum", ele diz, pensativo. "Você deve se exercitar de alguma outra maneira."
+		[else]
+			Você bufa. "Sim, eu percebo", ele provoca, gesticulando para o seu corpo, que não impressiona.
+		[end]
+		
+		> continue
+		
+	*= continue
+		
+		"Tenho tentado trazer as outras crianças da colônia para cá", continua Vace. "No Helio, fomos criados com a crença de que o esforço físico faz mais do que apenas fortalecer os músculos... ele ajuda a pensar com mais clareza e também fortalece o sistema imunológico."
+		
+		Ele fecha o punho. "Não só isso, mas também fortalece o laço entre irmãos. Transforma homens em heróis."
+		
+		-
+		
+		Você _parece_ um herói, você pensa. Mesmo apenas estando ali, ele tem o mesmo tipo de presença que os heróis de ação nos antigos vídeos da Terra. Ele está tão confiante em seu ambiente que tudo o que ele faz parece fácil.
+		
+		É impossível imaginar ele ralando o joelho, ou a voz falhando, ou tropeçando nos próprios pés, coisas que aconteceram _com você_ nesta semana.
+		
+		** "Não importa o que você esteja fazendo... você está _ótima_."
+			~set mem_flirt_vace
+			~set love_vace++
+		
+			Vace sorri de canto e apoia o cotovelo na cerca, inclinando-se em sua direção. "É? Você está gostando de tudo isso, hein? Você está falando sobre o meu assunto favorito, meu bem."
+			
+			Ele mantém o seu olhar por alguns momentos, sem qualquer constrangimento.
+		
+		** "Fico feliz que vocês estejam aqui agora."
+		
+			Vace encolhe os ombros. "Estamos apenas cumprindo nosso dever para com a humanidade."
+		
+		** "Estávamos tudo bem antes de você chegar!"
+			~set love_vace--
+			~set mem_fight_vace++
+		
+			Vace levanta as sobrancelhas, demonstrando desinteresse. "Desculpe, o que, _quantos_ colonos você enterrou? Se isso é aceitável, fico imaginando o que você considera _inaceitável_."
+		
+	*= end
+	
+		~set card = vace1
+	
+		[if !mem_dead_tammy]
+			Vace pega sua garrafa de água e toma um grande gole, limpando a boca antes de cuspir na terra. "Nem todo mundo tem o perfil para ser um soldado", ele diz. "Eu quero dizer, se não tivermos civis como a Tammy cuidando dos afazeres, quem nós estamos tentando proteger? E onde estaríamos nós sem pessoas como a Tangent, que nos fornecem as informações que precisamos?"
+		[else]
+			Vace pega sua garrafa de água e toma um grande gole, limpando a boca antes de cuspir na terra. "Nem todo mundo tem o perfil para ser um soldado", ele diz. "Quer dizer, onde estaríamos nós sem pessoas como Tangent, que nos fornecem as informações que precisamos?"
+		[end]
+		
+		Ele encolhe os ombros. "A Anemone é bem legal. Ela tem as ideias certas. E aquele cara do Cal, ele tem força, mas..."
+		
+		-
+		
+		Vace balança a cabeça com um resmungo. "Sinceramente, vocês todos carecem de _disciplina_."
+		
+
+=== vace3Homework ==============================================
+	~if chara = vace
+	~if love_vace >= 30
+	
+	~set bg = garrison_newship
+	~set left = vace
+	
+	Vace está no salão da guarnição, ocupando uma mesa inteira com seus trabalhos escolares. A maneira como ele age, como se tivesse nascido pronto para tudo, é um pouco estranho vê-lo fazendo algo tão comum como dever de casa.
+	
+	Ele te vê e te chama com um gesto. "Ei, [Name], você se importa com todas essas coisas estranhas," ele diz. "Você pode me ajudar com isso?"
+	
+	* "Claro, Vace!"
+		~ifd skill_biology > 50
+	
+		Vace gira a tela do seu dispositivo holográfico para que ela fique voltada para você, e você observa a tarefa de casa dele. Ah, sim, as perguntas são um pouco avançadas, mas você aprendeu tanto por conta própria que não tem problema.
+		
+		Você revisa as primeiras perguntas com ele. Você ouve atentamente, acenando com a cabeça e fazendo perguntas pertinentes. No entanto, quando ele volta para a folha de exercícios, você percebe... que ele já terminou a maior parte do dever de casa, e de forma _impecável_.
+		
+		Espere, ele estava _testando_ você?
+		
+		> continue
+			
+	* "Posso tentar..."
+	
+		Você está tendo dificuldades para entender a tarefa de casa de Vace. A capacidade de produção de leite e o ciclo de reprodução de uma “floatcow”? Os padrões de migração de uma colônia de “dorbsmoth”? A comunicação dos “hopeye”? Você ainda não aprendeu nada disso.
+		
+		-
+	
+		Você observa a expressão em seu rosto enquanto percebe que está em uma situação mais complicada do que imaginava. Ele ri enquanto fecha a mão, e a projeção da tarefa de casa desaparece. "Acho que você não é tão nerd quanto eu pensava", ele diz.
+		
+		"A propósito, são dois litros por dia", ele acrescenta. Ao perceber seu olhar de dúvida, ele complementa: "A primeira pergunta. Produção de leite da Floatcow. Para quando você chegar lá."
+		
+		> continue
+		
+	* "Faça o seu próprio trabalho, Vace."
+		~set love_vace--
+		~set mem_fight_vace++
+		~set mem_anemoneVace_cruel // can be used as evidence to break them up
+		
+		Vace fica vermelho de raiva e se levanta da cadeira, que tomba no chão. O barulho chama a atenção de algumas pessoas que tentavam comer ou estudar em paz.
+		
+		"Cuidado com o que você diz, seu _lixo_ colonial," Vace cospe, invadindo seu espaço. "Eu estava apenas tentando ser gentil. Mostre um pouco de respeito."
+		
+		** "Tudo bem, eu vou te ajudar com a sua lição de casa."
+		
+			"Afaste-se. Não preciso da sua ajuda."
+			
+		** "Nada do que você fez merece respeito."
+			~set mem_fight_vace++
+			
+			Vace te agarra pela frente da camisa, quase te levantando do chão. "Me contento com o seu medo", ele sussurra. Sua expressão é fria e ameaçadora.
+			
+			Um dos soldados mais experientes se levanta, claramente com a intenção de intervir e impedir que a violência aconteça, e Vace te solta. "Saia daqui", ele rosna. Você procura por alguém que possa te ajudar, mas todos estão tão chocados que não conseguem reagir.
+			
+			Você acha que é melhor sair antes que a Vace comece a se exaltar.
+	
+	*= continue
+	
+		Aparentemente, Vace sabe muito mais sobre xenobiologia do que está demonstrando. Ele solta uma risadinha ao ver sua expressão de choque. "O que, você acha que sou um idiota que só sabe como atacar?", ele diz, provocando. "Não saber nada sobre o inimigo é a melhor maneira de se colocar em perigo."
+		
+		Ele se aproxima, com um sorriso cúmplice no rosto. "Eu só queria ver se você me ajudaria."
+	
+		** "Ah, meu amor... Eu _adoro_ homens grandes, fortes e um pouco ingênuos."
+			~set mem_flirt_vace
+			
+			Vace joga a cabeça para trás e ri, depois olha para você de cima a baixo, avaliando-o. "_Pegue_ isso, [Name]."
+			
+			> continue2
+			
+		** "Você não precisa mentir para chamar a minha atenção."
+		
+			"Ah, é?", diz Vace. "Mas, no fim das contas, funcionou."
+			
+			> continue2
+		
+		** "Você está me paquerando? Que nojo."
+			~set !mem_flirt_vace
+			
+			Você diz a ele que não gosta de homens grandes e brutamontes. E também não gosta daqueles espertos que fingem ser burros.
+			
+			Você se recosta, demonstrando desinteresse. "Só precisa funcionar uma vez. Não é algo que _você_ entenderia. Você não tem a mesma perspicácia."
+			
+			> continue2
+			
+		**= continue2
+		
+			"Sabe," diz Vace, "eu realmente achava que essa besteira de xenobiologia seria difícil?"
+			
+			"A primeira coisa que fiz quando soube que teria que fazer a prova de xenobiologia B foi procurar o Cal, um cara meio hippie, para ver se conseguíamos fazer um acordo. Sabe como é: ele me ajudava com as tarefas, e eu fazia com que os outros parassem de importunar ele por causa de como ele é um moleque mimado, coisas assim."
+			
+			-
+			
+			Vace revira os olhos. "Temos que admitir, o cara consegue ser bem barulhento quando está bravo."
+			
+			"Ele disse que somos um bando de _valentões_ violentos e insensíveis, e que ele nos odeia e tudo o que representamos. Conseguem acreditar? Ele não conseguiria perder seu tempo com _bobagens_, ou com o que quer que ele faça em hidroponia, se não fossem os soldados protegendo _sua_ bunda idiota."
+			
+			-
+			
+			"Ele pode ser o 'rei' da Colina Nula, se quiser," conclui Vace, dando de ombros. "Eu não preciso da ajuda de ninguém."
+			
+			
+=== vace4Awards ==============================================
+	~if chara = vace
+	~if love_vace >= 40
+	
+	~set bg = garrison
+	
+	Você está caminhando pela base militar quando uma parede repleta de troféus chama sua atenção. Ao observar mais de perto, você percebe que todos os prêmios são por competições de diversas habilidades de combate. O nome de Vace aparece com frequência entre eles.
+	
+	-
+	
+	~set left = vace
+	
+	Você ouve as pesadas batidas das botas de Vace atrás de você. "Sou o 'Star Brawler' da Heliopause, e participo todos os anos desde que me permitiram começar a competir", ele diz. Ele bate na vidraça. "Naquele campeonato, fiz uma aposta: se eu vencesse, poderia sortear qualquer item da lista de tarefas por um mês para cada oponente que derrotasse. Não vi um descascador de batatas por um _ano_!"
+	
+	Ele sorri de forma debochada. "Depois disso, eles pararam de apostar contra mim."
+	
+	-
+	
+	Vace cruza os braços e olha para a parede de troféus. Ele cutuca seu braço. "Você quer ouvir sobre a primeira luta que eu já venci?"
+	
+	* "Sim, claro!"
+	
+		~set love_vace++
+	
+		> continue
+		
+	* "Não... realmente..."
+	
+		Vace zomba.
+		
+		> continue
+			
+	*= continue
+		~set mem_vace_arm
+		
+		"Eu sei que não aparento, mas eu era uma criança pequena. Fraco. Magricelo. Eu sempre era intimidado pelas crianças mais velhas. Bem, um dia, essas crianças mais velhas decidiram que, se eu ia brincar de soldado, elas iriam me tratar como um."
+		
+		Você bufa. "Eram quatro contra um, e todos eles eram maiores e mais fortes do que eu. Mas eles subestimaram-me."
+		
+		-
+		
+		"Não é preciso muita força para quebrar o braço de um homem", continua Vace. Ele te olha fixamente, mantendo o contato visual. "E ele chorou como um cachorrinho por causa disso." Sua voz sobe, em tom de zombaria: "_Ai, ai, ai!_"
+		
+		Ele te dá um tapa nas costas. "E sabe o que? Foi _muito bom_."
+		
+		** "Nossa, você é muito legal!"
+		
+			~set love_vace++
+		
+			Você sorri amplamente. "Com certeza, sou eu."
+			
+		** "Provavelmente, isso não era necessário."
+			
+			Vace encolhe os ombros. "Quem pode dizer?"
+			
+		** "O Rex me contou o que realmente aconteceu."
+			~if mem_truth_vaceRex
+			~set mem_fight_vace++
+			~set var_knewTruth
+			
+			Ele te observa por um longo tempo, analisando você. "Ah, é?", ele diz, com uma calma ameaçadora. "Bem, quem você vai acreditar? Em mim, ou naquele _garoto de cachorro_ ali?"
+			
+	*= end
+	
+		[if var_knewTruth]
+			"No entanto, funcionou. Ninguém se importa mais com o Rex. Ele abandonou o programa de treinamento de combate, e todos começaram a me incluir nos exercícios."
+		[else]
+			"No entanto, funcionou. Aquele garoto cujo braço eu quebrei – ninguém se importa mais com ele. Ele abandonou o programa de treinamento de combate, e todos começaram a me incluir nos exercícios."
+		[end]
+		
+		"E então, quando eu tive meu pico de crescimento?" Vace joga a cabeça para trás e ri. "Eles comeram _muita_ coisa!"
+		
+		-
+		~call charafact(vace, enhancement)
+		
+		Ele se abaixa e agarra a si mesmo entre as pernas. Ele pisca para você. "E graças ao 'Pai' Genetech, ninguém duvida mais que eu sou o _cara_ da parada, se você entende o que eu digo."
+		
+
+=== vace5Aspiration ==============================================
+	~if chara = vace
+	~if love_vace >= 50
+	~if age >= 17
+	
+	Você encontra Vace na guarnição. "[Name]!", ele exclama. "Que bom te encontrar. Venha comigo."
+	
+	-
+	
+	~set bg = otherQuarters
+	~set left = vace
+	~set speaker = vace
+	
+	Vace guia você pelos labirínticos corredores da guarnição, até onde os soldados estão alojados. A maioria das pessoas que chegaram a bordo da nave Helio já se mudou para as moradias da colônia, e seus quartos foram transformados em depósitos. No entanto, não é surpreendente saber que Vace é uma das pessoas que ainda se recusou a sair.
+	
+	-
+	
+	O quarto de Vace é modesto, mas definitivamente não é puramente funcional. Assim que as luzes com sensor de movimento se acendem, a primeira coisa que você nota é que ele está _cheio_ de objetos relacionados a viagens espaciais: mapas estelares, diagramas de naves, planos de voo e coisas do tipo. Um holograma de uma pequena nave espacial pessoal flutua no canto.
+	
+	Enquanto você observa, Vace empurra seu ombro levemente e entra no cômodo. "Está muito barulhento lá embaixo," ele diz. "E eu queria te perguntar uma coisa."
+	
+	"Você já sentiu vontade de simplesmente... ir embora?", ele começa, lançando um olhar pensativo, "Sabe... de escapar de toda essa bobagem terrena e retornar aos céus, de onde viemos?"
+	
+	* "Quase constantemente."
+	
+		Você ri, sem humor. "Sim, claro, eu sabia que você era uma das pessoas inteligentes", ele diz. "Esta colônia... este _planeta_... é muito pequeno."
+		
+		> continue
+		
+	* "Não exatamente."
+	
+		Vace franze a testa e balança a cabeça, de forma desdenhosa. "Sim, claro", ele diz. "Nem eu. Eu não sou um desertor."
+		
+		> continue
+		
+	*= continue
+	
+		"É que..." Vace continua, olhando ao redor do seu quarto. "Não consigo evitar a sensação de que... o espaço é onde eu deveria estar."
+		
+		"Eu sempre quis ser piloto de nave espacial, mais do que um soldado", ele disse.
+		
+		** "Isso... é surpreendente?"
+		
+			"O que você acha que eu queria fazer?", Vace resmunga. "Ser soldado pelo resto da minha vida, nessa rocha? Proteger pessoas que nem sequer querem que eu esteja aqui?"
+			
+			Ele balança a cabeça. "Não. O espaço é o que importa."
+			
+			> continue2
+			
+		** "Fica bem em você."
+		
+			"Com certeza, sim," responde Vace. "Eu não quero ser soldado pelo resto da minha vida, isso é certo. Não neste planeta horrível. Proteger pessoas que nem sequer querem que eu esteja aqui? Não, obrigado."
+			
+			Ele balança a cabeça. "Não. O espaço é o que importa."
+			
+			> continue2
+			
+	*= continue2
+	
+		// vace is just imagining this now but maybe here's the best place for his pinup?
+		~set bg = pinup_vace
+		~set speaker = vace
+	
+		"Essa colônia parece um pouco pequena para alguém do meu... nível", ele diz, olhando ao redor do seu quarto bagunçado. "Sinto falta da ausência de gravidade... e da sensação de que apenas uma fina camada de metal e a sua própria inteligência o protegem do vácuo do espaço."
+		
+		"Quando passamos por aquele buraco de minhoca... quando nossa ponte foi destruída e todos pensaram que iríamos morrer... Naquele momento, todos a bordo daquela nave se tornaram um único organismo, e nossa sobrevivência dependia da força daqueles laços, do nosso treinamento", ele afirma. "Foi uma descarga de adrenalina que nada poderia igualar."
+		
+		-
+		
+		"De qualquer forma, eu estava pensando... Quero voltar ao espaço, na minha própria nave," diz Vace, mexendo nos botões da projeção holográfica da pequena nave, fazendo com que ela pisque. "Uma nave pequena. O suficiente para duas pessoas e alguma carga."
+		
+		Ele olha para você. "Vou precisar de um segundo no comando", ele continua. "Alguém que me complemente. Alguém em quem eu possa confiar e que me apoiará."
+		
+		** "Eu não quero ser o ajudante de ninguém."
+			~set mem_endAstronaut = false
+			
+			"Não pense nisso como ser um assistente..." Vace diz, com um sorriso discreto. "Pense nisso como ter um lugar privilegiado para testemunhar a aventura."
+			
+			> dad
+		
+		** "Parece uma aventura incrível."
+			// only needs to be set here but another chance at L10
+			~set mem_endAstronaut = true
+		
+			"Com certeza, sim," diz Vace, com orgulho. "É melhor do que o que você vai encontrar nessa porcaria espacial."
+			
+			> dad
+		
+		** "Eu faço o meu _melhor_ trabalho de barriga para baixo!"
+			~set mem_endAstronaut = true
+			~set mem_flirt_vace
+			
+			Vace solta uma risada abafada e balança a cabeça. "Calma, soldado", ele diz, mas está sorrindo. "Estou falando sério."
+			
+			> dad
+			
+		**= dad
+			Os olhos dele se movem rapidamente para a parede de sua cama, onde é possível ver algumas fotos pessoais misturadas com imagens de naves espaciais. "De qualquer forma, nada me mantém aqui", ele diz. "Minha mãe nos abandonou quando eu era bebê, e isso não a ajudou em nada, já que ela ainda está presa na mesma nave espacial que nós, fingindo que eu não existo. E meu pai morreu, cerca de dois anos antes de entrarmos no buraco de minhoca."
+			
+			[if mem_dead_dad && mem_dead_mom]
+				O canto da boca de Vace se curva ligeiramente. "Imagino que você entenda um pouco sobre isso, sendo órfão e tudo."
+			[elseif mem_dead_dad || mem_dead_mom]
+				O canto da boca de Vace se curva ligeiramente. "Imagino que você entenda um pouco sobre isso, tendo perdido um dos seus pais também."
+			[end]
+			
+			*** "Que droga."
+				Você bufa. "Não, de jeito nenhum", ele diz com um tom de deboche.
+				
+				> dad2
+				
+			*** "Oh, sinto muito pela sua perda."
+				Você bufa. "Não seja assim", ele diz com desdém.
+				
+				-
+				= dad2
+				~set mem_vace_dad
+				
+				"Meu pai era um soldado medíocre, com problemas de autoridade. Ele gostava de brigar, mas não era inteligente o suficiente para fazer isso da maneira certa, e isso resultou em sua expulsão do programa e inclusão na lista de civis."
+				
+				Pelo tom da voz de Vace, ser chamado de _civil_ provavelmente é a pior punição que ele consegue imaginar.
+				
+				-
+				
+				"Acontece que, resistir à autoridade era a única coisa que o mantinha são. Ele tentava preencher esse vazio com bebida e violência, tentando me agredir, mas não conseguiu, porque eu me mudei para a base assim que me permitiram."
+				
+				"Eventualmente, o senhor acabou se envolvendo em uma briga que não conseguiu vencer", diz Vace, dando de ombros. "Acho que ele caiu escada abaixo."
+				
+				-
+				
+				Vace passa a mão pelo holograma, pensativo. "É muito estranho. Nas minhas primeiras memórias, eu o idolatrava por ser forte. Depois, passei a infância odiando-o, e o resto da minha vida sentindo pena dele por ser um fracassado."
+				
+				-
+				~set card = vace2
+				// Never hesitates to defend others and be the hero.
+				~call charafact(vace, more)
+				
+				Ele abaixa a mão e desliga a projeção holográfica. "É por isso que eu quero ir para o espaço", ele diz. "Não quero acabar como meu velho pai, brigando e bebendo até que tudo se torne insuportável e eu perca a paciência. Eu quero construir minha própria história... entre as estrelas."
+				
+	
+=== vace6Hurt ==============================================
+	~if chara = vace
+	~if love_vace >= 60
+	~if age >= 16
+	
+	~set bg = geoponics
+	
+	Você vê Vace correndo em direção à Geoponics e se apressa para alcançá-lo.
+	
+	-
+	
+	~set bg = geoponics
+	~set left = vace
+	
+	Ao se aproximar, você pode sentir o cheiro característico de ozônio vindo de um cortador a plasma no ar. Vace está parada na porta de um galpão, disparando contra algo que está dentro.
+	
+	"Essas malditas mariposas!"
+	
+	-
+	
+	~set bg = barn
+	
+	Você espreita para dentro do galpão escuro. No chão, há uma pilha de cadáveres de mariposas “dorbsmoth”, e uma última mariposa está batendo freneticamente em um canto, tentando escapar.
+	
+	-
+	
+	~set left = vace
+	
+	Você empurra o cortador de plasma em minha direção e pega uma faca da sua cintura. "Segure a porta, [Name]. Eu vou lidar com essa _bobagem_ com minhas _próprias mãos_."
+	
+	A mariposa fofa emite sons de medo ao se aproximar de Vace. Pode ser uma praga, mas a impressão que se tem é de que _qualquer_ coisa que Vace fará com ela será absolutamente desumana.
+	
+	* "Entendido, senhor!"
+		~set love_vace++
+		~set love_cal--
+		~set mem_anemoneVace_cruel // can be used as evidence to break them up
+	
+		Você empunha o cortador de plasma e assume uma posição perto da porta. Você entra correndo e agarra a criatura “dorbsmoth” pelos bigodes, puxando-a para o chão. Ele pisa em sua carapaça dura e corta seus bigodes, que lembram os de um bagre, e depois suas asas translúcidas.
+		
+		-
+		
+		O dorbsmoth grita enquanto se debate, exsudando icor, e Vace dá um passo para trás para observar. Sua expressão é fria. "Malditos parasitas", ele murmura. "Quanto menos deles, melhor."
+	
+		Você observa a borboleta “dorbsmoth” se contorcer em seus últimos e agonizantes minutos, até que ela finalmente colapsa e fica imóvel.
+		
+		> continue
+		
+	* "Não, se eu pegar primeiro!"
+		~set love_cal--
+	
+		Você empunha o cortador de plasma e assume uma posição perto da porta. [if skill_combat >= 60] Justamente quando Vace está prestes a atacar a dorbsmoth, você, com precisão, dispara um único tiro que a atravessa. Ela morre instantaneamente, sem dor. [else] Apesar da sua relativa falta de habilidade em combate, você consegue acertar um tiro certeiro que atravessa a dorbsmoth, logo antes de Vace se aproximar dela. [endif]
+		
+		-
+		
+		Você se vira abruptamente. "Qual é a sua _falha_, soldado?! Você não pode disparar munições em uma área ocupada!"
+		
+		Ah, droga, ele parece furioso. Ele se aproxima de você, encurralando-o contra a parede. "Aquela era _minha_ presa, seu idiota", ele rosna. O punho que segura a faca atinge a parede ao lado da sua cabeça.
+		
+		** "Sério? _Parece_ que era meu."
+			~set love_vace--
+			~set mem_fight_vace++
+		
+			Vace rosna no seu rosto. "Vou fazer você se arrepender de ter dito isso", ele ameaça, e a ameaça parece ainda mais real, considerando que a faca dele está, uau, _muito_ perto da sua cabeça.
+			
+			Vocês se encaram, competindo silenciosamente por superioridade. Eventualmente, ele faz um som de desgosto e se afasta. "Saia da minha frente."
+		
+		** "Desculpe, senhor!"
+			~set love_vace++
+			
+			Você diz a ele que simplesmente se deixou levar pela intensidade do momento.
+		
+			Ele olha para você com desdém, calculando. Eventualmente, ele se afasta e acena com a cabeça enquanto guarda sua faca de volta na bainha. "Um erro de novato, mas compreensível. Tente não repetir isso."
+			
+			> continue
+		
+	* "Não! Deixe isso quieto!"
+		~set love_vace--
+	
+		Seu grito assusta Vace o suficiente para que ele pare e vire a cabeça para repreendê-lo, mas, nesse momento, a mariposa “dorbsmoth” aproveita para tentar escapar para fora. Ela voa rapidamente acima de suas cabeças, espalhando um pó azul claro sobre vocês dois.
+		
+		-
+		
+		"Qual é o seu _problema_, soldado?!" Vace pergunta, irritado. Você estende o cortador de plasma e ele o pega de você, de forma descuidada. "Eles são _pragas_! Não é surpresa que essa colônia estivesse fadada ao fracasso antes mesmo de chegarmos aqui, se está cheia de gente como você, com tanta sensibilidade."
+		
+		> continue
+		
+	*= continue
+	
+		"A sobrevivência é violência", diz Vace, como se estivesse repetindo um mantra. "Se algo pode te machucar, você não pode dar a ele a oportunidade."
+		
+		"Isso é o que as pessoas na sua colônia não entendem. Pessoas como Cal, que pensam que _tudo pode simplesmente funcionar_... elas vão acabar nos matando."
+	
+		** "Você se importa muito com o que o Cal pensa."
+		
+			"Vace“ bufa. ”Não me importo com o que ele pensa. Eu só espero que ele seja _melhor_. Ele deveria estar defendendo a colônia como um homem de verdade, e não agindo como uma criança brincando na sujeira."
+			
+		** "Você está certo. Morte aos alienígenas!"
+		
+			Ele lhe dá um tapa nas costas. "_Oorah_, [soldado|irmã|irmão]."
+		
+		** "Mas você não precisa _gostar_ de violência."
+		
+			"Você me olha como se eu tivesse brotado uma segunda cabeça. 'Pelo menos, tem _alguma_ coisa agradável para fazer neste planeta horrível'."
+ 
+	
+=== vace7Jealous ==============================================
+	~if chara = vace
+	~if love_vace >= 70
+	// stuff if you're dating vace or anemone is
+	~if age >= 17
+
+	Você encontra Vace do lado de fora da guarnição, encostado na parede com os braços cruzados. Ele parece estar contrariado por algo e, em vez do seu cumprimento habitual, você percebe uma carranca em seu rosto.
+	
+	* "O que você está pensando?"
+		~if mem_date_vace
+		
+		"Uma consciência culpada fala primeiro", diz Vace. Seus lábios se contraem em desgosto. "Parece que precisamos ter uma _conversa_."
+		
+		-
+		
+		[if mem_flirt_rex = true]
+			"Sabe, as coisas se espalham. As pessoas me contam como você age perto do Rex", ele diz com um tom de desprezo. "Ele é um covarde depravado. Não acredito que você se aproximaria _dele_."
+		[elseif mem_flirt_cal = true]
+			"Sabe, as coisas se espalham. As pessoas me contam como você age perto do Cal", ele diz com um tom de escárnio. "Ele é um covarde e um idiota. Não acredito que você sequer tenha flertado com _ele_."
+		[elseif mem_flirt_anemone = true]
+			"Sabe, as coisas se espalham. As pessoas me contam como você age perto da Nemmie", ele diz com um tom de deboche. "Ela é uma criatura estranha e assustadora, que parece desejar a própria morte. O que você está pensando?"
+		[elseif mem_flirt_nomi = true]
+			"Sabe, as coisas se espalham. As pessoas me contam como você age perto da Nomi-Nomi", ele diz com um tom de escárnio. "Como se eles fossem chegar a algum lugar. O que você está pensando?"
+		[elseif mem_flirt_marz = true]
+			"Sabe, as coisas se espalham. As pessoas me contam como você age perto da Marz", ele diz com um tom de escárnio. "Sério? Ela se importa mais com roupas do que com essa colônia e com todas as pessoas que vivem aqui, inclusive você. O que você está pensando?"
+		[elseif mem_flirt_dys = true]
+			"Sabe, as coisas se espalham. As pessoas me contam como você e a Dys se reúnem às escondidas", ele diz com um tom de deboche. "Sério? Aquela criatura insignificante? O que você está pensando?"
+		[elseif mem_flirt_tang = true]
+			"Sabe, as coisas se espalham. As pessoas me contam como você age perto da Tang", ele diz com um tom de deboche. "Sério? A robô? O que você está pensando?"
+		[elseif mem_flirt_tammy = true && !mem_dead_tammy]
+			"Sabe, as coisas se espalham. As pessoas me contam como você age perto da Tammy", ele diz com um tom de deboche. "Sério? O que você está pensando?"
+		[elseif call_mostlove != vace]
+			"Eu sei que você tem se aproximado muito de [=call_mostlovename]", ele diz com um tom de escárnio. "Um pouco... demais."
+		[else]
+			"Eu já observei a forma como você age perto de outras pessoas", ele diz com um tom de escárnio. "Um pouco... amigável, você não acha?"
+		[end]
+		
+		"Não fique tão surpreso", ele diz, afastando-se da parede. Ele se aproxima de você e, com dedos que parecem delicados, afasta uma mecha de cabelo atrás da sua orelha. "É uma pequena colônia, meu bem. E eu gosto de ficar de olho em você. Especialmente quando você me dá motivos para pensar que talvez você não esteja sendo tão... fiel quanto deveria."
+		
+		"Você deveria ter mais cuidado", ele continua. "Não quer que as pessoas tenham uma impressão errada sobre você e sobre mim."
+		
+		** "Sinto muito... isso não vai acontecer de novo."
+		
+			"Tudo bem", diz Vace. Ele coloca as mãos ao redor do seu pescoço e acaricia seu queixo com o polegar. "Eu não gosto de estar bravo com você, meu amor. Estou apenas cuidando de você. Não quero que você se machuque."
+			
+		** "Você não controla com quem eu falo, Vace."
+		
+			"Na verdade, eu meio que concordo", rebate Vace. "Se o que você está dizendo a eles faz com que as pessoas pensem que você está tendo relações com metade da colônia."
+			
+			*** "Você está certo... isso não vai acontecer de novo."
+			
+				"Tudo bem", diz Vace. Ele coloca as mãos ao redor do seu pescoço e acaricia seu queixo com o polegar. "Eu não quero ter que ficar chateado com você, meu amor. Estou apenas cuidando de você. Não quero que você se machuque."
+				
+			*** "Se você pensa assim, acabou para nós."
+				~set !mem_date_vace
+				~set love_vace--
+				~set mem_relationship = single
+				
+				Vace te encara fixamente por alguns segundos, visivelmente atônito.
+					
+				Eventualmente, ele balança a cabeça e bufa. "Tanto faz. Você é um fracasso, de qualquer forma", ele diz com desdém. "Vá paquerar com quem você quiser, não me importo. Você não vai encontrar ninguém melhor do que eu nesta colônia ridícula."
+				
+	* "O que você está pensando?"
+		~if mem_anemoneVace_date
+		
+		[if love_anemone >= 50]
+			"Eu aposto que você já sabe", ele diz com um tom de escárnio. "Rastejando até aqui, como se você achasse que eu não sei como você e Anemone estão se tornando _muito bons amigos_ ultimamente. Ela fala de você, sabe. Como se você fosse o terceiro sol no céu."
+		[else]
+			"Ela fala de você, sabe," ele começa, sem motivo aparente, e você pisca, confuso, antes de perceber que ele deve estar falando sobre [=mem_anemoneNick]. "Como se você fosse o terceiro sol no céu."
+		[end]
+		
+		A voz dele fica mais aguda, com um tom de zombaria. "_Oh, o [Name] fez isso! Oh, o [Name] fez aquilo!_" Ele bufa. "Como se você fosse algum tipo de herói. Será que eu preciso _me preocupar_ com você e com ela?"
+			
+		-
+		
+		"Não fique tão surpreso", ele continua. "É uma pequena colônia, e eu gosto de manter um olho na minha _companheira_. Especialmente com pessoas como você por perto, me dando motivos para pensar que talvez ela não esteja sendo tão... _fiel_ quanto deveria. Talvez eu precise tomar mais cuidado para mantê-la sob _controle_."
+		
+		-
+		
+		[if mem_flirt_anemone]
+			"Você achou mesmo que eu não sabia que você estava flertando com ela?", ele diz, afastando-se da parede. Ele se aproxima de você e estala os dedos. "Eu gosto de você, então vou te dar um aviso: fique longe dela. A Nemmie é _minha_, e se eu te pegar sequer _olhando_ para ela de novo, vou te dar um soco na cara."
+		[end]
+		
+		"Então, temos um problema... e a solução é simples: _fique longe da minha namorada_," Vace rosna. 
+		
+		** "Nossa, tudo bem! Não foi minha intenção ofender."
+		
+			"Sim, eu _aposto_ que você não teve," ele murmura. "Você não tem desejo de morrer."
+			
+			Ele bate na sua omoplate. "Tome cuidado", ele te adverte. "Não quero que você se machuque."
+			
+		** "Você não pode escolher os amigos dela!"
+			~set love_vace--
+		
+			"Na verdade, eu posso, de certa forma," rebate Vace. "Se eles são daquele tipo de _amigos_ que não têm os melhores interesses dela em mente, como eu tenho, então eles não podem _ser_ amigos dela."
+			
+			Ele coloca o dedo no seu rosto. "Vou dizer uma última vez: fiquem _bem_ longe da Nemmie, se vocês sabem o que é bom para vocês. Não quero ter que machucá-los."
+			
+		** "Vai à merda, Vace."
+			~set mem_fight_vace++
+			
+			> screwoff
+		
+	* "O que você está pensando?"
+		~if !mem_anemoneVace_date && !mem_date_vace
+		
+		"Você sequer olhou ao redor da colônia ultimamente?", Vace zomba. "Covardes, pacifistas, políticos, especialistas em hologramas, degenerados... as outras pessoas com quem você se mistura são, simplesmente, perdedores, cara. Estou cansado de ter que te defender para os outros membros da Helios por causa do seu péssimo gosto em amigos."
+	
+		[if call_mostlove = rex]
+			"_Principalmente_ o Rex", ele diz, demonstrando irritação até mesmo com a menção do nome de Rex. "_Ninguém_ aqui gosta daquele idiota. Ele se importa mais em satisfazer seus próprios desejos do que com qualquer outra coisa, e isso é evidente."
+		[elseif call_mostlove = cal]
+			"_Principalmente_ Cal", ele diz, demonstrando irritação até mesmo com a menção do nome de Cal. "Que desperdício de espaço. Ele espera que nós simplesmente nos submissermos e morramos quando os alienígenas atacarem, e ele vai nos colocar a todos em perigo."
+		[else if call_mostlove = anemone and !mem_anemoneVace_vaceDumped]
+			"Bem, exceto pela Nemmie", diz Vace, pensativamente. "Ela é uma verdadeira _guerreira_."
+			
+			Ele aponta o dedo para você. "Mas você deveria se afastar, se souber o que é bom para você", ele diz. "Ela e eu... somos como duas estrelas. Não preciso que você fique por perto enquanto estou tentando fazer o meu trabalho."
+		[end]
+		
+		** "Você está certo... todo mundo aqui é péssimo."
+			~set love_vace++
+		
+			"Com certeza," ele diz. "Você tem muita sorte de ter um amigo como eu, entendeu?"
+			
+			Ele se afasta da parede e envolve seu braço em seu pescoço. "Quem mais se preocupa com você como eu, hein? Hein?"
+			
+		** "Você não pode escolher meus amigos, Vace."
+			~set love_vace--
+		
+			Vace encolhe os ombros. "Faça como quiser", ele diz, de forma desdenhosa. "Você é quem vai parecer mal por conviver com tanta gente sem noção. Talvez _eu_ não queira ser visto perto de alguém que não entende disso."
+			
+		** "Vai à merda, Vace."
+			~set mem_fight_vace++
+			
+			> screwoff
+			
+		**= screwoff
+			~set love_vace = 0
+		
+			Vace se afasta da parede com raiva. "O que diabos você acabou de me dizer?", ele rosna, agarrando você pela gola. "Estou aqui tentando fazer um _favor_ para você, e é assim que você age?"
+			
+			Um dos adultos que passava gritava com Vace para que ele o deixasse ir. Vace, relutantemente, cedeu, ainda sendo muito mais alto que você. O rosto dele estava vermelho de raiva. "Se eu quisesse que você me provocasse, eu já teria feito algo. Vá embora daqui antes que eu quebre seus dentes, seu canalha."
+	
+
+=== vace8Past ==============================================
+	~if chara = vace
+	~if love_vace >= 80
+	~if age >= 17
+	
+	~set bg = colony
+	
+	~set mem_anemoneVace_psychopath // can be used as evidence to break them up
+	
+	Uma pequena multidão se reuniu no pátio da fortaleza. Você se abre caminho até o centro, onde um círculo se formou ao redor de Vace, Rex e Nomi.
+	
+	-
+	~set bg = pinup_vace_rex_fight
+	
+	"Você acha que pode vir aqui quando quiser, é isso?", Vace pergunta, cuspindo as palavras. Ele está frente a frente com Rex, com as mãos cerradas nas lapelas da camisa de Rex. "Esta base é proibida para covardes como você!"
+	
+	-
+	~set speaker = rex
+	
+	"Não sei se vocês percebem", Rex diz, arrastando as palavras, "mas este é um assentamento livre. Eu posso ir para onde eu quiser."
+	
+	-
+	~set speaker = vace
+	
+	"Você _realmente_ se tornou um pedaço de merda colonial, não é?", diz Vace. "Você foi um desperdício de recursos na Helio, e viver aqui te tornou ainda mais mole e indisciplinado. Você se acha tão incrível, é?"
+	
+	Ele levanta o Rex, de modo que ele fique na ponta dos pés.
+	
+	"Eu devia ter quebrado mais do que apenas o seu braço quando éramos crianças", Vace cospe. "Talvez você não fosse tão _arrogante_. Não se preocupe", ele diz, puxando Rex com força para que seus pés escorreguem na terra. "Estou feliz em te ensinar a lição agora."
+	
+	-
+	~set speaker = rex
+	
+	Os lábios de Rex se curvam. "Você é um sociopata, Vace", ele diz. "Você não se importa com honra, nem em proteger as pessoas. Você só gosta de lutar porque isso te excita."
+	
+	-
+	~set speaker = vace
+	
+	Seu rosto fica vermelho. "O que você _diabos_ disse?"
+	
+	-
+	
+	Rex sacode a cabeça – _ptoo!_ – e cospe no olho de Vace.
+	
+	Vace rosna e derruba Rex, então levanta o punho para dar a Rex a surra de sua vida.
+	
+	O que você faz?
+	
+	* Torça por Vace!
+		~set love_vace++
+		~set love_rex--
+		~set love_nomi--
+		~set var_rexInjured
+		
+		~set bg = colony
+		~set right = nomi_sad
+		
+		Você vibra ao ver o soco de Vace atingir o rosto de Rex, espalhando sangue. Rex cai no chão e Vace o acompanha, imobilizando-o na terra e golpeando-o enquanto Rex luta para se defender.
+		
+		Nomi grita e se joga contra as costas de Vace, envolvendo seu corpo franzino ao redor dele. "Por favor, não faça isso! Ele não teve a intenção!"
+		
+		-
+		~set charas = none
+		
+		Vace não desiste até que um dos soldados adultos irrompa na multidão, ordenando que ele pare e vá se acalmar. No entanto, naquele momento, Rex está imóvel no chão – você não tem a chance de verificar como ele está antes que a multidão se disperse e bloqueie sua visão.
+		
+		> continue
+	
+	* Derrote Vace e impeça-o.
+		// visible if you're bad at fighting
+		~ifd skill_combat >= 50
+		
+		~set love_vace--
+		~set mem_fight_vace = 0
+		
+		~set bg = colony
+		~set left = vace
+		~set card = vaceStopFight
+		
+		Você intervém e agarra o punho de Vace, torcendo-o atrás das costas dele.
+		
+		Vace solta um grunhido de surpresa e deixa Rex cair. Rex bate no chão e se arrasta até Nomi. "Que droga", rosna Vace. "Isso não é da sua conta, [Name]."
+		
+		Você, no entanto, transformou isso em algo pessoal.
+		
+		-
+		~set left = vace_furious
+		
+		Embora ele lute e te ameace, você consegue segurá-lo por tempo suficiente para que Rex e Nomi consigam se misturar à multidão. Quando você finalmente o solta, ele te empurra com raiva.
+		
+		"O que você pensa que está fazendo?!" Vace exclama. "Eu estava perto de conseguir! Eu _ia_ conseguir!"
+		
+		"Droga dessa _colônia_", Vace murmura, e se afasta, misturando-se à multidão que se dispersa.
+		
+		> continue
+		
+	* Defenda o Rex!
+		// hidden if you're good at fighting
+		~if skill_combat < 50
+		
+		~set love_vace--
+		~set love_rex++
+		~set skill_bravery++
+		~set mem_fight_vace = 0
+		
+		~set bg = colony
+		~set left = vace_angry
+		
+		Você intervém e agarra o punho de Vace, poupando Rex... mas chamando a atenção de Vace.
+		
+		"Oh, você também quer um pedaço disso, [Name]?", Vace rosna, jogando Rex no chão. Você o vê se arrastando em direção a Nomi, e ambos desaparecem na multidão enquanto Vace se vira para você.
+
+		-
+		
+		Sem perceber, Vace te agarra pela jaqueta e levanta o punho novamente. "Tudo bem. Eu consigo lidar com vocês dois."
+		
+		-
+		~set bg = darkness
+		
+		O que aconteceu em seguida é, honestamente, um pouco confuso. Você _provavelmente_ tentou oferecer alguma resistência, mas Vace é muito mais forte do que você.
+		
+		O que você estava _pensando?!_
+
+		A última coisa que você se lembra claramente é a dor lancinante do soco de Vace, que atingiu seu rosto e se transformou em milhões de fragmentos agonizantes.
+		
+		-
+		~set bg = medbay
+		~set skill_toughness++
+		~set skill_stress + 1000
+
+		Você acorda na enfermaria, completamente entorpecido pelos medicamentos. A dor é uma lembrança distante, pairando nas bordas da sua existência como um palhaço assassino, esperando o momento certo para atacar.
+		
+		-
+		~set left = vace
+		
+		A figura que estava deitada ao lado da sua cama se materializa em Vace. Ele está brincando com a lâmina de sua faca multiuso, mas, ao perceber que você acordou, ele tira as botas da cama e se inclina para frente.
+		
+		"Ah, que bom, você acordou. Quantos dedos eu estou levantando, herói?"
+		
+		-
+		
+		Você franze a testa. Ele tem oito dedos em uma das mãos... ou quatro? Você comenta isso, e Vace solta uma risada. "Quase perfeito para o trabalho do governo", ele diz, e apoia o cotovelo na cama, com a cabeça na mão.
+		
+		"Eu te peguei bem ali atrás", ele disse. "Sinto muito que você tenha se machucado, mas você não deveria ter se colocado entre mim e o Rex. Isso não é da sua conta."
+		
+		> truth
+		
+	* Tente se colocar entre eles e impedir a briga.
+		~ifd skill_bravery >= 30
+		~set love_rex++
+		~set skill_bravery++
+		
+		~set bg = colony
+		~set left = vace
+		~set card = vaceStopFight
+		
+		Você se coloca entre Rex e Vace, separando-os. Poucos instantes depois, Nomi se junta a você e envolve Rex com os braços, puxando-o para trás.
+		
+		Furioso, Vace agarra _você_, sacudindo-o com raiva e gritando em seu rosto antes de empurrá-lo para longe. Ele olha ao redor, mas Rex e Nomi desapareceram.
+		
+		-
+		~set left = vace_furious
+		
+		"O que você pensa que está fazendo?!" Vace exclama. "Eu estava perto de conseguir! Eu _ia_ conseguir!"
+		
+		"Droga dessa _colônia_", Vace murmura, e se afasta, misturando-se à multidão que se dispersa.
+		
+		> continue
+		
+	* Não me envolvo nisso – não é uma luta minha.
+		~set bg = colony
+		~set left = nomi_sad
+		
+		Você observa o soco de Vace atingir o rosto de Rex, espalhando sangue. Rex cai no chão e Vace o segue, imobilizando-o no chão e agredindo-o enquanto Rex luta para se defender.
+		
+		Nomi grita e se joga contra as costas de Vace, envolvendo seu corpo franzino ao redor dele. "Por favor, não faça isso! Ele não teve a intenção!"
+		
+		-
+		~set charas = none
+		
+		Vace não desiste até que um dos soldados adultos irrompa na multidão, ordenando que ele pare e vá se acalmar. No entanto, naquele momento, Rex está imóvel no chão – você não tem a chance de verificar como ele está antes que a multidão se disperse e bloqueie sua visão.
+		
+		> continue
+		
+	*= continue
+		~set bg = colony_wet
+		~set left = vace
+	
+		Você encontra Vace na encosta acima da fortaleza. Você o observa parar, então ele se vira e bate seu braço protético em uma rocha com um estrondo alto.
+		
+		Ele resmunga e sacode a mão, depois levanta os olhos para te encarar. Ele faz uma careta. "O que você quer?"
+		
+		** "Eu queria saber se você está bem."
+		
+			"Estou bem", responde Vace, com a voz tensa. "Não é da sua conta. Apenas fique fora disso, ou você vai se machucar."
+			
+			> truth
+		
+		** "Que diabos foi isso?!"
+		
+			"Não é da sua conta", ele diz. "Apenas fique fora disso, ou você pode se machucar."
+		
+			> truth
+			
+	*= truth
+	
+		** "Aquele garoto cujo braço você quebrou era o Rex?"
+			//~if !mem_truth_vaceRex // can pretend you don't know if you do
+			~set mem_truth_vaceRex
+			~set left = vace_happy
+		
+			"O que eu _acabei_ de dizer?" Vace diz com desdém. "Você simplesmente não sabe quando parar, não é?"
+			
+			"Mas, se você _precisa_ saber: sim, era o Rex", ele continua. "Aquele cachorro idiota. Ele e seus amigos achavam que eram muito legais quando éramos crianças. O Rex era do mesmo tamanho magro que eu; eles simplesmente gostavam mais dele porque ele era..."
+			
+			Vace estica a língua e ofega como um cachorro, curvando as mãos como se fossem patas. "_Vamos ser amigos! Eu amo todo mundo!_"
+			
+			> truthknow
+				
+		** "O Rex me disse que você o atacou uma vez."
+			~if mem_truth_vaceRex
+			~set left = vace_happy
+			
+			"Ah, é?", Vace debocha. "O que mais ele disse? Ele mencionou o motivo pelo qual eu fiz isso, ou ele só ficou _reclamando_?"
+			
+			Vace cruza os braços. "Que cachorro idiota. Ele e seus amigos achavam que eram tão legais quando éramos crianças. O Rex era do mesmo tamanho franzino que eu; eles simplesmente gostavam mais dele porque ele era..."
+			
+			Vace estica a língua e ofega como um cachorro, curvando as mãos como se fossem patas. "_Vamos ser amigos! Eu amo todo mundo!_"
+					
+			-
+			= truthknow
+			~set left = vace
+			
+			Ele revira os olhos. "Idiota. Ele se expõe no lado esquerdo, sabia? Entrei direto ali, _snap snap_ – acabou a pose. Nem dele, nem de mais ninguém. Todos me deram o respeito que eu merecia, depois disso."
+			
+			*** "Olá, o importante é que funcione."
+			
+				Vace acena com a cabeça, satisfeita. "Outras pessoas só te machucam, [Name]. A menos que você as machuque primeiro, então ninguém te importuna. Eu aprendi essa lição cedo."
+				
+			*** "Você não deveria se orgulhar disso."
+			
+				"Ah, acontece,“ diz Vace, dando de ombros. ”Outras pessoas só te machucam, [Name]. A menos que você as machuque primeiro, aí ninguém mais te importuna. Aprendi essa lição cedo."
+				
+			*** "O Rex estava certo. Você é um sociopata."
+				~set love_vace = 0
+				~set mem_fight_vace++
+				
+				Vace o encara com uma expressão fria. "E você acabou de se colocar na minha lista de pessoas que não agradam. Como você se sente, herói? Você se sente mais seguro agora?"
+			
+
+=== vace9Mean ==============================================
+	~if chara = vace
+	~if love_vace >= 90
+	~if age >= 17 // this has to be age-locked; it's pretty blue, and it could end in hooking up with Vace
+	
+	~set bg = colony
+	
+	Hoje é o dia. Você vai confrontar Vace por causa de sua crueldade com os outros.
+	
+	* Hum... não? Não, não sou.
+		~set skill_bravery--
+		
+		Tudo bem... covarde.
+		
+		** Certo, eu farei isso.
+			> yes
+			
+		** É melhor ser covarde do que morrer.
+		
+			Com certeza, herói.
+		
+	* Sim! Eu sou!
+		= yes
+		~set skill_bravery++
+		~set bg = garrison
+		~set left = vace
+	
+		Vace está no quartel, como de costume. Ele está sentado em uma das mesas na área de descanso, roendo as unhas com a ponta da faca. Ao te ver, ele move a cabeça em sinal de cumprimento e empurra uma cadeira para você se sentar.
+		
+		Ao se sentar, ele fecha sua faca com um _estalido_ e sorri levemente para você. "O que você quer, [Name]?"
+		
+		-
+		= question
+		
+		[if var_second] 
+			Há mais alguma coisa que você gostaria de dizer a Vace?
+		[else] 
+			O que você diria a Vace?
+		[end]
+		
+		** "Você precisa terminar o relacionamento com o [=mem_anemoneNick]."
+			~if mem_anemoneVace_date && !var_anemone
+			~set var_anemone
+			~set var_second
+		
+			As sobrancelhas de Vace se elevam até a linha do cabelo. "Eu... o quê? Por que diabos eu faria isso?"
+		
+			*** "Porque _eu_ amo o [=mem_anemoneNick]."
+				~if mem_relationship != monogamous
+				~if mem_flirt_anemone
+				
+				Vace resmunga, batendo a mão na mesa. "Você... e a Nemmie? Hah! Tudo bem, vou perguntar: por que _você_ deveria ficar com ela, e não eu?"
+				
+				**** "Você não está no mesmo nível dela."
+					~ifd skill_persuasion >= 40
+					~set mem_anemoneVace_anemoneDumped
+					~set !mem_anemoneVace_date
+					~set mem_anemoneVaceBreakup
+					~call cheevo(love_break_up_anemone_vace)
+					
+					Vace para de rir, recosta-se e pondera suas palavras. "Sim, acho que sim", ele diz, lentamente. "Mas ela é _ótima_ na cama, uma verdadeira pantera. Tem algo nas pessoas que sofreram..."
+					
+					Ele beija os dedos.
+					
+					-
+					
+					"Tudo bem", ele continua. "Se vocês querem uma cadela problemática como a Nemmie, podem ficar com ela. De qualquer forma, eu já estava cansado dela."
+					
+					Ele abre seu dispositivo de comunicação e envia uma mensagem rápida para [=mem_anemoneNick], marcando um encontro para mais tarde.
+					
+					> question
+				
+				**** "Eu vou tratá-la melhor do que você."
+					~set mem_anemoneVace_namecalling // can be used as evidence to break them up
+					~set mem_fight_vace++
+					
+					Vace explode em gargalhadas, segurando o estômago. Alguns soldados se viram e olharam.
+					
+					"Hah! Conte outra, [Name]."
+					
+					-
+					
+					Quando você não responde, ele para de rir e se aproxima, ficando de repente com uma expressão séria. "Como eu não acredito na audácia que você tem, vou fingir que não ouvi isso. A Nemmie pode ser uma mulher problemática, mas ela é _minha_ mulher problemática. Você pode _ter_ ela... quando eu _terminar_ com ela."
+					
+					> question
+			
+			*** "Porque ela merece algo melhor."
+				~set mem_fight_vace++
+				
+				Vace bufa, batendo a mão na mesa. "Hah! Melhor do que eu? _Aqui?_ Não é provável, meu amigo."
+				
+				-
+				
+				Ele para de rir e se inclina, ficando de repente com uma expressão séria. "Por causa da audácia que você demonstra, vou fingir que não ouvi isso."
+				
+				> question
+				
+			*** "Porque você merece o melhor."
+				~ifd skill_persuasion > 30
+				~set mem_anemoneVace_anemoneDumped
+				~set !mem_anemoneVace_date
+				~set mem_anemoneVaceBreakup
+				~call cheevo(love_break_up_anemone_vace)
+			
+				Você solta uma risada alta, depois se recosta e pondera suas palavras. "Sim, acho que sim", ele diz, lentamente. "Mas ela é _muito_ boa na cama. Uma verdadeira pantera. Tem algo nas pessoas que passaram por dificuldades..."
+					
+				Ele beija os dedos.
+				
+				-
+				
+				"Você está certo", ele continua. "Para ser honesto, a Nemmie só é um peso morto. Ela é incrivelmente grudenta, sempre gritando comigo por coisas bobas. Sim, eu e ela... estamos fadados ao fracasso."
+				
+				Ele abre seu dispositivo de comunicação e envia uma mensagem rápida para [=mem_anemoneNick], marcando um encontro para mais tarde.
+				
+				> question
+				
+			*** "Porque _eu_ te amo."
+				~ifd skill_persuasion > 20
+				~if mem_relationship != monogamous
+				// don't show such a brash option unless you flirted earlier
+				~if mem_flirt_vace
+				
+				A boca de Vace se contorce em diversão. "Não acredito", ele diz. "Vocês, garotos da colônia... vocês realmente estão obcecados por esse soldado, hein?"
+				
+				Ele se inclina para frente, invadindo seu espaço. "Olha, eu e a Nemmie... nós temos algo especial. E ela sabe como me tratar bem, se você entende o que eu quero dizer. Mas, se você realmente quer fazer parte disso... você sempre pode ser minha acompanhante."
+				
+				**** "Sim... isso parece bom."
+					~set mem_date_vace
+					~set hog_love_vace
+					~set mem_relationship = monogamous
+					~set mem_anemoneVace_cheat
+				
+					"Entendeu?", Vace ronrona. Ele desliza a mão pelo seu braço e te puxa para que você se levante. "Vamos. Vamos sair daqui... e você pode me mostrar o quanto realmente me ama."
+					
+					-
+					
+					~set bg = darkness
+					
+					Você acompanha Vace saindo da guarnição e retornando aos seus aposentos.
+					
+					Isso... é o que é o amor, certo?
+					
+				**** "Não... não é isso que eu quero."
+					~set mem_anemoneVace_proposition // can be used as evidence to break them up
+				
+					Vace encolhe os ombros. "Tudo bem. Acho que você não me ama de _verdade_."
+					
+					> question
+				
+		** "Precisamos conversar sobre o nosso relacionamento."
+			~if mem_date_vace && !var_date && !var_anemone
+			~set var_date
+			~set var_second
+		
+			Vace cruza os braços e se recosta na cadeira, fixando um olhar severo em você. "Isso vai ser interessante."
+			
+			*** "Nós _terminamos,_ seu idiota."
+				= breakup
+				~set !mem_date_vace
+				~set love_vace = 0
+				~set mem_relationship = single
+			
+				Vace te encara fixamente por alguns segundos, visivelmente atônito.
+				
+				Eventualmente, ele balança a cabeça e bufa. "Tanto faz. Você é um fracassado, de qualquer forma", ele zomba. "Você não vai encontrar ninguém melhor do que eu nesta colônia miserável."
+				
+				> question
+			
+			*** "Não se pode aterrorizar as pessoas dessa maneira."
+			
+				As _sobrancelhas_ dele sobem em direção à _linha do cabelo_. "_O quê?_" ele diz, incrédulo. Ele se inclina para frente e pega sua mão, colocando a outra em sua bochecha. "Amor, eu nunca te machucaria... nunca, em um milhão de anos, eu prometo."
+				
+				**** "Tudo bem... desde que você prometa..."
+				
+					"Claro", Vace garante. "Dediquei toda a minha vida a proteger as pessoas que amo. E você, meu bem, é uma delas."
+					
+					> question
+				
+				**** "Eu não consigo confiar em você... Quero terminar."
+					> breakup
+				
+			*** "Se você _alguma vez_ ousar me tocar..."
+				~ifd skill_bravery > 50
+				
+				Você diz a Vace que, se ele te tocar, ele deveria te matar de uma vez, ou você vai deixá-lo tão machucado que ele nem vai reconhecer o próprio rosto.
+			
+				Vace te encara por alguns segundos, com uma expressão vazia, claramente surpreso com sua sinceridade.
+				
+				"Meu Deus, soldado", ele diz finalmente, um sorriso lento se espalhando por seu rosto. Ele ajeita a calça. "Você não pode dizer coisas assim na sala de estar. Isso é conversa para o quarto."
+				
+				-
+				
+				Ele se aproxima. "Para constar... dediquei toda a minha vida a proteger as pessoas que amo. E você, meu bem, é uma delas. Se você não começar nada, nada acontecerá."
+				
+				> question
+					
+		** "Eu quero que você resolva as coisas com o Rex."
+			~if story_rex6Vace
+			~if once
+			
+			Você bufa. "Não, de jeito nenhum", ele diz. "Aquela nave espacial já foi lançada."
+			
+			*** "Bem... você poderia se desculpar."
+				~ifd skill_persuasion >= 50
+				
+				"Tudo bem", Vace diz com desdém. "Mas apenas se _ele_ se desculpar por ser um covarde pretensioso."
+				
+				> question
+			
+			*** "Sim, você provavelmente está certo."
+				> question
+				
+		** "É hora de trabalhar nos seus problemas de raiva."
+			~ifd skill_empathy > 30
+			// same conversation is in vaceAnemoneDumped
+			~if !mem_vace_therapy
+			~set var_second
+			
+			> angerIssues
+			
+		** "Você não pode simplesmente ser rude com as pessoas."
+			~if once
+			~set var_second
+		
+			Você bufa. "Com quem você pensa que está falando? Sou a Vace, querida."
+			
+			Ele flexiona o bíceps e faz um gesto para você. "Por aqui, eu faço o que quero."
+			
+			-
+			
+			Bem, isso... provavelmente poderia ter sido melhor. Mas, considerando tudo, poderia ter sido muito pior.
+			
+			> question
+			
+		** Não, já terminamos por aqui.
+			~if var_second
+	
+	*= angerIssues
+		// same conversation is in vaceAnemoneDumped except very end
+		
+		Ele franze a testa para você. "Eu não tenho _problemas de raiva_, seus idiotas", ele resmunga. "Na verdade, essa colônia é muito fraca. Todos vocês estariam mortos há muito tempo se não fosse pelos meus... _problemas de raiva_."
+	
+		** "Não se trata de lutar, Vace."
+		
+			Você diz a ele que o problema é a forma como ele trata as outras pessoas.
+		
+			"Como assim?", pergunta Vace.
+			
+			*** "Assim como eles controlam as pessoas através do medo."
+			
+				O rosto de Vace fica vermelho, e ele fecha o punho. "Não se pode confiar em ninguém", ele diz, mostrando os dentes. "Eventualmente, todos vão ou te machucar, ou morrer antes de poderem." Como a Nemmie.
+				
+				**** "E como seu pai?"
+					~set left = vace_angry
+				
+					"_Idiota_", Vace engasga. "Entrando aqui, _estúpido_... me analisando psicologicamente. Me derrubando quando eu já estou no chão. Quem você pensa que é, seu _imbecil_?!"
+					
+					***** "Eu sou alguém que se importa com você, Vace."
+						// in a couple weeks you'll get a message saying thanks
+						~set mem_vace_therapy // 1/2 of what's needed for them to reconcile
+						~set left = vace_sad
+					
+						A expressão severa de Vace se desfaz, e ele volta a observar os trainees. "Eu... não... preciso que ninguém se _importe_ comigo", ele consegue dizer.
+						
+						"Eu sou um _herói_", ele diz, endireitando-se e alcançando sua altura máxima. "Não preciso que vocês me protejam."
+	
+						// only in vace9Mean not vaceAnemoneDumped
+						> question
+			
+=== vace10Ultimate ==============================================
+	~if chara = vace
+	~if love_vace >= 100
+	~if age >= 17
+	// can be reached by convincing him to dump her, her to dump him, or by enticing him to cheat on her in vaceFight or vace9Mean
+	// you may or may not be dating him
+	~if !mem_anemoneVace_date
+	// need to know that Vace broke Rex's arm, from vace8Past or rex9Vace2
+	~if mem_truth_vaceRex
+	// vaces works on himself if you talk to him about Rex in vace9Mean, or if you console him in vaceAnemoneDumped
+	~if mem_vace_therapyComplete
+		
+	~set bg = sportsball
+	~set left = vace_happy
+	
+	"[Name]", diz Vace, assentindo com a cabeça enquanto carrega seu rifle de plasma. "Eu ia apenas projetar uma imagem holográfica para você."
+	
+	Ele guarda seu equipamento e se vira para lhe dar um tapinha no ombro. "Venha comigo. Quero conversar com você sobre algo."
+	
+	Ao sair, você percebe que [=mem_anemoneNick] está tentando não te observar do outro lado da base.
+	
+	-
+	~set bg = otherQuarters
+	~set left = vace
+	
+	Você entra nos aposentos de Vace, cujas paredes e prateleiras ainda estão cobertas de mapas estelares e outros objetos relacionados ao espaço. Ele faz um gesto para que você se sente. "Eu... então, hum. Bem, você sabe. Depois que você me chamou a atenção antes, sobre meus, uh, problemas de raiva... eu comecei a trabalhar nisso."
+	
+	"A empresa Congruence tem esse aplicativo de terapia. Não é perfeito, mas eu tenho seguido os exercícios e... droga, agora está tudo tão claro. Você estava certa."
+	
+	-
+	
+	Você acena com a cabeça, e Vace suspira, passando a mão pelo rosto. "Ainda me sinto muito desconfortável em falar sobre isso", ele murmura. "Mas você é a única pessoa que entende o que é. Você tem sido um verdadeiro amigo, mesmo que eu tenha sido um completo desastre."
+	
+	"Tenho percebido muitas coisas sobre mim mesmo. Sobre a forma como fui criado, e... como isso me afetou, e como eu permiti que isso afetasse outras pessoas. Como o Rex, e... a Nemmie."
+	
+	-
+	
+	Ele se encolhe. "Droga, eu realmente estraguei tudo com a Nemmie."
+	
+	-
+	=startOptions
+	
+	Vace mergulha em um silêncio contemplativo, mexendo em um dispositivo fixado em seu braço protético.
+	
+	* "Queremos falar sobre a Anêmona?"
+		~if once
+		~set var_anemone
+	
+		"Não", Vace murmura, e então suspira. "Sim. Cara, que droga, eu não sei. É muito doloroso pensar nisso, mas... é exatamente isso o problema. Não importa o quão ruim eu me sinto, para ela é mil vezes pior. Eu transformei a vida dela em um inferno."
+		
+		Ele faz uma careta. "Eu... quer dizer... eu _disse_ a ela que a amava, mas... pensando bem... ela me irritava muito. Eu achava que era por causa dela, que ela estava sendo fraca, carente ou desrespeitosa com alguma coisa... mas a verdade é que tudo era culpa minha. Eu era o idiota."
+		
+		[if mem_anemoneVace_cheat]
+			"E, para piorar tudo, _traí_ a ela também", ele diz, com amargura. "Eu ficava constantemente dizendo a ela como ser melhor, como ser o que eu achava que queria, e então isso nem sequer importou – eu simplesmente fiz o que quis? Que droga eu estava pensando?"
+		[elseif mem_anemoneVace_vaceDumped]
+			"Ela fez bem em me deixar," diz Vace, com amargura. "Eu fiquei tão furioso com ela depois, mas, sabe o que? Que bom que ela fez isso. Eu precisava disso."
+		[end]
+
+		** "Ela vai ficar bem."
+		
+			"Sim," responde Vace. "Ela é muito forte, apesar de tudo o que eu fiz para tentar prejudicá-la e fazê-la se sentir mal."
+			
+			>! anemoneContinue
+			
+		** "Sim, você _era_ uma pessoa desagradável."
+		
+			"Não precisa enfatizar isso", resmunga Vace.
+			
+			>! anemoneContinue
+			
+		** "Você está repensando nossa relação?"
+			~if mem_date_vace
+			~if mem_anemoneVace_cheat
+			
+			Você está em silêncio há muito tempo.
+			
+			*** "...Você?"
+			
+				"Droga, quer dizer... talvez", responde Vace, finalmente. "Caramba, [Name], você é muito atraente. Foi na primeira vez que nos encontramos?"
+				
+				Ele emite um som de animal, como se estivesse expressando satisfação, depois suspira e balança a cabeça, deitando-se na cama com as mãos cobrindo o rosto.
+				
+				"Eu simplesmente odeio a maneira como ela me olha", ele diz. "Isso me lembra que estou preso aqui. É como se esperassem que eu ficasse aqui e interpretasse o papel de um _colono feliz_."
+
+				>> startOptions
+		
+		**= anemoneContinue
+
+			"É como se ela me lembrasse de que estou presa aqui, sabe? Como se eu fosse obrigada a ficar e interpretar o papel de uma _colona feliz_. Eu acabei descontando isso nela... mas não era culpa dela."
+			
+			>> startOptions
+		
+	* "Queremos falar sobre o Rex?"
+		~if once
+		~set var_rex
+		
+		"Por que não? Você já falou comigo sobre ele", responde Vace, e então suaviza o tom. "Droga, desculpa. Acho que eu realmente não quero falar sobre isso."
+		
+		Ele suspira. "Eu era só um garoto quando quebrei o braço dele, mas... eu era velho o suficiente para saber o que estava fazendo. Eu fiz de propósito, porque... porque eu o odiava. Eu odiava como era fácil para ele. As pessoas simplesmente _gostavam_ dele. Então, fazer com que as pessoas se voltassem contra ele... me fez sentir melhor. Como se talvez eu fosse melhor do que ele, porque as pessoas gostavam mais de mim, ou algo parecido."
+
+		-
+		
+		Ele ri de forma vazia e balança a cabeça. "Caramba, ele é persistente. É preciso respeitar isso", ele acrescenta, em voz baixa. "Ele conseguiu encontrar uma maneira de ser feliz, mesmo que eu não tenha facilitado as coisas para ele."
+		
+		"Não sei de onde ele tirou a força para me perdoar por ter tornado a vida dele um inferno, mas ele é uma pessoa melhor do que eu. Isso é heroísmo de verdade."
+			
+		>> startOptions
+		
+	* "Por que você acha que fez isso?"
+		~if var_anemone && var_rex
+		
+		Vace suspira. "Nossa, é exatamente isso que o aplicativo idiota continua perguntando. Por que eu acho que fiz isso, por que eu acho que fiz aquilo."
+		
+		Ele fica em silêncio novamente e estende a mão sobre o lençol. "Eu pensei que talvez eu tenha feito isso por causa do meu pai. O clichê, certo? O garoto intimida outros garotos porque o pai dele o maltratava."
+		
+		-
+		
+		"Mas não é tão simples assim", continua Vace, sem olhar nos seus olhos. "Eu não nasci em algum lugar utópico, como você - eu nasci porque eles sabiam que precisariam da próxima geração de soldados para lutar..." ele gesticula ao redor, "...contra o que quer que encontrássemos do outro lado do buraco de minhoca."
+		
+		Ele ri. "É uma situação complicada, sabe? Criar uma geração inteira de crianças e dizer a elas que elas serão soldados, fazendo parecer que é a coisa mais legal do mundo. O que eu ia fazer? Abandonar a nave? E ir para onde? Para Júpiter?"
+		
+		-
+		
+		"Quer dizer," ele acrescenta, gesticulando com as mãos, "eu já era um sujeito complicado, não me entendam mal. Eles precisavam de um garoto forte para manter os outros sob controle, para ensiná-los a seguir ordens. Mas, quando chegamos, isso não funcionou com vocês, crianças da colônia. Vocês foram criados em liberdade."
+		
+		Suas mãos se fecham em punhos. "Eu senti... raiva. Uma raiva terrível por vocês, colonizadores, não terem seguido as regras. _Vocês_ tiveram que estar errados, porque eu não queria acreditar que _eu_ fui criado de forma errada."
+		
+		** "Você vai deixar de ser soldado?"
+			~set left = vace_happy
+		
+			"Que absurdo!" Você ri, uma risada genuína. "[Name], estamos em um _planeta alienígena_ que está _ativamente tentando nos matar_. Se algo, eu vou ser _ainda mais_ um soldado."
+			
+			"Eles me treinaram para ser bom em uma coisa: eliminar aqueles seres alienígenas com extrema violência. Seria um desperdício não usar meus talentos."
+			
+			> cleanup
+			
+		** "Eu acredito em você."
+			~set left = vace_happy
+		
+			Vace acena com a cabeça e lhe oferece um pequeno sorriso. "Obrigado, [Name]. Você realmente me deixou muito desconfortável com isso, seu sargento implacável."
+			
+			"Eu sou um soldado", ele acrescenta, com orgulho. "Eles me treinaram para ser bom em uma coisa: destruir meus inimigos. Mas, se vou ter que ficar preso aqui por toda a minha vida, preciso descobrir como fazer amigos também."
+			
+			> cleanup
+			
+		** "Estou orgulhoso(a) de você, meu(minha) amor."
+			~if mem_date_vace
+			~set left = vace_happy
+			
+			Vace acena com a cabeça e pega sua mão. "Obrigado, [Name]. Você realmente me pressionou muito sobre isso, seu sargento implacável."
+			
+			"Eu sou um soldado", ele acrescenta, com orgulho. "Eles me treinaram para ser bom em uma coisa: destruir meus inimigos. Mas, se vou ter que ficar preso aqui por toda a minha vida, preciso descobrir como fazer amigos também."
+			
+			> cleanup
+			
+		** "Tenho algo a confessar..."
+			~if mem_relationship != monogamous
+			~set mem_flirt_vace // for the icon
+			~set left = vace_happy
+			
+			Você se aproxima um pouco mais de Vace, e os olhos dele se arregalam. "O que... espere, [Name] – sério? Depois de eu ter contado toda aquela história complicada sobre meu passado, você ainda quer ficar comigo?"
+			
+			*** "Eu também pude acompanhar o seu crescimento como pessoa."
+			
+				Você diz a Vace que você se sente inspirado por ele e que compartilha do desejo dele de ver uma Vertumna pacífica, sob o controle de seres humanos.
+				
+				Você está sem palavras.
+				
+				-
+				
+				~set mem_date_vace
+				~set hog_love_vace
+				~set mem_relationship = monogamous
+				
+				
+				"Eu... eu não sei, [Name]", ele diz, após um tempo. "Eu não sei se consigo... ser bom. Não depois do que eu..."
+				
+				Você se aproxima e o beija. Após alguns segundos de surpresa, Vace segura seu rosto com as duas mãos e retribui o beijo, de forma apaixonada.
+				
+				-
+				
+				"Você é o cara mais corajoso que eu conheço", ele diz, quando vocês finalmente se despedem.
+			
+				> cleanup
+				
+			*** "Então, a resposta é não?"
+			
+				Você sorri tristemente. "Eu preciso trabalhar em mim mesmo", ele diz. "Sem querer ofender, [Name], mas não acho que você seja bom para mim, neste momento. Preciso colocar a minha vida em ordem."
+			
+				> cleanup
+				
+	*= cleanup
+		~set card = vace3
+		~set mem_vaceRedeemed
+	
+		Você conversa por um tempo, cercado por diagramas e modelos de naves espaciais que decoram seu pequeno espaço.
+		
+		[if mem_endAstronaut]
+			"Então", ele pergunta, "você ainda acha que um dia nós dois deveríamos deixar este lugar?"
+		[else]
+			"Então", ele pergunta, "ainda acham que sonhar em voltar a explorar o espaço é uma ideia tola?"
+		[end]
+		
+		"As estrelas sabem que eu só consigo estragar tudo por aqui. Talvez exista uma segunda chance... ou uma terceira, ou uma quarta."
+		
+		** "Eu voltaria para o espaço com você."
+			~set mem_endAstronaut = true
+			
+			Ele sorri. "Eu sei que isso provavelmente nunca vai acontecer de verdade, mas obrigado por me dar essa esperança. Quem sabe, talvez um dia..."
+			
+		** "Você deveria se concentrar na vida aqui embaixo."
+			~set mem_endAstronaut = false
+			
+			"Você está certo", ele suspira, pela enésima vez naquela noite. "É hora de eu me livrar dessas bobagens infantis e começar a viver neste planeta, em vez de ficar preso na minha própria cabeça."
+			
+			-
+			~set charas = none
+			~set speaker = vace
+		
+			Você ajuda Vace a embalar seus objetos relacionados ao espaço e a levá-los para a estação de reciclagem. Ele joga tudo fora sem demonstrar nenhum remorso, exceto por uma última coisa: uma foto do seu pai com o traje espacial.
+		
+			"Até logo, seu idiota", ele disse, antes de jogar o objeto no ralo.
+	
+	
+/******************************************************************************* }*/
+/** Vace - Low Priority ***********************************************************/
+/******************************************************************************* {*/
+
+=== vaceRepeat ==============================================
+	~if chara = low_vace
+	~if repeat
+	
+	[if season == glow]
+		[if random!]
+			Ele franze a testa. "Se vocês sempre sabiam que os ataques estavam por vir durante o período de atividade, por que a Stratos não estava melhor preparada? Isso é simplesmente bom senso."
+			
+		[else if age == 15]
+			Você olha para o céu escuro com desconfiança. "Isso dura _um mês inteiro?_" ele pergunta. "E então você diz que um monte de animais atacam?"
+			
+		[else if age >= 15 && age <= 16]
+			"Estou preocupado com um ataque?" Ele dá de ombros. "Não. Nós ficaremos bem. O governador cuida disso. E o mais importante... nós temos explosivos. Eu gostaria de ver aqueles idiotas de animais alienígenas vencerem isso."
+			
+		[else if age >= 17]
+			Vace está encostado na parede da guarnição, parecendo totalmente relaxado. "Se o último ataque Glow servir de referência, este vai ser moleza", ele diz. "Claro, ainda estou treinando como todo mundo, mas..."
+		
+		[end]
+	
+	[else if call_loveSubtract(rex, vace) > 4]
+	
+		[if random!]
+			"Você e o Rex são bons amigos, não é?", pergunta Vace, observando você de cima a baixo. Ele parece não gostar do que vê. "Eu não recomendaria que você contasse isso para todo mundo... pode não ser muito bom para você. É só um conselho de amigo."
+			
+		[else]
+			Você vê Vace conversando com um pequeno grupo de outros soldados e se aproxima para ver o que está acontecendo. Vace lhe lança um olhar frio ao se aproximar. "Se você está procurando por Rex, não vai encontrá-lo aqui", ele diz, e os outros soldados soltam risadinhas como se estivessem compartilhando alguma piada particular. "Você deveria procurar na parte de trás. Ou talvez nos alojamentos individuais."
+			
+		[else]
+			Vace parece exasperado com sua presença. "Ei! É o amiguinho do Rex", diz ele, carrancudo. "Saia daqui antes que eu tenha que mandar uma mensagem para ele dizendo que não quero que sua pequena gangue de idiotas deixe minha guarnição com mau cheiro."
+			
+			Ele estala os dedos. "Você não vai gostar da minha escolha de ferramenta."
+	
+		[else]
+			Você está a apenas dois cliques de ser completamente ignorado. "Se você gosta tanto dele, vá incomodar o Rex", ele responde, irritado. "Mas não acredite em nada que ele diga sobre mim. Você não conhece a história completa, e ele mentirá para qualquer um para se colocar em uma posição melhor."
+			
+		[else]
+			"A menos que vocês estejam aqui porque perceberam que o Rex é um covarde idiota que prefere se divertir a defender sua própria casa, saiam da minha frente", rosnou Vace. "Não tenho tempo para pessoas fracas e inúteis como ele, e no momento, isso inclui vocês."
+			
+		[else]
+			"Olha, é o amiguinho do Rex", diz Vace, cruzando os braços. "Então, me impressione. Por que eu deveria me importar com o que você tem a dizer?"
+			
+		[else if mem_date_rex]
+			Vace te olha de quase a mesma maneira que você imagina que ele olharia para um pedaço de esterco de vaca flutuante preso à sua bota. "Mais um dos cachorrinhos apaixonados do Rex", ele zomba. "Dá para perceber pelo cheiro de cachorro molhado."
+			
+		[end]
+
+	[else if age == 15]
+	
+		[if random!]
+			Vace está parado perto da estação espacial danificada, com as mãos nos quadris, observando a colônia. "Droga", ele diz, com um sorriso irônico. "Vocês viviam assim? Que bom que nós estamos aqui agora."
+		
+		[else]
+			"Sem comida, sem armas, sem defesas..." Vace diz, cruzando os braços. "Não é surpresa que vocês quase foram destruídos. Não sei o que eu esperava, mas imaginei que seria algo melhor do que isso." 
+			
+			"Não se preocupe", ele continua. "Estamos aqui agora. Podemos protegê-la."
+		
+		[else]
+			"Então, o que você faz _para se divertir_ aqui?", Vace pergunta, olhando ao redor. "É um pouco... isolado, não é? Uma pequena colônia no fim do mundo, em uma extremidade de um buraco de minhoca... Não espero _grande coisa_. Vocês jogam cartas? Dardos? Não?"
+			
+			Ele suspira.
+			
+		[else]
+			"Eu sei que vocês não precisam saber disso, mas eu sou uma pessoa importante", diz Vace. "Sim, esta é a minha primeira vez neste planeta, mas entre os outros recrutas? Todos me ouvem. Então, se vocês querem causar uma boa impressão nos outros, vocês deveriam tentar me impressionar primeiro."
+			
+			Ele te observa de cima a baixo. "A palavra-chave aqui é 'tentar'."
+		
+		[else if season == wet]
+			Vace olha para a chuva torrencial com uma expressão de descontentamento. "Hum," ele diz. "Quando nos disseram que precisávamos nos preparar para todas as condições climáticas após deixarmos o navio, eu não esperava... isso. Isso é terrível. Como é possível fazer qualquer coisa nessa situação?"
+			
+		[end]
+		
+	[elseif age == 16]
+	
+		[if random!]
+			Ele aponta a arma, um cortador de plasma adaptado. "Não se preocupe", ele diz. "Eu sei como usar isso. Você está segura comigo."
+		
+		[else]
+			"No antigo planeta Terra, os guerreiros eram reverenciados", diz Vace. "Os espartanos, os vikings, os celtas, os hunos... todas as grandes civilizações surgiram e desapareceram com base na força e nas fraquezas de seus guerreiros."
+			
+			Ele gesticula ao redor, indicando a guarnição. "Nós somos o futuro da classe guerreira", ele continua, com orgulho. "Tudo o que fazemos aqui honra aos nossos ancestrais e a toda a humanidade."
+			
+		[else]
+			"Eu ouvi dizer que este lugar já foi um campo de esportes," diz Vace. "Eu nunca joguei. Era divertido? Parece que era um bom exercício... e, se formou jogadores de destaque como Anemone, então era muito bom para treinar as pessoas a proteger a colônia."
+			
+		[else]
+			Você encontra Vace enquanto ele faz uma pausa nos treinos. "Você viu isso?", ele pergunta, dando um longo gole em sua cantimplora. "Quase fui humilhado pela Anemone. Caramba, cara, ela consegue me derrotar a qualquer momento."
+			
+			Ele assobia, depois solta uma risadinha. "Consegui, no fim das contas, mas que luta. Admiro uma mulher que sabe se defender."
+			
+		[else]
+			Vace está falando com você quando o som de Rex e Nomi brincando nas proximidades se torna distrativo. "Eles são como crianças," ele resmunga. "Supomos deixar de lado coisas infantis quando entramos no programa de educação, mas esses dois..."
+			
+			Ele enruga o lábio e suspira. "Eles nunca sequer tentaram se integrar. Falta disciplina a eles. Sei que parece que estou sendo muito rígido, mas é a verdade: essa colônia _precisa_ de disciplina, ou não sobreviverá. Se todos agíssemos daquela maneira, estaríamos mortos até o próximo ano."
+			
+		[else]
+			Vace olha para a colônia com um semblante presunçoso. "Eu cheguei ao topo da hierarquia no Helio," ele diz, "e não tenho medo de fazer isso de novo aqui. Esta colônia precisa de um braço militar forte, e como a maior parte do Comando morreu ao atravessar o buraco de minhoca, bem..."
+			
+			Ele encolhe os ombros. "Estou apenas dizendo que existe poder ao alcance. E eu sou alguém que consegue o que quer."
+			
+		[else if season == quiet]
+			"Não acredito que _aquilo_ era o que vocês estavam todos preocupados", diz Vace, incrédula.
+			
+			"Pela forma como algumas pessoas estavam falando sobre os ataques, eu estava esperando alienígenas do tamanho de naves espaciais, cuspindo ácido de suas bocas e causando destruição em massa", ele ironiza. "Será que foi realmente isso que quase destruiu a colônia da primeira vez?"
+			
+		[else if season == pollen]
+			Vace olha com desdém para um grupo de colonos que passam, e que estão usando máscaras faciais. "Claro, pode ser aceitável para civis", ele diz, "mas eu fico treinando e me exercitando o dia todo sob o calor, e mal consigo respirar com essa coisa na cara."
+			
+			Vace gesticula para si mesmo: "_E_ estou em ótima forma, então não é como se eu realmente fosse ficar doente. Não preciso usar máscara... Não tenho medo de algum pólen idiota. Está tudo bem."
+			
+		[end]
+		
+	[elseif age == 17]
+	
+		[if random!]
+			Você está em pé ao lado de um grupo de companheiros soldados. Não é possível ouvir a conversa deles, mas pelos gestos, parece que estão falando sobre explosões e, provavelmente, sobre alienígenas. Todos estão rindo, e um dos soldados dá um tapa nas costas de você.
+			
+			Vace chama a atenção e faz um gesto para que você se aproxime. "Nós estávamos justamente falando sobre isso, sabe, sobre reconquistar a natureza para os humanos", diz Vace. "É incrível. É o que viemos fazer."
+			
+		[else]
+			Ele bate forte nas suas costas. "Avança! Mais um dia protegendo a colônia! Aqueles seres vão se arrepender de terem saído daquela lama primordial."
+			
+		[else]
+			"_Finalmente_, nós vamos realmente fazer o que temos treinado", diz Vace, esticando os braços sobre o peito e sacudindo as mãos. Ele salta nas pontas dos pés. "Eu e meus homens, vamos devastar aquela terra. Esperem só – em uma geração, não haverá vestígios deles. Apenas a humanidade, no topo da cadeia alimentar, como deveríamos estar."
+			
+		[else]
+			Você e alguns outros soldados estão em um círculo informal, conversando e brincando. Você vê Vace fazer um gesto exagerado, imitando um cachorro, e depois um gesto _muito_ mais obsceno, e os outros soldados começam a rir de forma maliciosa.
+			
+			Vace enxuga as lágrimas de alegria de seus olhos e o cumprimenta. "Olá, [Name], tenho uma piada para você", ele diz. "O que é cinza, peludo e fácil de engolir?"
+			
+		[else]
+			"Não há mais tempo para brincadeiras", diz Vace, colocando a mão na arma que carrega. "Ou você está conosco, caçando animais perigosos, ou está em casa, protegendo as defesas, ou está realizando algum trabalho especializado para apoiar o esforço de guerra, ou está gerando a próxima geração de guerreiros. Se você estiver fazendo qualquer outra coisa, está desperdiçando recursos."
+			
+		[else]
+			"O bairro de Helio era um bom lugar para crescer", diz Vace, pensativamente. "As crianças precisam de disciplina e rotina... até mesmo os rebeldes precisam ser integrados à sociedade primeiro. Caso contrário, somos apenas um bando de elementos instáveis, que se espalham como um câncer por onde passam."
+			
+			Vace fecha o punho. "Não há limites para o que um grupo de pessoas disciplinadas e focadas pode alcançar. Podemos superar qualquer desafio, se trabalharmos juntos."
+			
+		[else if mem_anemoneVace_date]
+			"A Anemone é uma verdadeira força da natureza", diz Vace, observando [=mem_AnemoneNick] treinar com outro soldado. "Ela é apaixonada, dedicada e leal..."
+			
+			Vace cruza os braços e sorri. "Assim que a vi, soube que ela precisava ser minha. É claro que ela sentiu o mesmo."
+			
+		[else if mem_anemoneVace_date && love_anemone >= 50] 
+			"Se você estava pensando em tentar se aproximar da Nemmie, repense isso", diz Vace. "Ela é _minha_ namorada, e não gosto que as pessoas a importunem."
+			
+		[else if mem_date_rex]
+			Vace te olha de quase a mesma maneira que você imagina que ele olharia para um pedaço de esterco de vaca flutuante preso à sua bota. "Mais um dos cachorrinhos apaixonados do Rex", ele zomba. "Dá para perceber pelo cheiro de cachorro molhado."
+			
+		[else if mem_tammyPregnant]
+			"É uma coisa maravilhosa, saber que haverá crianças aqui", diz Vace, com uma expressão incomum de ternura. "É por isso que lutamos... para proteger o futuro das famílias. É importante que todos se lembrem disso."
+			
+			Vace cruza os braços e coça o queixo. "Eu gostaria de ter uma família um dia, acho."
+			
+		[else if season == dust]
+			Ele se aproxima correndo, com o suor escorrendo do rosto por causa do exercício no calor. "Está quente o suficiente para você?", ele brinca, puxando a camisa para limpar o rosto. "É complicado treinar na superfície do planeta em vez de em uma nave. Fica cada vez mais quente."
+		
+		[end]
+		
+	[elseif age == 18]
+	
+		[if random!]
+			"Ei, [Name]", ele diz, batendo nas suas costas. "Veio ver como os verdadeiros heróis treinam? É impressionante, tenho que admitir."
+			
+			Ele observa a guarnição com um verdadeiro orgulho. "Se existem pessoas que trabalham mais arduamente nesta colônia, eu ainda não as conheci."
+			
+		[else]
+			"Certifique-se de dormir o suficiente e monitore sua hidratação e nutrição", diz Vace. "É importante garantir que seu corpo esteja em ótima condição. Se você não cuidar dele, não pode esperar que ele funcione bem quando for necessário."
+					
+		[else]
+			Vace e alguns de seus amigos estão participando de uma competição para ver quem consegue desmontar e remontar seus rifles a laser mais rapidamente. Vace os supera com facilidade, celebrando sua vitória.
+			
+			"_Sim!_" ele exclama. "Você não consegue vencer o Vace, meu!"
+
+		[else]
+			"Estou olhando para o céu – quase como se estivesse atravessando-o, para ver as estrelas que estão além. Não sei quem eu seria se não fosse um soldado", ele diz. "Isso é tudo o que eu conheço. Era tudo o que eu queria ser quando era criança. Mas, às vezes, parece... cara, talvez essa pequena colônia seja muito _pequena_ para alguém como eu, sabe?"
+			
+			Ele ri. "Bem, pelo menos este lugar precisa de heróis agora. É bom ser útil."
+			
+		[else]
+			Vace se afasta da formação do restante do grupo e corre até ele. "O que aconteceu, [Name]?", ele pergunta, limpando a testa. "Alguém precisa de mim?"
+			
+		[else if love_vace >= 50]
+			Vace está conversando com alguns outros soldados do Helio, mas ele te chama e coloca o braço em volta dos seus ombros. "Esse garoto," ele diz, "[eles são|ela é|ele é] vai longe. Um verdadeiro exemplo do que essa colônia pode realmente _fazer_."
+			
+			Ele bate nas suas costas. "O que você precisa, [Name]?"
+			
+		[else if love_cal >= 60]
+			Ele acena com a cabeça ao me ver me aproximar. "Te vi com o Cal outro dia", ele diz, com um tom aparentemente despreocupado. "Não é uma atitude inteligente por aqui. As pessoas podem pensar que você é tão covarde quanto ele, e isso não vai te ajudar em nada."
+			
+			Ele encolhe os ombros e volta a observar os outros soldados. "Só um conselho amigável: não ande com pessoas que não valem a pena."
+
+		[else if love_rex >= 60 && !mem_vaceRex_reconciled]
+			Vace o observa com uma expressão cuidadosa enquanto você se aproxima. "Você está se aproximando bastante do Rex", ele diz. "Só estou avisando... tenha cuidado com isso. As pessoas não gostam muito dele por aqui."
+			
+		[else if mem_vaceRex_reconciled]
+			Você vê Vace conversando com um grupo de soldados e consegue ouvir apenas o final da conversa:
+			
+			"...e se eu vir qualquer um de vocês importunando-o novamente, vão se ver com meus punhos. Ele é um idiota, mas é o nosso idiota. É nosso dever proteger todos na colônia... até mesmo ele."
+			
+			Os soldados assentem e se dispersam, e Vace suspira e se vira para você, esfregando a ponte do nariz. "Oh, [Name]", ele disse. "Não te vi por aqui. O que você precisa?"
+			
+		[else if mem_date_rex && !mem_vaceRex_reconciled]
+			Vace te olha de quase a mesma maneira que você imagina que ele olharia para um pedaço de esterco de vaca flutuante preso à sua bota. "Mais um dos cachorrinhos apaixonados do Rex", ele zomba. "Dá para perceber pelo cheiro de cachorro molhado."
+
+		[else if mem_date_vace]
+			Vace se afasta dos soldados mais jovens que estava supervisionando e te pega, girando você. "Oi, querida", ele diz, e te beija apaixonadamente. Alguém grita e faz barulho perto de vocês, mas Vace apenas sorri. "Ignore esses caras. O que está acontecendo?"
+		
+		[else if mem_anemoneVace_date]
+			[=mem_AnemoneNick] e Vace estão tirando um tempo juntos. Vace diz algo e ambos riem, mas quando [=mem_AnemoneNick] responde com uma piada própria, a expressão de Vace se torna completamente neutra.
+			
+			Você está muito longe para ouvir, mas pode perceber, pela forma como a linguagem corporal de [=mem_AnemoneNick] muda, que ela está se desculpando profusamente por algo. Vace a ignora e vai embora, e então ele esbarra em você.
+			
+			"O que _você_ quer?" Vace pergunta, com uma calma total e perturbadora.
+		
+		[else if mem_anemoneVace_date && love_anemone >= 60] 
+			"Se você estava pensando em tentar se aproximar da Nemmie, repense isso", diz Vace. "Ela é _minha_ namorada, e não gosto que as pessoas a importunem."
+			
+		[else if mem_date_anemone]
+			"Ouvi dizer que você está namorando a Nemmie agora", diz Vace, mal te olhando. "Que bom. A Nemmie pode ser bem difícil às vezes, mas ela é uma lutadora incrível."
+			
+			Ele sorri de canto e solta uma risadinha. "E, rapaz, nós brigamos muito. Boa sorte com isso."
+		
+		[else if mem_anemoneVace_vaceDumped]
+			Você vê Vace encostado na parede da guarnição, observando [=mem_AnemoneNick] treinar com os outros soldados. "Não era para ser assim", ele murmura. "Droga... eu tinha tudo. Os amigos, a influência, a namorada perfeita... o que aconteceu?"
+			
+		[else if season == quiet]
+			"Antigamente, na Terra, existia um feriado de inverno", diz Vace. "O inverno era... bem, era quando fazia frio e nevava... como aqui, só que mais frio. E havia festas, presentes e outras coisas. Às vezes, as pessoas até paravam de fazer guerras, para que ambos os lados pudessem aproveitar o feriado."
+			
+			Vace gesticula em direção à neve de faíscas que cai. "Você passou muito mais tempo no espaço do que nós, então talvez não saiba. Mas eu sempre gostei das histórias de pessoas se reunindo com suas famílias, desafiando a natureza com comida e calor. Ser humano significa superar os obstáculos. Momentos como esses são o que estou aqui para proteger."
+		
+		[end]
+		
+	[elseif age == 19]
+	
+		[if random!]
+			Vace esfrega os olhos, claramente tentando conter um bocejo. "Eu não estou cansado", ele insiste. "Um guerreiro nunca fica cansado. Estou apenas economizando minha energia para as batalhas que virão."
+		
+		[else]
+			"Estou aqui, na entrada da fortaleza, com os braços cruzados, observando as muralhas. A colônia não sobreviverá por muito mais tempo se não nos defendermos", ele disse, com solenidade. "Estamos todos preparados para dar nossas vidas para proteger as pessoas que vivem aqui. É para isso que temos treinado."
+			
+		[else]
+			Você vê Vace na frente do saco de pancadas, golpeando-o com violência. Ele para quando te vê e limpa a testa. "Ah, [Name]," ele diz, "você precisa disso? Estou quase terminando."
+			
+			Ele aperta as tiras das luvas. "É preciso manter a forma máxima", ele continua. "Um guerreiro não pode relaxar nem por um segundo. É aí que a derrota se esconde."
+			
+		[else]
+			"Este lugar é um reduto isolado, um experimento radical sobre o que acontece quando se constrói uma sociedade inteiramente a partir de elementos frágeis", diz Vace, observando a colônia. "Mas, por algum motivo inexplicável, é o meu _lar_. Não sei explicar o porquê, mas eu o protegerei até o meu último suspiro." 
+			
+		[else if mem_vaceRex_reconciled]
+			Vace e Rex estão praticando algumas formas básicas de artes marciais. Rex não está levando a sério, e é possível ver uma veia saltar na testa de Vace enquanto ele se esforça para manter a calma, mas... ele consegue.
+			
+			Visivelmente aliviado com a distração, Vace quebra o protocolo e faz um gesto para que você se aproxime. "Olá, [Name]", ele diz. "Nós estávamos apenas nos aquecendo para praticar alguns exercícios de combate corpo a corpo. Você pode se juntar a nós para alongar, se quiser."
+			
+		[else if mem_wallGoBoom]
+			Vace olha furiosamente para o buraco na parede, onde a bomba explodiu. "Eu não imaginei que alguém aqui fosse tão covarde...", ele murmura, "...tão ingrato... depois de tudo que fizemos para proteger a colônia! Todos nós estaríamos dispostos a morrer por essa colônia miserável, e isso é o que recebemos em troca?"
+			
+			Ele fecha o punho. "Se eu algum dia descobrir quem fez essa merda, essa pessoa está morta."
+			
+		[else if mem_dysLeft]
+			"Ouvi dizer que aquele garoto estranho se foi", diz Vace, com uma mão apoiada na arma que carrega. "Não posso dizer que gostava muito dele. Era muito quieto. Isso é antissocial. Se alguém é muito quieto, é porque está escondendo algo."
+		
+		[else if mem_date_vace]
+			Você parece distraída ao se aproximar, embora ele ainda lhe dedique um pequeno sorriso. "Oi, querida", ele diz, dando-lhe um beijo rápido na bochecha. "Desculpe, acabei de ouvir coisas absolutamente chocantes sobre o que está acontecendo lá fora. É terrível... Mal posso esperar que tudo isso termine e eu não precise mais me preocupar com você se machucando."
+	
+		[else if mem_date_rex]
+			Vace te olha de quase a mesma maneira que você imagina que ele olharia para um pedaço de esterco de vaca flutuante preso à sua bota. "Mais um dos cachorrinhos apaixonados do Rex", ele zomba. "Dá para perceber pelo cheiro de cachorro molhado."
+		
+		[else if mem_date_anemone]
+			"Então, você e a Nemmie, é?", diz Vace, mal te olhando. "Que bom. A Nemmie pode ser uma verdadeira encapetada às vezes, mas ela é uma lutadora incrível."
+			
+			Ele sorri de canto e solta uma risadinha. "E, rapaz, nós brigamos muito. Boa sorte com isso."
+		
+		[else if mem_anemoneVace_date]
+			Você vai encontrar Vace quando ouvi-lo gritando, o que não é algo incomum na base militar, mas desta vez o som é diferente. Mais raivoso. Mais... pessoal.
+			
+			Você vira uma esquina e se depara com Vace e [=mem_AnemoneNick]. Ele a encurralou contra a parede com um braço, e ambos se viram para olhá-lo. [=mem_AnemoneNick] está chorando um pouco, e a expressão de Vace muda instantaneamente de raiva para uma calma mortal.
+			
+			"O que você quer?" Vace pergunta, irritada. [=mem_AnemoneNick] aproveita a oportunidade para se desviar dos braços de Vace e se afastar. "Se você não precisa de mim, me deixe em paz. Isso não é da sua conta."
+		
+		[else if mem_anemoneVace_date && love_anemone >= 70] 
+			"Não se meta nos meus assuntos com a Nemmie", diz Vace. "Só porque vocês são amigos, não significa que ela precisa te ouvir."
+			
+		[else if mem_anemoneVace_vaceDumped]
+			Você vê Vace encostado na parede da guarnição, observando [=mem_AnemoneNick] treinar com os outros soldados. "Não era para ser assim", ele murmura. "Não, de jeito nenhum... Eu tinha tudo. Os amigos, a influência, a garota perfeita... o que diabos aconteceu?"
+		
+		[end]
+		
+	[else]
+		Você lhe dedica um momento de sua atenção. "O que você precisa?"
+	
+	[end]
+	
+	* "Aqui, tenho algo para você."
+		~if mem_foundCollectible
+		~ifd call_canGift(vace)
+		~call preventSeenSkip
+		~call chooseGift(vace)
+		
+		**= card_whiteFlower
+			"Hum, você tem certeza?" Vace olha para a flor com desconfiança. "Parece que isso é muito importante para você."
+			
+			"Bem, obrigado."
+		
+		**= card_fruit
+			[if call_charaBirthday(vace)]
+				"Isso... é um presente de aniversário?" Vace pergunta, visivelmente irritada. "Você não me conhece de nada, não é?"
+			[else]
+				Vace pega o presente e o olha com uma expressão de desgosto disfarçado. "Que nojo, eu não vou comer isso. Considerando este planeta, provavelmente é venenoso."
+			[end]
+			
+		**= card_egg
+			~callif !call_charaBirthday(vace) && mem_anemoneVace_date ? charafact(anemone, likes_egg)
+			[if call_charaBirthday(vace)]
+				"Isso... é um presente de aniversário?" Vace pergunta, visivelmente irritada. "Você não me conhece de nada, não é?"
+			[else if mem_anemoneVace_date]
+				"Isso é nojento", diz Vace com um sorriso irônico, segurando o ovo. "Mas a Anêmona gosta do sabor dessas coisas. Só ela sabe por quê. Acho que vou dar para ela."
+			[else]
+				Ele olha para o ovo com uma expressão de desgosto. "Você _sabe_ que eu detesto Xenoss. O que eu deveria fazer com isso, chocar? _Comê-lo_?" Ele arqueia as costas e arremessa o ovo com toda a força contra a parede. O impacto produz um barulho estrondoso.
+			[end]
+			
+		**= card_yellowflower
+			[if call_charaBirthday(vace)]
+				"Isso... é um presente de aniversário?" Vace pergunta, visivelmente irritada. "Você não me conhece de nada, não é?"
+			[else]
+				Vace segura a flor exótica na mão e, lentamente, fecha o punho, esmagando-a até transformá-la em uma pasta. Em seguida, ele passa essa pasta na calça. "Você pode ter achado isso _bonito_, [Name], mas tudo neste planeta pode ser uma armadilha mortal. Não se distraia."
+			[end]
+			
+		**= card_device
+			[if call_charaBirthday(vace)]
+				"Quem te disse que hoje é o meu aniversário?", pergunta Vace, pegando o aparelho que vibrava. "Não importa o que seja, parece perigoso. Que bom que você trouxe isso para mim."
+			[else]
+				Vace gira o estranho dispositivo entre as mãos, examinando-o cuidadosamente. "Conheça o seu inimigo", ele diz, com um tom grave.
+			[end]
+		
+		**= card_cake
+			[if call_charaBirthday(vace)]
+				Vace sorri timidamente ao ver o presente. "Um... bolo de aniversário?", ele pergunta, incrédulo. "Você acha que sou uma criança? Preciso soprar as velas e fazer um pedido agora?"
+			[else]
+				Você observa o presente com curiosidade. "Um bolo?", ele pergunta. "Quer dizer, eu agradeço, mas... por quê? Não é como se fosse o meu aniversário."
+			[end]
+			
+		**= card_default
+			[if call_charaBirthday(vace)]
+				"O que _é_ isso?", pergunta Vace, segurando o presente a uma certa distância. "Um presente de aniversário? Vocês, da família Stratos, têm gostos _muito_ peculiares."
+			[else]
+				Vace faz um aceno curto com a cabeça e coloca seu presente em uma mesa próxima. "Obrigado."
+			[end]
+			
+	// tailies don't get twenties
+		
+	* "Eu te desafio!"
+		~ifd skill_combat >= 40
+		~if mem_vaceUnlock == 0
+		~set mem_vaceUnlock = 1
+		~set card = ironStomach
+		
+		Vace sugere um teste clássico de resistência: socar o abdômen um do outro até que um de vocês desista ou desmaie. "Isso fortalece o caráter", ele diz, enquanto cobre os nós dos dedos com fita adesiva. Seus bíceps brilham de forma ameaçadora.
+		
+		Algum dos membros do grupo _Helio_ já pensou em colocar um pedaço de metal sob a camisa?
+		
+		-
+		
+		~set effect = screenShake
+		
+		CLANG!!
+		
+		O soco de Vace ecoa pelo pátio, e ele mia e abraça o punho. Inicialmente, ele se assusta e fica irritado com a dor, mas quando você tira a chapa de metal da sua camisa, ele começa a gargalhar.
+		
+		-
+		~set left = vace_happy
+		~set love_vace++
+		~set skill_combat++
+		
+		"Eu ganhei por desistência!", ele zomba. "Não seja tão covarde, [Name]! Aceite a derrota como um soldado!"
+		
+		Ainda assim, você não levou um soco no estômago, então, para você, isso já é uma vitória.
+		
+	* "Eu te desafio!"
+		~ifd skill_combat >= 80
+		~if mem_vaceUnlock == 1
+		~set mem_vaceUnlock = 2
+		~set card = sharpshoot
+		
+		Vace sugere uma competição de tiro ao alvo: você, ele e um alvo que se afasta cada vez mais. Quem errar primeiro, perde.
+		
+		Você posiciona o alvo e faz algumas rodadas. Vocês estão equilibrados, mas Vace é o primeiro a errar.
+		
+		-
+		
+		Você se vira para ele para apertar sua mão, mas ele apenas faz uma careta. "O que você está fazendo?", ele pergunta. "O jogo continua até que um de nós consiga soletrar a palavra 'HORSE'. Já foram _cinco_ tentativas erradas."
+		
+		Você encolhe os ombros e começa de novo, até que...
+		
+		-
+		~set love_vace++
+		~set skill_combat++
+		
+		"Será que eu disse CAVALO? Eu quis dizer HOPEYE", resmunga Vace, enquanto erra seu quinto tiro.
+		
+		Não importa o quão longa a palavra se torne: você vence com folga. Ele é forçado a admitir que, pelo menos hoje, _você_ é o atirador mais habilidoso.
+		
+	* "Vamos sair daqui."
+		~if mem_date_vace
+		~if !story_date_vace || story_date_vace > 6
+		~if season != glow
+		~set mem_flirt_vace // for the icon
+		~call preventSeenSkip
+		~call story(date_vace)
+		
+	* "Acho que precisamos terminar."
+		~if mem_date_vace
+		
+		Vace parece estar incomumente sem palavras, com a testa franzida, como se não tivesse certeza do que você disse. "Você acha... o quê?", ele pergunta. "Por quê?"
+		
+		** "Estou brincando!"
+			Os lábios de Vace se contraem em uma expressão de raiva contida.
+			
+			"Vá. Agora." ele diz, com um tom tenso.
+		
+		** Simplesmente encolha os ombros.
+			~set !mem_date_vace
+			~set mem_relationship = single
+			
+			Como você poderia explicar isso? Ao perceber o silêncio dela, Vace franze os lábios. "Tudo bem", ele responde, "faça como quiser. Você não vai encontrar ninguém melhor do que eu neste lugar miserável."
+		
+	* Concluído.
+		

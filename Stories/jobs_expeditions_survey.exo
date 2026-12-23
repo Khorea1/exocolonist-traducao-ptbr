@@ -1,0 +1,2657 @@
+
+/******************************************************************************* }*/
+/** Survey - Quests ************************************************************/
+/******************************************************************************* {*/
+
+=== surveyQuestFarming ==============================================
+	~if job = survey
+	~if mapspot = high_miniboss
+	~if mem_quest_farmFlyingPests = start
+	
+	~set sprite = bounceWeasel
+	
+	~set bg = plains
+	
+	Você está coletando amostras de uma estranha proliferação de algas quando começa a escurecer. Você guarda seus equipamentos e começa a retornar à base, quando vê uma nuvem de mariposas “dorbs” voando acima de você.
+	
+	Eles! Os mesmos vilões que continuam destruindo suas plantações! Você decide segui-los.
+	
+	-
+	~set bg = plains_close
+	
+	Você se aproxima silenciosamente das mariposas dorbs. Elas não parecem ter medo de você, nem de nada. Eventualmente, as mariposas dorbs se reúnem em uma clareira, onde _centenas_ delas descansam contra os troncos das enormes árvores fúngicas. O som de suas asas se esfregando umas nas outras é como música. Toda a clareira brilha com poeira.
+	
+	É tão bonito! Você fica parado ali e observa por alguns minutos.
+	
+	-
+	
+	~set effect = screenShake
+	~set left = bounceWeasel
+	
+	De repente, a tranquilidade da clareira é interrompida por ruídos estridentes e um caos de asas batendo. Todas as mariposas “dorbs” saltam de seus lugares, levantando nuvens de poeira que dificultam a respiração. Através da poeira, é possível ver uma mariposa “dorbs” envolvida em uma batalha feroz com uma pequena criatura.
+	
+	Tudo acontece muito rápido. Você vê a criatura se agarrando às costas da “dorbsmoth”, que se debate, até que ela sobe e rasga a garganta da “dorbsmoth” com seus pequenos e cruéis dentes.
+	
+	-
+	
+	[if mem_xeno_bounceweasel == 0]
+		Mais ruídos agudos ecoam na clareira. Das árvores, emerge uma família inteira desses seres, que se lançam sobre o corpo da mariposa dorbsmoth como se fosse um banquete real. Eles pulam e sibilam uns para os outros, surgindo de repente como pipocas. O som é incrível – como o rangido de uma cadeira arrastada no chão.
+	[else]
+		Mais ruídos agudos ecoam na clareira. Das árvores, emerge uma família inteira de “bounceweasels”, que se lançam sobre o corpo da “dorbsmoth” como se fosse um banquete real. Eles pulam e sibilam uns para os outros, surgindo e desaparecendo como pipoca. O som é incrível – como o rangido de uma cadeira arrastada no chão.
+	[end]
+	
+	O restante das mariposas da espécie “dorbs” desapareceu completamente. Os gritos desses pequenos predadores provavelmente os assustaram e os fizeram fugir!
+	
+	* Que horror!
+		~set skill_empathy++
+		> continue
+	
+	* Como... _legal_...
+		~set skill_animals++
+		> continue
+	
+	*= continue
+		
+		Você abre rapidamente seu dispositivo holográfico e grava os sons agudos e os chilreios enquanto eles devoram sua refeição. Se você reproduzir esse som, certamente isso afastará as mariposas “dorbs” dos seus campos.
+		
+		[if mem_xeno_bounceweasel == 0]
+			Você não acreditaria se não tivesse visto com seus próprios olhos. Essas pequenas criaturas – que você decidiu chamar de “bounceweasels” – são cerca de um quinto do tamanho da mariposa “dorbsmoth”! E elas são ainda _mais_ fofas do que as mariposas.
+		[else]
+			Você não acreditaria se não tivesse visto com seus próprios olhos. Os “bounceweasels” têm apenas um quinto do tamanho das “dorbsmoths”! E eles são ainda _mais_ fofos do que as mariposas.
+		[end]
+		
+		-
+		
+		Você está muito concentrado em registrar os “bounceweasels”, então não percebe que outra família deles está se movendo para uma posição acima da sua cabeça até que seja tarde demais. Assim como a mariposa “dorb”, você teve a audácia de ficar parado por muito tempo no território _deles_.
+		
+		Você solta um grito ao ser atingido por uma chuva de criaturas com dentes afiados. Oh, não!
+		
+		** Aguente!
+			~call battle(toughness_13)
+		
+	*= win
+		Você cobre a cabeça e o pescoço, e os “bounceweasels”, bem, eles simplesmente _saltam_ para longe de você. Alguns deles grudam na sua jaqueta, fazendo pequenos buracos nela, mas quando não conseguem morder você, eles saltam para dentro da floresta, emitindo sons estridentes de raiva.
+	
+	*= lose
+		~set skill_stress + 10
+		
+		Ai! Ai! Eles são pequenos, mas é como ser atacado por punhos cobertos de pelos! Que dor!
+		
+		Você cobre a cabeça e o pescoço e sai de lá! Os dentes minúsculos deles rasgam o seu casaco, mas, felizmente, você consegue escapar com apenas alguns hematomas.
+	
+	*= end
+		~set card = bounceWeasels
+		~set mem_quest_farmFlyingPests = done
+		~set mem_xeno_bounceweasel++
+		~set mem_bounceweaselRecording
+		~set hog_bouncesweasels
+		
+		Você está ansioso para mostrar a Cal. A batalha entre o fofo e o fofo... este planeta é realmente incrível! _Além disso_, agora você tem uma ideia de como impedir que as lagartas roubem suas plantações.
+
+	
+=== surveyQuestSocks ==============================================
+	~if job = survey
+	~if mapspot = high_miniboss
+	~if mem_socks
+	~if mem_quest_socksFood = start
+	
+	~set sprite = creature
+	~set mem_xeno_dillypillar++
+	
+	~set bg = plains
+	
+	Você avista uma criatura que te lembra um pouco do animal de estimação _ilegal_ de Cal, o Socks. Uma _dillypillar_... talvez? Só que ela é enorme... _muito_ longa, do tamanho do Stratospheric. Enorme. Será que é a mesma? Você não tem certeza absoluta.
+	
+	Você observa tudo através de seus óculos de visão ampliada. À distância, parece um trem se movendo lentamente ao longo de um dos grandes penhascos que formam as Colinas de Wresting, a oeste. Ele desce a face do penhasco em direção à vasta planície que fica não muito longe de você.
+	
+	* Corra para lá e chegue perto.
+		~if skill_bravery >= 30
+		~set skill_bravery++
+		~set mem_quest_socksFood = rocks
+		~set bg = plains_close
+		
+		A criatura, chamada “dillypillar”, ignora completamente a sua presença. De perto, ela parece ainda MAIOR, definitivamente mais longa do que uma nave espacial. Ela se move lentamente, e você precisa ter cuidado para não atrapalhar o seu caminho acidentalmente.
+		
+		Ele fareja a base do penhasco por um longo tempo. O penhasco é feito de rocha brilhante e iridescente, com um brilho quase idêntico às escamas da lagarta. Que lindo! Enquanto você admira a paisagem, a lagarta começa a comer... as rochas? Ela as tritura facilmente com seus enormes molares.
+		
+		Quando ele sair novamente, você encherá seus bolsos com as estranhas pedras brilhantes. É melhor levar isso para o Cal!
+		
+	* Mantenha distância e observe de longe.
+		~set skill_perception++
+		
+		Ele fareja a base do penhasco por um longo tempo. O penhasco é feito de rocha brilhante e iridescente, com um brilho quase idêntico às escamas da criatura. Que lindo!
+		
+		A pequena criatura começa a comer... algo. Não é possível identificar exatamente o que, devido à distância. Parece que está se alimentando de algo que cresce nas rochas. Ela pasta por quase uma hora, depois volta a subir a face do penhasco e desaparece, seguindo em direção ao oeste.
+		
+		-
+		
+		Você anota tudo cuidadosamente durante a observação, mas tem outra motivação: o que quer que essa criatura estivesse comendo, talvez o Socks também precise disso.
+		
+		-
+		
+		~set mem_quest_socksFood = plants
+		
+		Depois que ele vai embora, você examina a base do penhasco onde ele estava. Há algumas gramíneas rasteiras crescendo ali, que parecem bastante comuns – você pega algumas porções dessas. E uma flor que você nunca viu antes, laranja e meio irregular. Você arranca algumas dessas também para levar para o Socks.
+		
+		É melhor levar isso para o Cal!
+		
+		
+/******************************************************************************* }*/
+/** Survey (Quiet) - Start **************************************************/
+/******************************************************************************* {*/
+
+=== surveyStart ==============================================
+	~if job = survey
+	~if mapspot = high_start
+	
+	~set sprite = utopia
+	
+	~set bg = plains
+	
+	Quando vocês embarcaram no ônibus da expedição esta manhã, não sabiam o que esperar. O veículo os transportou, junto com os outros técnicos, alguns quilômetros para o norte, até as Planícies Monótonas, uma área plana e elevada com um clima mais ameno do que o da sua colônia.
+	
+	Você mal conseguia controlar sua excitação ao observar a paisagem mudar. E agora você está aqui! Você finalmente tem idade suficiente para uma _verdadeira_ missão de reconhecimento, longe da colônia!
+	
+	-
+	~set bg = plains_close
+	~set midright = utopia
+	~set card = plascutter
+	
+	Você cumprimenta o chefe de topografia, Utopia, no depósito.
+	
+	"Isso aqui é um cortador a plasma", ela diz, entregando um para você. "É uma ferramenta para cortar e aquecer coisas. Você pode usá-lo para fazer fogo, cauterizar uma ferida, ferver água, e ele corta alguns materiais muito bem. Você também pode usá-lo para defesa pessoal, mas não recomendo."
+	
+	* "Estamos correndo algum perigo?"
+	
+		Ela faz um gesto hesitante com a mão. "Esta é uma área tranquila, e o que estamos fazendo, _não deveríamos_ estar em perigo. Vamos apenas fazer anotações e tirar fotos, registrando toda a flora e fauna que virmos."
+		
+		"Só... não _toque_ em nada, a menos que eu peça para você coletar uma amostra. Tudo aqui é potencialmente perigoso. Nós não sabemos muito sobre o que está lá fora... e é por isso que precisamos de especialistas. Até mesmo jovens como você."
+		
+		> continue
+		
+	* "Legal. Manda bala!"
+	
+		Ela ri. "Calma, _meus amores_. Esta é uma área tranquila, e o que estamos fazendo, não deveríamos estar em perigo. Vamos apenas fazer anotações e tirar fotos, registrando toda a flora e fauna que virmos."
+		
+		"Só... não _toque_ em nada, a menos que eu peça para você coletar uma amostra. Tudo aqui é potencialmente perigoso. Nós não sabemos muito sobre o que está lá fora... e é por isso que precisamos de especialistas. Até mesmo jovens como você."
+		
+		> continue
+		
+	*= continue
+	
+		As Planícies Monótonas são uma região pouco povoada. Como o próprio nome sugere, é possível avistar objetos a longas distâncias.
+		
+		A utopia vê você semicerrando os olhos para o horizonte. "E o que você vai fazer se vir algo vindo atrás de você?"
+
+		** "Evite!"
+			~set skill_perception++
+		
+			"Bom garoto", Utopia aprova, dando um tapinha nas suas costas. "Não precisamos de problemas."
+			
+			> continue2
+
+		** "Tente acariciá-lo!"
+			~set skill_animals++
+			
+			Utopia coloca os dedos nas têmporas. "Vou torcer para que você estivesse brincando", ela suspira.
+			
+			> continue2
+
+		** "Acabe com isso!"
+			~set skill_combat++
+		
+			"O quê! Não," diz Utopia, olhando para você com confusão. "_Evite isso_. Não provoque nada. Mantenha-se longe da água, especialmente, e fique à distância de qualquer coisa que esteja se movendo. Finja que está morto se for preciso."
+			
+			"Isso não é uma missão de caça, querida! Aquele cortador de plasma não é uma arma, é uma ferramenta. Mantenha-o e suas mãos longe de coisas que não te dizem para tocar, e tudo ficará bem."
+			
+			> continue2
+			
+	*= continue2
+		~setif !mem_dead_dys ? left = dys
+		~set speaker = utopia
+
+		[if !mem_dead_dys]
+			Dys se junta a nós. Ele deve ter vindo em um ônibus anterior.
+			
+			"Ah, que bom, vocês estão aqui", diz Utopia, pegando outro cortador de plasma para Dys. "Vocês dois, novatos, ficarão comigo por enquanto. Agora, não precisamos ficar cheirando as partes íntimas uns dos outros o tempo todo por aí, mas espero que vocês estejam sempre ao alcance da minha voz. A comunicação pode ficar instável por aqui."
+			
+			[if mem_work_sneak]
+				Você e Dys trocam olhares cúmplices. Vocês dois sempre escaparam para explorar muito antes de terem permissão oficial para isso.
+			[end]
+		
+		[else]
+			"Você estará comigo, pelo menos por enquanto", ela diz. "Agora, não precisamos ficar cheirando as partes íntimas um do outro o tempo todo, mas espero que vocês estejam sempre ao alcance da minha voz. A comunicação pode ficar instável por aqui."
+		
+		[end]
+		
+		-
+
+		A Utopia também oferece a você um drone de mapeamento e demonstra como lançá-lo. Ele realizará automaticamente varreduras da área onde você estiver, embora varreduras mais detalhadas ainda precisem ser feitas manualmente. Ao retornar à base, o drone enviará seus resultados para a rede holográfica.
+		
+		Sua tarefa é explorar a área, observar o que está presente e, desde que não represente perigo, registrar tudo.
+	
+		Ela lhe dá um tapa nas costas. "Muito bem, equipe! Cuidem-se lá fora e não se machuquem, combinado!"
+
+	
+=== surveyNomiStart ==============================================
+	~if job == survey
+	~if mapspot = start
+	~if mem_met_nomi
+	// must have started surveying during an earlier visit
+	~if story_surveyStart > 1
+	
+	~set sprite = nomi
+	
+	~set bg = expeditionsReturn_day
+	~set right = nomi
+	~set left = utopia
+	~set speaker = utopia
+	~set mem_surveyNomi
+	
+	Quando você se apresenta para o serviço de levantamento topográfico, a Nomi-Nomi está aqui! É o primeiro dia dela como topógrafa.
+	
+	[if love_nomi == 0]
+		Eles acenam de forma desajeitada para você. "[Name], esta é a Nomi-Nomi", diz Utopia. "Vocês já se conheceram?"
+		
+		Nomi afunda a ponta do tênis na terra e murmura.
+		
+	[else]
+		Eles sorriem amplamente ao te verem, com um sorriso exuberante. "Ah, vocês já se conhecem?", diz Utopia, olhando para você e depois para Nomi. "Isso vai facilitar as coisas."
+	[end]
+	
+	-
+	
+	"[Name], gostaria que você ficasse de olho em Nomi enquanto estiver lá fora", continua Utopia. "Vou designá-lo para as mesmas regiões por um tempo. Apenas... certifique-se de que ela não se aventure em um ninho de criaturas perigosas, tudo bem?"
+	
+	* "Viva! Que bom!"
+		~set love_nomi++
+		
+		Nomi vibra de alegria e te dá um “high five”.
+	
+		> continue
+	
+	* "Hum, que bom, acho."
+		~set love_nomi--
+		~set right = nomi_sad
+		
+		Nomi se remexe desconfortavelmente ao ouvir seu tom de voz.
+		
+		> continue
+		
+	*= continue
+		~set mem_xeno_hopeye++
+	
+		Enquanto Utopia explica para Nomi-Nomi e alguns outros novos técnicos de levantamento topográfico sobre as ferramentas de medição, Nomi começa a ficar entediada e se afasta um pouco do grupo.
+		
+		Você vê que está acontecendo, mas é incapaz de impedir que eles tropecem e quase caiam em um ninho de ovos de hopeye. Eles estão prestes a colidir com o delicado casulo de vidro quando Utopia surge, como se do nada, e os puxa pela coleira.
+		
+		"Nomi, preste atenção!"
+		
+		-
+		~set right = nomi_sad
+		~set speaker = utopia
+	
+		Nomi solta uma risadinha, como se não percebesse o perigo de ser atropelada pelos “hopeyes” irritados que começam a se aglomerar. Utopia os leva de volta ao grupo antes que a situação fique... perigosa.
+		
+		Nomi faz inúmeras perguntas sobre os ovos: eles são comestíveis? As cascas são duras ou moles? Do que é feita a crisálida? Quanto tempo falta para que eles eclodam?
+
+		Utopia suspira. "Por favor... vão embora, vocês dois", ela diz. "Antes que essas criaturinhas fofas se tornem agressivas."
+	
+	
+/******************************************************************************* }*/
+/** Survey - Bottleneck ******************************************************/
+/******************************************************************************* {*/
+	
+	
+=== surveyBushbubHarvest ==============================================
+	~if job = survey
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = bushbub
+	
+	~set bg = plains
+	
+	[if mem_xeno_bushbub == 0]
+		Seu estômago começa a roncar, sinalizando a necessidade de um lanche no meio da tarde, quando você avista um arbusto carregado de frutos que parecem deliciosos. O arbusto está crescendo no topo de uma grande rocha, com suas raízes entrelaçadas na pedra áspera e desgastada.
+		
+		Você nunca viu essa fruta antes, mas uma pequena criatura semelhante a um pássaro está comendo uma, então existe a possibilidade de que ela seja comestível.
+		
+	[else]
+		Você avista algumas frutas que parecem familiares...
+		
+		...olha! Você já viu essa planta antes! Aquilo que parece uma rocha não é. Tudo faz parte de um único organismo: uma planta fotossintética arbórea – um “bushbub”.
+		
+		Ela não chama a atenção, continuando a se integrar ao ambiente ao seu redor, como uma rocha.
+		
+	[end]
+	
+	* Colha a fruta.
+		~set mem_xeno_bushbub++
+		
+		[if mem_xeno_bushbub == 1] // this is the first time you've realized it's sentient
+			Você sobe a rocha e consegue pegar uma fruta. De perto, ela parece muito maior, quase do tamanho da sua cabeça.
+			
+		[else]
+			Você não vai deixar essa delícia escapar!
+		[end]	
+		
+		-
+		~set left = bushbub
+		~set effect = screenShake
+		
+		[if mem_xeno_bushbub == 1] 
+			De repente, a rocha sob seus pés... se levanta. Aquilo que você pensava ser uma enorme rocha era, na verdade, uma enorme _criatura!_
+		
+			Você se agarra ao arbusto para manter o equilíbrio, e só então percebe que suas “raízes” parecem se fundir _na_ carne rochosa da criatura.
+		
+			Oh! Isso deve ser uma _fotossíntese arbórea_! A Utopia chama essas criaturas de “bushbubs”. E essa aqui está _extremamente irritada_.
+			
+		[else]
+			Você pega algumas frutas enquanto a criatura emerge da vegetação e ruge com raiva. Sim, você sabia que ela não ficaria feliz...
+		[end]	
+		
+		** Lute contra isso!
+			~call battle(combat_15, combatWin, lose)
+			
+			**= combatWin
+				~set skill_combat++
+				
+				Você pega seu cortador a plasma e começa a cortar os galhos. A criatura ruge e tenta te derrubar de suas costas, mas você se mantém firme.
+				
+				[if mem_surveyBushbubHarvestFood]
+					Você salta, segurando um punhado de frutas de bushbub. A criatura resmunga enquanto observa você com cautela, emitindo um som semelhante a pedras caindo de um penhasco.
+					
+					Você examina cuidadosamente o produto de seus atos ilícitos...
+					
+					...ei! Isso não é fruta! Isso é apenas um pedaço de terra!
+					
+					O pássaro bushbub emite um som semelhante a um riso enquanto se afasta, cambaleando. Parece que ele percebeu sua presença e se “disfarçou” com uma fruta falsa!
+				[end]
+				
+				*** Pegue uma pequena quantidade de fruta.
+					// mem_food increase once only
+					~if !mem_surveyBushbubHarvestFood
+					~set mem_surveyBushbubHarvestFood
+					~set skill_rebellion--
+					~set mem_food++
+					~set charas = none
+					
+					Você desce apenas por alguns galhos antes de pular para o chão. O macaco-aranha resmunga enquanto se afasta, mancando.
+				
+				*** Aceite tudo.
+					~if !mem_surveyBushbubHarvestFood
+					~set mem_surveyBushbubHarvestFood
+					~set skill_rebellion++
+					~set mem_food + 2
+					~set skill_kudos + 5
+					~set charas = none
+					
+					Você remove cada galho da planta “bushbub”. A sobrevivência do mais faminto!
+					
+					O javali-africano resmunga enquanto se afasta, mancando.
+			
+		** Acalme-se.
+			~call battle(animals_13, animalsWin, lose)
+			
+			**= animalsWin
+				~set skill_animals++
+				
+				[if !mem_surveyBushbubHarvestFood]
+					Você acalma o animal e parece que ele balança a cabeça em sua direção, indicando que você pode pegar algumas de suas frutas, se desejar.
+				[else]
+					Você tenta acalmar o mamífero arborícola, mas parece que ele não está interessado em compartilhar suas frutas. Será que é o mesmo indivíduo que você coletou frutos da última vez? Ele se move lentamente em direção à floresta.
+				[end]
+				
+				*** Pegue apenas um pouco.
+					~if !mem_surveyBushbubHarvestFood
+					~set mem_surveyBushbubHarvestFood
+					~set skill_rebellion--
+					~set mem_food++
+					~set charas = none
+					
+					Você se esforça para subir e colhe algumas frutas de suas costas.
+					
+					Ele se move lentamente, adentrando a floresta.
+					
+				*** Seja ambicioso.
+					~if !mem_surveyBushbubHarvestFood
+					~set mem_surveyBushbubHarvestFood
+					~set skill_rebellion++
+					~set mem_food + 2
+					~set skill_stress + 10
+					
+					[if age < 15]
+						Você está arriscando – a colônia precisa dessa comida, afinal.
+					[else]
+						Você está se arriscando demais.
+					[end]
+					
+					O javali-da-floresta resmunga de irritação, mas você continua colhendo as frutas de suas costas.
+					
+					Você saberá que ele finalmente chegou ao limite quando, de repente, se encontrar pendurado de cabeça para baixo, com uma de suas enormes braços de pedra segurando sua perna.
+					
+					-
+					
+					Ops.
+					
+					Por um momento, você pensa que ela pode decidir te despedaçar.
+					
+					> loseContinue
+			
+	*= lose
+		~set skill_stress + 50
+		~set skill_animals++
+		
+		Ela te derruba com força no chão. Em seguida, te levanta com um braço rochoso e enorme, e, por mais que você se esforce, você fica preso. Ela te encara em silêncio.
+		
+		Por um momento, você pensa que ela pode decidir te despedaçar.
+		
+		-
+		= loseContinue
+		
+		Em vez disso, ele desvia o olhar, distraído por algo que está atrás de você. Ele fixa o olhar nesse algo por um longo tempo, permanecendo completamente imóvel.
+		
+		-
+		~set charas = none
+		~set effect = screenShake
+		
+		Finalmente, o pássaro “bushbub” deixa você cair no chão, sem cerimônia, e vagueia lentamente pela trilha, em direção a um lugar onde não será incomodado por humanos gananciosos.
+		
+		-
+		~set mem_symSaved++
+		~setif mem_symSaved == 1 ? card = stranger
+		~setif mem_symSaved == 2 ? card = stranger2
+		~setif mem_symSaved >= 3 ? card = stranger3
+		
+		[if mem_met_sym && !mem_dead_sym]
+			Você tenta descobrir o que a distraiu, mas não encontra nada. Será que foi o Sym? Ele fez com que o “bushbub” te deixasse ir?
+		[else]
+			Você se vira para olhar e pensa que viu uma figura se esgueirando para dentro das árvores. Seria outro topógrafo?
+			
+			Quando você finalmente consegue se levantar, eles já sumiram. Que estranho...
+		[end]
+
+	* Observe com mais atenção.
+		~ifd skill_perception >= 20
+		~if mem_xeno_bushbub == 0
+		
+		Você observa essa fruta de longe. Sim, parece deliciosa. Está brilhando com o orvalho. Pequenos seres, parecidos com pássaros, estão bicando-a. Os galhos balançam ao vento...
+		
+		Espere, não está ventando...
+		
+		-
+		~set left = bushbub
+		~set skill_animals++
+		~set mem_xeno_bushbub++
+		
+		Você percebe que a rocha sob o arbusto também está _suavemente_ balançando. Espere, isso é um animal! É um _arborescent_ fotossintético – a Utopia os chama de “bushbubs” – e parece estar dormindo.
+		
+		Eles são muito perigosos quando provocados, então você decide que prefere não incomodá-los.
+		
+	* Simplesmente ignore.
+		// done
+		
+		
+=== surveyBushbubDance ==============================================
+	~if job = survey
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = bushbub
+	
+	~set bg = plains_close
+	// flipped hueswapped version so there can be two at once
+	~set right = bushbub2
+	
+	De repente, algo grande emerge da selva e corre rapidamente pela trilha, à sua frente. Parece uma pequena avalanche: pedras cobertas de vegetação sendo arrastadas para frente por braços poderosos.
+	
+	-
+	
+	~set charas = none
+	~set right = bushbub
+	~set mem_xeno_bushbub++
+	
+	[if mem_xeno_bushbub == 1]
+		Logo atrás, surge um segundo, um pouco menor e mais volumoso, mas com a mesma energia.
+		
+		Ah, são esses “bushbubs”? A Utopia mencionou ter visto essas criaturas: seres gigantes que se parecem com pedregulhos, mas que produzem frutos como se fossem plantas – como se fossem parte animal, parte vegetal e parte mineral.
+
+	[else]
+		É um javali-africano! E logo atrás, vem um segundo, de porte menor. Esses animais, geralmente lentos e ponderados, raramente demonstram tanta energia.
+
+	[end]
+	
+	-
+	~set left = bushbub2
+	~set right = bushbub
+	
+	Eles se movem de um lado para o outro na trilha, enquanto você, com sabedoria, mantém uma distância segura desses animais poderosos. Mas, apesar de todo o barulho e os movimentos bruscos, eles não parecem estar realmente irritados.
+	
+	Você juraria que eles estavam realmente... brincando.
+	
+	* Aproxime-se para assistir.
+	
+		Parece que eles estão jogando uma brincadeira de pega-pega. Quando quem está correndo é alcançado, eles invertem os papéis. Eles fazem isso com tanto _entusiasmo_ que a vegetação ao redor é completamente esmagada em um círculo amplo. Um círculo quase _perfeito_.
+	
+		-
+		
+		Então, de repente, o primeiro se abaixa na trilha e esconde os braços e a cabeça sob os arbustos em suas costas. Você juraria que _era_ apenas uma rocha agora. O segundo circunda o primeiro várias vezes, farejando, e depois se abaixa na mesma posição.
+		
+		Agora pode ser a sua chance de superá-los.
+		
+		** Continue acompanhando.
+			~set skill_animals++
+			~set card = bushbubDance
+			
+			Em perfeita sincronia, as duas criaturas se esticam lentamente para cima, revelando seus corpos rochosos e elevando seus pescoços, surpreendentemente longos, em direção ao céu.
+			
+			Eles começam a balançar seus corpos e a bater seus chifres em um ritmo sincronizado, enquanto se movem lentamente pelo espaço que abriram. Você pensa que eles estão... dançando.
+			
+			-
+			
+			A intensidade da dança aumenta. Ambos estão balançando seus troncos com tanta força que alguns galhos e frutos começam a se soltar.
+			
+			Instintivamente, você estende a mão para pegar uma fruta. Nesse movimento, os dançarinos se deslocam e...
+			
+			-
+			
+			~set skill_stress + 30
+			
+			_AI!_
+			
+			Um deles pisa na sua mão com toda a força do seu corpo enorme. Você solta um grito de dor e aperta a mão contra o peito – nossa, isso parece muito feio.
+			
+			-
+
+			As duas criaturas estavam tão absortas uma na outra que não notaram a sua presença. Elas ficaram tão assustadas – e talvez envergonhadas – que começaram a correr em direções opostas.
+			
+			Nossa, isso foi estranho.
+		
+		** Ataquem!
+			~call battle(combat_18)
+		
+		** Caminhe com cuidado, passando por eles.
+			~set charas = none
+		
+			Você contorna a borda da trilha e deixa as duas criaturas camufladas para que elas continuem... com o que quer que estejam fazendo.
+		
+	* Ataquem!
+		~call battle(combat_18)
+		
+		**= win
+			~set skill_kudos + 10
+			~set skill_stress + 10
+			
+			O pequeno antílope-da-mata está morto aos seus pés, seus galhos quebrados sob seu corpo grande e rochoso. O outro antílope-da-mata fugiu para a floresta.
+			
+			Há muita coisa para carregar de volta para o acampamento, então você envia uma mensagem para os caçadores através do seu dispositivo holográfico e marca a localização. Você recebe alguns pontos de reconhecimento por conseguir abater um “bushbub”.
+		
+		**= lose
+			~set skill_stress + 30
+			~set status = injured
+			
+			Você foi completamente derrotado por duas fêmeas de javali-africano. O que você estava pensando?!
+			
+			-
+			~set mem_symSaved++
+			~setif mem_symSaved == 1 ? card = stranger
+			~setif mem_symSaved == 2 ? card = stranger2
+			~setif mem_symSaved >= 3 ? card = stranger3
+			
+			[if mem_met_sym && !mem_dead_sym]
+				É o que o Sym diz, de qualquer forma, enquanto ele entra correndo e espanta os “bushbub” antes que eles possam transformar seu corpo em parte da floresta.
+			
+				Você retorna ao acampamento base, envergonhado.
+			[else]
+				Você não tem certeza do porquê eles não te mataram. Você achou que ouviu alguém falando, mas quando você consegue se levantar e olhar ao redor, eles já se foram.
+			[end]
+			
+			*** Volte para casa.
+				~call goHome()
+		
+	* Encontre outra rota para contorná-los.
+		~call keep
+	
+	
+=== surveyBushbubRun ==============================================
+	~if job = survey
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = bushbub
+	
+	~set bg = plains_close
+	~set right = bushbub
+	~set mem_xeno_bushbub++
+	
+	Você está atravessando uma clareira quando ouve um som terrível de estalos e batidas.	
+	
+	[if mem_xeno_bushbub == 1]
+		Uma criatura enorme irrompe entre as árvores: uma rocha com braços, um arbusto crescendo em suas costas. Um “bushbub”! A Utopia já mencionou essas criaturas antes. Parcialmente animais, parcialmente vegetais e parcialmente minerais, esses gigantes geralmente dóceis se camuflam como parte da floresta.
+	[else]
+		Um _bushbub_ irrompe pela linha de árvores, vindo diretamente em sua direção! Seja o que for que está fazendo um _bushbub_ _correr_, você tem certeza de que não quer estar no caminho dele!
+	[end]
+	
+	* Mantenha-se firme e defenda suas posições.
+		~call battle(bravery_13)
+		
+		**= win
+			~set skill_bravery++
+		
+			A criatura passa correndo por você, seus poderosos braços, semelhantes aos de um gorila e feitos de pedra, esmagando o chão. Parece que ela nem sequer te vê, e passa por você sem sequer te olhar.
+		
+		**= lose
+			~set skill_bravery++
+			~set skill_stress + 5
+			
+			Você tenta ficar imóvel, mas está vindo _diretamente_ em sua direção, sem sinais de desaceleração! Que assustador!!
+			
+			Você fica paralisado de medo. A criatura passa correndo ao seu lado, sem parar. Seus enormes e suados braços de pedra batem no chão como martelos gigantes. Você consegue sentir a brisa causada por sua passagem.
+			
+			Você _pode_ precisar trocar de calça.
+		
+	* Corra como o inferno!
+		~set skill_stress + 10
+		
+		Você tenta fugir, mas correr em meio a essa neve cintilante é difícil! Você tropeça e cai em uma pilha de neve.
+		
+		O pássaro continua a voar para frente, ultrapassando o local onde você estava, sem prestar atenção a você.
+		
+	*= end
+	
+		Você olha ao redor, mas não há sinal de o que motivou o javali a correr tão rápido. Pelo menos, há algo pelo qual agradecer.
+
+	
+=== surveyBushbubPatrol ==============================================
+	~if job = survey
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = bushbub
+	
+	~set bg = plains_close
+	~set right = bushbub
+	~set mem_xeno_bushbub++
+	
+	[if mem_xeno_bushbub == 1]
+		Uma criatura grande está bloqueando o caminho: uma rocha com braços, e um arbusto crescendo em suas costas. Um “bushbub”! A Utopia já mencionou essas criaturas antes. Essas criaturas, que são parcialmente animais, parcialmente vegetais e parcialmente minerais, geralmente são gentis e se camuflam como parte da floresta.
+		
+		Este objeto se move lentamente de um lado para o outro, entre uma grande massa gelatinosa e um lago amplo e circular. Parece que está em uma espécie de patrulha.
+		
+	[else]
+		Um “bushbub” está bloqueando o caminho, movendo-se lentamente de um lado para o outro entre uma densa camada de plantas estranhas (ou como quer que se chame) e um lago circular amplo. Parece que ele está em algum tipo de patrulha. 
+		
+	[end]
+	
+	Ele rosna como um aviso quando você tenta passar por perto, então você recua. Pela expressão em seus olhos, fica claro que ele não vai deixar você passar facilmente.
+	
+	* Encontre uma rota que atravesse seu território.
+		~call battle(perception_13)
+		
+		**= win
+			~set skill_perception++
+		
+			[if mem_dead_dys]
+				Você se esgueira por entre as massas viscosas, rastejando por baixo delas para que o “bushbub” não o veja. Em um momento, você quase fica preso e se pergunta: _e se alguém tiver que vir te resgatar?_ Isso seria constrangedor.
+			[else]
+				Você se esgueira por entre as massas viscosas, rastejando por baixo delas para que o “bushbub” não o veja. Em um momento, você quase fica preso e se pergunta: _e se a Dys tiver que vir te resgatar?_ Isso seria constrangedor.
+			[end]
+			
+			Você encontra um caminho e continua sua jornada.
+		
+		**= lose
+			~set skill_stress + 5
+			~call keep
+			
+			Não há como passar por aqui. Você terá que encontrar outra rota para contornar essa área.
+		
+	* Sair.
+		// leave it and quit
+		~call keep
+		
+		
+=== surveyPhotosynths ==============================================
+	~if job = survey
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = creature
+	~set skill_animals++
+	~set mem_xeno_sunbaskers++
+	
+	~set bg = plains_alt
+	
+	[if !mem_namedPhotosynths]
+		Você para para observar um grupo de animais de pelagem longa e roxa que se movem lentamente por uma encosta. Você nunca os viu antes!
+	[else]
+		É um [=mem_surveyPhotosynthsName] – não, um _bando_ deles! As criaturas _suas_, que você _descobriu pessoalmente_ e teve o prazer de nomear.
+	
+	[end]
+	
+	* Estude-os!
+		~call battle(perception_13)
+	
+	*= win
+		[if !mem_namedPhotosynths]
+			A pelagem dessas criaturas é semelhante à grama, o que sugere que elas podem ser um tipo de organismo fotossintético, um animal que obtém parte de sua energia do sol.
+			
+			[if mem_xeno_bushbub]
+				Eles não podem ser plantas fotossintéticas – “bushbubs” – porque têm galhos crescendo em suas cabeças e costas. Você consulta seu diário de campo. Ele indica que os “bushbubs” são comuns nessa região, mas que são criaturas menores e solitárias. Portanto, não são eles.
+				
+				E eles são pequenos demais para serem plantas aquáticas, que geralmente não saem da água...
+			[else]
+				Você já ouviu falar de criaturas como essa, embora nunca tenha visto nenhuma pessoalmente. Seu diário de exploração não contém informações sobre essa espécie específica.
+			[end]
+			
+		[else]
+			Você já viu esse grupo de animais algumas vezes, atravessando essa região selvagem. Durante todo o dia, eles se banham ao sol no topo de um planalto. Agora que a noite está chegando, eles estão descendo para a planície em busca de alimento.
+			
+			Eles gostam de se reunir em grandes grupos e, na maioria das vezes, passam o dia inteiro relaxando e sem fazer nada. Parece uma vida boa.
+			
+		[end]
+		
+		** Enviar os dados.
+			~if mem_namedPhotosynths
+			~set skill_animals++
+			~set skill_kudos + 5
+			
+			A Utopia tem o prazer de receber mais informações sobre o produto [=mem_surveyPhotosynthsName].
+		
+		** Você descobriu uma nova espécie!
+			~if !mem_namedPhotosynths
+			~set mem_namedPhotosynths
+		
+			Talvez! Seria ótimo. Você decide dar nomes a eles, só por precaução.
+			
+			Você os observa através de seus óculos de visão ampliada, com o zoom máximo. É possível perceber que eles têm mandíbulas extremamente longas, como uma mordida inferior muito proeminente.
+			
+			Você nomeia essa espécie como...
+			
+			*** Sunbasker
+				~set mem_surveyPhotosynthsName = sunbasker
+				> nameEnd
+				
+			*** Sub-item.
+				~set mem_surveyPhotosynthsName = underbiter
+				> nameEnd
+				
+			*** Rebanho de Sunbiter.
+				~set mem_surveyPhotosynthsName = herding sunbiter
+				> nameEnd
+				
+			*** Outra coisa.
+				// opens input dialog and pauses on this screen, then jumps to nameEnd
+				~call setInputMem(surveyPhotosynthsName, nameEnd)
+				
+				Como você deveria chamá-los...?
+				
+			***= nameEnd
+				~set skill_animals++
+				~set skill_kudos + 5
+				
+				Dar nomes é difícil, então “[=mem_surveyPhotosynthsName]” terá que servir. Você registra sua descoberta.
+			
+	* Ignore-os.
+		= lose
+		
+		[if !mem_namedPhotosynths]
+			Você não sabe o que são, e eles estão muito distantes para serem vistos de qualquer maneira. Você desiste.
+		[else]
+			Eles estão muito distantes para merecerem atenção. Você segue em frente.
+		[end]
+	
+	
+=== surveySnow ==============================================
+	~if job = survey
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = dirt
+	
+	~set bg = plains
+	
+	Campos de neve solta tornam essa área difícil de atravessar. Os pés afundam constantemente nessa neve, e é preciso fazer um esforço para retirá-los a cada passo.
+	
+	A única maneira de avançar daqui é por uma área particularmente profunda.
+	
+	* Faça uma pausa e divirta-se.
+		~set card = snow
+		~set skill_stress + 5
+		
+		Você está criando um boneco de neve!
+		
+		Ou, pelo menos... você tenta. Os pequenos cristais azuis não se compactam muito bem, e a substância derrete rapidamente apenas com o calor do seu corpo. A neve ácida causa uma irritação quente e áspera entre os dedos. Provavelmente, você deveria ter usado luvas.
+		
+		-
+		~set skill_creativity++
+		
+		Você avalia seu boneco de neve desajeitado. Ele parece um pouco triste. Talvez ele só precise de alguns acessórios?
+		
+		[if mem_xeno_bushbub]
+			Com alguns galhos, grama e uma espécie de gelatina estranha que você encontra saindo do chão, você pode criar chifres e peles para o seu amigo. No fim, fica parecido com um arbusto coberto de neve!
+		[else]
+			Com alguns galhos, grama e uma espécie de gelatina estranha que você encontra saindo do chão, você dá ao seu amigo chifres e pelos. Você não tem certeza do que chamar aquilo, mas, de qualquer forma, você está orgulhoso.
+		[end]
+		
+	* Remova-o com uma pá.
+		~set skill_toughness++
+		~set skill_stress + 10
+		
+		Você não tem uma pá consigo, mas encontra um arbusto que pode usar como uma espécie de vassoura para varrer a neve e remover o caminho. A neve cintilante é mais leve e fofa do que você esperava. Ao bater nela com o arbusto, ela libera uma chuva de faíscas bonitas e pequenos estalos.
+			
+		Leva muito tempo para desobstruir o caminho, mas é estranhamente gratificante. Esperemos que o próximo topógrafo que passar aqui aprecie o seu esforço!
+		
+	* Encontre outra maneira de contornar isso.
+		// no text just exit and leave the blocker
+		~call keep
+	
+	
+=== surveySpines ==============================================
+	~if job = survey
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = plant
+	
+	~set bg = plains_alt
+	
+	Uma grande quantidade de arbustos secos bloqueia o seu caminho. Eles possuem espinhos pontiagudos, do tamanho de espadas curtas, e parecem extremamente afiados.
+	
+	* Avance com força, abrindo caminho.
+		~ifd skill_combat >= 10
+		
+		Que bom que você trouxe um cortador a plasma! Você abriu um buraco na vegetação e, de quebra, incendiou uma boa parte da floresta ao redor.
+		
+		Isso vai ensinar essas moitas a não ficarem no meu caminho.
+		
+	* Rasteje por ele.
+		~set skill_stress + 10
+		
+		_Ai, ai, AI!_
+		
+		Você se espreme pela parte mais estreita dos arbustos, mas eles continuam a agarrar suas roupas e seus cabelos.
+		
+		[if !mem_dead_mom]
+			Suas roupas estão ficando todas arranhadas. Sua mãe vai ficar furiosa, a menos que ela esteja muito ocupada para perceber. Você tenta pensar em uma desculpa...
+		[end]
+		
+		-
+		
+		Você emerge do outro lado e olha para trás, para o túnel que você criou. Pelo menos, será mais fácil se você precisar voltar por ele...
+	
+	* Sair.
+		// no text just exit and leave the blocker
+		~call keep
+	
+	
+=== surveyWhiteout ==============================================
+	~if job = survey
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = fog
+	
+	~set bg = plains_alt
+	
+	A nevasca está forte, e a visibilidade é muito baixa. Mal se consegue enxergar a própria mão na frente do rosto!
+	
+	* Tente encontrar o caminho.
+		~call battle(perception_13)
+		
+		**= win
+			Você continua avançando, um passo de cada vez, confiando na sua capacidade de se orientar e em uma boa dose de sorte para seguir em frente.
+			
+			Mas você vê algo inexplicável...
+			
+			*** Que _diabos_ é isso?
+				> continue
+				
+		**= lose
+			~set skill_stress + 10
+			
+			Não surpreende que a neve dificulte completamente a orientação. Você fica cego e desorientado, sem ter a menor ideia de para onde está indo. Eventualmente, por puro acaso, você consegue sair da tempestade de neve e acaba voltando ao ponto de partida.
+			
+			Você tem certeza de que viu algo assustador enquanto caminhava naquele lugar, mas está apenas feliz por estar seguro novamente.
+	
+	* Aguarde e veja o que acontece.
+		~set skill_stress + 5
+		
+		Você está _um pouco_ preparado para sobreviver na neve, pelo menos. Você se abriga atrás de uma árvore e espera a situação melhorar.
+		
+		Espere... o que foi isso?
+		
+		** O que era o quê?
+			> continue
+		
+	*= continue
+		~set skill_animals++
+	
+		Você estreita os olhos por causa da neve forte, mas tudo o que você vê é branco sobre branco sobre branco, e o mais leve indício de movimento. Nem sequer parece algo _tangível_... quase como uma nuvem. É como se a neve estivesse _saindo_ dele.
+		
+		É impossível chegar mais perto. Você aperta a gola da sua roupa para se proteger da tempestade e segue em frente.
+	
+		
+=== surveyWandererStomp ==============================================
+	~if job = survey
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = creature
+	
+	~set bg = plains_alt
+	
+	É um dia nublado.
+	
+	Você ouve o estrondo do trovão vindo de algum lugar próximo. É alto. Parece que está se aproximando...
+	
+	-
+	
+	~set effect = screenShake
+
+	De repente, algo _enorme_ e incrivelmente alto perfura as nuvens baixas e atinge o chão à sua frente. Tem a altura de um arranha-céu e um metro de largura, coberto com uma substância óssea semelhante à de um inseto. Você pensa que pode ser uma... perna...?
+	
+	Outra estrutura desaba, e logo depois, mais uma. O corpo da criatura deve estar lá em cima, nas nuvens, tão alto que você só consegue ver as pernas!
+	
+	-
+	
+	A primeira parte do mecanismo se eleva novamente e se move em direção a você.
+	
+	Você está em estado de choque – seu corpo simultaneamente grita para você para _ficar parado!_ e _correr!_.
+	
+	* Fique parado.
+		Você fica paralisado de terror, fechando os olhos e permanecendo completamente imóvel. Talvez ele simplesmente passe por você...
+		
+		> rescue
+	
+	* Corra!
+		Você escolhe uma direção aleatoriamente e segue nessa direção, tropeçando e se movendo de forma desajeitada.
+		
+		> rescue
+	
+	* Mantenha a calma e analise o movimento dele.
+		~ifd skill_perception >= 50
+		~set card = enormous // unique level 3
+		
+		Você observa as nuvens, e quando o próximo pedaço se desprende, você desvia. Ele cai com força suficiente para transformar uma rocha em pó, exatamente onde você estava. Essa criatura é incrivelmente enorme, e você se sente como uma formiga diante dela.
+		
+		-
+		~set skill_animals++
+		
+		Ao passar por cima, você se maravilha com a possibilidade de algo assim sequer existir.
+		
+		..._e_ espero que nunca se aproxime da sua colônia!
+		
+	*= rescue
+	
+		Você pode sentir uma sombra se aproximando de cima de você...
+	
+		De repente, algo te atinge com força vindo da esquerda, e você é arremessado para o lado, perdendo o equilíbrio.
+		
+		-
+		~set effect = screenShake
+		
+		Um momento depois, uma das enormes pernas desce com força exatamente no lugar onde você estava!
+		
+		Mais um segundo e você estaria tão achatado quanto a grama que estava embaixo!
+		
+		-
+		~set mem_symSaved++
+		~setif mem_symSaved == 1 ? card = stranger
+		~setif mem_symSaved == 2 ? card = stranger2
+		~setif mem_symSaved >= 3 ? card = stranger3
+		~setif mem_met_sym && !mem_dead_sym ? midleft = sym
+		
+		[if mem_met_sym && !mem_dead_sym]
+			Você olha para o que te impediu de seguir em frente.
+			
+			É o Sym, claro. Como ele sempre sabe exatamente quando você estará em apuros? Ele fica ao seu lado até que a situação se resolva.
+			
+			"Isso que chamamos de 'Errante'", ele explica. "Normalmente, eles vivem nas montanhas, mas em alguns anos, eles saem quando chove para beber da umidade presente nas nuvens. São uma visão rara e notável. Você teve muita sorte em ter visto isso."
+		[else]
+			Você olha para o que te atingiu, mas aquilo – ou aqueles – já se foram, tendo salvado sua vida.
+		[end]
+	
+	
+=== surveyHills ==============================================
+	~if job = survey
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = dirt
+	
+	~set bg = plains_close
+	
+	[if !mem_surveyHillsDone]
+		O terreno aqui é estranho... uma espécie de rocha lisa, coberta de líquenes e pequenas plantas. É estranhamente quente, e a neve cintilante derrete ao entrar em contato com ela.
+	[else]
+		O solo aqui é estranhamente familiar, uma espécie de rocha lisa coberta por líquenes e pequenas plantas. Será que... está vivo? Como aquela grande criatura rochosa que você encontrou antes?
+	[end]
+	
+	* Manuseie-o com cuidado.
+		~call battle(perception_13)
+		
+		**= win
+			~set skill_perception++
+			
+			Depois de caminhar com cuidado por cima dele por alguns minutos e observar atentamente, você percebe que o chão está vivo! Ele está emitindo um leve tremor...
+			
+			> continue
+		
+		**= lose
+			~set skill_stress + 5
+			~set effect = screenshake
+			
+			Você caminha pelo local, arrastando as botas no terreno estranho e tentando entender o que está acontecendo. Você chuta uma pedra grande, e de repente, um pequeno terremoto o derruba!
+			
+			> continue
+		
+		**= continue
+			// use this mem because !first includes leaving without discovering the creature
+			~set mem_surveyHillsDone
+			
+			O que você pensava ser apenas uma rocha começa a se abrir lentamente – é um olho! Ele te observa de forma sonhadora, e você retribui o olhar, fascinado.
+			
+			Essa deve ser uma criatura _muito_ antiga. Ela é tão grande que se funde completamente com o ambiente ao redor. Há até árvores crescendo sobre ela.
+			
+			-
+			~set skill_animals++
+			
+			Uma pequena criatura, semelhante a uma mariposa com pés grandes e membranosos, pousa entre você e o enorme olho e começa a se limpar.
+			
+			O olho se dilata para focar na mariposa. Então, ele _lentamente_ se fecha novamente, o que você pensa que pode ser um sinal de satisfação. Após um minuto, você sente um leve tremor sob seus pés. Respiração regular, tanto na inspiração quanto na expiração.
+			
+			Ronco.
+			
+			Você se afasta da criatura, tomando cuidado para não despertá-la novamente.
+			
+	* Corra em direção ao monstro de pedra.
+		~if mem_surveyHillsDone
+		
+		Estranhamente, nada acontece.
+		
+		Depois de passar pela área rochosa, você se vira e olha para trás. _Talvez_ aquelas duas pedras se assemelhem a um rosto? Ou talvez seja apenas o terreno comum e você está apenas imaginando coisas.
+	
+	* Encontre outra rota para contorná-lo.
+		// leave quietly but keep the barrier
+		~call keep
+	
+	
+=== surveyFloatingRocks ==============================================
+	~if job = survey
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = dirt
+	
+	~set bg = plains_close
+	
+	// from a dream Colin had about pink and red rocks floating in the water that flicker yellow and exude happy emotions when you touch them.
+	
+	Você parou para admirar o brilho da luz refletindo na água de um lago circular e raso, quando notou algumas pedras estranhas perto de seus pés. Elas são rosa e vermelhas, e estão flutuando na água rasa da margem.
+	
+	[if !first && !mem_dead_dys]
+		Você já viu essas rochas flutuantes e coloridas antes, mas quando você trouxe o Dys para mostrar onde elas estavam, não conseguiu mais encontrá-las.
+	[else]
+		As rochas estão emitindo um brilho dourado intenso – uma, depois outra, depois uma pausa, depois aquela ali, e então a primeira novamente. No início, você pensou que era luz solar refletida, mas não... as próprias rochas estão brilhando!
+	[end]
+	
+	* Toque em uma pedra aleatória.
+		Aquele que você toca brilha em um dourado intenso. Você sente... emoções... Curiosidade. Brincadeira. É estranho, mas você tem uma forte sensação de que esses sentimentos não são seus. Você pensa que eles podem estar vindo _da rocha_.
+		
+		Então, tudo fica escuro, e o padrão visto anteriormente se repete. As rochas querem que você siga o padrão...
+	
+		>>>
+	
+	* Repita o padrão.
+		~set skill_empathy++
+		
+		Você joga um jogo de memória com eles, tocando nas pedras na sequência que eles indicam.
+		
+		Você sente emoções _vindas_ das rochas. Afeto, interesse, gratidão. De alguma forma, você entende: elas gostam do contato.
+		
+		-
+		~set skill_animals++
+		
+		Seriam criaturas, ou apenas rochas? Em Vertumna, às vezes a linha que separa um do outro pode ser tênue.
+		
+		Eles não podem se mover, mas aprendem sobre o mundo através das criaturas que passam por perto e os tocam. Assim como os animais se esfregam para deixar seu cheiro, essas “pedras” atraem os animais para brincar com elas e deixar informações sobre o mundo. Dá a impressão de que eles estão animados com o _seu_ novo cheiro.
+		
+		Para que, você não sabe.
+	
+	* Pegue uma pedra.
+		~set skill_bravery++
+		
+		Você se recusa a seguir o padrão deles e, em vez disso, pega uma das pedras.
+	
+		Você sente um medo intenso, e a pedra se torna completamente preta em sua mão. O medo parece emanar da própria pedra, de uma forma que você não consegue explicar. As outras pedras também ficam pretas, com uma cor oleosa que se espalha por suas superfícies.
+		
+		-
+		~set skill_stress + 10
+		
+		Seu coração dispara e a pedra cai instintivamente de sua mão. Você sente de repente uma sensação de náusea e se vira para vomitar.
+		
+		Quando você se vira, todas as pedras estão flutuando mais para o lado de fora – agora a poucos metros da costa. Será que elas _nadaram_ até ali? Elas parecem simplesmente estar flutuando. São apenas pedras comuns, exceto que pedras comuns não flutuam na água. Você sente como se elas estivessem _olhando fixamente_ para você.
+		
+		Seu estômago ainda está inquieto, então você decide ir embora.
+		
+	* Deixe as pedras estranhas.
+		// they disappear
+	
+	
+=== surveyPictures ==============================================
+	~if job = survey
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = creature
+	
+	~set bg = plains_close
+	
+	Uma das suas tarefas como topógrafo é documentar a flora e a fauna por meio de fotografias.
+	
+	[if random]
+		Você avistou uma espécie de filhote de plantas: toda coberta de pelos roxos e com folhas brotando da cabeça. Ela está pastando no topo de um cogumelo grande.
+	[else]
+		Você vê algo: um grupo agitado de insetos muito longos. Cada um deles possui de dez a vinte conjuntos de asas, como longos bastões com protuberâncias em intervalos regulares. Eles se movem tão rápido que quase se tornam um borrão.
+	[else]
+		Você avistou um pequeno animal em um buraco de uma árvore. Ele está tão bem camuflado que só é possível vê-lo quando ele respira.
+	[end]
+	
+	Você tem uma câmera integrada ao seu dispositivo Holopalm, mas ele não foi projetado para capturar imagens complexas como esta. Você precisará se esforçar para conseguir o resultado desejado.
+	
+	* Encontre o ângulo ideal.
+		~call battle(perception_13, winPerception, lose)
+		
+		**= winPerception
+			~set skill_perception++
+			~set skill_kudos + 5
+		
+			Você sobe em uma árvore e consegue um ângulo de cima, sem perturbar o objeto que está fotografando.
+				
+			O resultado ficou ótimo! Muito _moderno_. A Utopia está satisfeita com a foto.
+			
+		**= lose
+			~set skill_stress + 5
+			~set skill_perception++
+			
+			Você perde muito tempo tentando enquadrar a foto. Quando você finalmente está na posição certa, o objeto que você queria fotografar já se moveu.
+	
+	* Tente se aproximar.
+		~call battle(animals_13, winAnimals, lose)
+		
+		**= winAnimals
+			~set skill_animals++
+			
+			Com cuidado, você se aproxima do seu objeto de estudo, elevando seu dispositivo de visualização para obter a imagem mais detalhada possível.
+			
+			-
+			~set effect = screenShake
+			~set skill_stress + 5
+			~set skill_kudos + 5
+			~set skill_perception++
+			
+			_Ai!_
+			
+			Assim que você aperta o botão da câmera para tirar a foto, o animal que você está fotografando morde seu dedo. Que horror! Você espera que não seja venenoso! 
+			
+			No lado positivo, você conseguiu a foto!
+		
+	* Encontre algo mais para fotografar.
+	
+		Você tira fotos de algumas plantas aleatórias, _plantas_ sem graça que não fogem _nem_ mordem.
+		
+		A empresa Utopia, por algum motivo, não acredita que merecemos nenhum reconhecimento.
+	
+	
+=== surveyPiss ==============================================
+	~if job = survey
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = pond
+	
+	~set bg = plains
+	
+	A água deste lago tem uma cor ligeiramente mais esverdeada do que você está acostumado a ver. Ela tem um cheiro... adocicado, mas também um pouco ácido. Isso é estranho.
+	
+	[if mem_balnealPiss]
+		Oh! É mais um lago de urina. Você poderia... beber um pouco, se quisesse testar sua resistência, mas seria uma péssima ideia.
+	[end]
+	
+	* Beba um pouco.
+		~ifd skill_bravery >= 10
+		
+		A água tem um sabor doce ao ser engolida...
+
+		-
+		~set skill_stress + 10
+		~set skill_toughness++
+		
+		...e não foi nada agradável ter que voltar a sentir tudo isso uma hora depois. Que nojo.
+		
+		Mas... o que não te mata te torna mais forte, certo?
+		
+	* Identifique-o.
+		~ifd skill_animals >= 30
+		~if !mem_balnealPiss
+		~set mem_balnealPiss
+		~set mem_xeno_balneal++
+		
+		Você coleta uma amostra para análise e, em seguida, se esconde sob alguns cogumelos grandes para observar a fauna local que entra e sai. As criaturas menores cheiram a água, mas vão embora sem beber.
+		
+		[if mem_xeno_balneal == 1]
+			Então, uma criatura enorme se aproxima, caminhando pesadamente. Ela tem facilmente três vezes a sua altura! Seu dispositivo holográfico a identifica como uma “balneal photosynth”, uma criatura dócil que se alimenta apenas de algas, filtrando a água através de seu longo focinho.
+			
+			Ele levanta uma pata e... oh!
+		[else]
+			Então, uma enorme estrutura fotossintética, parecida com um balneário, se aproxima, levanta uma perna e... oh!
+		[end]
+		
+		-
+		~set skill_biology++
+		~set skill_animals++
+	
+		Este lago deve ser o local onde as algas fotossintéticas aquáticas marcam seu território! Você verifica os resultados da sua análise para confirmar. Sim, ele está literalmente repleto de resíduos dessas algas.
+		
+		Que bom que você não tentou beber isso... que nojo!
+	
+	* Ignore-o.
+		// just end
+		
+	
+=== surveySparkle ==============================================
+	~if job = survey
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = pond
+	
+	~set bg = plains
+	
+	Na borda de um dos lagos circulares, algo brilhante chama a sua atenção. Bem, tudo por aqui brilha, mas _isso_ realmente chama a sua atenção.
+	
+	A água do pequeno lago é profunda e turva, e é impossível ver o fundo. Está completamente calma, quase _demais_. E é perfeitamente circular. Você se lembra de que foi avisado para não se aproximar muito dessas áreas...
+	
+	* Aproxime-se da água com coragem.
+		~call battle(bravery_13)
+		
+		**= win
+			~set skill_bravery++
+			
+			Você não tem medo de _algum_ lago, _ou_ de qualquer coisa que possa viver nele! Você se aproxima da borda, mantendo os olhos no objeto brilhante, e procura na neve por aquele objeto brilhante.
+			
+			-
+			
+			~set card = crystal
+			
+			Parece um cristal bem bonito! Apenas ali, no chão! Que achado!
+		
+		**= lose
+			~set skill_bravery++
+			
+			Você tenta, mas a água, estranhamente calma, te deixa nervoso. Você se assusta com os ruídos e é difícil desviar o olhar daquela água cristalina, profunda e perfeitamente imóvel.
+			
+			-
+			
+			Quando você finalmente se aproxima da borda, já não consegue mais encontrar o objeto brilhante. Seria apenas o reflexo da luz do sol na neve? Ah, que pena.
+		
+	* Aguarde e observe a água.
+		~set skill_perception++
+		
+		Você observa a água, perfeitamente calma e leitosa, por vários minutos. Você acha que pode ver algo se movendo em suas profundezas e se aproxima para ter uma visão melhor...
+		
+		Não, nada. Talvez fosse apenas o reflexo de uma nuvem.
+		
+		-
+		
+		Quando você se sente pronto para se aproximar, procura o objeto brilhante novamente, mas não consegue encontrá-lo. Seria apenas o reflexo da luz do sol na neve? Ah, que pena.
+		
+	* Siga em frente.
+		// just leave
+		
+	
+=== surveyPonds ==============================================
+	~if job = survey
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = pond
+	
+	~set bg = plains
+	
+	Uma série de pequenas lagoas circulares se conectam, formando uma barreira de água intransponível. Não é possível identificar um caminho claro para atravessá-la, embora a trilha continue em direção à distância, do outro lado.
+	
+	* Procure um local para atravessar.
+		~call battle(perception_13)
+		
+		**= win
+			~set skill_perception++
+			
+			Existe um local estreito onde duas lagoas se encontram, e você acha que consegue pular por cima. Essas pequenas lagoas parecem muito pequenas para abrigar algo _realmente_ perigoso... você espera.
+			
+			Você se aproxima da beira da água...
+			
+			-
+			~set skill_bravery++
+			
+			Salto de fé!
+			
+			Você consegue ultrapassar a estreita fenda. Que bom! Você se sente confiante.
+		
+		**= lose
+			~call keep
+			
+			Simplesmente não há como chegar até lá sem atravessar a água, e a empresa Utopia deixou isso _muito_ claro: não é permitido fazer isso.
+			
+			Acho que você terá que dar a volta, afinal.
+		
+	* Dê uma volta.
+		~call keep
+	
+	
+/******************************************************************************* }*/
+/** Survey - Miniboss ******************************************************/
+/******************************************************************************* {*/
+	
+	// nomi events are in order with a break between each
+	
+=== surveyNomiLiarFlower ==============================================
+	~if job == high_survey
+	~if mapspot = miniboss
+	// spawns after surveyNomiStart, maybe replacing something else
+	~if story_surveyNomiStart
+	
+	~set sprite = nomi
+	~set mem_xeno_liarflower++
+	
+	~set bg = plains
+	
+	Você ouve Nomi gritando por ajuda, perto de você!
+
+	* Corra para lá.
+		~set skill_stress + 5
+	
+		Você corre rapidamente em direção ao som de alguém em perigo.
+		
+		> continue
+	
+	* Passeie até lá.
+	
+		Você simplesmente _sabia_ que a Nomi-Nomi ia dar problemas. Mas não é _sua_ culpa, afinal, você não pediu para ser designada como sua tutora ou algo parecido.
+		
+		> continue
+		
+	*= continue
+		~set bg = plains_close
+		
+		[if mem_xeno_liarflower != 1]
+			Nomi está presa em uma situação de mentiras.
+			
+			Você conhece bem essa criatura. Ela se disfarça de uma flor gigante e bela, mas então te engole por inteiro e te digere lentamente. É um truque antigo e conhecido.
+		[else]
+			Parece que a Nomi caiu de cabeça em uma espécie de... flor do tamanho da Nomi. Será que ela está... _comendo_ elas?!
+			
+			Ela envolveu a parte superior do tronco de Nomi, e suas pétalas pulsavam enquanto a puxavam para baixo.
+		[end]
+
+		Você pode usar seu cortador de plasma para removê-los de lá, se conseguir descobrir qual parte dessa criatura cortar sem machucar Nomi...
+			
+		Nomi está em apuros, e você ouve sons abafados que indicam que ela está sofrendo. Você precisa tentar ajudar!
+			
+		** Salve a Nomi-Nomi!
+			~call battle(animals_15)
+	
+	*= win
+		
+		Com cuidado, você corta a “flor mentirosa” na parte inferior da base da flor, que você supõe ser o pescoço da criatura. De perto, ela parece mais reptiliana do que vegetal. Um pequeno corte, e a criatura tosse e se contorce.
+		
+		-
+		~set love_nomi++
+		~set left = nomi_sad
+
+		Nomi libera uma torrente de sucos digestivos.
+		
+		"Eca, eca, eca... que nojo! Minha roupa! Que flor idiota!" Nomi pisa com força e levanta o punho em direção à flor, que se afasta com seu corpo grosso e serpentino.
+	
+	*= lose
+		~set speaker = nomi
+		
+		Você corta cuidadosamente uma faixa longa, seguindo todo o contorno das "pétalas" dobradas da boca da criatura.
+		
+		"Mfff-eeeowch!" Os pedidos de socorro abafados de Nomi se transformam em gritos de dor enquanto ela escorrega da flor e bate com a pata na área cortada a laser em seu ombro.
+		
+		Então, a flor mentirosa ataca!
+		
+		-
+		~set effect = screenShake
+		
+		Ela se choca contra você, com sua enorme boca se abrindo e sangrando.
+		
+		Por uma fração de segundo, você percebe o quão rápido e _pesado_ aquilo é, para algo que você pensava ser uma planta. Então, você é arremessado ao chão. Você vê estrelas e sente algo em seu peito _ceder_ sob o peso da criatura. _Não é bom..._
+		
+		-
+		~set skill_stress + 30
+		~set status = injured
+		
+		A respiração causa dor: um frio intenso e uma sensação de ardor no peito, enquanto a criatura se aproxima de você.
+		
+		Felizmente, parece que ele estava apenas tentando escapar. Ele fugiu para a selva, deixando um rastro de muco e sangue.
+		
+		** Volte para casa.
+			~call goHome()
+
+	
+=== surveyNomiDysCrystal ==============================================
+	~if job == high_survey
+	~if mapspot = miniboss
+	~if story_surveyNomiLiarFlower > 1
+	~if !mem_dead_dys
+	
+	~set sprite = nomi
+	
+	~set bg = plains
+	~set left = nomi
+	~set right = dys
+	~set speaker = nomi
+	
+	Você encontra Dys e Nomi-Nomi. Eles descobriram algo estranho e estão discutindo sobre o que fazer com isso. É um grande cristal azul, da altura da canela, e que está quente ao toque. Parece que há algo dentro dele.
+	
+	"Temos que abrir e ver o que tem dentro!" exclama Nomi. "Pode ser qualquer coisa!"
+	
+	-
+	
+	~set speaker = dys
+	
+	"Você é um psicopata?!" retruca Dys, visivelmente ofendida. "E se estiver vivo? Você vai desestabilizar o equilíbrio ecológico só porque está _entediado_?"
+	
+	-
+	
+	~set left = nomi_sad
+	~set speaker = nomi
+	
+	"É para a _ciência_,", Nomi faz beicinho, voltando-se para você. "Vamos lá, o [Name] vai fazer isso! Certo, [Name]?"
+	
+	* Deixe-o em paz.
+		~set love_nomi--
+		~set love_dys++
+		
+		"Ah, que tédio! Lá fora é _muito_ chato!", reclama Nomi. "Eu achei que seria legal conhecer todos os alienígenas, mas tem tantas regras aqui fora quanto em qualquer outro lugar!"
+		
+		-
+		~set left = none
+		~set speaker = dys
+		
+		Eles se afastam, e Dys suspira.
+		
+		"Obrigado, [Name]", ele diz. "Sinceramente, a única regra que eu _realmente_ sigo é: _não faça o que a Nomi quer fazer_. Eles estão errados em _tudo_."
+		
+		-
+		~set speaker = nomi
+		
+		A voz de Nomi chega até você, ecoando entre as árvores. "Eu ouvi isso!"
+		
+	* Analise-o por um instante.
+		~ifd skill_animals >= 30
+		~set love_nomi++
+		~set left = nomi_happy
+		
+		Você usa alguns equipamentos de medição para detectar um batimento cardíaco, comprovando que _sim_, está vivo. Não é possível determinar muito mais, já que o scanner parece estar bloqueado pelo cristal, mas isso já é algo.
+
+		Nomi está absolutamente radiante! Os três concordam em deixar a conversa por aí, felizes com o resultado.
+	
+	* Abra isso já!
+		~set love_dys--
+		~set charas = none
+		~set left = nomi_sad
+		
+		Você chuta o cristal e ele se estilhaça.
+		
+		...hum, sim, parece que havia algum tipo de embrião ali dentro. Ele treme no ar e, em seguida, fica imóvel. Agora você sabe.
+		
+		Dys, furioso, vai embora em direção à selva.
+		
+		-
+		
+		Nomi recua, balançando os calcanhares. "Hum... devemos ir atrás dele?", ela pergunta, puxando nervosamente um fio do cabelo. "Ele fica tão assustador quando está com raiva..."
+		
+		Eles olham para o pequeno embrião, que parece murcho. "Eu me sinto... muito mal", sussurram. "Ele estava certo. Nós _deveríamos_ ir atrás dele."
+		
+		** "Sinta-se à vontade."
+			~set skill_animals++
+			
+			Nomi olha para a selva e depois para você. Eles estão com medo de ir atrás de Dys sozinhos.
+			
+			No final, eles apenas observam, desconfortáveis, enquanto você examina o que quer que seja que está morto, a partir do interior do cristal. As leituras são leituras, mesmo provenientes de algo que já morreu.
+		
+		** "Acho que deveríamos ir procurá-lo."
+			~set skill_stress + 10
+			
+			Você caminha por ali, chamando o nome dele, mas ele está completamente perdido na região selvagem, encharcada e cheia de lagos. Agora você se sente culpado, _e_ seus pés estão molhados. Ótimo, simplesmente ótimo.
+			
+		** "Ele vai ficar bem."
+			Você diz a Nomi que você conhece o Dys há anos; ele pode ser realmente muito dramático. Ele conhece a região selvagem melhor do que qualquer um e ele ficará bem.
+			
+			Nomi parece aliviada ao ouvir isso.
+			
+			-
+			~set left = nomi
+			~set skill_animals++
+			
+			Eles ajudam você a obter medições do objeto que está... dentro do ovo?
+			
+			"Oh," exclama Nomi, "não era um ovo, era como uma crisálida! Era como se estivesse se transformando em algo!" Elas riem. "Igual a mim!"
+			
+			A curiosidade delas supera qualquer desconforto, e vocês se divertem muito juntas, esquecendo completamente sobre a dislexia.
+			
+	* Envolva a Get Utopia.
+		~set love_dys--
+		~set skill_kudos + 5
+		~set skill_animals++
+		~set midleft = utopia
+		~set speaker = utopia
+		
+		Você chama Utopia, que estava observando a área próxima.
+		
+		"O que você tem aí?", ela pergunta. "Ah, uma dessas. Sabe, sempre quis saber o que tem dentro dessas coisas..."
+		
+		Ela observa o cristal e o objeto que está dentro. "Nossos scanners não conseguem penetrar este cristal. A única coisa que podemos fazer é abrir um deles e ver o que acontece."
+		
+		-
+		
+		~set midright = none
+		
+		Dys não gosta nada dessa solução. Ele sai furioso para o meio do mato, deixando vocês três para continuarem com seus _experimentos científicos_.
+		
+	
+=== surveyNomiDysFriends ==============================================
+	~if job == high_survey
+	~if mapspot = miniboss
+	~if story_surveyNomiDysCrystal > 1
+	~if !mem_dead_dys
+	
+	~set sprite = nomi
+	
+	~set bg = plains
+	~set left = dys
+	~set right = nomi
+	
+	Você encontra Dys e Nomi. A Utopia designou os dois para estudar uma planta específica: a “blobgrass”. As folhas pegajosas e gelatinosas são quase totalmente transparentes, o que as torna especialmente perigosas quando formam placas sobre a água, como essa área em particular.
+	
+	Dys e Nomi estão sentados no topo de algumas rochas perto da costa, unidos pelo amor que compartilham pela exploração.
+	
+	Eles formam uma dupla inusitada: Dys é tímida e reservada, enquanto Nomi é... o oposto. Ao se aproximarem, você ouve Dys dando risadinhas – risadinhas! – com a imitação que Nomi faz do Administrador-Chefe Seeq.
+	
+	-
+	
+	~set effect = screenShake
+	~set right = nomi_sad
+	~set speaker = nomi
+
+	Os olhos de Nomi se arregalam ao ver você e eles perdem o equilíbrio nas pedras escorregadias. "Ei, e-uau!" eles exclamam, caindo em uma poça pegajosa de grama que chega até os joelhos. A coisa é _tão_ pegajosa; ele flutua como jangadas de gosma em águas rasas, prendendo animais embaixo dele.
+	
+	A Nomi é grande demais para estar em perigo, mas ainda está presa.
+	
+	* Tente ajudar.
+		~set skill_stress + 10
+		~set effect = screenShake
+		~set right = nomi_happy
+		
+		O Nomi inevitavelmente te atrai, e você acaba se envolvendo também. É uma bagunça grande e pegajosa.
+		
+		Você, naturalmente, sente um pouco de constrangimento com essa tentativa de resgate desajeitada, mas Nomi não. "Entre, Dys!", eles riem, "A água está ótima!"
+		
+		Dys recusa o convite generoso, fazendo uma careta enquanto Nomi o atinge com água viscosa, e ambos lutam para chegar à costa.
+		
+		> continue
+	
+	* A Nomi consegue lidar com isso.
+	
+		A Nomi _não consegue_ lidar com isso – ela continua a ficar cada vez mais presa, parecendo uma boia encalhada. Ela começa a ficar um pouco nervosa quando seus dois braços ficam presos atrás dela.
+		
+		Eventualmente, Dys os ajuda a superar essa situação.
+		
+		> continue
+		
+	*= continue
+		~set right = nomi_happy
+		~set speaker = dys
+	
+		Nomi apenas ri e se sacode, embora isso não ajude, pois está completamente encharcada.
+
+		"Eu não entendo...", murmura Dys. "Como você consegue? Simplesmente... age de forma estranha e complica as coisas, mas sem sentir vontade de se esconder e morrer de vergonha?"
+		
+		-
+		~set right = nomi_sad
+		~set speaker = nomi
+	
+		_Nomi_ cora. "Hum... Acho que nem sempre sei quando _devo_ sentir vergonha?", ela responde. "Quer dizer... já sei que sou burra, desajeitada e ruim em, ah... basicamente em tudo."
+		
+		Eles dão de ombros. "Não sei. Acho que não me incomoda se _outras_ pessoas pensarem assim também. Afinal, não podem me ridicularizar por algo que é simplesmente... verdade, certo?"
+		
+		-
+		
+		~set right = nomi
+		~set speaker = dys
+		
+		Dys fixa o olhar em Nomi por alguns segundos. "Eu... nunca tinha pensado nisso dessa forma", ele diz, lentamente.
+		
+		Ele tira um pano da mochila. "Hum, a-aquí," ele diz, oferecendo-o a Nomi. "P-para o seu rosto. Você está... toda suja."
+		
+		Nomi solta uma risadinha, e elas compartilham um momento de intenso contato visual enquanto Dys gentilmente seca a água do rosto de Nomi.
+		
+		** Mantenha-se em silêncio, por favor.
+			O momento passa tão rápido quanto começou, e Dys e Nomi se afastam, um pouco constrangidos, voltando para suas leituras.
+		
+		** Interrompa-os.
+			~set love_nomi++
+			~set love_dys--
+			
+			~set speaker = nomi
+			
+			Você sente um pouco de ciúme e a impressão de estar sendo deixada de lado. Você se intromete entre eles, oferecendo a toalha _sua_ para a Nomi.
+			
+			"Ah, obrigado, [Name]!" Nomi exclama. "Ter duas toalhas é melhor do que ter uma, imagino! É como ter amigos!"
+			
+			Dys recua, visivelmente irritada.
+		
+		
+=== surveyNomiDysChoose ==============================================
+	~if job == high_survey
+	~if mapspot = miniboss
+	~if story_surveyNomiDysFriends > 1
+	~if !mem_dead_dys
+	
+	~set sprite = nomi
+	
+	~set bg = plains
+	~set left = nomi
+	~set right = dys
+	~set speaker = nomi
+	
+	Você encontra Nomi-Nomi e Dys na beira de um grande lago de tonalidade lavanda.
+	
+	"Olá, [Name]!" Nomi cumprimenta você. "Estamos mapeando a margem deste lago e coletando amostras de água. A Utopia nos forneceu esses drones incríveis para usarmos! Quer se juntar a nós?"
+	
+	-
+	~set speaker = dys
+	
+	Dys verifica o mapa holográfico em sua palma. "Será mais rápido se nos separarmos. Você vai no sentido horário e eu vou no sentido anti-horário. Quando nos encontrarmos do outro lado, teremos terminado."
+	
+	* "Eu vou com a Nomi."
+		~set left = nomi_happy
+		~set speaker = nomi
+		~set love_nomi++
+	
+		Nomi aparece ao seu lado. "A equipe Clockwise está decolando novamente! Até mais, Dys!"
+		
+		Ele acena, completamente satisfeito em partir sozinho.
+		
+		-
+		~set right = none
+		~set mem_xeno_gecko++
+		
+		Vocês se revezam para pilotar o drone enquanto caminham. É um equipamento sofisticado, do tamanho de uma bola de golfe, que cataloga automaticamente a flora e coleta amostras de ar e água para análise da composição mineral.
+
+		-
+		~set left = nomi_sad
+
+		Na vez de Nomi de controlar o equipamento, eles, sem querer, o desviam da direção do lago. Uma criatura... grande, furiosa e peluda, algo parecido com um _gecko_, com uma língua muito longa, o agarra no ar. A criatura puxa o drone para perto e então se senta sobre ele, protegendo-o.
+		
+		Se você tentar se aproximar, ele estende sua língua e o usa para atacar, causando cortes. Ai! É mais afiado do que parece.
+		
+		** Elabore um plano!
+			~call battle(animals_15, winNomi, loseNomi)
+		
+		**= winNomi
+			~set skill_animals++
+			~set left = nomi
+			
+			A criatura é atraída por movimentos, então você elabora um plano em que usa a Nomi como isca. Você entrega a ela uma folha de palmeira com um galho para que ela agite e use como escudo, enquanto você se esconde atrás da criatura.
+			
+			Enquanto Nomi está distraída, você salta dos arbustos e recupera o drone de reconhecimento.
+			
+			-
+			~set left = nomi_happy
+			
+			Sucesso! Nomi é um pouco intimidada pela criatura territorial, mas vocês dois conseguem escapar e se reagrupam novamente na beira da praia.
+			
+			"Ufa!" eles exclamam. "Ótima ideia, amigo!"
+			
+			> continueNomi
+		
+		**= loseNomi
+			~set skill_stress + 15
+			~set skill_animals++
+			
+			Seu plano é simplesmente correr em direção à criatura, gritando com toda a força. É... um plano não muito bom.
+			
+			Ambos são atingidos pela língua da criatura, mas, uma vez que ela percebe que vocês não estão recuando e que o drone não é comestível, ela se retira.
+			
+			Sucesso! ...mas que dor, você perdeu grandes áreas de pele por causa daquela língua áspera.
+			
+			-
+			~set left = nomi_happy
+			~set love_nomi++
+			
+			Nomi está muito impressionada. "Eu não acredito que o seu plano funcionou! Você é muito corajosa!"
+			
+			Você não consegue dizer a eles que você _realmente_ não tinha um plano, mas você percebe que Nomi aprecia a forma como você se jogou em perigo daquela maneira. Vocês têm algo em comum: os dois são péssimos em explorar!
+			
+			> continueNomi
+			
+		**= continueNomi
+			~set left = nomi
+			~set right = dys
+			
+			Finalmente, você chega à outra margem, encontra Dys e termina de coletar as medições da parte mais distante do lago.
+			
+			Nomi sugere que façamos uma pausa para o almoço, e aproveitamos para fazer um piquenique juntos – éramos as únicas pessoas por quilômetros.
+		
+	* "Eu vou com o Dys."
+		~set speaker = dys
+		~set love_nomi--
+		
+		"Tem certeza?", pergunta Dys, com um tom de dúvida, enquanto Nomi tenta disfarçar sua decepção. "Tudo bem. Nos vemos do outro lado, Nomi-Nomi."
+		
+		-
+		
+		~set left = none
+		
+		Após meia hora de operação, o drone que você está utilizando para mapear a margem do lago – um equipamento sofisticado do tamanho de uma bola de golfe, capaz de catalogar a flora e analisar a composição mineral do ar e da água – desaparece repentinamente, e seu rastreador deixa de aparecer no mapa holográfico.
+		
+		"Ah, droga", murmura Dys. Ele parece preocupado, mas mantém a calma. "Você viu para onde ele caiu? Precisamos tentar encontrá-lo. E... fiquem quietos, caso alguma _coisa_ o tenha derrubado."
+		
+		** Procure o drone de inspeção.
+			~call battle(perception_13, winDys, loseDys)
+		
+		**= winDys
+			~set skill_perception++
+			~set love_dys++
+			
+			Você sobe por uma encosta para ter uma visão melhor. Ali está! Está na água azul-claro, bem na borda do lago.
+			
+			Dys ficou impressionado que você percebeu.
+			
+			> continueDys
+		
+		**= loseDys
+			~set skill_stress + 5
+			~set skill_perception++
+			
+			Você procura por todos os lados, examinando cada galho, mas não consegue encontrar o objeto.
+			
+			"Aqui está!" Dys exclama. "Deve ter caído no lago..."
+			
+			> continueDys
+			
+		**= continueDys
+			~set left = nomi
+			~set speaker = nomi
+			
+			Nomi aparece na curva enquanto Dys a retira do lago com um galho, demonstrando tristeza com seu estado encharcado e danificado. Talvez seja possível consertá-la... ou talvez não.
+			
+			"Nossa", diz Nomi, gesticulando com os braços. "Eu achava que _eu_ seria a pessoa que teria dificuldades! Mas não desta vez!"
+			
+			-
+			~set love_dys++
+			
+			Dys ri da situação e, gentilmente, parabeniza Nomi pela missão solo bem-sucedida. Você termina de coletar dados da outra extremidade do lago com o drone restante.
+			
+			Nomi sugere que façam uma pausa para o almoço, e vocês aproveitam um piquenique juntos – sendo os únicos três humanos por quilômetros. Dys parece, quase, estar... à vontade perto de vocês.
+	
+	* Eu prefiro ir sozinho(a).
+		~set speaker = nomi
+	
+		"Faça como quiser", exclama Nomi-Nomi, saltando para o lado de Dys. "A equipe Counterclockwise está decolando novamente! Até mais, [Name]!"
+		
+		Enquanto eles se apressam para sair, você tem a impressão de que Dys parece desapontado.
+		
+		-
+		
+		~set charas = none
+		
+		Você pilota o drone, que se parece com um besouro e é muito charmoso, próximo à superfície do lago, conforme as instruções, coletando dados detalhados da água e do ar. Tudo corre bem, até que você perde o drone de vista, ao contornar uma elevação, e seu rastreador holográfico indica “_sinal inválido_”.
+		
+		Você corre até lá, preocupado que o drone possa ter caído, mas encontra o aparelho posicionado cuidadosamente no meio da trilha, completamente intacto, exceto por uma pequena flor vermelha presa entre suas hélices.
+		
+		De onde isso veio? Não há arbustos de “popflower” por perto... que estranho.
+		
+		-
+		~set mem_symSaved++
+		~setif mem_symSaved == 1 ? card = stranger
+		~setif mem_symSaved == 2 ? card = stranger2
+		~setif mem_symSaved >= 3 ? card = stranger3
+		
+		Há um ruído nas árvores à sua esquerda, e você vislumbra uma figura que se afasta. É alta demais para ser Dys ou Nomi... estranho. Vocês _deveriam_ ser os únicos humanos por quilômetros.
+		
+		Você está tão assustado que não consegue fazer nada além de pegar seu drone e continuar.
+		
+		-
+		~set skill_kudos + 10
+		
+		Você chega à outra margem do lago circular e avista Dys e Nomi, que parecem estar se divertindo muito.
+		
+		Você sente um leve traço de inveja, mas pelo menos não precisa dividir os elogios. Você fez tudo sozinho(a)...
+		
+		...bem, com um pouco de ajuda de um estranho misterioso.
+
+		
+=== surveyDysBored ==============================================
+	~if job = survey
+	~if mapspot = miniboss
+	~if !mem_dead_dys
+	~if mem_work_survey >= 2
+	~if !mem_job_artifacts && !mem_job_hunt
+	~if age <= 15
+	
+	~set sprite = dys
+	
+	~set bg = plains_close
+	~set left = dys
+	
+	// Short event where Dys mentions other locations and explains refreshing.
+	
+	Dys e você estão explorando juntos, embora ele esteja principalmente apenas jogando pedras em tudo e vendo o que acontece. "Ah, isso é tão chato", ele reclama. "Já vimos _tudo_ aqui."
+	
+	[if !mem_job_forage]
+		"Os outros pesquisadores estão indo para lugares incríveis, como o Vale da Vertigem. Ou para o Pântano Subaquático, que é _realmente_ perigoso!"
+	[else]
+		"Os outros exploradores estão indo para lugares incríveis, como o Pântano Subaquático. Lugares que são _realmente_ perigosos!"
+	[end]
+	
+	* "Temos apenas que esperar até ficarmos mais velhos."
+		~if !mem_newShip
+		~set skill_rebellion--
+	
+		"Sim, a Utopia diz que somos muito jovens", resmunga Dys. "O que ela sabe? Ela mal é mais velha que _nós_."
+		
+		Utopia é a mais jovem “adulta” da colônia, mas ela ainda é uma adulta. _E_ ela é quem faz as regras.
+		
+	* "O Vale da Vertigem é incrível."
+		~if mem_job_forage
+		~set love_dys++
+		
+		"Sim, eu já estive lá", diz Dys. "É um lugar interessante, mas Utopia envia pessoas para lá para coletar alimentos, e eu só quero mais _aventura_ do que simplesmente colher frutas, sabe?"
+		
+	* "Eu não quero que você se machuque!"
+		~set left = dys_sad
+	
+		Dys revira os olhos. "Ah, não preciso que _você_ cuide de mim da mesma forma que todo mundo faz. Você não é meu [pai ou mãe|mãe|pai]!"
+		
+		A mãe biológica de Dys e Tang faleceu há muitos anos, e eles não tinham um pai. Eles foram criados na creche depois disso, assim como você, mas eles não voltavam para “casa” à noite. Eles são, de certa forma, os filhos de _toda_ a colônia.
+		
+		"De todas as pessoas, você deveria saber que sou capaz de me cuidar sozinha aqui," resmunga Dys. "Não preciso da ajuda de ninguém."
+		
+	* "Sim, as planícies são muito... sem graça."
+		~set love_dys++
+		~set skill_rebellion++
+		
+		"Não é _ruim_", diz Dys, de repente na defensiva. "Quer dizer, é realmente bonito, só que... eu quero ir para um lugar onde eu possa ter _aventuras_. Você entende o que eu quero dizer, [Name]?"
+		
+	*= end
+	
+		Dys volta a atirar pedras e reclamar. "Estamos aqui _o tempo todo_", diz ele. "Mesmo sabendo tudo sobre isso."
+		
+		"A Utopia diz que precisamos voltar todos os anos e fazer novas medições – aqui, em Quiet, e em Pollen in the Valley... _e_ temos que ser pacientes, porque não podemos simplesmente _retirar_ recursos sem permitir que a natureza se regenere."
+		
+		Ele suspira. "Entendo, mas ainda assim, é tão, tão chato. Quero explorar outros lugares!"
+	
+	
+=== surveyDysBushbubs ==============================================
+	~if job = survey 
+	~if mapspot = miniboss
+	~if !mem_dead_dys
+	
+	~set sprite = bushbub
+	~set mem_xeno_bushbub++
+	
+	~set bg = plains
+	~set left = dys
+	~set speaker = dys
+	
+	Você quase esbarra em Dys; ele está tão imóvel e silencioso, curvado e olhando para uma pequena elevação.
+	
+	Ele faz um gesto para que você se cale e aponta. "Não assuste eles!"
+	
+	Você segue o dedo dele e vê o que parece ser um arbusto balançando violentamente. Na verdade, são dois arbustos, localizados em extremidades opostas de uma clareira.
+	
+	-
+	~set bg = plains_close
+	~set right = bushbub
+	~set left = bushbub2
+	~set speaker = dys
+	
+	[if mem_xeno_bushbub != 1]
+		Ah, eles são bushbubs! De longe, eles realmente _parecem_ apenas plantas e pedras. "Eles estão brigando por território", diz Dys.
+	[else]
+		"Eles são animais selvagens," ele disse, "disputando por território."
+		
+		Você observa com mais atenção através dos seus binóculos... oh! Aquelas rochas estão vivas!
+	[end]
+	
+	* "Espero que eles não se machuquem!"
+	
+		"Eles não vão," sussurra Dys. "Eles fazem isso dançando. Observe."
+		
+		> continue
+	
+	* "Que legal! Espero que seja bem feito."
+	
+		"Não vai acontecer", sussurra Dys, franzindo a testa. "Eles fazem isso dançando. Observe."
+		
+		> continue
+	
+	* "Como você sabe disso?"
+	
+		Dys encolhe os ombros. "Se você fica quieto, consegue vê-los com frequência."
+		
+		> continue
+		
+	* Grite e assuste os macacos da mata.
+		~set love_dys--
+		~set left = dys_angry
+		
+		Você joga um graveto e grita, e então ri quando as duas criaturas levantam a cabeça e voltam a entrar na floresta.
+		
+		Você gargalha ainda mais ao ver a expressão de irritação no rosto de Dys. Você não consegue acreditar o quão estranho ele é.
+	
+	*= continue
+		~set love_dys++
+		~set skill_animals++
+		~set card = bushbubDance
+		~set charas = none
+		~set left = bushbub
+		~set right = bushbub2
+		~set speaker = bushbub
+		
+		Você observa as duas criaturas se encararem, enquanto seus corpos emitem um som rítmico, causado pelo farfalhar das folhas que crescem em suas cabeças e costas. Suas longas antenas, semelhantes a galhos, se movem acima de suas cabeças enquanto elas se erguem até atingir sua altura máxima. Mesmo de longe, elas parecem imponentes. Como pedras grandes e ágeis.
+		
+		-
+		~set charas = none
+		~set left = bushbub2
+		~set right = bushbub
+		~set speaker = bushbub
+		
+		Um sai, depois o outro. Eles observam uns aos outros atentamente, alternando e repetindo os movimentos do outro, tentando superar um ao outro.
+		
+		-
+		~set charas = none
+		~set right = bushbub2
+		
+		No final, parece que a criatura menor e mais elegante é declarada a vencedora. A perdedora volta para o chão e se afasta, derrotada, em direção à selva.
+		
+		
+=== surveyDysBalneal ==============================================
+	~if job = survey
+	~if mapspot = miniboss
+	~if !mem_dead_dys
+	
+	~set sprite = dys
+	~set mem_xeno_balneal++
+	
+	~set bg = plains_close
+	~set left = dys
+	
+	"Olá, [Name]..." Dys o cumprimenta com cautela enquanto você passa pelo caminho estreito. "Olá, você gostaria... hum, de que eu mostrasse algo para você?"
+	
+	Dys quase nunca demonstra sinais de amizade. Seja o que for, deve ser algo muito interessante.
+	
+	* "Sim! Você sempre encontra as coisas mais legais!"
+		> continue
+	
+	* Assinta silenciosamente e siga-o.
+		> continue
+	
+	* "Não, talvez mais tarde."
+	
+		Dys encolhe os ombros e continua andando.
+		
+	*= continue
+		~set bg = plains
+		~set left = dys
+	
+		Você o segue por quase meia hora.
+		
+		Em algumas ocasiões, ele para para ouvir algo, e então continua seu caminho, caminhando pelos campos de árvores com copas largas e samambaias com folhas pendentes.
+		
+		Depois de um tempo, você começa a se perguntar se ele está apenas perdido.
+		
+		-
+		
+		Você estava prestes a comentar algo sobre isso quando ele levantou a mão para pedir silêncio e indicou que você se arrastasse por baixo de um cogumelo enorme.
+		
+		Do outro lado, você tem uma vista de um dos lagos perfeitamente circulares. Quase todo o lago é ocupado por uma enorme criatura alienígena, com suas pernas submersas na água.
+		
+		-
+		
+		"É um Balneal", Dys diz a você. "Eles vivem nos pântanos. Normalmente, não se costuma vê-los por aqui."
+		
+		Este parece estar completamente em seu habitat natural. Ele mergulha seu longo pescoço e sua boca ainda mais longa no lago, sugando água do fundo e expelindo-a por uma abertura na parte de trás da cabeça.
+		
+		-
+		~set skill_animals++
+		
+		A névoa de água turquesa cintila sob o sol. Pequenas criaturas coloridas, semelhantes a pássaros, voam ao redor, capturando os pequenos peixes que são lançados para fora.
+		
+		** Sente-se e observe em silêncio.
+			~set love_dys++
+			
+			Vocês apreciam a bela paisagem juntos.
+		
+		** "O que ele está fazendo?"
+			~set love_dys++
+			
+			"Eu acho que está comendo a lama", diz Dys. "Ou algo muito, muito pequeno que está nela."
+			
+			Você observa por um tempo.
+			
+			"Com certeza, ele come bastante", ele acrescenta.
+		
+		** "Devemos eliminá-lo enquanto ele estiver distraído."
+		
+			É como um alvo fácil! Ou... um dinossauro, ou o que for. Seria tão fácil matá-lo, e então você poderia comê-lo. Talvez. Se for comestível. Você poderia descobrir?
+			
+			"Sério?" Dys suspira. "É para isso que você está pensando?"
+
+	
+=== surveyMeditation ==============================================
+	~if job = survey
+	~if mapspot = miniboss
+	~if repeat
+	
+	~set sprite = dirt
+	
+	~set bg = plains_alt
+	
+	Não há muito para descobrir aqui, mas a atmosfera tranquila é perfeita para momentos de reflexão.
+	
+	Você encontra um pequeno planalto particularmente belo, de onde pode observar as planícies se estendendo diante de você, como um cobertor de piquenique, com lagos redondos espalhados pela paisagem, que brilham como espelhos do céu.
+	
+	[if !mem_dead_dys]
+		Dys estava explorando a área à frente. Ele estava ansioso para encontrar alguma aventura.
+	[end]
+	
+	* Pare para meditar.
+		~set skill_perception++
+		~set skill_stress - 30
+		
+		Você se concentra nos sons ao seu redor... na sua respiração... na sensação da sua nádega em contato com a rocha e na brisa levemente fresca no seu rosto...
+		
+		É muito tranquilo. Você consegue sentir a sensação de relaxamento ao se conectar com a natureza.
+	
+	* Mantenha-se atualizado sobre a Dys.
+		~if !mem_dead_dys
+		~set left = dys
+	
+		Não há aventura por aqui, onde quer que você esteja. Esta é uma região tranquila.
+		
+		"Que chato!"
+	
+	* Guarde este local para usar depois.
+		// leave but keep the hopefully non-blocking miniboss till you need the stress reduction
+		~call keep
+		
+	
+/******************************************************************************* }*/
+/** Survey - Boss ************************************************************/
+/******************************************************************************* {*/
+	
+=== surveyNomiRideBalneal ==============================================
+	~if job == survey
+	~if mapspot = high_boss
+	// ~if story_surveyNomiStart
+	// must have made it through all the other nomi events first
+	~if story_surveyNomiDysChoose
+	~if mem_xeno_balneal
+	
+	~set sprite = nomi
+	
+	~set bg = plains
+	~set left = nomi
+	~set mem_xeno_balneal++
+	
+	Você encontra Nomi agachada nos arbustos, observando um magnífico animal aquático tomando banho em um lago próximo. Ela faz um gesto para você se aproximar e o convida a se abaixar e ficar ao lado dela.
+	
+	-
+	
+	"Você acha que eu consigo andar nele?", perguntam, apontando para o animal. "Ele é tão lento e dócil, não acho que ele se importará. Olha que carinha fofa!"
+	
+	Você observa a fonte jorrando água e abrindo sua “pequena e adorável” abertura, para então sugar uma grande quantidade de lama e água. Hum.
+	
+	* "Eu não posso permitir que você faça isso."
+		~set love_nomi--
+		~set mem_nomiRideNo
+		~set left = nomi_sad
+		
+		Você os ameaça, dizendo que irá contar para Utopia se Nomi sequer _pensar_ em tentar algo tão perigoso. Eles ficam desanimados, mas respeitam seus conselhos.
+		
+		Quando vocês dois saem da mata, Nomi tropeça em um galho e cai de bruços. "Ai!" ela ri. "Provavelmente é bom que eu não tentei montar nisso, né? Sou tão desajeitada!"
+			
+	* "Eu vou ajudar!"
+		~set charas = none
+	
+		"Argh!" eles gritam, levantando-se da vegetação. Espere, _agora?_ Você nem sequer começou... não, eles já estão indo.
+		
+		A Nomi já tem uma corda pronta e, antes que você perceba, ela a coloca em volta do pescoço da criatura e eles já estão a meio caminho, subindo pela lateral escorregadia dela.
+		
+		> continue
+	
+	* "Tanto faz, Nomi."
+		~set charas = none
+	
+		Eles passam muito tempo observando aquele local de lazer e refletindo sobre ele.
+		
+		Você já estava se virando para ir embora e começando a arrumar suas coisas quando, de repente, eles gritam de entusiasmo, e você se vira para ver que eles... o que? Estão amarrando o pescoço da criatura com uma corda e já estão a meio caminho de subir pela lateral dela?
+		
+		> continue
+	
+	
+	*= continue
+		
+		** Mantenha a área de banho tranquila.
+			~ifd skill_animals >= 50
+			
+			A criatura aquática se assusta, mas você a distrai saindo dos arbustos e brincando na água do lago. Ela o observa com curiosidade... é um gigante gentil, e aparentemente não quer machucar nenhum dos habitantes menores do lago, incluindo você.
+			
+			Nomi corre o restante do caminho e exibe uma expressão de alegria ao chegar ao topo.
+				
+			> ride
+			
+		** Tente segurar as cordas.
+			~call battle(toughness_13, winToughness, loseToughness)
+			
+			***= winToughness
+				> ride
+				
+			***= loseToughness
+				~set skill_stress + 50
+				
+				Você tenta se agarrar às cordas, mas _nossa_, que criatura aquática está furiosa! Ela começa a pisar na água, e uma grande onda te derruba. Enroscado nas cordas debaixo d'água, você é pisoteado por seus enormes pés e esmagado na lama.
+				
+				Felizmente, a lama do fundo do lago te salva. Você consegue se desviar escorregadiamente de debaixo de suas patas, emergindo na superfície com um suspiro de dor.
+				
+				-
+				~set left = nomi_sad
+				
+				Nomi percebe que você está ferido e pula para ajudá-lo. Eles o arrastam para a margem, onde vocês dois observam a embarcação parecer zombar enquanto afunda de volta no lago.
+
+				-
+				~set left = nomi
+				
+				"Você está bem?" Nomi pergunta. Ela te examina. "Não está com nenhuma fratura exposta?"
+				
+				Você vai sobreviver. Nomi desaba em alívio. "Uau!" eles riem. "Para ser sincero, meio que funcionou! Olha!" Eles mostram a você a única foto que conseguiram tirar com seu dispositivo holográfico enquanto estavam no topo: é um autorretrato! Eles parecem estar no topo do mundo – literalmente.
+				
+				"Pelo menos, agora tenho a prova de que não sou _totalmente_ ruim nessa coisa de explorar," eles brincam.
+				
+		** Não os ajude.
+			~set love_nomi--
+			
+			A baleia, geralmente uma criatura dócil, se assusta e _vira de costas_, fazendo com que Nomi desapareça na lama do lago.
+			
+			Após alguns segundos de tensão, Nomi emerge novamente na superfície do lago. Eles se arrastam até a outra margem, demonstrando sua excitação com gritos e alegria.
+			
+			-
+			
+			~set skill_kudos - 10
+			~set left = nomi_sad
+			~set right = utopia
+
+			A Nomi está um pouco machucada, o que será difícil de explicar para a Utopia depois. Ela o repreende por não ter cuidado melhor com sua parceira.
+			
+		*= ride
+			~set love_nomi++
+			~set card = stayingCool
+			
+			A baleia parece... irritada, mas depois de um tempo, ela volta a se acomodar na lama e retoma a alimentação. Uma enorme nuvem de água jorra do orifício respiratório, espalhando névoa por toda parte, inclusive sobre Nomi.
+			
+			Nomi se levanta e faz algumas poses de super-herói em suas costas, com um sorriso enorme no rosto. Você tira algumas fotos com seu dispositivo holográfico para compartilhar na rede holográfica mais tarde.
+			
+			-
+			~set left = nomi_happy
+			
+			Depois de um tempo, Nomi escorrega das costas do _balneal_ e te dá um grande abraço. "Obrigado, amigo!", eles exclama. Eles revisam suas fotos. "Nossa! Essas serão _ótimas_ fotos de referência", dizem, já pensando claramente em sua próxima grande obra-prima.
+			
+			Eles vagueiam distraídos, com a cabeça fixada em seus dispositivos, prestando tão pouca atenção ao que os cerca que você quase sente vontade de segui-los para garantir que não se envolvam em problemas.
+			
+			Talvez eles devam se concentrar em desenhar monstros. Não há como eles teriam conseguido fazer isso sem a sua ajuda.
+	
+	*= end
+		> snippet_doneboss
+		
+	
+=== surveyBossBushbubBower ==============================================
+	~if job = survey
+	~if mapspot = boss
+	~if !mem_dead_dys
+	
+	~set sprite = bushbub
+	
+	~set bg = plains_close
+	
+	Você ouve Dys gritando de perto: “_Venham rápido e vejam isso!”_
+	
+	-
+	~set left = dys
+	
+	Você encontra Dys em uma parte curiosamente _limpa_ da trilha. Não há galhos, pedrinhas, pedaços de grama, nem as escamas onipresentes da mariposa “dorbsmoth” que costumam cobrir essa área. Quase parece que alguém limpou o local.
+	
+	E ali, no centro de um círculo perfeito com três metros de diâmetro, está o que só pode ser descrito como um _santuário_.
+	
+	-
+	
+	Uma estrutura oca, com a altura da cintura, feita de galhos e preenchida com neve compactada, serve como peça central, e ao redor dela, pilhas cuidadosamente dispostas de frutas coloridas, flores e pedras brilhantes formam uma espécie de oferenda.
+	
+	* "Você fez isso?"
+	
+		Dys me olha como se eu tivesse começado a falar em línguas. "Hum... não?", ele diz, com raiva. "Eu sei que você acha que eu sou estranho, mas... não _tão_ estranho assim."
+		
+		>>>
+	
+	* Investigue isso.
+		~set skill_perception++
+		
+		Você nem imagina que a empresa _Dys_ seria capaz de criar algo assim. É assustador! Dá um calafrio só de estar perto.
+		
+		Você tenta entrar na estrutura para observá-la mais de perto. Ela é quase grande o suficiente para que você possa se abaixar e entrar, mas não exatamente. Você a toca acidentalmente, e toda a estrutura desaba sobre você.
+		
+		-
+		~set card = crystal
+		~set skill_stress + 10
+		~set left = dys_sad // eyes downcast
+		
+		Enquanto você se esforça para sair, sentindo um certo remorso e, ao mesmo tempo, um estranho alívio por ter destruído aquilo, você encontra um belo cristal.
+		
+		Você mostra isso para o Dys, mas ele apenas revira os olhos.
+		
+	* Delimite a área e espere.
+		~call battle(perception_13, winOrLose, winOrLose)
+		
+		**= winOrLose
+			~set skill_perception++
+			~set skill_stress + 5
+			~set charas = none
+		
+			Vocês ficam juntos por horas, mas não descobrem nada, a não ser o quão entediante essa ideia era. Dys tira uma soneca.
+			
+			-
+			~set left = bushbub
+			
+			[if mem_xeno_bushbub]
+				Você está quase adormecendo quando algo se move na clareira. É um javali!
+			[else]
+				Você está começando a adormecer quando a criatura mais estranha que você já viu surge, arrastando-se, na clareira. Parece ser feita de pedras e arbustos vivos. É musculosa, mas... estranhamente gentil.
+				
+				Você cutuca Dys para acordá-lo, e ele resmunga com indignação até que avista a criatura. "Ah, um _bushbub_," ele diz, com reverência.
+			[end]
+				
+			Ele se move lentamente pela trilha. Para para colher uma flor. Para para pegar uma pedra. Ao chegar ao santuário, ele coloca cuidadosamente a flor no monte de flores e a pedra no monte de pedras.
+			
+			Então, ele pega a pedra e a reposiciona. Exatamente assim.
+			
+			-
+			~set mem_xeno_bushbub++
+			~set skill_animals++
+			
+			Você se pergunta se essa criatura é, de alguma forma, religiosa? Ou se está tentando atrair um parceiro com essa pequena demonstração de “bom gosto”... há tanto que você não sabe sobre os animais que vivem aqui.
+	
+	* Reze no santuário.
+	
+		Você faz um pedido de boa sorte, deixando uma pequena pedra que parece combinar com a coleção de objetos ali. Você bate as mãos e inclina a cabeça. Em sua mente, você pensa: _por favor, cuidem de nós_.
+
+		Você não sente nenhuma diferença.
+		
+		-
+		
+		Dys olha para você de forma estranha. "Por que você... fez aquele movimento com as mãos? Espere, você estava _rezando_? Por quê?"
+		
+		** "Simplesmente pareceu a coisa certa a fazer."
+		
+			> prayContinue
+		
+		** "Só uma brincadeira."
+		
+			> prayContinue
+		
+		** "Na verdade, eu não sei."
+		
+			> prayContinue
+		
+		**= prayContinue
+		
+			Dys balança a cabeça. "E dizem que _eu_ sou estranho..."
+		
+	*= end
+		> snippet_doneboss
+		
+		
+=== surveyBossPond ==============================================
+	~if job = survey
+	~if mapspot = boss
+	~if !mem_dead_dys
+	
+	~set sprite = pond
+	~set mem_xeno_jellyfish++
+	
+	~set bg = plains
+	~set left = dys
+	
+	Aqui, há um lago profundo e perfeitamente circular, cheio de água cristalina e límpida. Pequenas criaturas transparentes, semelhantes a águas-vivas, flutuam na água, emitindo um brilho iridescente.
+	
+	Dys está com você e, como de costume, está de mau humor, apesar da beleza impressionante do lugar. Ele se senta de forma rabugenta em um ponto alto para observar a água.
+	
+	* Assista com ele.
+		~if first
+		~set mem_xeno_tentacle++
+		
+		Você não observa por muito tempo quando um tentáculo se estende e agarra uma das águas-vivas do grupo, arrastando-a para as profundezas!
+
+		Algumas criaturas xeno de tamanho _enorme_ devem viver no fundo deste lago. Fascinante! Enquanto você observa, ela captura mais duas. Parece que ela prefere os indivíduos maiores e mais velhos. Talvez seja como uma fazendeira, cuidando desse grupo... ou apenas um predador muito astuto.
+		
+		-
+		~set skill_animals++
+		
+		Você faz algumas anotações, especialmente sobre o fato de que você deveria pensar duas vezes antes de nadar em qualquer um desses lagos.
+		
+		>>>
+		
+	* Vá nadar.
+		~set skill_toughness++
+		~set mem_xeno_tentacle++
+		~set charas = none
+		
+		Quando você era muito jovem, aprendeu a “nadar” no ar, em condições de gravidade zero. Nadar na água é diferente, mas alguns dos princípios são os mesmos, então você pega o jeito rapidamente. É revigorante! Você pode ficar perto da costa e deixar que as águas-vivas “coçem” seus pés.
+		
+		Está tudo indo muito bem, até que um tentáculo agarra seu tornozelo e tudo dá terrivelmente errado.
+		
+		> continue
+	
+	* Tire uma soneca na beira da praia.
+		~set skill_stress - 30
+		~set mem_xeno_tentacle++
+		~set charas = none
+		
+		Que relaxante! Você tira os sapatos e mergulha os pés na água.
+		
+		Você está quase adormecendo, quando um tentáculo agarra seu tornozelo e te puxa para dentro da piscina!
+		
+		> continue
+	
+	* Mantenha distância.
+		~call keep
+		
+		Você está ocupado demais para assistir a uma piscina sem graça, e, além disso, já foi avisado para se manter longe da água.
+		
+		Dys suspira e se levanta para te seguir.
+	
+	*= continue
+		~set skill_stress + 10
+	
+		Você agita os braços, tentando resistir à leve pressão do tentáculo.
+		
+		Dys observa da margem da praia. Você pensa que ele está paralisado pelo choque, mas quando você pede ajuda, ele apenas franze a testa, como se estivesse pensando profundamente.
+		
+		** "Me ajuda, seu idiota!"
+			~set love_dys--
+			~set var_nullhead
+			
+			> help
+			
+		** "Dys, preciso de ajuda!"
+			= help
+			~set left = dys
+			
+			Dys se aproxima da piscina. "O pânico não ajuda", ele murmura. "Mantenha a calma. Apenas se acalme! Veja?"
+			
+			Você para de se debater, e o tentáculo para de puxar. "Veja, ele não está te arrastando para baixo", diz Dys. "Ele está apenas... te examinando."
+			
+			-
+
+			[if var_nullhead]
+				Depois de um tempo, o tentáculo o solta e desaparece nas profundezas. Dys o ajuda a sair da piscina, que parece rasa, mas então começa a arrumar as coisas, visivelmente irritada.
+			[else]
+				Depois de um tempo, o tentáculo o solta e desaparece nas profundezas. Dys o ajuda a sair da piscina, que parece rasa, mas é surpreendentemente profunda, e o auxilia a espremer a água das suas roupas.
+			[end]
+		
+			*** "Peço humildemente desculpas por ter usado termos ofensivos ao me referir a você."
+				~if var_nullhead
+				~set love_dys--
+				~set left = dys_angry
+				
+				_Com humildade?_ Mesmo? Dys acha que você está zombando dele.
+				
+				"É _tua_ culpa, por pura burrice", ele responde, irritado. "_Todo_ mundo sabe que as lacunas hidrostáticas vivem nesses lagos. Você também saberia, se sequer se importasse."
+				
+				Ele se afasta, batendo os pés com raiva.
+				
+				> endNoKeep
+				
+			*** "O que aconteceu, Dys?"
+				~if var_nullhead
+				~set left = dys_angry
+			
+				Ele simplesmente joga as coisas que estava colocando na mala no chão e vai embora, contrariado, sem dizer nada.
+				
+				Você fica se perguntando o que diabos acabou de acontecer.
+				
+				> endNoKeep
+				
+			*** "Eu achei que ia morrer, seu idiota!"
+			
+				Você ainda está abalada por quase ter morrido, então você eleva a voz.
+				
+				Ele para de arrumar as coisas e olha para você com raiva. "Você _poderia_ ter morrido, mas só porque você entrou em pânico! Ele nem sequer estava tentando te machucar. Mas se você tivesse se afogado ali, a _culpa_ seria _minha_. Nunca mais faça isso!"
+				
+				> love
+				
+			*** Não diga nada.
+			
+				"Não faça isso de novo", diz Dys, com uma voz... furiosa, na verdade. "Se você tivesse se afogado ali, a culpa seria _minha_. Nunca mais faça isso!"
+				
+				> love
+				
+			***= love
+				~set love_dys++
+				
+				Você percebe que ele está chateado porque se importa com você, à sua maneira. Você murmura um “obrigado” e pega uma toalha para se secar.
+				
+				> endNoKeep
+				
+	*= endNoKeep
+		> snippet_doneboss
+			
+	
+=== surveyBossNectar ==============================================
+	~if job = survey
+	~if mapspot = boss
+	
+	~set sprite = plant
+	
+	~set bg = plains_close
+	
+	Você avista uma flor enorme e desconhecida. Pétalas grandes e cerosas se unem para formar uma espécie de bacia, cheia de uma substância amarelada e viscosa. O conjunto todo tem uma aparência pegajosa e derretida.
+	
+	O odor horrível do suco se espalha por toda a área. É como se algo tivesse _morrido_ ali.
+	
+	* Espere e assista.
+		~if first
+		~set skill_animals++
+		~set left = bushbub
+		~set mem_xeno_bushbub++
+	
+		[if mem_xeno_bushbub != 1]
+			Um dos arbustos próximos começa a farfalhar – ah, mais um beija-flor! Ele se aproxima da planta e mergulha o bico nela, levando-o até o rosto e lambendo-o. Em seguida, ele coloca a cabeça inteira dentro e bebe.
+		[else]
+			Um dos arbustos próximos começa a farfalhar. Você percebe que não é um arbusto, mas sim um “bushbub”! Essas criaturas gentis se parecem com pedras com plantas crescendo nelas, mas na verdade são todos o mesmo organismo. Ele se aproxima da planta e mergulha um “braço” nela, levando-o até o rosto e lambendo-o. Em seguida, ele coloca a cabeça dentro e bebe.
+		[end]
+		
+		Você tenta não vomitar. Que nojo.
+		
+		-
+		
+		Após algumas longas e profundas tragadas, o javali-africano se afasta, parecendo um pouco embriagado.
+		
+		>>>
+	
+	* Espere e assista.
+		~if !first
+		~set skill_animals++
+		
+		O odor horrível atrai uma espécie de inseto carnívoro: vermes voadores do tamanho de um dedo, semelhantes a larvas brancas inchadas, com quatro pares de asas ao longo do corpo.
+		
+		Eles pousam na superfície escorregadia, mas não ficam presos, como se poderia esperar. Em vez disso, eles se contorcem e esfregam suas barrigas na superfície para se revestir com essa substância, e então decolam novamente, brilhando e gotejando, com as asas se esforçando para suportar o peso extra.
+		
+		-
+		
+		Hum... estranho. E meio nojento.
+		
+		>>>
+		
+	* Coloque a mão e sinta com cuidado.
+		~set skill_stress + 10
+		
+		Você insere cuidadosamente a mão um pouco e começa a explorar. De repente, a planta se contrai e suga seu braço para dentro, até o cotovelo!
+		
+		-
+		~set skill_toughness++
+		
+		Você entra em pânico, esperando sentir a picada dos sucos digestivos, mas é apenas... morno. Nojento, mas estranhamente agradável. Parece não haver mais nada ali dentro.
+		
+		Você posiciona seus pés de cada lado da flor e estica seu braço com um forte _“sluurp!”_. Sua mão cheira muito mal, mas parece formigante e, de certa forma... mais forte?
+		
+		> attacked
+		
+	* Beba essa gosma! Beba!
+		~set skill_stress + 10
+		
+		Se o cheiro for horrível, o sabor é... indescritível. No momento em que ele entra na sua boca, você começa a sentir náuseas e a salivar de forma incontrolável.
+		
+		Vomitar pode trazer alívio.
+		
+		-
+		
+		~set skill_perception++
+		~set skill_stress - 40
+		
+		Apesar do desconforto inicial... quando você termina de esvaziar o estômago, você percebe que se sente incrível! É como se você tivesse sido completamente purificado, por dentro e por fora. Você se sente revigorado!
+		
+		> attacked
+			
+	* Deixe-o em paz.
+	
+		Você se afasta rapidamente da área afetada pelo odor da planta. Hoje não, estame!
+		
+	*= attacked
+	
+		~set left = bushbub
+		~set effect = screenShake
+		~set mem_xeno_bushbub++
+		
+		Todo o barulho que você faz atrai um chacal-listrado que vive nas proximidades. Ele sai correndo da mata, rosnando e cacarejando para você!
+	
+		[if mem_xeno_bushbub == 1]
+			Parece uma árvore com plantas crescendo sobre ela, mas na verdade, tudo faz parte do mesmo organismo. Você já ouviu dizer que elas são protetoras gentis da floresta, mas esta parece acreditar que _você_ é uma ameaça.
+		[end]
+		
+		** Defenda-se!
+			~call battle(animals_13)
+			
+			***= win
+				~set skill_animals++
+				
+				A criatura engraçada se levanta e pisa no chão de forma intimidadora, mas, observando sua linguagem corporal, você percebe: ela está apenas tentando afastar você daquela flor grande.
+				
+				Você se afasta lentamente, falando suavemente com o animal.
+				
+				Que florzinha adorável! Pode ficar com essa sua flor fedida. Ela é _toda sua_, amigo.
+			
+			***= lose
+				~set skill_bravery++
+				
+				A criatura, que parece um javali, para a uma certa distância de você e se levanta sobre as patas traseiras, tremendo por todo o corpo. Seu corpo é feito de... pedras e galhos. Você nem sabe onde mirar se quisesse atacá-la.
+				
+				Você grita e agita os braços, tentando parecer grande e assustá-lo para que ele vá embora.
+				
+				-
+				~set effect = screenShake
+				~set skill_stress + 10
+				
+				O bushbub emite gritos de fúria e avança em sua direção. Seu ataque descoordenado é eficaz; ele quase lhe cravou um galho no olho! Você cede e foge, pensando em como poderia ter agido de forma diferente.
+			
+		** Fuja.
+			~set skill_stress + 5
+			
+			O pássaro-bico-de-pimenta te afasta, e então volta para cuidar de sua flor fétida.
+			
+	*= end
+		> snippet_doneboss
+			
+			
+=== surveyBossViewpointRepeat ==============================================
+	~if job = survey
+	~if mapspot = low_boss
+	~if repeat
+	
+	~set sprite = dirt
+	
+	~set bg = plains_alt
+	
+	Você caminhou por uma encosta suave por aquilo que pareceu ser horas, até finalmente alcançar a borda de um precipício. As planícies se estendiam diante de você em todas as direções, tão longe quanto a vista alcança, com lagos cintilantes que refletiam círculos perfeitos do céu.
+	
+	Flóculos de neve caem lentamente pelo ar, brilhando como vagalumes ao longe. Tudo parece abafado e tranquilo. Um dos sóis está se pondo, enquanto o outro está nascendo. É um espetáculo.
+	
+	[if !mem_dead_dys]
+		Logo em seguida, Dys se junta a vocês, igualmente sem palavras.
+	[end]
+	
+	* Foco em Dislexia.
+		~if !mem_dead_dys
+		~set love_dys++
+		
+		[if random]
+			Você e Dys trocaram algumas palavras duras há pouco, enquanto vocês se preparavam para sair. Você tem a oportunidade de resolver a situação com ele e garantir que não haja ressentimentos.
+		[else]
+			A Dys quer conversar sobre algo que você disse anteriormente no Basecamp. Ele nem sabia que você o tinha deixado chateado! Você se desculpa e o tranquiliza, explicando que não teve a intenção de ser rude.
+		[else]
+			Dys não quer conversar, mas tudo bem. Às vezes, é melhor apenas... ficar com ele em um silêncio confortável. Ele aprecia o fato de que você não é como as outras crianças, que só querem ficar tagarelando o tempo todo. Isso o deixa ansioso.
+		[else if mem_date_dys]
+			Você pega a mão de Dys e observa o pôr do sol, sentindo a perfeição do momento aquecer profundamente seu corpo. Dys lhe dedica um sorriso doce. Realmente parece que... vocês _se_ entendem.
+		[end]
+		
+	* Aproveite aquele pôr do sol.
+		~set skill_stress - 30
+		
+		[if random]
+			Você estende os pés para fora da borda do penhasco e permanece ali até o anoitecer. É bom simplesmente sentar e descansar por um tempo.
+		[else]
+			Você se senta e observa enquanto o céu muda de amarelo-rosa para rosa-roxo, e as estrelas, agora familiares, começam a brilhar acima de você. Uma estrela cadente cruza o céu, e você faz um pedido.
+		[else]
+			Você senta-se e observa o pôr do sol. Um bando de grandes aves cruza o céu, emitindo grasnidos e sons estridentes ao longe.
+		[else]
+			Você pega um pouco de mistura de frutas secas e desfruta da beleza natural do pôr do sol. Você _estava_ começando a ficar com fome!
+		[end]
+			
+	* Fique atento.
+		~call battle(perception_10, winOrLose, winOrLose)
+		
+		**= winOrLose
+			Na selva, você nunca está seguro...
+			
+			-
+			~set skill_perception++
+			
+			[if random]
+				Você fica de guarda por um tempo, mas nada de incomum acontece.
+			[else]
+				Espere... o que é isso ali?
+				
+				...apenas um inseto estranho, parecido com um verme, que se movia rapidamente com suas centenas de patas sob uma planta pendente. Nada mais acontece.
+			[else]
+				Você está de guarda. Há alguma atividade de animais, mas nada fora do comum.
+			[end]
+			
+			Pelo menos você teve a oportunidade de praticar!
+		
+	*= end
+		> snippet_doneboss

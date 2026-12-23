@@ -1,0 +1,2990 @@
+
+/******************************************************************************* }*/
+/** Tammy - High Priority **************************************************************/
+/******************************************************************************* {*/
+
+=== tammyRebuilding ==============================================
+	~if chara = _high_tammy
+	~if mem_rebuilding
+	~if repeat
+	
+	~set bg = destroyed
+	~set left = tammy_sad
+	
+	[if random]
+		Tammy mexe as mãos, nervosa. "Eu não sei... o que fazer...", ela diz, com a voz embargada. "Está tudo tão ruim!"
+	[else if mem_dead_tonin]
+		Tammy está chorando em silêncio, embora ela enxugue os olhos e tente aparentar estar bem quando você se aproxima. "Eu... queria que meu pai estivesse aqui", ela diz, soluçando.
+	[else]
+		Tammy oferece a você uma garrafa cheia de água. "Hum... é importante cuidar de si mesmo", ela diz, tentando soar corajosa. "E se você não conseguir, então... eu farei isso."
+	[else]
+		Tammy parece que acabou de parar de chorar, mas ela consegue esboçar um sorriso hesitante. "Nós vamos ficar bem", ela te encoraja. "Já passamos por coisas piores, não é?"
+	[end]
+	
+	
+=== tammyMourning ==============================================
+	~if chara = _high_tammy
+	// block any happier events while you're in mourning for something not caught above
+	~if status = mourning
+	~if repeat
+	
+	[if mem_dead_dad && story_main_shimmerEnd <= 2]
+		Tammy te abraça com força. "Oh, [Name]", ela diz. "Sinto muito... se houver algo que eu possa fazer..."
+		
+		[if mem_dead_tonin]
+			"Eu me lembro quando meu pai faleceu...", ela continua, em tom suave. "Foi... terrível, mas... tudo ficará bem. Você vai ficar bem."
+		[end]
+		
+	[else if mem_dead_mom && story_main_starveDeath <= 4]
+		Tammy te abraça com força. "Oh, [Name]", ela diz. "Sinto muito..."
+		
+		"Eu te ofereceria um biscoito, mas...", ela diz, interrompendo a frase. "Bem, você sabe. Hum, por causa das restrições e de tudo isso."
+		
+	[else]
+		Tammy sorri com simpatia. "Oh, [Name]... como você está se sentindo? Você gostaria de um abraço?"
+		
+	[end]
+	
+	
+=== tammyWeek1 ==============================================
+	~if chara = _high_tammy
+	~if month == 10-quiet-1
+	// repeat tutorial text if you didn't see it
+	
+	// showing tutorial doesn't change tammy's story so handle both cases here
+	
+	~setif !call_seenTutorial(start1) ? left = tammy_surprised : left = tammy_sad
+	
+	[if !call_seenTutorial(start1)]
+		"Oh!" Tammy se assusta ao ver você sair dos alojamentos da embarcação, atrás dela. "Você acordou!"
+		
+		"Eu... eu... você esteve dormindo na enfermaria por dias! Você está tudo bem?"
+		
+		Você esfrega seus olhos. Você _realmente_ se sente sonolento. Tudo parece tão estranho... o ar está úmido, e o chão está coberto por um pó azul claro que estala sob seus pés. Os reflexos dele são ofuscantes.
+	[else]
+		Tammy parece preocupada. "Você dormiu tanto tempo depois de bater a cabeça!", ela diz. "Tenho certeza de que seus pais estavam preocupados. Seu pai está trabalhando na Geoponics, perto daquelas estruturas. Elas são chamadas de estufas."
+	[end]
+	
+	-
+	~set left = tammy_sad
+	
+	[if !call_seenTutorial(start1)]
+		Você estreita os olhos e olha para cima, e então quase perde o equilíbrio por causa da vertigem. O céu parece _infinito_. Ao seu redor, há árvores fúngicas mais altas do que qualquer coisa que você já viu antes. Seu coração dispara no peito.
+		
+		"Você está se sentindo bem, [Name]? Você deveria ir ver seu pai", diz Tammy, preocupada. "Ele e sua mãe estão esperando você acordar!"
+		
+		Ela aponta para o sudeste, em direção a algumas estranhas estruturas em forma de cúpula geodésica.
+	[else]
+		"Eu gostaria de ir com você, mas... bem, esta é a distância máxima que eu me afastei do navio desde que desembarcamos", Tammy gagueja, corando. "É assustador lá fora."
+	[end]
+
+	
+=== tammyWeek1b ==============================================
+	~if chara = _high_tammy
+	~if month == 10-quiet-1
+	// repeats until you talk to your dad and she disappears
+	~if repeat
+	
+	Tammy parece preocupada. "Você dormiu tanto tempo depois de bater a cabeça!", ela diz. "Tenho certeza de que seus pais estavam preocupados. Seu pai está trabalhando na Geoponics, perto daquelas estruturas. Elas são chamadas de estufas."
+	
+	"Eu gostaria de ir com você, mas... bem, esta é a distância máxima que eu me afastei do navio desde que desembarcamos", Tammy gagueja, corando. "É assustador lá fora."
+	
+	* "Tammy! Você está viva?!"
+		~if hog_numLives > 1
+		~if hog_dead_tammy
+		~if !story_tammyWeek1
+		~set left = tammy_sad
+		
+		"Hum... sim, é verdade", ela diz, nervosa, e toca seu braço. "Está tudo bem, [Name]", ela tenta te tranquilizar. "O buraco de minhoca e a aterrissagem foram realmente assustadores, mas conseguimos. Estamos no planeta agora."
+		
+		Você tenta explicar de onde surgiu essa sensação, esse sentimento de que não a via há _anos_, quando você sabe que se passaram apenas algumas semanas desde que ela foi levada para a unidade médica. Antes que você possa dizer mais alguma coisa, ela te cutuca suavemente em direção ao seu pai.
+	
+	* "Obrigada, Tammy!"
+		~if hog_numLives > 1
+		~if hog_dead_tammy
+		~if !story_tammyWeek1
+		
+		Ela sorri e te empurra suavemente em direção ao seu pai.
+		
+
+=== tammyDeliveryUnlock ==============================================
+	~if chara = high_tammy
+	~if mem_quest_marzFetch = start
+	
+	~set mem_quest_marzFetch = done
+	
+	Tammy está olhando para o céu, alheia ao que acontece ao seu redor, e sorri para si mesma. Ela se assusta quando você se aproxima. "O-olá, [Name]!", ela diz, colocando a mão no peito. "Você precisa de alguma coisa?"
+	
+	* "Estou aqui para buscar os doces de soja da Marz?"
+	
+		Tammy sorri para você. "Ah, que bom que você está ajudando a Marz! Ela é uma pessoa muito importante, você sabe."
+		
+		Ela entrega a você uma caixa embrulhada em um lenço rosa e amarelo. "Aqui está um pedido de doces de soja com manga, feitos frescos esta manhã", ela diz. "Por favor, diga à Marz que ela pode pegar o lenço de volta, tudo bem? Ela usou alguns de seus 'Kudos' para imprimir um padrão nele com nanotecnologia, porque está muito empoeirado aqui, mas eu... acho que estou me acostumando agora."
+		
+		-
+		
+		Tammy sorri novamente e empurra o cabelo para trás, atrás de suas grandes orelhas, que lembram as de um elfo. "A Marz é muito legal", ela diz, com carinho. "Às vezes, ela pode ser um pouco mandona... mas eu sei que ela se importa muito."
+	
+	
+=== tammyIntro ==============================================
+	~if chara = high_tammy
+	~if age <= 13
+	
+	Você vê Tammy sentada calmamente perto da entrada do salão. Você a conhece há... bem, desde toda a sua vida.
+	
+	De volta ao navio, você:
+	
+	* Eu costumava brincar com ela.
+	
+		A Tammy tinha a _melhor_ coleção de bonecas. Depois que sua mãe faleceu, seu pai usou todos os seus créditos de impressora 3D para imprimir uma boneca diferente para ela a cada mês, durante um ano inteiro.
+		
+		As orelhas dela se animam quando ela te vê. "Oh! Olá, [Name]", ela diz. Sua voz é suave e sonhadora, como um raio de luz das estrelas. "Você quer brincar de bonecas?"
+		
+		** "Com certeza!"
+			~set skill_empathy++
+			~set love_tammy++
+			
+			Você não acha que Tammy ficará velha demais para brincar com bonecas. Pelo contrário, ela tem ainda mais bonecas agora.
+			
+			Ela te leva para seus aposentos e tira toda a coleção de bonecas Spacey Stacey, um bebê _incrivelmente_ realista que tem movimentos intestinais reais, e duas bonecas _extremamente_ sofisticadas e articuladas, chamadas Lilly e Tilly, que podem ser programadas para se mover sozinhas. Tammy não é muito boa em programação, então Lilly e Tilly apenas se movem de forma desajeitada quando você as liga.
+			
+			Você rapidamente muda de assunto, dizendo que eles devem estar dançando break em uma boate. Vocês dois passam a tarde inventando histórias sobre a ascensão deles à fama como dançarinos profissionais.
+		
+		** "De jeito nenhum! Estamos muito velhos para isso!"
+			~set mem_tammyConfidence--
+			
+			_Brincar de bonecas_ é algo que crianças pequenas fazem. Você diz para a Tammy que acha que bonecas são infantis e chatas agora. Quer dizer, você está apenas sendo sincera.
+			
+			"Ah", ela diz, em tom baixo. "Bem, tudo bem."
+		
+		** "Talvez mais tarde..."
+			Tammy acena com entusiasmo, e suas orelhas balançam para cima e para baixo. "Ok, [Name], vamos jogar mais tarde."
+			
+			Você meio que espera que ela não insista muito nessa questão.
+			
+	* Quem era a colega de estudos dela?
+	
+		Tammy era terrível, simplesmente _péssima_ em história da Terra. Ela achava que “Europa” era o nome de uma rainha inglesa, e que o Pacífico era um famoso tratado de cessar-fogo. As informações entravam em um dos seus ouvidos enormes e saíam pelo outro. Não importa o quanto você se esforçasse, ela nunca parecia melhorar.
+		
+		As orelhas dela se levantam, demonstrando esperança, quando ela te vê. "Olá, [Name]! Hum, eu estava esperando que você pudesse me ajudar com algumas tarefas de casa..."
+		
+		** "Claro!"
+			~set skill_reasoning--
+			~set love_tammy++
+			
+			"Oh, _muito obrigada_!" ela pula para cima e para baixo.
+			
+			Você passa algumas horas tentando explicar a ela a diferença entre reações exotérmicas e endotérmicas. Uma libera calor e a outra o absorve. Por que ela está tendo tanta dificuldade em entender isso???
+			
+			O fato é que, mesmo quando a Tammy não consegue uma boa nota em uma prova ou erra uma resposta, ela nunca desanima. É inspirador, mesmo que, às vezes, você sinta que fica até _menos_ inteligente depois de estudar com ela.
+		
+		** "Hum, talvez mais tarde..."
+			~set mem_tammyConfidence--
+			
+			Tammy observa você passar, ainda com aquela expressão esperançosa no rosto, mas ela não pergunta novamente.
+		
+		** Finja que você não ouviu o que ela disse e continue andando.
+			= studyno
+			~set mem_tammyConfidence--
+			
+			Ah, não de novo isso. Você já gastou horas e horas revisando os mesmos cartões, tentando fazer com que ela distinga um cachorro de um gato. A Tammy é completamente inexperiente; é melhor não se deixar levar por essa situação junto com ela.
+			
+			Tammy observa você passar, ainda com aquela expressão esperançosa no rosto, mas ela não pergunta novamente.
+	
+	* Usado para provocá-la.
+		~set mem_tammyConfidence--
+		~set skill_rebellion++
+		
+		Às vezes, você puxava suas orelhas quando ela não estava olhando, ou a chamava de “cérebro de morcego” ou “cabeça de coelho”. Mas tudo o que ela fazia era dar risadinhas nervosas, como se quisesse participar da piada, mas não a entendesse completamente.
+
+		Agora, ela ri quando você se aproxima e mexe-se nervosamente na roupa.
+		
+		"Olá, [Name]", ela diz.
+		
+		** "Olá, seu fennec!"
+			~set mem_tammyFennec
+			
+			"Eu não sei o que isso significa", ela disse em voz baixa, enquanto suas bochechas ficavam rosadas. "Uma raposa-do-deserto é um tipo de vegetal?"
+			
+			Você diz a ela que é uma raposa, com orelhas absurdamente grandes e um cérebro minúsculo.
+			
+			-
+			
+			Tammy pensa por um momento. "As raposas-do-deserto são bonitas?", ela pergunta, finalmente.
+			
+			Você admite que, sim, eles são bem bonitinhos. Ela acena com a cabeça, satisfeita.
+			
+			"E, então, muito obrigado!"
+			
+			-
+			
+			~set love_tammy++
+			
+			Tammy sempre acredita nas melhores intenções de todas as pessoas. Às vezes, isso pode ser um pouco frustrante.
+		
+		** "Olá, Tammy!"
+			~set love_tammy++
+			
+			Naquela época, você era apenas uma criança, e agora que você cresceu, percebe que aquilo era cruel. E sem sentido. Metade do tempo, a Tammy nem sequer entendia que você estava provocando-a, e na outra metade, ela tentava participar da brincadeira.
+		
+			Em vez disso, você diz a ela que gostou do vestido dela. Ela diz que gostou dos seus sapatos, e depois de alguns segundos de olhares, vocês dois se afastam, um pouco constrangidos.
+			
+	
+=== tammyToninPrevent ==============================================
+	~if chara = high_tammy
+	~if month == 11-wet-end
+	~if !mem_savedTonin
+	~if !mem_dead_tonin
+	~if hog_dead_tonin
+	
+	~set bg = quarters
+	
+	Você tem uma forte sensação de que o chefe explorador Tonin – o Tio Tonin, como as crianças o chamam – _não_ deve sair hoje. Algo – uma sensação de urgência indefinida, o pesadelo terrível de ontem à noite – insiste que você deve tentar impedi-lo.
+	
+	-
+	
+	~set bg = nearby_close
+	~set effect = dream
+	~set midleft = tonin
+	
+	Assim como sua filha, Tammy, ele é gentil e fala baixo, com um coração enorme. No navio Strato, ele era o navegador e ajudava a cuidar das crianças na creche, incluindo você. É por isso que você o chama de “Tio Tonin”.
+	
+	Aqui em Vertumna, ele é o Chefe de Exploração. Mas parece que isso o deixa infeliz. Nos anos desde que vocês aterrissaram, ele parece estar sempre distraído e distante.
+	
+	Mas ele ainda sorri quando te vê.
+	
+	-
+	=choice
+	
+	~set bg = otherQuarters
+	~set midright = tammy
+	~setif var_toldTammy ? midright = tammy_sad
+	
+	Perturbado pelo seu sonho, você visita Tammy e o Tio Tonin em seus aposentos logo pela manhã seguinte. 
+	
+	Tammy está na pequena cozinha, preparando chá para o pai, como faz todos os dias, enquanto ele se arruma para o trabalho.
+	
+	* Conte para a Tammy sobre a sua premonição.
+		~set mem_delusions++
+		~set card = delusions
+		~set mem_tammyConfidence--
+		~set var_toldTammy
+		~set midright = tammy_sad
+	
+		Você descreve o sonho que teve, no qual o pai dela estava em apuros. As mãos dela tremem enquanto ela continua a preparar o chá, mas quando você diz a ela que ele pode morrer se for trabalhar hoje, ela para.
+		
+		"Por que você está dizendo isso?", ela pergunta, com os olhos cheios de lágrimas. "Você _sabe_ que eu tenho medo do meu pai se machucar... você não precisa me r-lembrar disso..."
+		
+		-
+		~set midright = tammy_cry
+		
+		Ela pisca algumas vezes, e lágrimas grossas escorrem por suas bochechas. "Você só teve um sonho. Apenas... um pesadelo, tudo bem? Eu... isso não significa..."
+		
+		Seus lábios se contraem e ela se vira, chorando baixinho.
+		
+		Agora você a deixou chateada... e ela nem sequer acredita em você.
+		
+		>>>
+	
+	* Convinça o Tonin a ficar em casa.
+		// easier if you told tammy about your premonition first
+		~if var_toldTammy
+		~if !var_convinceLose
+		~ifd skill_persuasion >= 5
+		
+		~call battle(persuasion)
+		
+	* Convinça o Tonin a ficar em casa.
+		~if !var_toldTammy
+		~if !var_convinceLose
+		~ifd skill_persuasion >= 15
+		
+		~call battle(persuasion_hard)
+		
+		**= win
+			~set bg = otherQuarters
+			~set midleft = tonin
+			~set midright = tammy
+			~setif var_toldTammy ? midright = tammy_cry
+	
+			~set mem_toninStayHome = true
+			
+			Você usa a lógica de adulto: está chovendo muito, as estradas estarão escorregadias, e eles ainda poderiam precisar dele na creche. Você sabe que as crianças são o nosso futuro... por que ele não tira um dia de folga e passa esse tempo com seus “sobrinhos” e “sobrinhas” na colônia?
+			
+			[if var_toldTammy]
+				Então, Tammy começa a chorar. Talvez isso tenha sido o que realmente o convenceu.
+			[end]
+			
+			-
+			~set midright = tammy // happy again
+			~set skill_stress - 10
+			~call cheevo(save_tonin)
+			
+			O tio Tonin concordou em ficar em casa hoje.
+			
+			A sensação de que algo terrível estava prestes a acontecer desapareceu. Você se sente muito aliviado.
+		
+		**= lose
+			~set bg = otherQuarters
+			~set midleft = tonin
+			~set midright = tammy
+			~set var_convinceLose
+		
+			O tio Tonin, teimoso, dá um tapa na sua cabeça e diz que ele estará _extraordinariamente cuidadoso_ hoje, só por você.
+			
+			-
+			~set midleft = none
+			~set midright = tammy // happy again
+			
+			Você acompanha Tammy de volta para a pequena cozinha. 
+			
+			[if var_toldTammy]
+				Ela está mais feliz agora, mas você não tem certeza se estar tão _extremamente cuidadosa_ é suficiente...
+			[else]
+				Ela canta alegremente, mas você não tem certeza se _estar excessivamente cuidadoso_ é suficiente...
+			[end]
+		
+			// can still poison the tea
+			>> choice
+	
+	* Esconda o medicamento para dormir na xícara de chá dele.
+		~set skill_rebellion + 2
+		~set mem_toninStayHome = true
+		
+		Antes de você ir, você pode ter... _pegado emprestado_ alguns dos comprimidos para dormir da sua mãe. Você já viu isso em um vídeo, uma vez. Se você esmagá-los e colocá-los no chá dele, ele ficará sonolento e não irá embora.
+		
+		[if var_toldTammy]
+			Você convence Tammy a te ajudar, pelo bem do próprio pai dela. Ela hesita, mas o medo que sente pelo pai supera o medo de ser pega. Ela o _ama_ muito.
+			
+			Você esmaga os comprimidos com a parte de trás de uma colher e coloca o pó no chá. Ele já tem um sabor tão amargo que ele não notará a diferença.
+		[else]
+			Você se oferece para ajudar Tammy com o chá. Enquanto ela está ocupada, você esmaga os comprimidos com a parte de trás de uma colher e coloca o pó no chá. Ele já tem um gosto tão amargo que ele não notará a diferença.
+		[end]
+		
+		-
+		
+		~set charas = none
+		~set left = tonin
+		
+		O tio Tonin toma, mas... ele não fica sonolento.
+		
+		-
+		~set charas = none
+		~set effect = screenshake
+		~set skill_stress + 20
+		
+		Em vez disso, ele agarra o peito e cai no chão, com os olhos arregalados em choque.
+		
+		Você chama por um médico, aterrorizado, enquanto Tammy grita e chora. O tio Tonin é levado em uma maca para a enfermaria...
+		
+		-
+		~set bg = darkness
+		
+		Uma hora depois, você é chamado para a enfermaria...
+		
+		-
+		~set bg = medbay
+		~set left = dad_angry
+		~set midleft = mom_angry
+		~set midright = tammy_cry
+		~set right = eudicot
+		~set speaker = mom
+		~set card = caught
+		~set skill_kudos - 20
+		
+		Acontece que o Engenheiro-Chefe consegue perceber, de forma muito precisa, quando alguém chega com uma overdose tóxica de medicamentos para dormir. Eles sabem que foi você, e você está em _muitos_ problemas. Até o Governador Eudicot aparece.
+		
+		Felizmente, o tio Tonin vai ficar bem, mas ele não poderá trabalhar nesta semana. 
+		
+		-
+		
+		"Eu simplesmente não entendo por que você fez isso", diz sua mãe, balançando a cabeça. "Por que você tentaria envenenar seu tio Tonin?!"
+		
+		** "Porque eu tive o sonho de que ele morreria!"
+			// only one delusions card in this event
+			~setif !var_toldTammy ? mem_delusions++
+			~setif !var_toldTammy ? card = delusions
+			~set speaker = dad
+			
+			Os adultos trocam olhares sérios que você não entende. O rosto da sua mãe suaviza um pouco, e seu pai se ajoelha para lhe dar um abraço apertado. 
+			
+			"Vocês, crianças, não deveriam se preocupar com essas coisas", ele diz. "É nosso trabalho garantir a segurança de vocês, tudo bem? Deixem que nós cuidemos do que quer que esteja acontecendo."
+			
+			> grounded
+		
+		** "A Tammy me pediu para fazer isso."
+			// can't lose love with tammy only hurt her confidence
+			~set mem_tammyConfidence--
+			~set speaker = tammy
+			
+			Os adultos trocam olhares preocupados, que você não consegue entender. Tammy solta um suspiro.
+			
+			"Eu-eu não fiz!", ela gagueja, ficando vermelha da cabeça aos pés. "Eu não faria... [Name]!! Não minta!"
+			
+			-
+			
+			~set speaker = mom
+			
+			"Eu acho que todos nós sabemos que a _Tammy_ não foi responsável por isso", diz sua mãe, lentamente, e os outros assentem com a cabeça.
+			
+			Ótimo. Você ainda está _sujeito a punição_, e está em apuros por tentar culpar a Tammy. Os adultos acham que talvez vocês dois não devam mais brincar juntos.
+			
+			> grounded
+		
+		** "Foi apenas um acidente..."
+			Sua mãe apenas levanta as mãos em desespero. "Você poderia ter sido mais cuidadoso – você _realmente o magoou_, [Name]!", ela grita.
+			
+			-
+			
+			~set speaker = dad
+			
+			Seu pai adota uma abordagem diferente. "Flulu, acho que está claro que estamos passando muito tempo no trabalho", ele diz, em tom suave. "O projeto [Name] precisa de mais supervisão."
+			
+			Todos os adultos assentem com solenidade.
+			
+			> grounded
+			
+		**= grounded
+			~set charas = none
+			~set skill_stress - 10
+			~set status = grounded
+			~call cheevo(save_tonin)
+			
+			Não importa o quão grande seja o problema... o que realmente importa é que você salvou a vida do Tio Tonin. 
+			
+			Ou, pelo menos, você _acha_ que fez isso. A parte de você que estava nervosa e que sentia que _algo_ estava errado agora relaxou. Mesmo que você esteja em casa, o Tio Tonin ficou doente e todos estão muito chateados com você... você está aliviado.
+			
+	* Simplesmente diga adeus ao Tio Tonin.
+		~set midleft = tonin
+		~set midright = tammy // happy again
+		~set skill_stress + 10
+
+		Não há nada que você possa fazer.
+		
+		Você espera com a Tammy para se despedir do pai dela e a ajuda a preparar um pequeno lanche para acompanhar o chá do café da manhã dele. Ele abraça você e a Tammy com muito carinho.
+		
+		Você, impotente, o deixou ir. Seu estômago está embrulhado agora, mas o que você pode fazer? Você é apenas uma criança.
+	
+		
+			
+=== tammyBabysittingUnlock ==============================================
+	~if chara = high_tammy
+	// week 5 of the game or later, after she doesn't die
+	~if story_main_tammyDie
+	~if mem_saved_tammy
+	~if !mem_newShip && age <= 14
+	
+	~set left = tammy
+	
+	Tammy está sentada na grama, com um bebê no colo. Eles estão brincando, talvez com algumas flores ou com um fio de contas que está no cabelo de Tammy, ou com alguma outra coisa. Tammy está constantemente retirando delicadamente os fios de cabelo que o bebê tenta colocar na boca.
+	
+	"Oh, [Name]," ela ri enquanto você se junta a ela. "Não são os bebês as _melhores_ coisas?"
+	
+	-
+	
+	~set left = tammy_happy
+	~set mem_job_babysitting = true
+	
+	"Tem tantos bebês novos na creche, dá a impressão de que estamos começando uma colônia ou algo assim!" Tammy ri.
+	
+	"Mas os pais estão muito ocupados com outras tarefas, e alguém precisa cuidar das crianças." Ela olha para baixo, com carinho, para o bebê, que agora está chupando uma parte de sua saia, molhando-a com a saliva.
+	
+	"Você também pode ajudar! Seria muito divertido!"
+	
+	-
+	
+	~set left = tammy
+	
+	Nesse momento, o bebê regurgita uma grande quantidade de líquido amarelo claro, que cai sobre o vestido de Tammy.
+	
+	"Ops!" Tammy diz, com um tom carinhoso, e pega o bebê no colo. Em seguida, ela estende o bebê em sua direção. "Você poderia cuidar dele por um minuto enquanto eu procuro uma toalha, [Name]?"
+	
+	O bebê arrota e revira os olhos. Você ainda acha que ele parece um pouco enjoado.
+	
+	* Com certeza!
+		~set mem_tammyConfidence++
+		~set charas = none
+		
+		Você segura o bebê contra o seu ombro e acaricia suas costas, da maneira como você já viu pais fazerem.
+		
+		Eles soltaram um arroto alto e satisfatório, e você sente um líquido escorrer pelas suas costas.
+		
+		Mas você não se importa. Porque não há nada melhor do que aquele cheiro característico de bebê. Você decide que talvez aceite a proposta de Tammy para cuidar do bebê.
+	
+	* Hum... tudo bem, acho.
+		~set charas = none
+		
+		Você segura a criança a uma distância de um braço, esperando que ela consiga manter o restante do conteúdo do estômago dentro.
+		
+		Eles soltaram outro arroto, e então emitiram um eructo enorme, tão alto quanto o de um marinheiro embriagado.
+		
+		É preciso admitir que aquilo foi... meio fofo.
+	
+	* Que nojo, de jeito nenhum.
+		~set mem_tammyConfidence--
+		
+		Tammy olha para o vestido manchado que está usando, com uma expressão de dúvida.
+		
+		"Eu imagino que bebês podem fazer um pouco de bagunça", ela admite, "mas acho que são adoráveis."
+	
+	
+=== tammyBffs ==============================================
+	~if chara = high_tammy
+	// age 11
+	~if story_main_bffsStart < 2 // must have happened (won't match -1)
+	~if mem_bff = null
+	~if !mem_bffCalTammy
+	~if repeat
+	
+	~set midleft = tammy
+	
+	Tammy está murmurando uma melodia sem ritmo enquanto trança as lâminas de grama.
+	
+	* "Pare de ser a melhor amiga do Cal. Ele é meu."
+		~if story_calBffs
+		~if mem_bffCalTammy
+		~set midleft = tammy_surprised
+		~set mem_bffCalTammy
+		~set mem_tammyConfidence--
+		
+		"Oh...", diz Tammy, com uma expressão de surpresa. "Eu... tudo bem? Acho que sim? Se você realmente quiser..."
+		
+		Ela olha para a trança em suas mãos. "Hum... eu realmente gosto de Cal... nós dois podemos ser o melhor amigo dele? Eu posso ser seu bom amigo, e você pode ser seu amigo mau? Ok?"
+		
+		-
+		~set midleft = tammy
+		
+		Antes que você possa protestar, Tammy empurra a pulseira trançada em suas mãos. "Aqui", ela diz, com um pequeno sorriso. "Entregue isso a ele e diga que eu disse que tudo bem!"
+
+	* "Posso também ser melhor amiga da Cal?"
+		~if story_calBffs
+		~if !mem_bffCalTammy
+		~set mem_bffCalTammy
+		
+		Tammy pensa em silêncio enquanto trança o cabelo.
+		
+		"Hum... ele te mostrou a sua “lama”? Eu não gosto muito de ficar suja assim. Então... que tal você ser a amiga dele na “lama” e eu ser a amiga dele dos biscoitos?"
+
+		Ela ri, nervosa. "Acho que ele só me chamou porque quer biscoitos de graça."
+		
+		-
+		
+		Você concorda, e ela te dá uma pulseira de amizade para você levar para o Cal. "Diga a ele que eu mandei um abraço, tudo bem?"
+		
+	* "Queremos ser melhores amigos?"
+		= bestFriends
+		~set mem_bff = tammy
+		~set love_tammy++
+		
+		"Olha, o Cal já me perguntou", ela disse, juntando os dois dedos indicadores. "Mas... não entendo por que não posso ter duas melhores amigas...?"
+		
+		Ela ri nervosamente. "Eu não entendo muito bem as regras."
+		
+		-
+		
+		"Aqui, já estou fazendo uma pulseira de amizade para o Cal," ela diz, mostrando sua trança de grama. "Eu farei uma para você também, _melhor amigo(a)_!"
+		
+	* "Eu sonho com você."
+		~if hog_love_tammy
+		~set mem_flirt_tammy
+		
+		"Ah, sério?", diz Tammy, piscando para você. "Uma vez, eu tive um sonho em que um monstro estava me perseguindo, junto com meu pai, mas então o monstro se transformou em sorvete. O seu sonho foi parecido?"
+		
+		** "Não, não exatamente. Você quer ser minha melhor amiga?"
+			> bestFriends
+		
+		** "Sim, exatamente! Deveríamos ser grandes amigas."
+			> bestFriends
+		
+	* "Pensando melhor..."
+		~call keep
+		
+		Tammy volta a cantarolar e a trançar grama.
+		
+		
+=== tammyToninDeath ==============================================
+	~if chara = high_tammy
+	~if mem_dead_tonin
+	~if age <= 12 // happens in 11-wet so all year 12 she can be sad
+	
+	~set bg = colony
+	~setif !first ? midleft = tammy_sad
+	
+	Desde que seu pai faleceu, Tammy quase não saiu da sala de estar. É comum vê-la com uma expressão séria nas janelas, observando a colônia como se fosse um fantasma. Ela raramente fala com alguém, a menos que essa pessoa a procure primeiro.
+	
+	* Vá conversar com ela primeiro!
+		~if first
+		> talk
+	
+	* Deixe-a em paz.
+		~if first
+		// end but this event will still repeat with her ignoring you this month
+		
+	*= talk
+		~set bg = quarters
+		~set midleft = tammy_sad
+		
+		Tammy levanta o olhar da costura com a qual está brincando distraidamente. Ela lhe oferece um sorriso hesitante, e é evidente que ela tem estado chorando. "Olá, [Name]", ela diz, limpando o rosto. "Está tudo bem?"
+		
+		Típica da Tammy... mesmo nos momentos mais difíceis, ela quer saber como _ela_ pode ajudar _você_.
+		
+		** "Você está bem?"
+		
+			Tammy olha pela janela e encolhe os ombros. "Acho que sim?", ela diz. "Minha tia Seedent me diz que é normal ficar triste, mas... eu estou _muito_ triste. É que... eu fico assim, o tempo todo."
+
+			"Desculpe, eu sei que estou sendo muito pessimista..."
+			
+			> continue
+			
+		** "Você gostaria de conversar?"
+		
+			Tammy sorri um pouco. "Ok, [Name]. Sobre o que você gostaria de conversar?"
+			
+			Você diz a ela que quer falar sobre como ela tem se sentido ultimamente, e seu rosto cai novamente. "Ah..." ela murmura. "O-ok... eu acho... estou meio deprimente agora... desculpe..."
+			
+			> continue
+		
+	*= continue
+		~set midleft = tammy_cry
+		
+		Com isso, Tammy começa a chorar novamente. Todo o seu corpo se encolhe enquanto ela soluçava, tentando esconder o rosto com as mãos para não perturbar mais ninguém na sala.
+		
+		** "Antes de ele morrer..."
+			~if mem_watchedToninDie
+			~set love_tammy + 2
+			
+			Diga a Tammy que você estava com o pai dela quando ele faleceu, e que ele estava pensando nela. Tudo o que ele fez foi por ela, até o fim.
+			
+			"E-eu sei...", ela soluça. "Você tentou ajudar. Estou feliz que ele não tenha estado sozinho."
+			
+			-
+			
+			Ao ouvir isso, seus próprios olhos começam a se encher de lágrimas. Tammy é tão compreensiva, mas você não tem certeza se está pronto para se perdoar.
+			
+			Por toda a sua vida, você se lembrará da voz rouca do Tio Tonin, implorando: "Tammy, Tammy".
+			
+		** Dê um abraço nela.
+			~set love_tammy++
+			
+			Ela está chorando tanto que, no início, a situação é um pouco desconfortável, mas você coloca um braço em volta dela e a abraça, aproximando-a do seu peito. Ela enterra a cabeça no seu ombro e chora copiosamente, completamente desolada, enquanto você acaricia suas costas e diz que está tudo bem chorar.
+			
+			-
+			~set midleft = tammy_sad
+			
+			Depois de um tempo, o choro dela diminui novamente e ela se senta, endireitando a postura. "O-obrigada", ela diz, com soluços. "Eu acho que precisava disso."
+		
+		** "Não, não chore..."
+			~ifd skill_toughness >= 10
+			
+			Ela acena com a cabeça, quase desesperadamente, e solta alguns suspiros enquanto tenta controlar a respiração.
+			
+			"Me desculpe", ela diz, "Eu sei que preciso parar de chorar o tempo todo, mas..."
+			
+			Ela continua limpando os olhos e pedindo desculpas, mas logo volta a chorar e o ciclo recomeça. Você não imagina o quanto você realmente a ajudou.
+			
+		** "Eu também sinto a falta dele."
+			~ifd skill_empathy >= 10
+			~set love_tammy++
+			~set skill_stress + 5
+			
+			Você admite que sente o mesmo... que sente muito a falta dele, e que, às vezes, tudo o que você quer fazer é chorar também.
+			
+			Ela estende os braços e vocês se abraçam, permitindo que ambos desabafem, expressando toda a dor e o sofrimento, e compartilhando a perda um do outro.
+			
+			-
+			
+			Às vezes, é importante simplesmente permitir-se sentir suas emoções por um tempo. Seu tio Tonin pode ter partido, mas sua amiga Tammy ainda está aqui.
+		
+		** "Você vai superar isso."
+			~ifd skill_reasoning >= 10
+			~set love_tammy++
+			
+			Você acaricia as costas dela enquanto ela chora, dizendo o quanto todos amavam o pai dela e o quanto ele amava a todos, especialmente ela. Em breve, lembrar dele será algo feliz, e não triste.
+			
+			-
+			~set midleft = tammy_sad
+			
+			"Isso parece bom", sussurra Tammy, limpando os olhos. "Imagino que ele, hum, ele não gostaria de me ver chorando o tempo todo."
+			
+			Você diz a ela que ela está certa: ele gostaria que ela trabalhasse duro e continuasse a realizar sua visão para a colônia. Isso parece trazer algum conforto a ela, embora ela ainda esteja fungando quando você vai embora.
+	
+	
+=== tammyToninDeathRepeat ==============================================
+	~if chara = _high_tammy
+	~if mem_dead_tonin
+	~if story_tammyToninDeath < 1
+	~if repeat
+	
+	~set bg = colony
+	~setif !first ? midleft = tammy_sad
+	
+	Tammy brinca com um pedaço de tecido de costura que ela havia esquecido e lhe oferece um sorriso hesitante. Parece que ela não quer conversar com você, embora nunca diria isso abertamente.
+	
+	Deixe-a em paz.
+
+	
+=== tammySecretAdmirer ==============================================
+	~if chara = high_tammy
+	~if mem_quest_secretAdmirer
+	
+	~set bg = quarters
+	~set left = tammy
+	
+	Tammy está varrendo a entrada da sala de estar. Ao vê-lo se aproximar, ela para e limpa a testa. "Olá, [Name]!", ela diz alegremente. "Você precisa de alguma coisa?"
+	
+	_Alguém_ te deu uma pulseira de dados. Talvez tenha sido a Tammy...
+	
+	* "Você é meu admirador secreto?"
+		~if mem_quest_secretAdmirer == tammy
+		~set mem_quest_secretAdmirer = false
+		
+		Tammy fica vermelha e não consegue encarar. "Hum... bem... s-sim", ela gagueja. "V-ocê gostou do disco?"
+		
+		** "Eu adorei!"
+			~set love_tammy++
+			~set mem_flirt_tammy
+			
+			Tammy junta as mãos. "Sério?", ela diz. "Eu trabalhei tanto nisso! Você, [Name], é muito importante para mim!"
+			
+			*** Vá lá e dê um beijo!
+			
+				Você se aproxima e beija Tammy na bochecha. Ela ri e cobre o rosto com as mãos. "[Name]!"
+				
+			*** Deixe o momento passar.
+				
+				Tammy balança de um lado para o outro, demonstrando claramente sua alegria, e então se desculpa para voltar ao trabalho.
+				
+		** "Sinto muito, mas não sinto o mesmo."
+			~set mem_tammyConfidence--
+			
+			O rosto de Tammy se desfaz. "O-oh, tudo bem," ela gagueja. "Sem problemas! Eu só queria fazer algo de bom para você!"
+			
+	* "Você é meu admirador secreto?"
+		~if mem_quest_secretAdmirer != tammy
+		
+		Tammy engasga e bate palmas. "Você tem um admirador secreto?!" ela exclama. "Que romântico! Eu adoraria ter um admirador!"
+		
+		Hum... parece que não.
+		
+	* Deixe-a em paz por enquanto.
+		~set charas = none
+		// run again next time you talk to the chara, 'if first' will still be true, won't log story
+		~call keep
+		
+		Você se desculpa. Sempre pode perguntar novamente mais tarde... se tiver coragem.
+		
+	* Isso não tem sentido. Eu não quero saber.
+		// end secret admirer phase
+		~set mem_quest_secretAdmirer = false
+		~set charas = none
+		
+		Você guarda a fita de dados no bolso e decide que tem coisas mais importantes para fazer do que descobrir quem a lhe entregou.
+
+	
+=== tammyPregnant ==============================================
+	~if chara = high_tammy
+	~if mem_tammyPregnant // vertumnalia 17 - birthday 18
+	
+	// somewhat handled in tammy9MotherhoodBrave, but runs even if you aren't friends so you can be mean
+	
+	~set midleft = tammy
+	
+	Tammy está varrendo a entrada do salão, murmurando uma canção baixinho. Ao se aproximar, você a vê se levantar e esfregar as costas. Agora que você sabe, é _óbvio_ que ela está grávida; você se pergunta como não percebeu antes das festividades de Vertumnalia!
+	
+	Ainda é inacreditável que ela vai ter um bebê... o primeiro filho a nascer de alguém que, por sua vez, _nasceu no espaço_. É difícil acreditar que ela tenha apenas um ano a mais do que você.
+	
+	A pequena Tammy, que chora quando os brinquedos quebram e tem medo de se afastar das paredes... ela vai ser mãe!
+	
+	-
+	
+	Tammy levanta a cabeça ao te ver e sorri. "Olá, [Name]! Está um dia tão agradável hoje, não acha?"
+		
+	Ela sempre acha que é um dia agradável, mesmo quando está chovendo muito! Deve ser bom ser tão alegre o tempo todo.
+	
+	* "Você está linda."
+		~set midleft = tammy_happy
+	
+		Ela sorri e fica com um tom rosado muito bonito. "Obrigada, [Name]. Que gentileza."
+		
+		Ela parece estar mais equilibrada e confiante do que você jamais a viu. Essa sensação emana dela como um sol quente e brilhante. Quando Lum a chamou para o palco, deixando-a constrangida diante de toda a colônia, você não parava de pensar: “_Nossa, a Tammy realmente é uma adulta agora_”.
+		
+		> continue
+		
+	* "Não acredito que você está grávida!"
+		~set midleft = tammy_happy
+	
+		Tammy ri e abaixa a cabeça. "Bem, acredite se quiser", ela diz, sorrindo para si mesma. "É definitivamente real! Tenho os tornozelos inchados para provar!"
+		
+		** "Como você vai chamá-lo(a)?"
+			~set midleft = tammy
+		
+			Ela considera isso. "Não tenho certeza", diz ela. "Eu estava pensando em algo relacionado a plantas ou talvez uma flor?"
+			
+			[if mem_calTammyDate]
+				Ela cora, ficando com um tom rosado muito bonito. "Provavelmente, o Cal vai pensar em algo muito legal..."
+			[end]
+			
+			> continue
+	
+		** "De quem é?"
+			~set midleft = tammy
+		
+			"Não, é _meu_", ela diz, inclinando a cabeça e olhando para você com uma expressão doce, mas desafiadora.
+
+			[if mem_calTammyDate]
+				"Mas... o Cal disse que também quer ser um pai para eles", ela acrescenta. "Ele tem sido muito compreensivo."
+			[end]
+			
+			> continue
+			
+		** "Você tem _certeza_ disso?"
+			~set midleft = tammy
+		
+			"Bem, já está um pouco tarde para mudar de ideia", ela diz, com um pequeno riso. "Acho que aquela _vaca_ flutuante já saiu completamente do celeiro!"
+			
+			> continue
+		
+	*= continue
+		~set midleft = tammy
+	
+		Tammy se apoia na vassoura, com um sorriso sonhador.
+		
+		[if !mem_dead_tonin]
+			"Pensei muito sobre isso, e conversei com a tia Anne, com o Dr. Instance e com meu pai", ela disse. "Sempre soube que queria ter filhos."
+		[else]
+			"Pensei muito sobre isso, e conversei com a tia Anne e com o Dr. Instance", ela disse. "Sempre soube que queria ter filhos."
+		[end]
+			
+		Ela solta uma risadinha, pensativa. "Tem muitos! Então, por que não começarmos agora?"
+		
+		-
+		
+		"Minha tia Anne e eu vamos administrar a nova creche, então terei bastante ajuda para criar as crianças, da mesma forma que fui criada", ela acrescenta. "Talvez eu não seja a pessoa mais forte ou mais inteligente da colônia, mas vou ser a melhor mãe. Eu sei que consigo fazer isso."
+		
+		"Você _gostaria_ de ter filhos algum dia, [Name]?"
+			
+		** "Um ou dois, talvez."
+			// leave parent ending untouched
+			// ~set mem_endParent = true
+		
+			Tammy sorri com carinho. "Que bom, [Name]. Mal posso esperar para vê-los na creche."
+			
+			> continueEnd
+			
+		** "Sim! Muitos!"
+			// one way to enable the parent ending
+			~set mem_endParent = true
+		
+			Tammy sorri alegremente. "Sério?", ela exclama. "Que maravilha! Mal posso esperar para vê-los na creche."
+			
+			> continueEnd
+			
+		** "Nós somos muito jovens!"
+
+			Tammy ri, cobrindo a boca com a mão. "Eu não quis dizer _agora_, [Name]", ela diz. "Eu quis dizer, quando você estiver pronto."
+			
+			"É isso que eu quero", diz Tammy, de forma clara e corajosa. "Estou pronta."
+			
+			*** "Você é muito jovem _agora!_"
+				> tooyoung
+			
+			*** "Tudo bem, se você diz."
+				> continueEnd
+			
+		** "Este mundo é perigoso demais para bebês..."
+			// undo parent ending if you set it earlier
+			~set mem_endParent = false
+			~set mem_parentNever
+			
+			Ela parece confusa.
+			
+			Tammy ri. "[Name], nós nascemos em uma _nave espacial de verdade!_ Aquilo era incrivelmente perigoso! O fato de nossos pais terem deixado a Terra já era perigoso! Meu pai me contou que ele ficava com medo todos os dias de que algo desse errado com a nave, mas ele tentava ser corajoso por minha causa."
+			
+			-
+			
+			Ela se ajeita. "Eu acho... que não podemos esperar pelo momento certo, porque ele pode nunca chegar", ela diz, em tom suave. Sua mão repousa sobre sua barriga. "Temos que continuar vivendo, aconteça o que acontecer. Eu acho que ter filhos faz parte disso."
+			
+			*** "Não, falando sério, você é muito jovem!"
+				= tooyoung
+				
+				Tammy faz uma expressão de descontentamento. "Eu não vou ser adolescente para sempre", ela diz. "Eu _quero_ ter filhos, [Name]. Eu não sou uma militar, nem uma cientista, nem uma líder... isso é o que eu faço bem. É o que eu _quero_. Eu tenho o apoio total de todos que me amam."
+			
+				Tammy olha diretamente nos seus olhos. "É o meu corpo, e é uma _minha_ decisão. A tia Seedent me ensinou isso. Eu não preciso explicar nada a você."
+				
+				> continueEnd
+				
+			*** "Tudo bem, se você diz."
+				> continueEnd
+				
+		** "Eca! Não! Jamais."
+			// undo parent ending if you set it earlier
+			~set mem_endParent = false
+			~set mem_parentNever
+		
+			Tammy ri. "Tudo bem, [Name]. Nem tudo é para todos. Tenho certeza de que você se tornará uma excelente exploradora, engenheira, ou o que mais você desejar."
+			
+			> continueEnd
+			
+	*= continueEnd
+		Tammy volta a varrer a entrada da casa, adicionando pequenos trechos de letras à música que ela mesma inventou. 
+			
+			
+=== tammyBirthdayCake ==============================================
+	~if chara = high_tammy
+	// reward for tammy's gate check: free cake once a year on your bday
+	~if mem_tammyGated
+	// Sol's main_birthdayXX events happen at the END of quiet-1
+	// so characters should be wishing them a happy birthday AFTER that during quiet-2
+	~if month = quiet-2
+	~if repeat_month
+	
+	~set midleft = tammy_happy
+	~set speaker = tammy
+	
+	Tammy sorri radiante quando te vê, como se não existisse nada de mais bonito no mundo do que a sua presença.
+	
+	"Feliz aniversário, [Name]!", ela exclama.
+	
+	[if first]
+		Ela entra e me abraça com muita força. Ela cheira tão bem, como baunilha e flores, e ela é _muito_ boa em abraçar. "Isso é para você", diz Tammy.
+	[else]
+		Ela vem para o abraço anual de aniversário, envolvendo você em seus braços e apertando-o com força. "Aqui, eu trouxe isso para você! Hummm!"
+	[end]
+	
+	
+	-
+	~set midleft = tammy
+	~set card = cake
+	
+	Ela se afasta e coloca a mão em um dos muitos bolsos profundos de seu vestido, retirando uma pequena caixa de papel.
+	
+	"Eu fiz isso para você!", ela ri, abrindo a embalagem para revelar um pequeno bolo.
+	
+	-
+	
+	[if age < 15]
+		É apenas um bolo de soja, mas é um bolo de soja feito _especialmente_ para você.
+		
+		Você dá uma mordida... ok, _tem_ o mesmo sabor de um bolo de soja comum. Tammy fez o que pôde com o que a colônia tinha.
+	[else]
+		Você dá uma mordida – o bolo é leve e saboroso, e está coberto com uma calda doce e deliciosa. É simplesmente maravilhoso!
+		
+		Graças à hidroponia de Helio e à ajuda de algumas espécies nativas da flora e fauna locais, a habilidade culinária de Tammy evoluiu muito, deixando para trás a simples preparação de rações de soja.
+	[end]
+	
+	Tammy observa você comer o bolo com uma expressão de satisfação. "Você pode compartilhar, se quiser", ela sugere, sorrindo docemente, "se isso te deixar feliz..."
+	
+	* Compartilhe isso com a Tammy.
+		~set midleft = tammy_happy
+		~set love_tammy++
+		
+		Tammy ri. "Estava só brincando... Eu mesma fiz, bobinha!", ela diz, tirando uma segunda caixa.
+		
+		"Vamos comê-los juntos!"
+		
+	* Mantenha isso em segredo.
+		
+		Você aprecia o presente e agradece a Tammy pela lembrança atenciosa, tanto pelo abraço quanto pelo bolo. Ela sorri e junta as mãos.
+		
+		"Claro, [Name]! Afinal, é o seu aniversário!"
+		
+		
+/******************************************************************************* }*/
+/** Tammy - Direct Calls ***********************************************************/
+/******************************************************************************* {*/
+
+=== date_tammy ==============================================
+	~if location = none
+	
+	~set bg = colony
+	~set left = tammy
+
+	Tammy pisca para você e cruza os dedos sobre o peito. "Ah! Sim, acho que consigo encontrar um tempo!"
+	
+	* Apenas relaxe...
+		~if random
+		~if mem_tammyBaby
+		~set bg = bedroom
+		~set left = tammy
+	
+		Não há ninguém por perto para cuidar da Echinacea neste momento, então vocês três devem voltar para seus aposentos e passar um tempo relaxando em família.
+		
+		-
+		~set left = tammy_happy
+		~set skill_stress - 20
+		
+		Eventualmente, a Echinacea adormece entre vocês na cama, e a Tammy acaricia a bochecha rechonchuda dela. "Ela é tão maravilhosa", diz ela, "e você também. Sou muito sortuda."
+	
+	
+	* Você encontra uma babá...
+		~if random
+		~if mem_tammyBaby
+		~set midleft = nougat
+		
+		Tammy entrega a Echinacea para Nougat, que reclama um pouco até que Tammy promete fazer alguns doces especiais para ela.
+		
+		-
+		~set bg = bedroom
+		~set left = tammy_happy
+		
+		Você e Tammy, percebendo a oportunidade que se apresentava, se afastam imediatamente para seus aposentos, onde poderiam se divertir de uma maneira que seria, de outra forma, inadequada para a idade de vocês.
+		
+		-
+		~set skill_stress - 20
+		~set effect = fadeSexy
+		
+		Depois, você deita nos braços de Tammy enquanto ela acaricia seu cabelo com amor. "Adoro ser mãe", diz ela, com um toque de travessura, "mas fico feliz pelos momentos em que não preciso ser, sabe?"
+		
+	* Você vai dar uma caminhada...
+		~if random
+		~if mem_tammyBaby
+		~set bg = colony_quiet
+		~set left = tammy
+		
+		Você, Tammy e Echinacea saem para uma caminhada pela colônia, de mãos dadas, conversando sobre o que lhes interessa. Echinacea não é uma ótima parceira de conversa, mas ela compensa isso sendo adorável.
+		
+		-
+		~set skill_stress - 20
+		~set left = tammy_happy
+		
+		De volta à entrada do salão, Tammy lhe dá um beijo carinhoso. "Obrigada por passar um tempo conosco", ela diz, sorrindo enquanto a mão rechonchuda de Echinacea envolve sua orelha pontuda. "Eu sei que às vezes é difícil trabalhar com um bebê por perto, mas eu queria que você soubesse que eu aprecio isso."
+	
+	* Você tira um dia de folga...
+		~if random
+		~if mem_tammyBaby
+		~set bg = quarters
+		~set right = rex
+		~set left = tammy
+		
+		Tammy coloca a Echinacea no colo do Rex, e tanto o Rex quanto a Echinacea emitem o mesmo som de alegria. "Eu volto em um instante", ela promete, depositando um beijo na testa da Echinacea.
+		
+		-
+		~set skill_stress - 20
+		~set bg = bedroom
+		~set left = tammy_happy
+		
+		Ela pega sua mão enquanto você sai da sala de estar, e você se dirige para seus aposentos particulares. Tammy ri e cora quando percebe para onde você está indo, e você abre a porta para revelar o pequeno espaço de relaxamento que você montou no seu quarto.
+		
+		"[Name]!", ela exclama. "Um dia no spa? Muito obrigada!"
+		
+		Quando você terminar de cuidar da Tammy, ela estará praticamente radiante.
+		
+	* Você tira uma soneca...
+		~if random
+		
+		Tammy boceja, tentando disfarçar com a mão, mas o cansaço é evidente em todo o seu corpo. "Seria possível que nós... apenas tirássemos uma soneca juntos?", ela pergunta. "Sinto que, se fizermos algo divertido, vou estragar tudo ao adormecer."
+		
+		-
+		~set skill_stress - 20
+		~set bg = bedroom
+		
+		Você retorna aos seus aposentos e configura a tela holográfica para exibir algo que vocês dois provavelmente já viram milhões de vezes.
+		
+		Você se aconchega com a Tammy e se prepara para assistir junto, até que a respiração dela se torna regular e suas orelhas começam a se mexer enquanto ela dorme. Você logo a seguirá.
+	
+	
+/******************************************************************************* }*/
+/** Tammy ***********************************************************/
+/******************************************************************************* {*/
+
+=== tammy1Favorites ==============================================
+	~if chara = tammy
+	~if love_tammy >= 10
+	~if age <= 13
+	
+	~set card = tammy1
+	
+	Tammy quase não percebe sua aproximação. Ela está curvada sobre seu dispositivo holográfico, anotando algo com atenção, até que você se aproxima o suficiente para que suas orelhas se movam e ela levante a cabeça, surpresa.
+	
+	"Oh, olá, [Name]!", ela cumprimenta, com um sorriso. "Me desculpe, não te vi por aqui!"
+	
+	-
+	
+	Você pergunta o que ela está estudando, e ela fica vermelha e puxa a orelha. "Ah, ah, não estou estudando", ela diz, "estou fazendo uma lista das coisas favoritas dos meus amigos!"
+	
+	Ela ri, um pouco envergonhada. "E, bem, você é meu amigo [Name], então... qual é a sua cor favorita?"
+	
+	* "Azul."
+		>question2
+	
+	* "Amarelo."
+		Tammy fica surpresa. "Amarela também é a minha cor favorita!"
+		>question2
+	
+	* "Vermelho."
+		>question2
+
+	* "Preto."
+		>question2
+	
+	* "Rosa."
+		Tammy sorri. "Rosa é uma cor bonita. Eu costumava gostar mais de rosa, mas agora minha cor favorita é amarelo."
+		>question2
+	
+	* "Eu odeio todas as cores igualmente."
+		~set mem_tammyConfidence--
+		
+		Tammy parece nervosa, como se tivesse feito algo errado ao fazer a pergunta, mas não tem certeza do que. Em um tom baixo, ela diz: "Ah. Tudo bem."
+		
+		Pelo menos, parece que a sessão de interrogatório dela chegou ao fim. Ela desliga seu dispositivo de comunicação. "M-me desculpe por incomodá-la, [Name]."
+	
+	* Mais.
+			
+		** "Verde."
+			>question2
+		
+		** "Roxo."
+			>question2
+		
+		** "Laranja."
+			>question2
+		
+		** "Arco-íris."
+			Tammy ri. "Você é engraçado, [Name]!"
+			>question2
+		
+		** "A cor do monstro que está atrás de você!!"
+			~set mem_tammyConfidence--
+			
+			Tammy realmente dá um pulo e olha por cima do ombro. É impossível não rir. Ela parece envergonhada, mas ri junto com você.
+			
+			>question2
+		
+		** Voltar.
+			>> start
+			
+	*=question2
+		Ela anota sua resposta e, em seguida, pergunta qual é a sua sobremesa favorita.
+		
+		** Bolo com cannabis.
+			Tammy pula de alegria. "Eba! Bolo espacial é o meu favorito também!"
+			
+			>question3
+		
+		** Frutas frescas.
+			>question3
+		
+		** Soysweets.
+			>question3
+		
+		** Colheradas de açúcar puro.
+			Tammy ri e sussurra: "Às vezes, eu também faço isso!"
+			
+			>question3
+		
+		** Eu não gosto de coisas doces.
+			~set mem_tammyConfidence--
+			Os olhos dela se arregalam em descrença. "Não... não... tudo bem."
+			
+			>question3
+		
+		** Deserto? Eu, pessoalmente, prefiro o Saara.
+			~set mem_tammyConfidence--
+			Tammy não entende o que você quer dizer, então você precisa explicar a piada. E, para piorar, ela fica ainda menos engraçada na segunda vez.
+			
+			>question3
+	
+	*=question3
+		Tammy também registra isso com atenção.
+		
+		"Ok, última pergunta: qual é o seu brinquedo favorito?"
+		
+		** Animais de pelúcia.
+			~set mem_favoriteToy = stuffedanimal
+			> finish
+		
+		** Patinetes flutuantes.
+			~set mem_favoriteToy = hoverboard
+			"Ah!" Tammy exclama. "Essa também é a favorita do Cal!"
+			> finish
+		
+		** Bonecas e figuras de ação.
+			~set mem_favoriteToy = doll
+			"Eu também!" ela sorri.
+			
+			> finish
+		
+		** Meu holopalm.
+			~set mem_favoriteToy = holopalm
+			> finish
+		
+		** Brinquedos são para crianças pequenas.
+			~set mem_favoriteToy = none
+			~set mem_tammyConfidence--
+			
+			Tammy cora e sorri, visivelmente desconfortável.
+			
+			> finish
+	
+	*=finish
+		"Ok! Agora eu sei o que te dar de presente para o seu aniversário!"
+		
+		** Pergunte quais são as coisas que ela mais gosta.
+			Ela junta os dedos indicadores timidamente. "Hum... Eu gosto da cor amarela, das minhas bonecas, e meu doce favorito é bolo."
+		
+		** Sair.
+	
+	
+=== tammy2Tall ==============================================
+	~if chara = tammy
+	~if love_tammy >= 20
+	~if age <= 13 // cal is shorter age 10-13
+	
+	Tammy está sentada em um banquinho, ao sol, lendo um livro de imagens com contos de fadas em seu tablet. Ela suspira.
+	
+	* Você está bem?
+	
+		"Hum, estou bem", ela hesita. "É que... olhem todas essas fotos de príncipes e princesas. Os príncipes sempre são os mais altos. Mas eu sou tão grande... sou até mais alta que o Cal. Como ele pode ser meu príncipe se eu sou maior que ele?"
+	
+		>next
+		
+	* Sobre o que é esse livro?
+	
+		"Bem, são várias histórias", ela folheia as páginas, "mas todas são sobre príncipes e princesas. E vejam, os príncipes são sempre os mais altos."
+		
+		"Eu sou tão grande... até mais alta que o Cal. Como ele pode ser meu príncipe se eu sou maior que ele?"
+		
+		>next
+	
+	*= next
+		É verdade, a Tammy é a criança mais alta que você conhece, mais alta até que os meninos, inclusive o Cal, que é um ano mais velho. Você sabe que ela e o Cal são grandes amigos, mas... você nunca o tinha visto como o "príncipe" dela antes.
+		
+		** Ele vai alcançar o ritmo.
+		
+			Você diz a ela que o Professor Hal disse que, geralmente, os meninos começam a puberdade mais tarde do que as meninas. A Tammy é apenas uma criança que está se desenvolvendo mais cedo.
+			
+			Ela suspira novamente e acaricia o rosto de um dos príncipes com o dedo. "Mas eu quero viver feliz para sempre... _agora mesmo_..."
+			
+		** Ser alto é incrível!
+		
+			Você enumera todas as coisas que consegue imaginar. Você consegue alcançar objetos em lugares altos, consegue acertar chutes precisos em esportes e consegue ver por cima das cabeças das pessoas em uma multidão. Além disso, você diz a ela que pessoas altas dão os abraços mais incríveis.
+		
+			Ela cai na armadilha e te dá um grande abraço. "Obrigada, [Name], você é uma boa amiga."
+			
+		** Cal não gostaria de ser um príncipe, de qualquer forma.
+		
+			~set mem_tammyConfidence--
+			
+			"Ah." Tammy diz, com uma voz baixa. "Ele não faria isso, não?"
+
+			Ela volta a folhear o livro de fotos de forma distraída, como se estivesse olhando para além das imagens.
+			
+		** Esqueça o Cal! Eu gosto de você exatamente como você é.
+		
+			~set mem_flirt_tammy
+			"Isso é muito bom, [Name]", sorri Tammy.
+			
+			Então, ela parece se assustar de repente. "Ah! Você quer dizer _como_, no sentido de _semelhante_?"
+		
+			Você diz a ela que ela é linda exatamente como é e que você não mudaria nada. Ela cora e, envergonhada e sem saber o que fazer, volta a folhear as páginas do livro, agora com um sorriso.
+			
+			
+	
+=== tammy3Monsters ==============================================
+	~if chara = tammy
+	~if love_tammy >= 30
+	~if age <= 13
+	
+	~set left = tammy_cry
+	
+	Tammy está chorando e tentando esconder, limpando os olhos e assoando o nariz na manga da roupa.
+	
+	* Qual é o problema?
+	
+		"Eu..." ela engasga, "Eu assisti aquele filme de terror ontem à noite, na sala..."
+		
+		Você se lembra – Mothra contra Godzilla, a versão remakes de 2085.
+
+		-
+		
+		"Bem...", fungando, "eu tive um pesadelo horrível em que os monstros estavam batendo na janela do meu quarto. Eles estavam tentando entrar. Agora eu não consigo parar de pensar nisso..."
+		
+		[if mem_dead_tonin]
+		
+			Ela fecha os olhos com força e mais lágrimas escorrem. "Sinto falta do meu pai. Ele sempre me fazia sentir segura, protegida dos monstros. E sinto falta de estar no espaço. Lá era muito mais seguro."
+			
+		[else]
+		
+			"Sinto falta de estar no espaço. Era muito mais seguro lá."
+			
+		[end]
+		
+		** O espaço era _ainda mais_ perigoso!
+			~set left = tammy_sad
+		
+			~set mem_tammyConfidence--
+			
+			Você gesticula com frustração e grita que poderíamos ter sido mortos de mil maneiras diferentes na estratosfera. Será que ela não se lembra da saída do buraco de minhoca e de como ele rasgou um buraco na lateral da nossa nave? É quase um milagre que tenhamos chegado a Vertumnalia vivos!
+			
+			Ela para de chorar por um momento para considerar isso. Então, com uma voz pequena e desesperançosa: "Ah... Eu não tinha pensado nisso."
+			
+			Ela parece ainda mais aborrecida do que antes.
+		
+		** Os soldados nos protegerão.
+			~set left = tammy_sad
+		
+			"Espero que sim", ela diz, com um tom de desconfiança. "Mas às vezes consigo ouvir os monstros à noite. Monstros de verdade, lá na floresta. Posso ouvir como se estivessem tentando entrar. Eles são assustadores."
+			
+			Vocês dois olham para a parede. Ela tem aquelas orelhas grandes... talvez ela realmente consiga ouvir criaturas se reunindo na selva, arranhando as paredes, procurando pontos fracos. Essa ideia causa arrepios em você.
+		
+		** Mothra e Godzilla não são reais!
+			~set left = tammy_sad
+		
+			Ela olha para as mãos, envergonhada. "Eu sei... mas existem monstros de verdade lá na floresta."
+
+			"Eu consigo ouvi-los. Eu consigo ouvi-los tentando entrar. Eles são assustadores."
+			
+			Vocês dois olham para a parede. Ela tem aquelas orelhas grandes... talvez ela realmente consiga ouvir criaturas se reunindo na selva, arranhando as paredes, procurando pontos fracos. Essa ideia causa arrepios em você.
+	
+	* Pare de espirrar como um bebê!
+		~set mem_tammyConfidence--
+		
+		Isso só faz com que ela chore ainda mais. Ela se vira para o outro lado e se recusa a falar.
+		
+	
+=== tammy4Gift ==============================================
+	~if chara = tammy
+	~if love_tammy >= 40
+	
+	~set bg = quarters
+	~set left = tammy
+	
+	"Olá, [Name]!" Tammy se aproxima de você, animada. "Eu tenho um presente para você!"
+	
+	Ela lhe oferece um presente. Ele está embrulhado em papel de presente feito em casa, com desenhos de corações e flores. "Abra, abra!", ela diz, pulando de um pé para o outro.
+	
+	-
+	
+	[if mem_favoriteToy = doll]
+		
+		Você abre o presente e tira de dentro uma boneca feita à mão. Seu rosto irregular e desproporcional te observa de dentro de um ninho de fios de lã que servem de cabelo.
+		
+		"É uma boneca! O nome dela é Dolly", diz Tammy, com orgulho. "Estou fazendo bonecas para todas as crianças que eu cuido. Você me disse uma vez que suas brincadeiras favoritas são bonecas, então eu pensei que você gostaria de uma. Abrace-a quando estiver se sentindo assustada!"
+		
+	[elseif mem_favoriteToy = stuffedanimal]
+
+		Você abre o presente e tira um brinquedo de pelúcia feito à mão. Seu rosto desajeitado e pouco atraente te encara, como se fosse um prisioneiro de seu próprio corpo deformado. Você não tem certeza do _tipo_ de animal que ele é.
+		
+		"O nome dele é Minky", diz Tammy, com orgulho. "Estou fazendo esses bichinhos de pelúcia para todas as crianças que eu cuido. Você me disse uma vez que seus brinquedos favoritos são bichos de pelúcia, então eu pensei que você gostaria de um. Dê um abraço nele quando estiver se sentindo assustado!"
+
+	[elseif mem_favoriteToy = hoverboard]
+		
+		Você abre o presente e tira um pequeno modelo em miniatura de... bem, você acha que pode ser um _patinete voador_? É um patinete voador ou uma colher estranhamente _modernista_. A tinta borra um pouco sob seus dedos.
+		
+		Tammy sorri, orgulhosamente. "Você me disse uma vez que seu brinquedo favorito é um patinete flutuante, e... bem, eu não sei como fazer um patinete flutuante de verdade, mas eu _sei_ como fazer um modelo dele!"
+	
+	[elseif mem_favoriteToy = holopalm]
+		
+		Você abre o presente e tira um par de luvas, feitas com uma mistura colorida de fios. A palma de uma delas foi cortada e, em seguida, as bordas foram remendadas de forma amadora. Elas já estão desfiando.
+
+		"Você me disse uma vez que seu brinquedo favorito é o seu holopalm, e... bem, não é como se eu pudesse programar novos jogos para ele, mas... eu _sei_ como tricotar!" Tammy sorri, visivelmente orgulhosa de sua criatividade. "Eu não queria que suas mãos ficassem frias, então eu fiz um par de luvas que você pode usar e ainda assim usar seu holopalm!"
+		
+	[else]
+		
+		Você abre o presente e tira uma garrafa de água – é exatamente como as que você pode conseguir no depósito de suprimentos, mas parece que a Tammy pintou esta. Você não tem... _certeza_ do que ela pintou para que parecesse, e a tinta descasca um pouco sob seus dedos. Há uma pequena corrente de macramê amarrada ao redor dela, como se fosse para prender no seu cinto.
+		
+		"Não sei se você gosta de brincar com brinquedos", diz Tammy, enquanto mexe as mãos, "mas eu queria fazer algo legal para você. Então, pensei... talvez você gostasse de uma garrafa de água bonita? É importante manter-se hidratado, [Name]!"
+		
+		Tammy olha para você com expectativa.
+		
+	[endif]
+	
+	* Aceite o presente dela com gratidão.
+		// looks like a hat made out of a colander, it'll have to do
+		~set card = tammyGift
+	
+		Você agradece a Tammy pelo presente, e ela junta as mãos em frente ao peito.
+		
+		"Fico feliz que você tenha gostado, [Name]! Eu me dediquei muito a isso!"
+		
+	* Recuse o presente dela.
+		~set mem_tammyConfidence--
+
+		Você diz a Tammy que não pode aceitar esse presente, e devolve-o para as mãos dela. Ela o aperta contra o peito. "O-oh... tudo bem, [Name]. Sinto muito que você não tenha gostado... Tentarei algo diferente da próxima vez."
+		
+	
+=== tammy5Sheltered ==============================================
+	~if chara = tammy
+	~if age >= 12
+	~if age < 17
+	~if love_tammy >= 50
+			
+	~set bg = quarters
+	~set left = tammy
+	
+	Você encontra Tammy nos espaços comuns. Ela está totalmente concentrada na limpeza, equilibrando-se em uma cadeira para alcançar e tirar o pó das partes mais altas das paredes. Você sempre se perguntou quem era responsável por toda aquela limpeza árdua que acontecia na colônia, e aparentemente a resposta é Tammy!
+	
+	-
+	
+	Tammy olha para você enquanto você se aproxima e faz um gesto para desligar o dispositivo de comunicação que ela está usando. "Ah, olá, [Name]", ela diz, empurrando os cabelos da testa com um sorriso cansado e suado. É evidente que ela está trabalhando nisso há algum tempo. "Eu estava apenas fazendo uma limpeza! Não há nada como um ambiente limpo e brilhante para distrair a mente, certo!"
+	
+	Ela faz uma careta... então parece se lembrar de si mesma e tenta disfarçar com uma risadinha. Parece forçado.
+	
+	* "Está tudo bem, Tammy?"
+	
+		"O quê? Ah, não, de jeito nenhum", Tammy garante. Ela desce da cadeira e te dá um abraço rápido. "Nossa, que gentileza da sua parte perguntar!"
+		
+		Você lança um olhar para Tammy, e o sorriso dela vacila. "Quer dizer, não é nada", ela diz. "Eu só... ouvi algo que provavelmente não deveria ter ouvido..."
+		
+		-
+		~set left = tammy_sad
+		
+		"Uma...", ela diz, olhando para o chão. "Quando eu estava pegando algo na despensa, ouvi alguns adultos na cozinha falando sobre como os talos de tripeto da última colheita estavam, hum, com uma espécie de mofo estranho? E eles tiveram que jogar fora quase todos..."
+		
+		[if age >= 15 && !mem_foodSaved]
+			Ela puxa a orelha, visivelmente abatida. "Eu... só me lembro de estar com tanta fome... e se nós voltarmos a ficar sem comida..."
+		[else]
+			Ela puxa a orelha, visivelmente abatida. "Se um dia nos faltarem alimentos, então... bem..."
+		[endif]
+		
+		-
+		
+		Tammy fecha o punho dentro da saia. "Eu só queria... queria não ter que ouvir sobre todas as coisas ruins! Por que as coisas não podem simplesmente ser _boas_, e _agradáveis_, e não tão _assustadoras_ o tempo todo?!"
+		
+		** "Os adultos têm tudo sob controle."
+		
+			Tammy acena com a cabeça, determinada. "Sim! Não há... não há nada que eu possa fazer a respeito! Eu não sou tão inteligente quanto a Tangent, nem tão forte quanto a Anemone... mas tudo bem, porque eu sou muito boa em cozinhar, limpar, cuidar dos bebês e fazer todas as outras coisas que uma colônia precisa para funcionar!"
+			
+			"Eu só quero que as coisas sejam boas! E normais!", exclama Tammy. "Eu gostaria que as pessoas soubessem que eu consigo ouvir quando elas falam sobre coisas assustadoras!"
+			
+			-
+			~set left = tammy
+			
+			Tammy soluçar e lhe oferece um sorriso corajoso. "Obrigada por me ouvir, [Name]. Eu... vou voltar a limpar agora, tudo bem?"
+			
+			Você deixa Tammy na área comum, continuando a evitar pensar em seus medos, distraindo-se com a limpeza.
+		
+		** "Mas _é_ assustador e perigoso lá fora."
+			~setif age > 13 ? left = tammy_sad : left = tammy_surprised
+		
+			Tammy se afasta de você, e seus olhos se arregalam. "N-não diga isso!"
+			
+			*** "Você não conseguiria ficar nem um minuto lá fora!"
+			
+				"Por que você diria isso?", pergunta Tammy, visivelmente angustiada.
+			
+				**** "Os monstros da vida real querem que _todos_ nós morramos!"
+				
+					"Não!", grita Tammy. "Eu não quero pensar nisso!"
+				
+					***** "Estamos a apenas duas colheitas ruins de uma situação de fome!"
+						~set left = tammy_sad
+					
+						Tammy cobre os ouvidos e fecha os olhos. "Por favor, pare!"
+			
+						****** "Você nunca saiu da creche! _Cresça_!!"
+							~setif age > 13 ? left = tammy_angry : left = tammy_cry
+						
+							~set mem_tammyConfidence--
+							~set mem_tammy_mean
+							
+							"Pare! Pare! Por favor!" Tammy soluça, com lágrimas escorrendo pelo rosto. "P-por favor, não... tudo bem ser _gentil_, [Name]! Tudo bem querer que as coisas sejam boas e que todos sejam felizes!"
+							
+							-
+							
+							"Por favor... por favor, me deixe em paz!" ela soluça, virando o rosto. Ela levanta a barra do vestido e foge do quarto.
+							
+							-
+							
+							~set left = none
+							~set right = marz
+							~set love_Marz++
+							
+							Marz solta um riso abafado de onde está, relaxada, folheando uma antiga revista da Terra em seu dispositivo holográfico. "Espero que ela se torne mais forte um dia também, [Name], mas isso foi _cruel_", ela diz. "A Tammy não é como nós. Ela precisa processar essas coisas no próprio ritmo."
+					
+						****** "Tudo bem, tudo bem, desculpe, me deixei levar."
+							~set left = tammy_sad
+						
+							Você deixa Tammy na área comum, continuando a evitar pensar em seus medos, distraindo-se com a limpeza.
+			
+			*** "Desculpe, não foi minha intenção assustá-la."
+				~set left = tammy_sad
+			
+				Você deixa Tammy na área comum, continuando a evitar pensar em seus medos, distraindo-se com a limpeza.
+				
+	* "Ei, você pode limpar meu quarto depois!"
+	
+		Tammy sorri, mostrando todos os dentes. "Ah, claro, [Name]! Eu... adoro quando tudo está limpo e organizado, não é? Sinto que consigo pensar melhor quando as coisas estão limpas. Então, se isso facilita para você, eu posso fazer isso!"
+		
+		-
+		
+		~set right = Marz
+		~set love_Marz++
+		
+		Marz, que folheava uma antiga revista da Terra em seu dispositivo holográfico próximo, soltou uma risada. "Por que você não faz a minha em seguida?"
+		
+		O sorriso de Tammy treme um pouco, mas logo se recupera. "Eu ficaria feliz em ajudar, Marz! Tudo igual da última vez?"
+		
+		-
+		
+		Deixe a Tammy terminar de limpar.
+		
+		Que ótimo! Agora você não precisa mais limpar o seu quarto!
+	
+	
+=== tammy6Ears ==============================================
+	~if chara = tammy
+	~if love_tammy >= 60
+	~if age >= 14 // age 14+
+	~if age >= 14
+	
+	~set bg = colony
+	~set midleft = tammy_sad
+	
+	Tammy parece preocupada. Ela está abraçada a si mesma e andando de um lado para o outro. De vez em quando, sua atenção se volta bruscamente para a parede leste.
+	
+	* Você está bem, Tammy?
+		> continue
+	
+	* E aí, “rosto de raposa-do-deserto”?
+		~if mem_tammyFennec
+		> continue
+	
+	* Por que você está agindo de forma tão estranha?
+		> continue
+	
+	* =continue
+		Ela parece aliviada ao te ver. "Tem algo lá fora", ela diz em voz baixa. "Muitas coisas, além das paredes. Acho que estão longe, mas... eu consigo ouvi-las."
+		
+		** Tente ouvi-los.
+			Você prende a respiração e se esforça para ouvir qualquer coisa fora do comum. Apenas o som de crianças jogando algum tipo de esporte ao longe, e o zumbido de um elevador aéreo no canteiro de obras atrás do quartel-general. É uma manhã tranquila na colônia.
+		
+			Você diz para Tammy que não está ouvindo nada.
+			
+			> what
+			
+		** Como eles soam?
+			= what
+			
+			"É como... " ela tenta descrever o som. "Um chiado. Um som muito agudo, muito prolongado. Como metal... Ou como um robô aspirador quebrado arranhando o chão. Só que são centenas desses sons."
+			
+			Você sente um arrepio só de pensar nisso.
+			
+			-
+			~set midleft = tammy_sad
+			~call charafact(tammy, enhancement)
+			
+			[if mem_dead_tonin]
+				"Meu pai disse que escolheu esses implantes para me proteger. Os dele eram iguais... mas eles não conseguiram protegê-_lo_." Ela solta um suspiro. "Estou com medo."
+			[else]
+				"Meu pai disse que ele escolheu esses protetores auriculares para me proteger." Ela solta um suspiro. "Mas tudo o que eles fazem é me deixar com medo."
+			[end]
+			
+			"Eu odeio minhas orelhas idiotas."
+			
+			Ela bate neles com os punhos, e lágrimas começam a escorrer de seus olhos.
+			
+			*** É normal sentir medo.
+				Ela lhe lança um olhar longo e inquisitivo.
+				
+				[if !mem_dead_tonin]
+					"Meu pai sempre diz que _ter medo é uma oportunidade de fazer algo corajoso_. Mas..."
+				[else]
+					"Não, _não_ é." Ela diz finalmente, fazendo beicinho. "Eu não quero ter medo! Isso me deixa infeliz, e isso _não_ é aceitável para mim."
+				[end]
+				
+				>>>
+				
+			*** Suas _orelhas_ têm uma aparência um pouco estranha.
+				~set mem_tammyConfidence--
+				~set midleft = tammy_angry
+				
+				"O quê? Não."
+				
+				"Espere, eles são assim?", ela parece perturbada. "Não, eu... eu gosto de como minhas orelhas _parecem_... hum, acho que... eu simplesmente não gosto de como elas _funcionam_."
+				
+				>>>
+			
+			*** Eu sei que criatura pode ser essa!
+				~if mem_bounceWeaselRecording
+				~set var_bounceWeasels
+				
+				Poderiam ser “weasels” saltadores! Conte para a Tammy sobre essas pequenas criaturas peludas que vivem em árvores. Elas são adoráveis! Elas emitem um som estridente quando estão caçando.
+				
+				Você mostra a ela a gravação que fez com o seu dispositivo holográfico.
+				
+				"É isso!", ela exclama.
+				
+				-
+				
+				~set mem_tammyConfidence++
+				~set love_tammy++
+				~set midleft = tammy
+				
+				Você explica que os “weasels saltadores” são pequenos e inofensivos, e que eles caçam as grandes mariposas “dorbsmoths” que se alimentam de nossas plantações. Portanto, eles estão, de certa forma, nos ajudando a nos proteger.
+				
+				Tammy ficou muito aliviada ao saber que eles não são perigosos. Ela enxugou os olhos e sorriu.
+				
+				Você diz a ela que ela tem sorte de ter orelhas tão bonitas.
+				
+				> ears
+				
+			*** Você tem muita sorte de ter orelhas tão bonitas.
+				= ears
+				
+				"Sério... você acha isso?"
+				
+				Ela permite que você se aproxime para observar de perto suas enormes orelhas, que lembram as de um elfo. Você se pergunta como deve ser ter uma audição tão apurada. Será que ela consegue ouvir a grama crescendo? Será que ela consegue ouvir seu coração batendo?
+				
+				**** Eu tenho uma ideia...
+					~ifd skill_engineering >= 20
+					~set midleft = tammy
+					~set mem_tammyConfidence++
+					
+					Você pergunta se ela considerou a tecnologia de cancelamento de ruído. Os dispositivos de comunicação por condução óssea, implantados sob a pele na região da mandíbula, que ela poderia usar com seu dispositivo de comunicação holográfica, poderiam ser ajustados para atenuar ou bloquear certas frequências.
+					
+					Ela pausa para processar o que você está dizendo. "Ah... nossa... nunca tinha pensado nisso. Vou tentar..."
+					
+					"Eu me pergunto se ainda me sentirei _eu mesma_ sem a minha audição especial?"
+					
+					>>>
+	
+				**** Sim, eles são muito legais!
+					~set midleft = tammy
+					
+					Você diz a ela que, com sua audição incrível, ela poderia ser uma excelente vigia em uma fortaleza, ou uma musicista, ou até mesmo uma espiã!
+					
+					Ela olha para você com desconfiança. "Eu... eu não acho que quero ser nenhuma dessas coisas, mas obrigada." Ela sorri. "Você é uma boa amiga, [Name]."
+				
+				**** Eles são lindos, assim como todos vocês.
+					~set mem_flirt_tammy
+					~set midleft = tammy_happy
+					
+					Tammy cora até as pontas das orelhas e gagueja timidamente. "O-obrigada, [Name]."
+					
+					Você imagina passar o dedo pela curva da orelha dela, tão delicada, mas se controla.
+	
+				**** Grito: VOCÊS ME OUVEM AGORA?!
+					~set mem_tammyConfidence--
+				
+					"Ai!" Ela se afasta e massageia a orelha. "Isso doeu."
+					
+					Você sorri de forma travessa e ela não consegue evitar sorrir também. "Obrigada por me distrair, [Name]. Você é uma boa amiga."
+				
+	*= end
+		~set card = tammy2
+		// Honest and unselfconscious.
+		~call charafact(tammy, more)
+		~set midleft = tammy
+		
+		[if mem_dead_tonin]
+			Ela pede desculpas por estar chorando, mesmo que você já tenha visto isso muitas vezes.
+		[else]
+			"Por favor, não diga ao meu pai que eu disse que não gosto das minhas orelhas", ela disse.
+		[end]
+		
+		A Tammy é uma menina muito atenciosa. É injusto que ela tenha que sofrer por causa de sua audição sensível, mas é muito admirável que ela não queira ser um fardo para ninguém.
+		
+		Ela lhe dá um abraço caloroso e diz que vai entrar em breve, pois está tudo muito tranquilo lá dentro. Você a deixa, pensando em algo, enquanto ela toca uma de suas orelhas.
+		
+		
+	
+=== tammy7Type ==============================================
+	~if chara = tammy
+	~if love_tammy >= 70
+	~if age >= 14
+	~if !mem_calTammyDate
+	~if !mem_date_tammy
+	
+	"Olá! Então... hum..." Tammy gagueja ao me cumprimentar, "Eu tenho uma pergunta para fazer."
+	
+	Você pergunta se isso tem alguma relação com aquela lista que ela mantém, onde anota as coisas preferidas dos seus amigos.
+	
+	"Hum... mais ou menos", ela engole em seco. "Então, qual é o seu... qual é o seu tipo?"
+	
+	* "Que tipo de... o quê?"
+	
+		"Sabe...", Tammy mexe os dedos, "Você é o tipo de... pessoa... com quem se gosta de estar. Com quem se gosta de sair."
+		
+		>>>
+		
+	* "Alguém divertido e interessante!"
+		~set mem_flirt_tammy = false
+		
+		"Ah, isso parece divertido!", exclama Tammy. "Tem muita gente assim por aqui!"
+		
+		> continue
+
+	
+	* "Alguém alto, moreno e atraente."
+		~set mem_flirt_tammy = false
+		
+		"Ohhhh..." Tammy exclama. "Isso parece _muito_ romântico da sua parte. Como um príncipe melancólico!"
+		
+		> continue
+		
+	* "Qualquer um, fácil e rápido."
+		~set love_tammy--
+		~set mem_flirt_tammy = false
+		
+		"Oh..." Tammy olha para você com os olhos arregalados e diz: "Tudo bem."
+		
+		> continue
+	
+	* "Uma garota doce e sensível, com orelhinhas adoráveis..."
+		~set mem_flirt_tammy = true
+		~set love_tammy++
+		
+		"Ah, isso parece bom!", diz Tammy, e então se assusta. Suas mãos voam para o rosto, que fica completamente vermelho, até mesmo nas pontas das orelhas.
+		
+		"Ah, você quer dizer...?!" ela exclama, e se vira. "[Name]! Oh!"
+		
+		> continue
+	
+	* "Qualquer pessoa que queira me ter."
+	
+		Tammy acaricia sua mão, transmitindo conforto. "Alguém, em algum lugar, te ama pelo que você é. Tenho certeza disso."
+	
+		> continue
+		
+	* "Eu não tenho interesse em relacionamentos românticos."
+		~set mem_flirt_tammy = false
+		
+		Tammy pisca para você. "Oh! Eu não tinha pensado nisso!"
+	
+		> continue
+		
+	*= continue
+		"Ok. Eu estava pensando", ela diz, "que _o meu_ tipo... é alguém forte, mas também sensível, gentil e atencioso."
+		
+		"Eu...", ela hesita, e então apenas sorri e balança a cabeça. Você se pergunta se ela está pensando em Cal, porque os dois pareciam destinados a ficarem juntos desde que eram crianças.
+		
+		"Não importa", ela diz. "É, hum, não é tão interessante assim."
+	
+	
+=== tammy8Sentimental ==============================================
+	~if chara = tammy
+	~if love_tammy >= 80
+	~if age >= 14
+	
+	~set bg = colony
+	~set left = tammy
+	
+	Você vê Tammy tropeçando pelo caminho, vindo do depósito, e lutando para carregar uma grande caixa de madeira. A caixa parece estar cheia de rolos de papel e outros materiais de artesanato.
+	
+	* Ajude-a!
+	
+		Você corre e pega um lado da caixa. "Ah, oi!" Tammy gorjeia. "Obrigado!"
+		
+		Não é pesado, apenas um pouco desajeitado, e juntos vocês conseguem carregá-lo facilmente até a creche.
+		
+		> continue
+	
+	* A vida é uma luta.
+		~set mem_tammyConfidence--
+		
+		Você se apoia na porta que dá acesso à sala de estar para esperar. Demoram alguns minutos, mas eventualmente Tammy chega até você. "Olá, [Name]!", ela diz, recuperando o fôlego. "Desculpe, espero que você não tenha esperado muito!"
+		
+		> continue
+		
+	*= continue
+		~set bg = quarters
+		~set right = tammy
+	
+		Tammy coloca a caixa dentro da sala de estar e ajeita sua saia. "Nossa!", ela exclama. "A cada ano, tem cada vez mais coisas nessa caixa!"
+		
+		Ela alcança a caixa e retira uma marionete com a cabeça mole. "Oh, Bondade! Sempre foram minhas favoritas", diz Tammy, acariciando o seu longo cabelo rosa. "Você se lembra das apresentações do Dia da Gratidão quando _nós_ éramos crianças?"
+		
+		-
+		
+		É difícil esquecer! Uma vez por ano, na Estação Estratosférica, todos os adultos preparavam uma grande refeição e conversavam sobre o quanto eram gratos por coisas como o funcionamento do sistema de reciclagem de oxigênio e o nascimento de bebês. Em seguida, as crianças apresentavam um teatro de fantoches sobre os primórdios do Projeto Vertumna. Todos os fantoches tinham nomes alegóricos, como “Bondade”, “Coragem” ou “Curiosidade”. Em alguns anos, você podia... usar um pouco mais a criatividade nos detalhes.
+		
+		Você já ouviu adultos falarem sobre como existia um dia de festa semelhante na Terra, mas sempre que você pergunta sobre isso, tudo o que eles dizem é que a forma como eles fazem agora é _muito_ melhor, por algum motivo.
+		
+		-
+		
+		Você acena com a cabeça, e Tammy sorri carinhosamente enquanto tira mais fantoches. "Olha, aqui está a Hope! E a Resiliência também! Ah, que ironia; a Resiliência precisa de um pouco de carinho antes de estar pronta para o palco!"
+		
+		Tammy passa os dedos pelos botões que servem de olhos à boneca Resilience. "Eu acho que a Anemone foi a melhor Resilience", ela diz, pensativa. "Você se lembra de quando ela e a Marz queriam brincar com a Resilience, então elas sortearam e a Anemone teve que brincar com a _Ingenuity_?"
+	
+		** "Ela era EXCELENTE em quebrar coisas!"
+		
+			"Nossa, eu achei que a Tangent ia incendiar a Anemone com a _mente!_" Tammy exclama, pressionando as mãos nas bochechas. "Ela sempre quis ser a Ingenuity!"
+			
+			*** "Você se lembra da música de Dys sobre a Terra?"
+			
+				"Ele nunca cantava a mesma letra duas vezes!", diz Tammy, e então suspira. "Fiquei muito triste quando ele deixou de querer participar. Fico me perguntando o que aconteceu..."
+			
+				>>>!
+			
+			*** "E quando o palco de marionetes desabou?!"
+			
+				Tammy engasga. "E nós tivemos que ficar parados ali e representar a cena como se fosse uma peça de teatro? Ah, não... isso foi a _piore coisa!_"
+			
+				>>>!
+			
+			*** "Qual foi a parte que você mais gostou?"
+			
+				As bochechas de Tammy ficam rosadas. "Eu gostei de trabalhar nos sets e com os bonecos, junto com o Cal...", ela diz, tocando a ponta do dedo nos lábios. "Eu sempre estava muito preocupada em errar minhas falas!"
+			
+				>>>!
+			
+			*** "Ah... aqueles foram tempos bons."
+				~set mem_tammyConfidence++
+			
+				Tammy junta as mãos sobre o peito e suspira. "Estou tão feliz que ainda temos todas essas bonecas antigas. Algumas das crianças mais novas nem sabem que costumávamos fazer isso! Mal posso esperar para ensiná-las."	
+
+			*** "Estou feliz que não façamos mais aquelas esquetes sem graça!"
+				~set mem_tammyConfidence--
+				
+				O sorriso de Tammy vacila, e ela solta uma risada nervosa. "Ah... bem, _eu_ vou ensinar tudo sobre isso para todas as crianças, então... é como se eu fosse uma adulta de verdade agora!"
+		
+		** "A nostalgia demonstra uma falta de imaginação."
+			~set mem_tammyConfidence--
+			
+			Tammy inclina a cabeça para você com um leve sorriso, como se estivesse esperando você esclarecer. Quando você não o faz, ela sorri de forma constrangida e cuidadosamente coloca Resilience de volta na caixa. "Acho que é uma história legal", ela diz, baixinho. "Espero que as crianças pequenas gostem de fazê-la tanto quanto eu gostei!"
+			
+	
+=== tammy9MotherhoodBrave ==============================================
+	~if chara = tammy
+	~if love_tammy >= 90
+	~if age >= 15
+	// most likely she is not yet pregnant or dating cal
+	// mem_calTammyDate at 16-quiet
+	// mem_date_tammy in tammy10Ultimate
+	// pregnant at 17-dust
+	// baby at 18-quiet
+	
+	~set bg = colony
+	~setif !mem_dead_tonin ? midleft = tonin
+	~set midright = tammy
+	
+	[if !mem_dead_tonin]
+		É um dia lindo, e você vê Tammy do lado de fora do salão, aproveitando o sol. O pai dela, Tonin, também está presente, com uma mão apoiada em seu ombro, demonstrando apoio.
+	[else]
+		É um dia lindo, e você vê Tammy do lado de fora, no espaço de lazer, aproveitando o sol.
+	[end]
+	
+	[if mem_tammyBaby]
+		A filha dela, Echinacea, está dormindo em seus braços, com seus pequenos punhos encolhidos perto do rosto. Tammy olha para você com um sorriso cansado. "Finalmente ela está dormindo", ela diz. "Acho que ela se entedia de ficar presa dentro de casa."
+	[else if mem_tammyPregnant]
+		Ela está acariciando sua barriga grávida. Ela se assusta, depois ri e passa a mão na barriga. "Nossa, o bebê está se mexendo muito – acho que ele está adorando o sol!"
+		
+		A gravidez parece estar fazendo muito bem para a Tammy; dá para perceber que ela está realmente aproveitando essa fase.
+	[else if call_charaAge(tammy) >= 18]
+		Ela acena animadamente ao se aproximar. "[Name]! Adivinha! A médica me aprovou para a inseminação artificial! Eu posso ter um bebê!"
+	[else]
+		Ela acena animadamente ao se aproximar. "[Name]! Adivinha! A médica me aprovou para a inseminação artificial assim que eu completar dezoito anos! Eu posso ter um bebê!"
+	[end]
+	
+	-
+	
+	[if !mem_tammyBaby and !mem_tammyPregnant]
+		Você sabia que Tammy queria ser mãe, mas tão cedo assim? Ela tem apenas um ano a mais do que você. Ver ela ali, sentada, balançando os pés descalços na grama, você não consegue acreditar como ela parece jovem.
+		
+		E como ela estava feliz, radiante, com um sorriso enorme.
+	[endif]
+		
+	[if !mem_dead_tonin]
+		"Quero ser mãe...", Tammy sorri para o pai. "É uma coisa – talvez a _única_ coisa de que já tive muita certeza na vida."
+	[else]
+		"Desejando ser mãe..." Tammy observa o horizonte e diz: "É uma coisa... talvez a _única_ coisa de que eu sempre tive muita certeza."
+	[end]
+	
+	[if mem_tammyBaby]
+		Ela olha para a Echinacea e acaricia com a ponta do dedo a bochecha rosada e cheinha.
+	[else if mem_tammyPregnant]
+		Ela cruza os braços sobre a barriga, absorta em seus pensamentos por um instante.
+	[endif]
+	
+	-
+	
+	"O engraçado é", reflete Tammy, "eu sei que deveria estar com medo, mas não estou."
+	
+	-
+
+	"Eu sei que estive com medo a vida toda." Ela ri baixinho para si mesma. "Mas quando penso em ser mãe, sinto apenas... calma. É como se eu pudesse ser corajosa... como se eu pudesse fazer _qualquer coisa_, desde que seja pelo meu bebê."
+	
+	[if !mem_dead_tonin]
+		O pai de Tammy a aperta gentilmente no ombro e ela se apoia nele.
+	[end]
+	
+	"Mesmo quando eu era mais jovem e cuidava das crianças na antiga creche, se elas choravam ou estavam assustadas, era a única vez em que eu _não_ sentia medo." Ela balança a cabeça. "Não é engraçado?"
+		
+	* "Você é mais forte do que imagina."
+		~set mem_tammyConfidence++
+		
+		"Talvez... Será que isso é o que significa ter um propósito?" Tammy se pergunta.
+	
+	* "Os pais animais também são protetores ferrenhos."
+		~ifd skill_animals >= 30 
+		
+		Você descreve como as Hopeyes se tornam extremamente agressivas se você se aproximar de um de seus ninhos, arriscando-se bravamente para proteger seus filhotes. As “floatcows” se agrupam, com seus filhotes no centro do grupo.
+		
+		Mesmo as criaturas “cerdas” mais dóceis, criadas nas fazendas, não permitem que você se aproxime quando estão amamentando. Cal já se machucou com essas criaturas o suficiente para saber: não mexa com os pais!
+		
+		> continue
+	
+	* "Você ainda tem muito a aprender."
+	
+		Tammy franze a testa, e o nariz lhe enruga enquanto ela pondera suas palavras. "Talvez eu faça", ela diz, "mas pelo menos eu sei para onde estou indo. Eu consigo sentir... Eu sei que tipo de pessoa quero ser, agora."
+
+		> continue
+				
+	*= continue
+	
+		~setif !mem_dead_tonin ? speaker = tonin : speaker = tammy
+		
+		[if !mem_dead_tonin]
+			 Tonin pigarreia. "Você deveria saber, Tammy... Eu também não fui sempre corajoso. Para ser honesto, tenho tido medo de... bem, de quase tudo desde que chegamos. Especialmente de qualquer coisa que possa te machucar."
+			 
+			 Tammy olha para o pai, surpresa.
+			 
+			 Tonin acena com a cabeça, com um semblante sério. "Sempre tentei parecer corajoso, por sua causa. Você precisava que seu pai fosse forte. E saber que eu precisava te proteger... isso me tornou mais forte."
+			 
+			 O queixo de Tammy treme. Ela enterra o rosto no ombro dele.
+		[else]
+			"Eu só queria que meu pai estivesse aqui...", ela disse. "Eu queria que ele pudesse conhecer seu neto. Acho que ele teria ficado orgulhoso."
+			
+			"Ele sempre foi tão corajoso, explorando tudo... ele trabalhou muito para nos proteger."
+			
+			[if mem_tammyBaby]
+				Ela olha para Echinacea novamente. "Para me manter seguro."
+			[else]
+				Tammy sorri. "Para me manter seguro."
+			[end]
+			
+		[end]
+		
+		** "Você vai ser uma ótima mãe, Tammy."
+		
+			Tammy cora e desvia o olhar, empurrando o cabelo para trás das orelhas pontudas. "Obrigada, [Name]", ela diz. "Isso significa muito, vindo de você."
+		
+		** "Como você pode _querer_ ser mãe na adolescência!"
+			~if !mem_tammyPregnant && !mem_tammyBaby  //you already had a chance to rant about this in story_tammyPregnant
+			
+			Tammy faz uma expressão de descontentamento. "Eu não vou ser adolescente para sempre", ela diz. "Eu _quero_ ter filhos, [Name]. Eu não sou uma militar, nem uma cientista, nem uma líder... mas isso é o que eu faço bem. Eu não deveria ter que esperar que outra pessoa me diga que está tudo bem."
+			
+			Tammy olha diretamente nos seus olhos. "É o meu corpo, e é uma _minha_ decisão. A tia Seedent me ensinou isso. Eu não preciso explicar nada a você."
+		
+		** "Prefiro que seja você, irmã."
+		
+			Tammy sorri levemente. "Bem, nem todos podem ser soldados, cientistas ou líderes... mas isso também é importante."
+		
+		** "O Cal vai ajudar a criar o seu bebê?"
+			~if mem_calTammyDate
+			
+			Tammy sorri timidamente e abaixa a cabeça. "Já conversamos sobre isso. O Cal... é perfeito", ela diz. "Ele vai ser um pai incrível."
+			
+		** "Eu sempre quis ser pai..."
+			~if !mem_calTammyDate
+			~if mem_relationship != monogamous
+			~set mem_flirt_tammy = true
+			
+			Tammy sorri gentilmente para você. "Isso é... maravilhoso, [Name]. A colônia precisa de mais crianças e de pessoas para criá-las, se queremos ter um futuro aqui."
+			
+			Ela cora levemente enquanto olha para a grama. "Pelo menos... nós sempre poderemos nos ajudar."
+			
+	
+=== tammy10Ultimate ==============================================
+	~if chara = tammy
+	~if love_tammy >= 100
+	~if age >= 17
+	~if mem_tammyBaby // age 18
+	// any time not your birthday (quiet-1 or quiet-2), avoid entire season to be safe
+	~if season != quiet
+	
+	"Ah, você está aqui, [Name]!" Tammy se aproxima de você com entusiasmo, com a filha, Echinacea, carregada em um sling no peito.
+	
+	"Você poderia me fazer um grande favor e vir comigo até a cafeteria? Preciso da sua opinião sobre algo que eu tenho estado desenvolvendo!"
+	
+	* Com prazer!
+		> cafe
+		
+	* _Murmúrio_ Estou um pouco ocupado, mas tudo bem.
+		> cafe
+		
+	*= cafe
+		~set bg = cafe
+		
+		~set left = cal_happy
+		~setif call_getLove(marz) > call_getLove(rex) ? midleft = marz_happy : midleft = rex
+		~setif call_getLove(tang) > call_getLove(nomi) ? midright = tang_happy : midright = nomi_happy
+		~setif call_getLove(vace) > call_getLove(anemone) ? right = vace_happy : right = anemone_happy
+		
+		// I wrote small scenes for all of the LI (except Dys, who'd never come to a party, and Sym, for obvious reasons) but the usual player won't see more than a couple, as they should only be available after a certain Love - can raise if L5 is too easy to acquire. The goal is two to three fellow teens, plus your mom/dad/mom and dad. Or we can find a way to cap the number that show, in the case of players REALLY maxing out that LI love.
+		
+		~set speaker = none
+		
+		"SURPRESA! Feliz aniversário, [Name]!!"
+		
+		Não é o seu aniversário, mas, ao entrar no refeitório, todos os seus amigos saltam e gritam de alegria!
+		
+		Eles estão usando chapéus de festa de tricô, jogando serpentinas e soprando apitos, e você tem _certeza_ de que consegue ver uma bandeja com vários andares de cupcakes – de verdade, não aqueles feitos com soja!
+		
+		-
+		
+		~set midright = tammy
+	
+		Tammy corre em sua direção e o abraça, apertando-o com tanta força que a echinacea que ela carrega no sling fica presa entre vocês. Você tenta explicar que não é seu aniversário, mas Tammy apenas ri.
+	
+		"Eu sei que não é o seu aniversário, bobo(a)! Mas... você não tem se sentido bem, e eu queria te mostrar o quanto todos nós te amamos."
+	
+		-
+		
+		Os outros levantam seus copos em sua homenagem. Eles repetem os votos de “feliz aniversário” e riem da piada. Você sente o carinho deles como um cobertor envolvendo seus ombros.
+		
+		"Você é muito especial para nós, [Name]", diz Tammy. A Echinacea borbulha e emite um aviso _wenk_, e Tammy balança de um lado para o outro. "Eu quero que você se divirta! Pode interagir enquanto eu termino de organizar tudo, tudo bem?"
+			
+		-
+		= choose
+		
+		~set charas = none
+		
+		Tammy lhe dedica um último sorriso radiante antes de se afastar rapidamente. O som de reclamações e choro da cachorrinha Echinacea é audível, misturando-se ao murmúrio das conversas que se intensificam à medida que a festa realmente começa.
+		
+		O que você faz?
+		
+		** Vá conversar com o Cal!
+			~if love_cal >= 50
+			// cal sneaking a drink sounds dumb any older, just skip his event
+			~if age <= 17
+			~if once
+			~set left = cal
+			
+			Você vai até Cal. Ele está perto das bebidas, tentando descobrir se consegue convencer algum adulto a servir vinho para ele ou, se não, a pegar um pouco escondido quando ninguém estiver olhando. Ao te ver, ele se levanta, endireita a postura e coloca sua xícara vazia atrás das costas.
+			
+			"Ei, [broto|cara ou mina|cara, mano, camarada, sujeito]!", ele diz. "A Tammy sabe como organizar uma festa, não é?"
+			
+			-
+			
+			Ele se aproxima. "Quer ser meu cúmplice por um instante? Apenas distraia os tios e tias por tempo suficiente para que eu possa pegar uma bebida?"
+			
+			*** "Com certeza."
+			
+				Cal te dá um “high five” e vocês se separam. Como é a sua festa, é fácil chamar a atenção dos adultos por tempo suficiente para observar por cima dos ombros enquanto Cal se serve de uma bebida e te dá um joinha.
+				
+				"Radical", diz Cal quando vocês se encontram novamente. "Obrigado, cara. É isso que eu gosto em você... você sempre ajuda um amigo."
+				
+				> continueCal
+			
+			*** "O quê? Você não deveria estar bebendo!"
+			
+				Cal lança um olhar carinhoso, mas um pouco impaciente. "Tudo bem, tudo bem", ele diz. "É a sua festa, eu não vou estragar. Mas, sabe, é isso que eu gosto em você... você sempre faz o que acha que é certo."
+
+				> continueCal
+			
+			***= continueCal
+			
+				[if mem_date_cal] Cal te puxa pela cintura e te dá um beijo rápido, mas eficiente, deixando você um pouco tonta. "Divirta-se! Estarei aqui quando você terminar." [end]
+					
+				Você se despede de Cal e olha ao redor da sala. Você consegue ver Tammy entre a multidão, balançando um frasco de Echinacea na cintura. O que fazer agora?
+				
+				>> choose
+			
+		** Vá até [=mem_anemoneNick]!
+			~if love_anemone >= 50
+			~if once
+			~set midright = anemone
+			
+			[=mem_anemoneNick] está sentada de pernas cruzadas em cima de uma das mesas, jogando uma moeda para o alto. "Olá, [Name]!", ela diz ao se aproximar, pegando a moeda no ar com um sorriso torto. "Cara ou coroa?"
+			
+			*** "Cara!"
+			
+				[=mem_anemoneNick] bate a moeda na palma da mão. "Cara!" ela exclama. "Cem por cento de precisão! Que pena que você não consegue fazer isso no campo de tiro!"
+				
+				> continueAnemone
+			
+			*** "Tails!"
+			
+				[=mem_anemoneNick] bate a moeda na palma da mão. "Hah!", ela exclama. "Deu cara! Parece que você é tão preciso jogando uma moeda quanto é no campo de tiro, seu caipira."
+				
+				> continueAnemone
+			
+			***= continueAnemone
+			
+				[=mem_anemoneNick] mostra a moeda para você. "É uma moeda comemorativa!", ela diz, com orgulho. "Os soldados da Helio têm essa tradição de sempre carregar a moeda consigo, porque se alguém quiser vê-la e você não a tiver, essa pessoa pode te dar um tapa no braço!"
+			
+				Ela bate o ar com as mãos. "Isso é incrível!"
+			
+				-
+			
+				[if mem_date_anemone]
+					[=mem_anemoneNick] tira uma segunda moeda do bolso e a coloca na sua mão. Ela te beija na bochecha. "Tenha uma! Feliz aniversário, meu amor. Você é o melhor."
+					
+					 Você a segura pela cintura com o [=mem_anemoneNick] e a puxa para um beijo apaixonado, que ela retribui com entusiasmo. "Arrasa!", ela diz, mordiscando seu lábio inferior. "Eu te vejo depois da festa." 
+				[else]
+					[=mem_anemoneNick] tira uma segunda moeda do bolso e a coloca na sua mão. Ela te beija barulhentamente na bochecha. "Tenha uma! Feliz aniversário, amigo. Você é o melhor."
+				[end]
+				
+				Em meio ao barulho da festa, é possível ouvir Echinacea gritando de raiva. O que faremos agora?
+				
+				>> choose
+			
+		** Venha conhecer a Rex!
+			~if love_rex >= 50
+			~if once
+			~set speaker = rex
+			~set left = rex
+			
+			É fácil encontrar o Rex: ele é o mais barulhento da sala, e está completamente cercado de crianças – como um golem feito de golems menores. Elas estão escalando nele e puxando suas orelhas, mas ele está levando tudo com naturalidade.
+			
+			"Todos, digam olá para o [Name]!", diz Rex, e as crianças gritam para você antes de soltá-lo e se espalharem como baratas. Rex ri e aproveita a oportunidade para se alongar, balançando os braços acima da cabeça.
+			
+			"Obrigado! Eu estava perdido!"
+			
+			[if mem_date_rex] Ele se aproxima de você, esbarrando seus quadris enquanto coloca o braço sobre seu ombro. "Feliz dia que não é o seu aniversário, meu amor", ele diz, e se inclina para beijar sua testa.[end]
+			
+			*** "Está pensando em mudar de carreira?"
+			
+				Rex inclina a cabeça para o lado. "Eu _realmente_ sou um bom local para escalada", ele diz, pensativamente. "É um dos meus muitos talentos."
+				
+				"A Tammy teve que trazer todas as crianças que ela cuida para cá, para que ela pudesse organizar a festa, então eu pensei que poderia ajudá-la e dar uma folga!"
+			
+				> continueRex
+			
+			*** "Como você acabou tendo que cuidar das crianças?"
+			
+				Rex sorri de forma torta, e um de seus dentes, ligeiramente torto, brilha. "Eu pedi! A Tammy teve que trazer todas as crianças que ela cuida para cá para organizar a festa, então eu pensei que poderia ajudá-la um pouco!"
+			
+				> continueRex
+			
+			***= continueRex
+			
+				As orelhas de Rex se contraem ao ouvir um grito estridente vindo da planta Echinacea, que ecoa no ar. "Nossa, existem algumas coisas em que eu não posso ajudar."
+			
+				O que você faz agora?
+			
+				>> choose
+			
+		** Visite a Nomi!
+			~if love_nomi >= 50
+			~if once
+			~set speaker = nomi
+			~set left = nomi
+			
+			Nomi está jogando em seu holopalm, o que está ajudando a entreter algumas crianças da creche. Quando eles veem você, Nomi fica de pé e acena com tanto entusiasmo que o holograma deles desaparece. "[Name]!" eles gritam: "Otanjoubi omedetou!"
+			
+			-
+			
+			Nomi se joga em seus braços, e você a gira alegremente. As crianças se espalham, gritando de alegria. Quando você coloca Nomi de volta no chão, ela salta e volta a acionar seu dispositivo holográfico. "Vamos tirar uma foto! Qual moldura você quer?"
+			
+			*** "Aquele com as estrelas!"
+			
+				Nomi enruga o nariz. "Você sempre escolhe essa!"
+			
+				> continueNomi
+			
+			*** "Aquela com as árvores de cerejeira!"
+			
+				"Sim, sim!", exclama Nomi. "Eu sei que _todas_ as árvores daqui são rosas, mas aquela ainda é a minha favorita!"
+			
+				> continueNomi
+			
+			***= continueNomi
+			
+				Você e Nomi fazem o gesto de paz enquanto o dispositivo holográfico tira a foto. Nomi escreve “_Melhores Amigas_” na imagem com o dedo, e, alguns segundos depois, o sistema de feedback tátil do seu próprio dispositivo holográfico vibra, indicando que você recebeu uma cópia.
+			
+				[if mem_date_nomi] Nomi se vira para você e pressiona o dedo na bochecha, olhando para você com um olhar suplicante. Você cede e se aproxima, dando-lhe um beijo rápido. Ela sorri o tempo todo. [end]
+			
+				-
+			
+				Ao se despedir de Nomi, você pode ouvir alguns dos outros convidados conversando sobre como Echinacea está de mau humor porque não consegue tirar uma soneca sem que Tammy a carregue. O que você faz agora?
+			
+				>> choose
+			
+		** Encontre a Vace!
+			~if love_vace >= 50
+			~if once
+			~set speaker = vace
+			
+			Você vê Vace encostado na parede, com uma garrafa de cerveja apoiada na coxa, enquanto observa a festa. Ele acena com a cabeça quando você se aproxima. "Olá, [Name]", ele diz.
+			
+			Ele gesticula para as pessoas que estão conversando, a maioria das quais parece bastante satisfeita em manter distância dele. "Não é o tipo de festa que eu gosto", ele diz, e então inclina a cabeça, "E é meio decepcionante que não seja, afinal, o seu aniversário."
+			
+			"Mas...", ele continua, inclinando a garrafa em sua direção, "Feliz aniversário, de qualquer forma."
+			
+			*** "Obrigado(a), agradeço."
+			
+				Vace resmunga, embora seus olhos se curvem levemente nos cantos. "Ainda é ridículo. Festas de aniversário são para crianças."
+			
+				> continueVace
+			
+			*** "Relaxe, garoto!"
+			
+				A boca de Vace se fecha em uma linha, e ele toma um longo gole de sua cerveja. "Festas de aniversário são para crianças", ele diz, enquanto gritos alegres ecoam das crianças que cercam Nomi. 
+			
+				> continueVace
+			
+			***= continueVace
+			
+				[if mem_date_vace] _Você_ se aproxima e coloca um dedo na alça do seu cinto, puxando-o para perto, de modo que _você_ está quase montada em sua perna. Ele beija _você_ de forma possessiva, como se estivesse reivindicando seus lábios por alguns segundos vertiginosos, antes de deixá-la ir. "Não demore", ele murmura. "Eu quero sair logo". [end]
+			
+				Você se afasta de Vace e volta para o grupo. Você vê Tammy à mesa, tentando colocar uma vela em cada um dos cupcakes, enquanto Echinacea a impede com as mãos.
+			
+				O que fazer agora?
+			
+				>> choose
+			
+		** Conecte-se com a Marz!
+			~if love_marz >= 50
+			~if once
+			~set speaker = marz
+			~set left = marz
+			
+			Marz improvisou uma sala de audiências no meio do cômodo, com uma tela holográfica à sua frente e uma taça de vinho na mão. Ao se aproximar, ela toca as palmas das mãos para transferir seus arquivos para alguém que você reconhece do Comando, e essa pessoa se afasta rapidamente, desaparecendo na multidão.
+
+			"Querida!" Marz exclama, levantando-se e beijando suas bochechas com carinho. Ela cheira maravilhosamente bem. "Feliz aniversário! É incrível o que a Tammy consegue fazer com um pouco de determinação, não é? Um pouco rústico, mas... charmoso."
+			
+			*** "Não poderia ter pedido nada melhor."
+			
+				Marz coloca as duas mãos nos seus ombros e o encara com um olhar de pena. "A sua falta de imaginação é lamentável, mas podemos conversar sobre isso em outro momento."
+			
+				> continueMarz
+			
+			*** "Bem, nos adaptamos com o que temos."
+			
+				Marz coloca as duas mãos nos seus ombros e acena com a cabeça, com um olhar de empatia. "É exatamente isso." 
+			
+				> continueMarz
+			
+			***= continueMarz
+			
+				Marz oferece a você um gole do vinho dela – você não tem certeza do que o vinho da Terra tem gosto, mas espera que seja melhor do que isso! Marz ri da sua expressão enquanto você, com coragem, engole a bebida. "É um sabor que se adquire."
+			
+				[if mem_date_marz] Marz olha ao redor e, em seguida, se aproxima para sussurrar em seu ouvido: "Venha me encontrar depois da festa. Não é realmente o seu aniversário, mas você ainda merece um presente." Ela se afasta e pisca, colocando um dedo nos lábios. [end]
+				
+				-
+			
+				Você vê Tammy entregando uma bandeja de comida para alguém, provavelmente para que essa pessoa possa trocar a medicação de Echinacea. O que você faz agora?
+			
+				>> choose
+			
+		** Procure pela Tangent!
+			~if love_tang >= 50
+			~if once
+			~set speaker = tang
+			~set left = tang
+			
+			Você quase não esperava encontrar Tangent aqui, mas ela está: sentada calmamente em uma mesa perto da borda do salão, bebendo água e observando a festa. Ela lhe dedica um pequeno sorriso enquanto você se senta em uma cadeira do outro lado da mesa. "Não é o seu aniversário", ela diz, indo direto ao ponto. "Isso é completamente ridículo."
+			
+			*** "Não podemos apenas nos divertir um pouco, só uma vez?"
+			
+				"Imagino", responde Tangent, deslizando o dedo pela umidade que se formava no copo. "Se isso te faz sentir melhor em relação à inevitabilidade de nossas mortes."
+				
+				O canto de seus lábios se curva ligeiramente, em um gesto provocador.
+			
+				> continueTang
+			
+			*** "As festas são um ritual importante de integração social."
+			
+				O sorriso frio de Tangent se suaviza um pouco. "Fico feliz que pelo menos _você_ reconheça que isso é um exercício de dissonância cognitiva, caso contrário, eu teria que me perguntar quem você é e o que você fez com o [Name]."
+				
+				O canto de seus lábios se curva ligeiramente, em um gesto provocador.
+			
+				> continueTang
+			
+			***= continueTang
+			
+				[if mem_date_tang] Você move sua cadeira até que seus joelhos toquem nos de Tangent. Ela solta uma risada e se inclina, permitindo que você a beije na bochecha. Quando você se afasta, há um leve tom rosado na ponte do nariz dela. "Minha bateria está um pouco fraca, então talvez eu vá embora mais cedo", ela diz. "Venha me procurar quando você terminar." [end]
+			
+				Você pode ouvir Tammy cantando uma canção sem sentido para a Echinacea. O que faremos agora?
+			
+				>> choose
+			
+		** Vá conversar com a minha mãe!
+			~if !mem_dead_mom && mem_dead_dad
+			~if once
+			~set left = mom
+			
+			"Oi, querido(a)", sua mãe te cumprimenta com um sorriso discreto. Ela parece estar pensando em outra coisa, como de costume, mas você percebe que ela está se esforçando. "Eu sei que não é exatamente o seu aniversário, mas... isso mostra o quanto você é especial."
+			
+			Sua mãe coloca a mão no seu ombro. "Eu sei que as coisas têm sido difíceis para você ultimamente", ela diz. "Faz parte de crescer, mas é algo que você consegue superar. E, aconteça o que acontecer, eu estarei aqui para você."
+			
+			-
+			
+			Um choro hesitante ecoa no ar, e você pode ver Tammy balançando de um lado para o outro enquanto tenta confortar a Echinacea. O que você faz agora?
+			
+			>> choose
+			
+		** Vá conversar com meu pai!
+			~if mem_dead_mom && !mem_dead_dad
+			~if once
+			~set left = dad
+			
+			"Oi, meu amor," seu pai te cumprimenta, te abraçando calorosamente. "Eu sei que hoje não é o seu aniversário de verdade, mas eu acho que você é incrível todos os dias, então por que esperar?"
+			
+			Seu pai coloca as mãos nos seus ombros e te olha com seriedade. "Eu sei que as coisas têm sido difíceis para você ultimamente. Eu só queria que você soubesse que, aconteça o que acontecer, seu pai está aqui para você. Sempre."
+			
+			-
+			
+			Um choro hesitante ecoa no ar, e você pode ver Tammy balançando de um lado para o outro enquanto tenta confortar a Echinacea. O que você faz agora?
+			
+			>> choose
+			
+		** Vá conversar com minha mãe e meu pai!
+			~if !mem_dead_mom && !mem_dead_dad
+			~if once
+			~set left = dad
+			~set right = mom
+			~set speaker = dad
+			
+			Sua mãe e seu pai estão conversando entre eles, mas quando eles te veem se aproximando, seu pai sorri e te abraça com força. Sua mãe ri. 
+			
+			"Minha querida!" diz seu pai. "Eu sei que hoje não é realmente o seu aniversário, mas a mamãe e eu achamos que você é incrível todos os dias, então por que esperar?"
+			
+			Seu pai coloca as mãos nos seus ombros e te olha com seriedade. "Eu sei que as coisas têm sido difíceis para você ultimamente. Eu só queria que você soubesse que, aconteça o que acontecer, seus pais estão aqui para você. Sempre."
+			
+			-
+			
+			~set speaker = mom
+			
+			Sua mãe acena com a cabeça. "Seu pai está certo", ela diz. "Nós sempre estaremos aqui para você. Não há nada que você não possa superar."
+			
+			-
+			
+			Um choro hesitante ecoa no ar, e você pode ver Tammy balançando de um lado para o outro enquanto tenta confortar a Echinacea. O que você faz agora?
+			
+			>> choose
+			
+		** Chega de conversa, é hora de encontrar a Tammy.
+			~set charas = none
+			~set left = tammy
+		
+			Você se afasta da festa, procurando por Tammy. Quando ela te vê, ela faz um gesto para que você vá embora. "Não, não!", ela diz. "Vá aproveitar a sua festa!"
+			
+			A cachorrinha Echinacea late e puxa o cabelo de Tammy. Ela faz uma careta e, com paciência, solta as mãozinhas gordas da cachorra do seu cabelo. "Sério, por favor, não perca seu tempo comigo!"
+			
+			*** "Não há lugar onde eu preferiria estar do que ao seu lado."
+			
+				A expressão de Tammy suaviza-se. "Oh...", ela diz. "Isso... é muito gentil da sua parte..."
+				
+				> continue
+			
+			*** "Vamos nós dois dar um jeito nisso!"
+			
+				Os olhos de Tammy se arregalam. "Você quer dizer... simplesmente ir embora? Deixar sua própria festa?"
+				
+				Ela olha para a cozinha e para a crescente pilha de louça suja. Após alguns segundos de reflexão, ela acena com a cabeça.
+				
+				"Essa é a melhor ideia que ouvi hoje."
+		
+				> continue
+			
+	*=continue
+	
+		~set right = nougat
+		~set speaker = tammy
+		
+		Tammy chama a atenção de Nougat, que estava carregando pratos de um lado para o outro. "Você poderia cuidar da Echinacea por um momento? Eu e o [Name] vamos sair um pouco."
+		
+		A Echinacea faz um barulho alegre enquanto é pega por Nougat, e Tammy se vira para você. "Ok! Estou totalmente à sua disposição, [Name]!"
+		
+		-
+		
+		~set bg = garden
+		~set left = tammy
+		
+		Você e Tammy saem pela porta lateral do café e seguem em direção ao jardim. Tammy parece estar grata por essa pausa. Ela conversa animadamente sobre os planos para construir uma nova creche, agora que a segunda onda de colonos está começando a perceber os benefícios de criar os filhos em comunidade, em vez de colocar toda a responsabilidade sobre quem os trouxe ao mundo.
+		
+		"Espero que isso signifique que a Echinacea terá muitos outros filhotes em breve, assim como nós tivemos", diz Tammy, com um sorriso nostálgico. "Eu só... quero que ela seja feliz, como nós fomos."
+		
+		-
+		
+		Vocês dois olham para as paredes, e para o perigo que elas representam. Tammy não comenta sobre o uso do pretérito verbal, e vocês deixam essa questão no ar, sem constrangimento, apenas... aceitando.
+		
+		-
+		
+		Está tudo tranquilo no jardim nessa hora do dia. Todos estão na festa ou descansando enquanto o sol está no auge. Um robô de jardinagem passa por ali, com suas pernas finas que lembram as de um pássaro. Você e Tammy estão sozinhos.
+		
+		[if status = insomnia]
+			Você pode sentir o peso da insônia te oprimindo, diminuindo o prazer que normalmente sentiria em um dia tão bonito. Mesmo assim, Tammy está ao seu lado, uma presença forte e reconfortante – muito diferente daquela menininha assustada que você se lembra de quando eram crianças.
+		[end]
+		
+		Mesmo em seu silêncio, Tammy sente que você pode ter algo a dizer.
+		
+		"O que você está pensando, [Name]?"
+		
+		** "Tammy... Eu tenho sentimentos por você."
+			~if mem_relationship != monogamous // can't be dating anybody else
+			~if mem_flirt_tammy // have to have flirted at least once
+			~if !mem_calTammyDate
+			~set mem_date_tammy
+			~set hog_love_tammy
+			~set mem_relationship = monogamous
+			~call cheevo(love_prevent_cal_tammy)
+			
+			Tammy para abruptamente, pressionando uma mão no peito. Seus lábios se movem silenciosamente por alguns segundos. "Espere... você quer dizer... que você _gosta_ de mim?"
+			
+			Ao seu sinal, os olhos de Tammy se enchem de lágrimas de surpresa. "Você... eu... é _mesmo_?", ela gagueja, e você ri e estende as mãos. Ela se joga em seus braços, rindo e chorando ao mesmo tempo.
+			
+			[if mem_tammyConfidence < 0]
+				"Eu não sabia!", ela exclama. "Eu achei que você estava apenas brincando comigo quando dizia coisas assim! Eu nunca pensei que alguém realmente gostasse de mim!"
+			[else]
+				"Eu te amo há tanto tempo, [Name]!", ela exclama.
+			[endif]
+			
+			-
+			
+			Tammy enxuga os olhos e olha para você. Você coloca a mão no rosto dela e ela solta uma risadinha, quase sem jeito, fungando enquanto você a guia para o seu primeiro beijo. É um beijo lento e doce – todo o jardim parece se mover suavemente ao seu redor enquanto Tammy se abre para você, como uma flor.
+			
+			Por um único instante perfeito, você sente a felicidade irradiando, quente e brilhante, em seu coração.
+			
+		** "Tenho muita sorte de ter você como amigo(a)."
+			~set mem_flirt_tammy = false
+			
+			A risada suave de Tammy preenche o ambiente. Ela coloca o braço no seu e apoia a cabeça em você. "Sou eu que tenho sorte, [Name]. Não sei por que você escolheu ser minha amiga, mas... sou muito grata."
+			
+			Você e Tammy desfrutam de alguns minutos a mais juntos no jardim, observando as nuvens e conversando sobre o que vier à mente. A gratidão simples de Tammy é contagiante, desde o entusiasmo dela por uma nova flor até o amor constante que ela sente por você, que transparece em cada palavra.
+			
+			A cada passo, você pode sentir seu coração se libertando, deixando para trás suas preocupações como pedras que marcam o caminho que você percorreu.
+				
+		** Não diga nada.
+
+			Você balança a cabeça e enfia as mãos nos bolsos. Não há necessidade de estragar o trabalho árduo de Tammy com o seu mau humor.
+			
+			O rosto de Tammy expressa total empatia. "Quando você estiver pronto para conversar... estarei aqui, [Name]. Prometo."
+
+	*= end
+		~set card = tammy3
+		~set skill_stress - 100
+		
+		Eventualmente, é hora de voltar para a festa. Afinal, tem cupcakes para comer!
+		
+		[if mem_date_Tammy]
+			Tammy volta caminhando ao seu lado, com a mão na sua. Pouco antes de vocês entrarem no café, ela se vira para você.
+			
+			"É o seu aniversário, mas... _você_ me deu o melhor presente", ela diz, com a voz suave e pensativa.
+		[end]
+		
+		-
+		
+		~set bg = cafe
+		~set right = nougat
+		
+		Tammy recupera a Echinacea de Nougat, mas antes que você possa se juntar ao grupo, Tammy te impede, colocando a mão no seu braço. "Espere... Eu também tenho um presente para você."
+		
+		Você protesta que a Tammy já fez o suficiente, mas ela não está ouvindo, e entrega um livro em suas mãos. O título diz: “_100 Razões Pelas Quais Eu Te Amo._”
+		
+		O livro está repleto, da capa à contracapa, de lembranças, observações carinhosas e até pequenos desenhos, tudo escrito com a dedicação de Tammy. "Existem mais de cem", ela diz timidamente, puxando a orelha. "Eu comecei escrevendo o título, mas depois não consegui parar!"
+		
+		Você não sabe o que dizer. A Tammy é simplesmente... a melhor.
+		
+		-
+
+		~set left = nomi
+		~set midleft = cal
+		~set midright = rex
+		~set right = tammy
+		
+		O resto da festa acontece sem problemas. Até mesmo a pequena Echinacea se comportou bem, permitindo que Tammy acendesse as velas dos cupcakes.
+
+		Enquanto você sopra as velas e todos celebram, seu único desejo é poder sentir isso para sempre: estar cercado de amor e apoio.
+	
+	
+	
+/******************************************************************************* }*/
+/** Tammy - Low Priority ***********************************************************/
+/******************************************************************************* {*/	
+	
+=== tammyRepeat ==============================================
+	~if chara = low_tammy
+	~if repeat
+	
+	// never available in glow
+	
+	[if mem_tammyPregnant]
+		[if random!]
+			Tammy suspira e pressiona as mãos na região lombar. "Oh, meu Deus", ela diz, respirando fundo. "Está ficando cada vez mais difícil se locomover."
+			
+		[else]
+			Tammy está cantarolando enquanto tricota um casaco. "Olá, [Name]", ela diz. "Você sabia que, na Terra, antigamente eles usavam cores diferentes para identificar os bebês? Azul para os meninos e rosa para as meninas."
+			
+			Ela ri e balança a cabeça. "Não consigo imaginar nada mais ridículo."
+		
+		[else]
+			Tammy levanta os olhos da tela holográfica. "Ah! Só um momento, [Name]; estou tentando escrever no meu diário todos os dias."
+			
+			Ela digita algumas frases adicionais e fecha a tela. "Pronto. Agora, o bebê saberá como era aqui antes de nascer."
+			
+		[else if !mem_dead_tonin]
+			Você vê Tammy abraçando o pai antes de ele partir para mais uma expedição.
+			
+			"Não consigo deixar de me preocupar com ele", ela diz para você, quando ele vai embora. "Eu sei que a situação é tão perigosa como sempre foi, mas... com a chegada do bebê e a guerra..."
+			
+			Ela balança a cabeça, com tristeza. "Eu só quero que ele possa conhecer o neto dele."
+			
+		[else if mem_dead_tonin]
+			Tammy está folheando seu álbum de fotos em seu dispositivo holográfico, com um sorriso triste. Com a outra mão, ela acaricia sua barriga, que está crescendo.
+			
+			"Eu gostaria que meu pai estivesse aqui para conhecer seu neto", diz Tammy, piscando para afastar algumas lágrimas enquanto olha para você. "Não parece justo."
+			
+		[else if mem_calTammyDate]
+			Você se aproxima da sala e vê Cal se despedindo de Tammy. Ele beija sua testa carinhosamente, depois se inclina e beija sua barriga. Tammy ri, cobrindo a boca com a mão.
+			
+			"Vamos, eles estão esperando por você... ah! Olá, [Name]!" ela diz. "O que está acontecendo?"
+			
+		[else]
+			Tammy interrompe o que está fazendo e lhe dedica um sorriso radiante. Ela se aproxima de você, segurando a barriga. "[Name]! O que você está fazendo aqui? Veio nos visitar?"
+			
+		[else if season = wet]
+			Tammy suspira enquanto levanta os tornozelos inchados. "Já está quase acabando, graças a Deus", ela brinca. "Parece que estou grávida há uma eternidade."
+			
+		[end]
+		
+	[elseif week < 10-pollen-3]
+		[if random!]
+			O pai de Tammy é o chefe do departamento de expedições, o que significa que ele passa todos os dias explorando a selva. Esta manhã, você a vê chorando na porta enquanto ele sai.
+			
+			"Eu não gosto quando ele vai para lá", ela diz, fungando, depois que ele se vai. "Mas ele é _tão_ corajoso. E você também! É por isso que eu gosto de você, [Name]."
+			
+		[else if season = quiet]
+			Desde que vocês desembarcaram, Tammy mal saiu dos aposentos e da sala de estar do navio. Ela está observando, com medo, pela porta.
+			
+			"Tenho medo de sair de casa", ela admite abertamente, sem qualquer sinal de vergonha. "Meu pai diz que preciso dar pequenos passos. E que tudo bem se eu 'me aproximar de coisas novas no meu próprio ritmo'."
+			
+		[end]
+		
+	[elseif age == 10]
+		
+		[if random!]
+			Tammy espreita pela porta da sala de estar, com a mão no batente, observando a colônia com alguma hesitação. "Você tem certeza de que é seguro lá fora? [Name], como você pode simplesmente correr por aí assim? Você é muito corajosa!"
+			
+		[else]
+			Tammy observa o céu com desconfiança, suas grandes orelhas se movendo. "O ar aqui é diferente", ela resmunga. "Nós nunca vivemos em um lugar onde o ar pode estar muito seco, ou muito úmido, ou muito quente ou frio. É quase como se o planeta estivesse... vivo."
+			
+			Ela estremece. "Ah, que pensamento assustador!"
+			
+		[else if season = pollen]
+			O nariz de Tammy é tão rosado quanto o cabelo dela. Ela espirra de forma adorável em um lenço, enquanto suas grandes orelhas se mexem. "E-eu acho que vou ficar dentro de casa hoje... q-quem sabe você também não deveria."
+			
+		[else if season = dust]
+			Tammy respira profundamente o ar seco e empoeirado. "Eu sei que está terrivelmente quente aqui", ela diz, "mas, sabe de uma coisa? Meu pai está certo. Eu deveria estar feliz por estar aqui!"
+			
+			"Depois daquele susto na creche, acho... que vou tentar fazer com que este lugar pareça um lar." Ela acena com a cabeça, tentando parecer corajosa. "E isso significa tentar não ter tanto medo."
+			
+		[else if season = wet]
+			Tammy gira seu guarda-chuva e estende a mão timidamente para sentir a chuva que cai. "Chuva de verdade!", ela exclama, maravilhada. "Vocês acreditam? Eu achava que sabia o que os adultos queriam dizer quando falavam sobre chuva, mas a experiência real é tão..."
+			
+			Ela sorri. "É maravilhoso! Eu adorei."
+			
+		[end]
+			
+	[elseif age == 11]
+	
+		[if random!]
+			Tammy está na porta da sala, segurando uma bandeja com doces recém-assados. "Ah, [Name]!" ela exclama, entregando um para uma criança que passa, "você chegou bem a tempo de experimentar meu novo sabor doce de soja!"
+			
+			Ela coloca um deles na sua mão. Ainda está quente e um pouco macio. 
+		
+		[else]
+			Tammy levanta o olhar de algo que está consertando e lhe dedica um sorriso gentil. "Ah, olá, [Name]!", ela diz. "Você precisa de alguma coisa?"
+			
+		[else]
+			Tammy está sentada na sala de estar, observando silenciosamente a colônia pela janela. "Todo mundo está tão ocupado fazendo coisas importantes", ela comenta. "Trabalhar na creche é um trabalho árduo, mas a tia Seedent faz parecer tão fácil que quase parece brincadeira."
+			
+		[else if season = wet]
+			Tammy está do lado de fora, acompanhada de um pequeno grupo de crianças da creche, que estão pulando em poças e agitando guarda-chuvas. Ela ri enquanto as adverte para não engolirem muitas gotas de chuva, ou elas podem desenvolver antenas.
+			
+			"Olá, [Name]," ela disse, limpando uma mancha de lama roxa das bochechas de alguém. "Que tempo bom hoje, não acha?"
+			
+		[else if mem_dead_tonin]
+			Você a vê enxugando os olhos e fungando, claramente tentando conter as lágrimas. Ela se assusta ao te ver e solta uma risadinha abafada. "O-oh, d-desculpe, não... Eu estou bem! De verdade!"
+			
+			Ela engole alguns goles de ar, tentando se acalmar. "M-me desculpe por incomodar."
+		
+		[else if season = quiet]
+			Tammy está coletando um pouco da neve azul clara em uma cesta.
+			
+			"Tem um gostinho meio cítrico, como de limão, não acha?", ela pergunta. "Eu sei que não é tão gelado quanto a neve da Terra, mas vou tentar fazer um doce de neve. Hum... talvez se eu adicionar lavanda?"
+			
+		[end]
+	
+	[elseif age == 12]
+	
+		[if random!]
+			Parece que Tammy está tricotando... algo comprido. Parece um cachecol, mas...
+			
+			Ela percebe a sua confusão e solta uma risadinha, cobrindo a boca com a mão. "Eu sei que temos impressoras de nanopartículas... e eu sei que não faz _realmente_ frio o suficiente aqui para precisar de um cachecol, mas eu pensei... é uma habilidade boa de se praticar!"
+			
+		[else]
+			Tammy sorri ao te ver, e então emite um pequeno som de desapontamento. "[Name], suas roupas estão cheias de buracos!", ela diz. "Traga-me essas calças hoje à noite e eu as consertarei para você, tudo bem?"
+			
+		[else]
+			Tammy está esperando por você na porta do salão e, com um sorriso, entrega um monte de marmitas cuidadosamente embaladas em suas mãos. Elas ainda estão quentes. "Entrega especial, fresquinhas da cozinha!", ela diz. "Coma com vontade!"
+			
+			Você abre a lancheira e vê que Tammy moldou o arroz para que ele se parecesse com um coelho, com pequenas sementes servindo de olhos.
+			
+		[else if mem_dead_tonin]
+			Tammy está sentada calmamente na sala de estar, aparentemente não fazendo nada. Ao se aproximar, ela levanta a cabeça e enxuga os olhos, fungando um pouco. "O-oh, desculpe, não se preocupe comigo...", ela diz, forçando um sorriso. "Às vezes, eu simplesmente... penso em como sinto falta do meu pai."
+		
+		[else if season = dust]
+			Tammy cobre os olhos com a mão e tenta enxergar através do calor intenso. "Você está bebendo água suficiente, [Name]? Deve ser muito fácil desidratar quando se está correndo nesse calor."
+			
+			Ela entrega a você uma garrafa de água gelada. "Aqui, pegue a minha. Eu vou pegar outra."
+			
+		[else if season = wet && mem_dead_tonin]
+			Tammy agarra seu braço. "Por favor, por favor, tenha muito cuidado, [Name]", ela diz, com tanta sinceridade que chega a ser doloroso. "M-meu pai... faz um ano, e..."
+			
+			Ela respira fundo. "Lá fora é _perigoso_. Por favor, prometa que você ficará seguro."
+		
+		[end]
+		
+	[elseif age == 13]
+	
+		[if random!]
+			Tammy lhe entrega um par de suas meias, cuidadosamente dobradas. "Espero que não se importe, [Name]", ela diz. "Eu estava na lavanderia e percebi que suas meias estavam começando a rasgar. Só devemos usar a impressora de nanopartículas para coisas realmente importantes, então pensei que você não se importaria se eu as consertasse da maneira tradicional."
+			
+			Você pega as meias e vê que elas foram consertadas – ficaram um pouco feias, mas pelo menos os buracos sumiram! "Avise-me se você tiver mais alguma coisa que precise ser consertada. Todos nós precisamos fazer a nossa parte!"
+			
+		[else]
+			Tammy está dançando no pátio, fingindo que sua vassoura é sua parceira de dança. Ela esbarra em você e dá uma risadinha. "Oh, olá, [Name]!", ela diz. "Não te vi por aqui!"
+			
+			Ela te ajuda a se levantar, tira a poeira de você e ajeita sua jaqueta. "É mais fácil fazer as tarefas quando você está se divertindo! Ah, eu adoro dançar, você também gosta, não é?"
+			
+		[else]
+			Tammy está balançando a cabeça no ritmo da música que está ouvindo através do seu dispositivo de áudio, e desliga-o ao perceber que você se aproxima. "Olá, [Name]! Eu estava apenas sonhando acordada..."
+			
+			Seu olhar se volta para as cúpulas de cultivo hidropônico, antes que ela lhe dedique um sorriso distraído. "O que foi? Você precisa de alguma coisa?"
+			
+		[else if season = wet]
+			Tammy está parada na porta da sala de estar, olhando para a chuva. "Nossa, está realmente chovendo muito, não é? Você precisa de um guarda-chuva? Posso te emprestar o meu, se precisar."
+			
+		[else if season = dust]
+			Tammy cobre os olhos com a mão e olha para os jardins, do outro lado da colônia. "Você acha que a colheita será menor este ano?", ela pergunta. "É só algo que eu ouvi nas cozinhas. Eu tenho uma audição muito boa, sabe."
+		
+		[else if season = quiet]
+			Tammy está tentando fazer um “boneco de neve” com a neve azul e fofa, com um certo grau de sucesso. Ele dura tempo suficiente para que ela possa enrolar um cachecol de tricô ao redor dele e colocar algumas pedras para fazer os olhos, antes de desabar para o lado, formando uma massa pouco atraente.
+			
+			Sem se importar, Tammy suspira e limpa as mãos na saia. "Acho que valeu a pena tentar."
+			
+		[end]
+		
+	[elseif age == 14]
+	
+		[if random!]
+			Tammy está ajudando uma das crianças a aprender a ler em seu dispositivo eletrônico. "Trinta... estrelas... no... céu... brilham intensamente... à noite... que maravilha! Você está indo muito bem!"
+			
+			Ela olha para você e sorri. "Olá! Posso ajudar em alguma coisa?"
+		
+		[else]
+			Tammy está sentada em silêncio, com a sua lã de tricô esquecida no colo. Uma de suas orelhas se move ligeiramente quando você se aproxima, e ela faz uma careta e balança a cabeça. "Tenho a sensação de que alguém está chegando... como se estivessem me procurando?", ela diz, esfregando a orelha. "Devo estar imaginando coisas."
+			
+		[else]
+			Tammy está varrendo a entrada do salão. Ela levanta a cabeça e cobre os olhos com a mão ao me ver me aproximando, e me sorri calorosamente quando reconhece que sou eu.
+			
+			"Olá, [Name]!", ela diz, apoiando-se na vassoura. "É sempre bom te ver."
+			
+		[else if mem_starve]
+			Tammy te chama quando você passa pela sala e coloca um pedaço de pão integral na sua mão. "Eu guardei um pouco de comida para você", ela diz, com uma expressão séria no rosto. "Por favor, mantenha suas energias, [Name]."
+			
+		[else if mem_starve]
+			Você observa Tammy distribuindo cuidadosamente pedaços de pão denso e duro para as crianças, que parecem estar sempre ao seu redor. "Comam devagar e bebam bastante água", ela diz, olhando em cada um dos olhos. "Se vocês sugaram por tempo suficiente, quase parece um doce de soja!"
+			
+			Ela se ajeita e sacode as mãos no vestido ao se aproximar. "Olá, [Name]. Como você está?"
+		
+		[end]
+		
+	[elseif age == 15]
+	
+		[if random!]
+			Tammy está sentada no sofá da sala, lendo um livro para um pequeno grupo de crianças mais velhas. Elas fazem barulho e se mexem enquanto ela termina a leitura, e então se dispersam como pequenas nuvens ao vento.
+			
+			Tammy suspira e fecha o livro, olhando para você com um sorriso gentil. "Estou tentando, mas... desde que a creche foi destruída, realmente não há como manter este grupo unido. Acho que eles _estavam_ ficando muito velhos para a creche..."
+			
+			O sorriso dela se torna um pouco melancólico nas bordas. "Ah, mas não é bom imaginar que tudo ainda é como era antes? Faz anos que não vejo um bebê de verdade."
+			
+		[else]
+			Tammy está na porta do salão, olhando para a colônia, em direção às cúpulas de agricultura vertical que estão sendo reconstruídas. "Oh, o-olá", ela diz, quando percebe que você a está observando. "E-então, você fala muito com o Cal? Ele... ele alguma vez fala de mim?"
+			
+			Ela cora profundamente e desvia o olhar. "Ah, esqueçam o que eu disse!"
+		
+		[else]
+			Tammy aperta os lábios enquanto observa a devastação da colônia. "Que pena", ela diz, em voz baixa. "Todos nós trabalhamos tanto, e agora... tudo acabou."
+			
+			Ela solta um suspiro e coloca a ponta dos dedos nos lábios. "Eu me esforcei muito para que este lugar se sentisse como um lar. Não sei mais o que posso fazer."
+		
+		[else]
+			Tammy está parada em frente à nova sala de estar, olhando por uma das janelas. "Tem tanta gente nova", ela suspira. "Eu sei que provavelmente todas são simpáticas, mas... nunca fiz amizade com alguém com quem não cresci. E se elas não gostarem de mim?"
+			
+		[else]
+			Tammy está em frente à entrada da sala de estar, com as mãos trêmulas de ansiedade. "Eu sei que os soldados da Heliosphere estão aqui para nos proteger, mas... não consigo evitar de me preocupar!"
+		
+		[else if season = wet]
+			"Eu costumava gostar da estação chuvosa", diz Tammy, espiando por baixo de um guarda-chuva. "Mas, mesmo a chuva não consegue esconder o quão sombrio está aqui agora, não é mesmo?"
+		
+		[end]
+		
+	[elseif age == 16]
+	
+		[if random!]
+			Tammy está trabalhando em um colcha de bebê colorida, fazendo o desenho inicial. Ela levanta a cabeça ao te ver se aproximando. "Gostou?", ela pergunta. "As cores devem representar as cinco estações de Vertumna."
+			
+			Ela olha novamente para aquilo e suspira. "_Alguém_ poderá ter um bebê em breve", ela diz, com tristeza.
+			
+		[else]
+			Tammy está ouvindo seus fones de ouvido, com os olhos fechados e balançando ao ritmo da música que só ela consegue ouvir. Você toca em seu ombro, e ela se assusta. "Oh! Olá, [Name]! Você precisa de alguma coisa?"
+			
+		[else if season != wet]
+			Tammy está sentada na varanda da sala, com o rosto voltado para o sol. "Mais um dia lindo", ela diz. "É bom estar ao ar livre, de vez em quando."
+		
+		[else if mem_calTammyDate]
+			Cal está encostado no batente da porta da sala de estar, conversando com Tammy. Eles estão de mãos dadas e olham para você quando você se aproxima.
+			
+			"Olá, [Name]!", diz Tammy, sorrindo calorosamente. Cal ajeita um fio de cabelo rosa algodão-doce atrás da orelha dela. "Como você está?"
+			
+		[else if mem_calTammyDate]
+			Tammy levanta os olhos do seu dispositivo holográfico, corando de um tom rosado. "O-o que se diz quando alguém gosta de você?", ela pergunta, mordendo o lábio. "Eu conheço o Cal desde o começo da minha vida, e é tão... é tão maravilhoso que..."
+			
+			Ela solta uma risadinha e esconde o rosto. "Nos conhecemos há dezessete anos, e eu não sei como conversar com ele agora!"
+		
+		[else if season = quiet]
+			"Acho que a estação mais tranquila é a minha favorita", diz Tammy, inspirando profundamente o ar fresco. "Acho tão encantador que tudo parece simplesmente... parar. Acho que as pessoas poderiam se beneficiar ao reservar um tempo para refletir sobre o que estamos fazendo, de vez em quando."
+		
+		[else if season = dust]
+			Tammy está sentada sob um guarda-chuva, com os pés dentro de um balde com água. "Nossa!", ela exclama ao me ver. "Seis anos aqui, e nunca fica mais fácil de escapar do calor, não é mesmo!"
+		
+		[end]
+		
+	[elseif age == 17]
+	
+		[if random!]
+			"Não gosto de pensar na guerra", diz Tammy, empurrando uma mecha de cabelo atrás da sua orelha pontuda. "Eu não sou uma soldado, sabe? Mas todos precisam fazer o que podem para ajudar, e o que _eu_ posso fazer é garantir que a colônia funcione bem, para que eles tenham uma colônia para proteger!"
+		
+		[else]
+			Você e Tammy observam um grupo de crianças e adolescentes, que se parecem com colonos, passando por perto, brincando e empurrando uns aos outros. Tammy balança a cabeça tristemente. "Sinto falta de ver bebês por perto", ela diz, entrelaçando os dedos sobre a barriga. "Eu sei por que todas nós devemos usar métodos contraceptivos, mas..."
+			
+			Ela suspira. "Por que estamos aqui, se não estamos pensando na próxima geração?"	
+			
+		[else]
+			Tammy está trabalhando em algo que envolve muita lã e miçangas brilhantes. Ela levanta a cabeça e lhe oferece um sorriso cansado. "Olá, [Name]! Que bom te ver."
+		
+		[else]
+			Tammy está na varanda da sala, envolta em um xale grosso, e olha para o horizonte. "Você sente às vezes que está apenas... esperando?", ela pergunta. "Eu sinto que estou esperando, mas não sei o que."
+			
+		[else if mem_calTammyDate]
+			Ao se aproximar da sala de estar, você passa por Cal no pátio principal, e ele lhe acena alegremente. Poucos instantes depois, Tammy aparece na porta, com a aparência desarrumada e o rosto vermelho.
+			
+			"Oh, olá!", ela diz, olhando para você e ajeitando a saia. "Você precisa de alguma coisa?"
+			
+		[else if mem_calTammyDate]
+			Hoje, Tammy parece indecisa. Ela mexe nervosamente as mãos no xale enquanto fala. "Eu acho que, se eu tiver um bebê, quero que ele seja _proveniente_ da Vertumna. Vocês... vocês entendem o que eu quero dizer?"
+			
+			"Eu estava apenas pensando sobre isso, e não consigo imaginar que alguém de fora, um... _você sabe_...", ela diz, então abaixa a cabeça e sorri timidamente para a janela, em direção às cúpulas de agricultura vertical. "Não quando há pessoas que eu amo aqui."
+		
+		[end]
+		
+	[elseif age == 18]
+	
+		[if random!]
+			Tammy está balançando os pés, e a bebê Echinacea está dormindo, presa em um sling no peito dela. Ela levanta o dedo aos lábios quando você se aproxima. "Shhh, ela finalmente está dormindo."
+			
+			Ela olha para a Echinacea com um sorriso carinhoso. "Ela é uma pestinha barulhenta, quando quer."
+			
+		[else]
+			Tammy parece estar dormindo no sofá da sala, mas seus olhos se abrem quando você se aproxima. "Hum, olá, [Name]", ela diz, começando automaticamente a balançar o berço próximo. "Desculpe, acho que adormeci por um momento. Você precisa de alguma coisa?"
+			
+		[else]
+			Tammy está sentada em um sofá na sala, navegando em sua tela holográfica enquanto Echinacea a amamenta. "É bom que eu não fosse muito fã de programas holográficos antes disso", ela brinca. "Senão, não teria nada para assistir agora!"
+			
+		[else]
+			O pátio está repleto do som da voz de Tammy, que canta para a Echinacea. Tammy percebe seu olhar e pisca para você enquanto você se aproxima, e finaliza a canção com um gesto teatral das mãos, que faz com que os pequenos braços da Echinacea se movam de alegria.
+			
+			"É a música favorita dela", diz Tammy para você. "Eu me lembro da tia Seedent cantando essa música para as crianças pequenas na creche."
+			
+		[else if skill_stress > 40]
+			Tammy levanta os olhos do tricô com um sorriso, mas rapidamente reavalia sua expressão. "Ah, [Name]!" ela exclama, colocando a mão no peito, "você está se cuidando? Precisa de uma soneca ou de um lanche? O que posso fazer para ajudar?"
+			
+		[else if mem_date_tammy]
+			Assim que você se aproxima, Tammy coloca algumas gotas de Echinacea em suas mãos. "Ninguém pode me tocar por quinze minutos", ela declara. "Isso inclui você, me desculpe. A máquina que distribui abraços e beijos está _desligada!_"
+			
+		[else if mem_calTammyDate]
+			Você avista Cal e Tammy, que estão juntos. Cal está embalando a Echinacea em seus braços, balançando-a para frente e para trás como se tivesse nascido para isso. Ambos sorriem cansadamente para você enquanto você se aproxima.
+			
+			"Olá, [Name]", diz Tammy. "Você veio para ver _nosso_ bebê?"
+			
+			Cal cora e desvia o olhar, com uma expressão de orgulho no rosto.
+		
+		[end]
+		
+	[elseif age == 19]
+	
+		[if random!]
+			Tammy está fazendo um circuito pelo pátio com a Echinacea, guiando-a pela pequena mãozinha. "Vamos, querida", ela incentiva. "Você está indo maravilhosamente bem."
+			
+			Tammy revira os olhos de forma amigável enquanto passa por você. "Ela poderia fazer isso por horas", ela diz.
+		
+		[else]
+			Você encontra Tammy sentada na varanda do salão, com um xale grosso sobre os ombros e uma caneca fumegante nas mãos, enquanto observa Echinacea brincando nas proximidades. Ela levanta a cabeça e sorri timidamente ao te ver se aproximando.
+			
+			"Você já pensou...", ela começa, mas então franze a testa e balança a cabeça. "Não, esqueça. Não precisa dar importância ao que eu disse. Não adianta se preocupar com o futuro." 
+			
+		[else]
+			Tammy está sentada em uma poltrona grande na sala de estar, com a Echinacea deitada em seu peito, com suas pequenas perninhas e bracinhos estendidos em todas as direções. Tammy olha para você e lhe oferece um sorriso cansado. "Eu não sei o que fazer, [Name]", ela confessa, em voz baixa. "Às vezes, parece que tudo é terrível, e eu olho para o rostinho dela e fico... tão _triste_ que _este_ é o mundo em que ela vai crescer."
+			
+			Tammy suspira e acaricia o cabelo de Echinacea. "Deveríamos tornar o mundo um lugar melhor para nossos filhos, mas... alguns dias, tudo o que consigo fazer é forçar um sorriso para ela."
+			
+		[else]
+			Tammy tem a planta Echinacea presa nas costas enquanto varre o pátio, cantando uma música alegre que não condiz com sua expressão. Ela para e limpa a testa ao se aproximar, e lhe oferece um sorriso cansado.
+			
+			"Olá, [Name]", ela diz. "Estamos trabalhando bastante."
+			
+		[else if skill_stress > 40]
+			Tammy levanta os olhos do tricô com um sorriso, mas rapidamente reavalia sua expressão. "Ah, [Name]!" ela exclama, colocando a mão no peito, "você está se cuidando? Precisa de uma soneca ou de um lanche? O que posso fazer para ajudar?"
+			
+		[else if mem_date_tammy]
+			Tammy sorri ao vê-la se aproximar, e atravessa o pátio para pegar as duas mãos dela. Echinacea a observa com desconfiança, presa às costas de Tammy.
+			
+			Tammy te dá um beijo rápido, aproximando seu cabelo das mãozinhas rechonchudas de Echinacea. Você exclama “ai!” e tanto Tammy quanto Echinacea dão risada.
+		
+		[end]
+		
+	[else]
+		
+		Tammy olha para você e lhe oferece um sorriso encorajador. "Olá! Em que posso ajudar?"
+		
+	[end]
+	
+	* "Aqui, eu trouxe um presente para você!"
+		~if mem_foundCollectible
+		~ifd call_canGift(tammy)
+		~call preventSeenSkip
+		~call chooseGift(tammy)
+		
+		**= card_whiteFlower
+			Tammy parece estar prestes a chorar quando você lhe entrega a flor branca.
+			
+			"Essa é uma das flores da sua mãe? Não acredito que você está me dando isso. Você tem certeza?"
+			
+			Você acena com a cabeça e envolve as mãos dela em volta do caule.
+			
+			"Obrigado, [Name]. Muito obrigado _mesmo_."
+		
+		**= card_yellowflower
+			[if call_charaBirthday(tammy)]
+				"Flores no meu aniversário... que lindo!" Ela te abraça com muita força.
+			[else if age < 15]
+				"Ahhh!" ela exclama, enquanto dança. "Eu amo flores!! Até mesmo as flores estranhas, de outros planetas! E amarelo é a minha cor favorita!"
+			[else]
+				Tammy aceita a flor com um sorriso enorme. "Muito obrigada, [Name]! Essas são as minhas favoritas, especialmente as amarelas!"
+			[end]
+				
+		**= card_wood
+			"Isso... é...?"
+			
+			Tammy parece desconfortável. "Você está me provocando?", ela pergunta, puxando as orelhas.
+			
+		**= card_cake
+			// tammy tells you that cal likes cake
+			~call charafact(cal, likes_cake)
+			~call charafact(cal, likes_fruit)
+			
+			[if call_charaBirthday(tammy)]
+				"Um bolo de aniversário!!! Você se lembrou!"
+				
+				Ela insiste que você compartilhe com ela, mas primeiro guarda uma fatia grande para si.
+				
+				"Bolo é a comida favorita do Cal," ela explica. "Então, sempre preciso guardar um pouco para ele. Ele adora bolo o tempo todo, não só nos aniversários! E, bem, basicamente, qualquer coisa que se possa comer, ele gosta."
+			[else]
+				Tammy bate palmas, animada. "Que delícia! Vou ter que guardar um pouco para o Cal também", ela diz. "Ele adora bolo, de verdade. E, bem, ele gosta de praticamente _qualquer_ coisa que se possa comer."
+			[end]
+			
+		**= card_default
+			[if call_charaBirthday(tammy)]
+				"Ah, você se lembrou do meu aniversário!" Tammy exclama. "Muito obrigada, [Name]!"
+			[elseif age < 15]
+				Tammy enruga o nariz ao receber seu presente, examinando-o com as mãos. "Oh, o que é...? " ela pergunta. "É... um presente? Obrigada, acho! Que gentileza da sua parte!"
+			[else]
+				Tammy aceita o presente com um olhar curioso. "Obrigada... é para alguma ocasião especial?", ela pergunta, examinando-o com as mãos. "Não tenho certeza do que fazer com isso, mas obrigada por ter pensado em mim!"
+			[end]
+			
+	* Realize um ato de bondade espontâneo.
+		~ifd skill_empathy >= 20
+		~if mem_tammyUnlock == 0 && !mem_newShip
+		~set mem_tammyUnlock = 1
+		~set love_tammy++
+		~set skill_empathy++
+		~set card = sharing // Sharing is Caring
+		
+		Comece de forma simples: dê um abraço enorme em Tammy, transmitindo todo o seu carinho.
+		
+		Tammy recebe muitos abraços, mas certifique-se de que este seja um abraço _especial_.
+		
+		Ela te abraça de volta, balançando para frente e para trás com alegria. Ela é surpreendentemente forte.
+		
+		-
+		
+		"Obrigada, [Name]", ela diz, ofegante, enquanto você a aperta um pouco. "Eu realmente, realmente precisava disso."
+		
+		-
+		// also cakes every year now and bonus card, tammy is great isn't she
+		~set mem_tammyGated
+		~set card = cake
+		
+		"Ah! Antes de você ir," ela acrescenta, e tira uma caixa com uma fatia de bolo das dobras de sua saia. "Você quer este bolo? É muito divertido fazê-los, mas preciso de alguém para me ajudar a comê-los."
+		
+		"Se você quiser, posso fazer outro para você no seu aniversário, e podemos trocar abraços por bolos de novo!" 
+		
+	* Realize um ato de bondade espontâneo.
+		~ifd skill_empathy >= 40
+		~if mem_tammyUnlock == 1 || mem_tammyUnlock == 0 && mem_newShip
+		~set mem_tammyUnlock = 2
+		~set love_tammy++
+		~set skill_empathy++
+		~set card = askAdult // Ask an Adult
+		~set mem_tammyGated // in case you missed it quietly grant it here
+		
+		"Eu quero fazer algo de bom para a Marz", diz Tammy, mexendo na barra do vestido. "Mas eu não sei o que. Ela simplesmente imprime em nanoescala o que precisa..."
+		
+		Ela bate os dedos. "Eu sei! Por que não pedimos à tia Seedent para nos ajudar a organizar um dia de spa para ela?"
+		
+		-
+		
+		A [=mem_anneNick] tem um _armário_ cheio de loções, sabonetes e velas perfumadas. Ela permite que você escolha algumas de cada produto e reserva uma das salas de espera privativas para você.
+		
+		-
+		~set charas = none
+		~set left = marz_happy
+		~set right = tammy_happy
+		~set love_marz++
+		
+		Claro, Marz pode comprar seus próprios produtos de beleza, mas o que ela _não_ pode comprar é a dedicação e o carinho de seus amigos. Você ajuda Tammy a preparar e mimar Marz. Ela fica surpresa e um pouco emocionada com a atenção, e abraça vocês duas com gratidão. 
+		
+		Tammy tem um bom senso de intuição. Ela sempre sabe o que as pessoas precisam, mesmo que secretamente, e a _Marz_ precisava receber algo bom, em vez de ter que _exigir_ isso.
+		
+	* Realize um ato de bondade espontâneo.
+		~ifd skill_empathy >= 80
+		~if mem_tammyUnlock == 2
+		~set mem_tammyUnlock = 3
+		~set story_congruenceBirthday
+		~call charafact(congruence, birthday)
+		~set love_tammy++
+		~set skill_empathy++
+		~set card = surpriseParty
+		
+		A Congruence, a inteligência artificial incansável da nave, sempre compareceu a todas as festas de aniversário, mas nunca teve uma para si mesma.
+		
+		Tammy teve a ideia de organizar uma festa surpresa para a Congruence. Sim, ela não tem um _aniversário_ como você, então você simplesmente inventa um. É hoje! Que bom!
+		
+		-
+		
+		Não há como escapar da Congruência!
+		
+		Ela observa tudo o que acontece na colônia, inclusive vocês dois montando as coisas, mas ela ainda finge estar absolutamente encantada quando Tammy lhe apresenta seu “bolo” – uma coleção de conversores solares, amarrados com um fio elétrico.
+		
+	* "Você gostaria de passar um tempo juntos?"
+		~if mem_date_tammy
+		~if !story_date_tammy || story_date_tammy > 6
+		~if season != glow	
+		~set mem_flirt_tammy // for the icon
+		~call preventSeenSkip
+		~call story(date_tammy)
+		
+	* "Acho que deveríamos parar de nos encontrarmos."
+		~if mem_date_tammy
+	
+		Tammy pisca para você, franzindo a testa. "O-oh, tudo bem", ela diz. "Sem problemas, eu... eu entendo! De verdade!"
+
+		** "Estou brincando!"
+			Tammy foge rapidamente, com lágrimas nos olhos. Ops.
+		
+		** "Fico feliz que você tenha entendido."
+			~set !mem_date_tammy
+			~set mem_relationship = single
+			
+			Naquele momento, a arara Echinacea começa a fazer barulho do seu poleiro nas costas de Tammy, e a atenção de Tammy se volta completamente para ela. "Com licença", ela diz, com o rosto ficando rosado. "Eu... vou ver o que ela precisa."
+			
+			Tammy se afasta de você, e suas saias se abrem enquanto Echinacea começa a chorar.
+
+	* Concluído.
+	

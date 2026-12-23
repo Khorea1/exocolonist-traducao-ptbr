@@ -1,0 +1,2381 @@
+		
+/******************************************************************************* }*/
+/** Mom ***********************************************************/
+/******************************************************************************* {*/
+
+// tutorial during year 10
+=== snippet_momIntro ==============================================
+	
+	* "O que você está fazendo na Geoponics?"
+		~set var_ask
+		
+		Ela olha para baixo e cutuca um broto que está crescendo entre seus pés. É verde, a cor das plantas da Terra.
+		
+		"Estamos fazendo o nosso melhor", ela disse, "mas não tem sido fácil."
+	
+		[if season == wet]
+			"Eu só espero que as batatas e o milho consigam resistir ao clima daqui", ela disse, olhando para o céu. "Ouvi dizer que chove muito forte nessa época do ano."
+		[else]
+			"Eu só espero que as batatas e o milho consigam resistir ao clima daqui", ela disse, olhando para o céu. "Ouvi dizer que chove muito forte durante a estação chuvosa."
+		[end]
+		
+		-
+		
+		Ela te observa atentamente, de cima a baixo.
+		
+		"Você está crescendo rapidamente, [Name], mas ainda é muito jovem para a agricultura de verdade. Em vez disso... bem, há muita terra que precisa ser transportada."
+		
+		-
+		
+		Vendo sua decepção, ela te cutuca no ombro. "Não fique assim. Isso vai ajudar a fortalecer seus músculos. Você vai precisar deles agora que estamos no mundo real, fazendo um trabalho de verdade. Aqui, precisamos confiar na nossa força física!"
+		
+		Ela flexiona os bíceps. Sua mãe é _muito_ forte!
+		
+		>>>
+
+	* "O que está acontecendo na área de Engenharia?"
+		~set var_ask
+	
+		"Hal ministra aulas de Ciências da Vida, Engenharia e Humanidades. Se você for aprovado em todas as suas provas, talvez ele permita que você trabalhe lá daqui a alguns anos."
+		
+		"Seu pai acha que você já é grande o suficiente para que a escola seja opcional. Eu não concordo, mas... vou ser sincera com você", ela disse, gesticulando para os campos, "nós realmente precisamos de toda a ajuda que pudermos conseguir."
+
+		"Se você quer trabalhar comigo aqui na área de geopotencial, eu sugiro que você estude Ciências da Vida. Se você não tiver um bom conhecimento de biologia e ecologia, vou te colocar para cavar buracos!"
+		
+		>>>
+
+	* "O que posso fazer nos bairros?"
+		~set var_ask
+		
+		"Se você precisar de um descanso," ela aconselha, "pode visitar a sala de estar e encontrar seus amigos."
+		
+		[if mem_job_babysitting]
+			"Mas," ela advertiu, levantando o dedo, "não quero vê-la sempre preguiçosa! Sua tia Seedent precisa de babás para a creche infantil."
+		[else]
+			"Mas," ela advertiu, levantando o dedo, "não quero vê-los sempre relaxando! Vocês também precisam trabalhar duro!"
+		[end]
+		
+		>>>
+
+	* "O que é o Garrison?"
+		~set var_ask
+		
+		"O chefe de segurança, Rhett, está organizando um time de esportes. Você costumava jogar, não é, lá na nave? Será diferente aqui, com a gravidade do planeta."
+	
+		De todos os adultos na colônia, Rhett e sua mãe são os que mais se assemelham a soldados que você veria em um vídeo holográfico. Por um momento, você pensa que sua mãe vai sugerir algo diferente, mas ela balança a cabeça. "Você é muito jovem para o treinamento de defesa, então não se preocupe com isso por enquanto. Apenas divirta-se e evite problemas."
+
+		>>>
+
+	* "O que está acontecendo no comando?"
+		~set var_ask
+		
+		"Acho que a Seeq disse que precisa de alguém para entregar suprimentos do depósito. Eles também estão abrindo uma loja lá, caso você tenha “Kudos” para gastar."
+
+		"E, claro, é lá que a Capitã Eudicot – quer dizer, a _Governadora_ Eudicot – trabalha. Mas vocês não deveriam incomodá-la... ela é uma mulher ocupada e não tem a paciência da sua mãe com as crianças."
+		
+		Você tenta não rir; sua mãe geralmente não é conhecida por sua paciência.
+
+		>>>
+
+	* "Posso participar das expedições?"
+		~set var_ask
+		
+		"Oh, você é muito jovem para deixar a colônia. É perigoso." Ela balança a cabeça. "Seu pai ficaria preocupado."
+		
+		"Ainda há muito que não sabemos sobre o mundo. Deixe que os adultos descubram, e talvez você possa se juntar a eles em alguns anos, quando for mais velho."
+		
+		Ela lança um olhar severo. Ela não vai ceder nessa questão.
+		
+		"Por enquanto, permaneçam dentro das muralhas."
+	
+		>>>
+
+	* "Não, estou bem, obrigado!"
+		~if !var_ask
+		
+	* "Tudo bem, tchau!"
+		~if var_ask
+		
+					
+=== momGlow10 ==============================================
+	// doesn't show a speech bubble and repeats during first glow
+	~if chara = _high_mom
+	~if age == 10 && season == glow
+	~if repeat
+	
+	~set bg = glow_close
+	~set left = mom
+		
+	[if first]
+		"[Name]!" Sua mãe te interrompe enquanto você passa. "O que você está fazendo fora do nosso alojamento? Não é seguro ficar aqui."
+	[else]
+		"[Name]!" Sua mãe te interrompe enquanto você passa. "O que você ainda está fazendo fora do nosso alojamento? Não te falei para ficar dentro?"
+	[end]
+	
+	* "Eu estava justamente voltando!"
+		~if first
+		~set skill_rebellion--
+		
+		Ela cruza os braços e olha para você com desconfiança. "Hum, sim, você estava", ela diz. "Muito bem, [criança|menina|menino]."
+		
+	* "Mas eu vou para a escola!"
+		~if first
+		~set skill_rebellion--
+	
+		Ela acena com a cabeça, demonstrando uma aprovação relutante. "Tudo bem", ela responde. "Fiquem perto do Stratospheric, entendeu? Não sabemos o que pode estar por aí nessa época do ano."
+		
+	* "Não _parece_ muito perigoso..."
+		~if first
+		~set skill_rebellion++
+		~set left = mom_angry
+	
+		Ela estreita os olhos. "O que você deveria ter _medo_ aqui é _de mim_, se você não fizer o que eu digo, [Name]. Não sabemos o que pode estar lá fora nesta época do ano, então você e as outras crianças vão ficar dentro do navio."
+		
+		Você sabe que não adianta discutir quando ela faz essa expressão.
+		
+	* "Eu vou! Eu vou!"
+		~if !first
+		
+		Ela cruza os braços e olha para você com desconfiança. "Hum."
+		
+	* "Mas, mamãe... é tão _bonito_!"
+		~if !first
+		
+		Você esperava uma reação explosiva, mas ela esboça um sorriso discreto. "É _bonito_, não é?"
+		
+		-
+		~set bg = glow
+		
+		Você fica ao lado dela e olha para o céu escuro do meio-dia, enquanto o buraco de minhoca gira lentamente acima de vocês. Ele parece enorme. Deve estar mais próximo do planeta do que o normal neste momento.
+		
+		Você imagina a Terra em algum lugar do outro lado e se pergunta se sua mãe também pensa assim.
+		
+	*= end
+		~set left = mom
+		
+		[if first]
+			Ao se afastar e estar _quase_ fora do alcance da audição, você ouve ela murmurar: "Nossa, _é_ lindo, mesmo assim."
+		[else]
+			Ela observa você se afastar, e então volta a direcionar seu olhar para o buraco de minhoca em espiral acima.
+		[end]
+		
+		
+=== momRebuilding ==============================================
+	~if chara = _high_mom
+	~if mem_rebuilding
+	~if repeat
+	
+	~set bg = destroyed
+	~set left = mom_sad
+	
+	[if random]
+		"Não acredito que tudo tenha desaparecido", sua mãe murmura. "Todo aquele trabalho... perdido em uma única noite."
+	[else]
+		Sua mãe parece exausta por causa da falta de sono. "Tenha cuidado", ela diz, com um tom cansado. "Não quero que nada de ruim aconteça com você também."
+	[else]
+		Sua mãe está cuidadosamente removendo cacos de vidro de bandejas com mudas. "Não acabou _tudo_," ela diz, com determinação. "Se este planeta acha que vamos nos render sem lutar..."
+	[else]
+		Sua mãe resmunga enquanto coloca um saco de fertilizante em um carrinho de mão. Ela nunca reclamaria, mas tem se movido com muito cuidado desde o incidente. "Não se esqueça de descansar, [Name]", ela diz. "Isso é uma maratona, não uma corrida de velocidade."
+		
+	[end]
+
+		
+=== momDadDied ==============================================
+	~if chara = high_mom
+	~if mem_dead_dad
+	~if story_main_shimmerEnd <= 2
+	~if repeat_today
+
+	~set bg = garden
+	
+	[if first]
+		Você nunca viu sua mãe chorar. Nunca, mesmo.
+		
+		Ela acorda antes do nascer do sol e já saiu de casa antes de você sequer acordar completamente. Ela trabalha o dia todo, mal parando para as refeições, e chega em casa tão tarde que geralmente apenas se joga na cama e adormece, às vezes ainda vestida.
+	
+		Parece que você deveria poder conversar com ela sobre a morte do seu pai. Pela _primeira_ vez na sua vida, essa dor compartilhada deveria aproximá-los... Mas sempre que você tenta falar sobre isso, ela te ignora, desviando a conversa para assuntos como mudas ou rotação de culturas.
+		
+	[else]
+		Sua mãe ainda está concentrada naquele mesmo canteiro de flores. Com certeza, é a área de terra mais arejada de todo o planeta.
+	
+	[end]
+	
+	-
+	~setif first ? left = mom_sad
+	
+	[if first]
+		Você não consegue suportar... você precisa conversar com ela. Quando você a encontra, ela está preparando um novo canteiro de flores do lado de fora das cúpulas da Geoponics. Ela não parece disposta a conversar.
+		
+	[else]
+		Deixe-a em paz.
+	
+	[end]
+	
+	* "Mãe, por favor... não me exclua."
+		~if first
+		~ifd skill_empathy >= 30
+		~set skill_stress - 10
+		~set mem_mom_grieveTogether
+	
+		Sua mãe para de varrer as folhas do canteiro de flores, mas ainda não olha para você. "Eu não..."
+		
+		Você entra na cama, comprimindo a terra marrom e macia sob seus pés, e coloca a mão no braço dela. Ela protesta, mas você a encara fixamente – você realmente a _observa_, e a força a olhar para você. A _ver_ você.
+		
+		-
+		~set left = mom
+		
+		Seus olhos estão vermelhos e cansados. Enquanto você observa, o queixo dela começa a tremer, seguido pela boca. Em pouco tempo, uma única lágrima escorre por sua bochecha. Ela pisca para tentar disfarçar, limpando os olhos com o dorso do pulso.
+		
+		** "Precisamos estar aqui uns para os outros."
+			~set left = mom_sad
+		
+			Isso faz com que lágrimas genuínas escorram de seus olhos. "Eu sempre vou estar aqui para você", ela diz, com a voz embargada, e então te abraça com força. "Pequeno... cabeça de tomate..."
+			
+			Ouvir o apelido que seu pai usava para você faz você começar a chorar de novo.
+			
+			-
+			
+			Você e sua mãe têm um momento de catarse, chorando juntas ali, na terra recém-revirada, abraçadas e balançando para frente e para trás. É bom simplesmente... deixar tudo sair. Saber que alguém sente a mesma dor que você... que alguém sente a falta dele tanto quanto você.
+			
+			Talvez isso marque um novo capítulo no seu relacionamento com sua mãe. Você gostaria que seu pai estivesse aqui para testemunhar isso.
+			
+	* Seja compreensivo e não diga nada.
+		~if first
+		~set skill_empathy++
+	
+		Cada pessoa lida com o luto de maneira diferente, e, por mais que você deseje ter sua mãe agora, ela precisa encontrar o próprio caminho para a aceitação antes que a cura possa começar.
+		
+		Você sabe. Afinal, você ainda é uma criança. E você também sente a falta dele.
+		
+		-
+		~set charas = none
+		
+		Você deixa um frasco de água e uma porção de soja para ela e vai embora.
+	
+	* "Pare de me ignorar!"
+		~if first
+		~set skill_rebellion++
+		~set left = mom_angry
+	
+		Você não consegue mais se conter. Sua mãe tenta explicar que não está _ignorando_ você, ela está apenas...
+		
+		Sim, ela está apenas... _o quê?!_ Escapando para o jardim para se _divertir_? Fingindo que está tudo bem? Fazendo você se sentir um idiota por ter sentimentos humanos normais sobre a morte do seu pai?!
+		
+		-
+		
+		~set effect = screenShake
+		
+		Você gostaria que fosse _ela_ em vez dele! _Ele era o bom!_
+		
+		-
+		~set left = mom_sad
+		
+		Você percebe o que disse alguns segundos depois de ter dito, e cobre a boca com a mão, como se para evitar que mais palavras saiam.
+		
+		Sua mãe apenas olha para você, e então, lentamente, volta a trabalhar. "Vá para casa, [Name]", ela diz, em voz baixa. "Aproveite o resto do dia."
+	
+	
+=== momMourning ==============================================
+	~if chara = _high_mom
+	// block any happier events while you're in mourning for something not caught above
+	~if status = mourning
+	~if repeat
+	
+	[if mem_dead_dad && story_main_shimmerEnd <= 2]
+		// this can happen the month after the above event
+		Sua mãe se dedica muito ao trabalho. Ela inventa desculpas e não quer conversar.
+		
+	[else if mem_dead_sym && story_sym6Death <= 2]
+		Sua mãe toca seu ombro de forma encorajadora. "Não fique triste, [Name]. A colônia ainda precisa de você."
+	
+	[else]
+		Sua mãe toca seu ombro de forma encorajadora. "Sinto muito, [Name]."
+		
+	[end]
+	
+	
+=== momIntro ==============================================
+	~if chara = high_mom
+	~if age == 10
+
+	~set bg = geoponics
+	
+	Você encontra sua mãe trabalhando arduamente na montagem das estufas, com a ajuda de uma pequena equipe de construção.
+	
+	Você já viu esses projetos fixados na parede do seu alojamento familiar há anos. Essas cúpulas geodésicas abrigarão as plantas mais delicadas da Terra: espinafre, tomates... talvez até frutas!
+	
+	-
+	~set left = mom
+	
+	Ela toma um gole da sua cantimplora enquanto você se aproxima.
+	
+	"Procurando algo para fazer?", ela pergunta. "Lembre-se do código [Name]: agora você é responsável pelo seu próprio cronograma, já que chegamos. Você pode decidir como usar seu tempo... desde que seja algo _produtivo_."
+	
+	-
+	
+	Ela aponta para a seção de engenharia, localizada na parte traseira da estrutura danificada do Stratospheric.
+	
+	"O Professor Hal ainda espera que você vá às aulas. Mas... uma educação completa inclui a aplicação prática do conhecimento. Você já é grande o suficiente para ajudar com as tarefas aqui."
+	
+	-
+	
+	Ela bate na sua omoplate com a mão. "Tenho mais um minuto. Há algo que você precisa saber?"
+
+	// also repeats all first year as a low priority (no speech bubble) event
+	>! snippet_momIntro
+	
+	
+=== momSchool1 ==============================================
+	~if chara = mom
+	~if age >= 10-dust-1
+	~if !mem_newShip
+	~if mem_work_engineering < 2
+	
+	~set bg = garden
+	~set left = mom_sad
+	
+	Sua mãe parece estar irritada.
+	
+	"[Name]," ela começa, suspirando, "eu sei que dissemos que vocês são maduros o suficiente para decidir seus próprios horários, mas não nos decepcionem. Se eu descobrir que vocês passaram o dia todo jogando jogos holográficos nos nossos aposentos, eu juro..."
+	
+	* "Mas, mãe...!"
+		~set skill_rebellion++
+		> continue
+	
+	* "Eu não estava...!"
+		~set skill_rebellion++
+		> continue
+	
+	* "Mas eu _sou_...!"
+		~set skill_rebellion++
+		> continue
+	
+	* Mantenha-se em silêncio.
+		~set var_silent
+		~set skill_rebellion--
+		> continue
+	
+	*= continue
+		
+		[if var_silent]
+			"Eu conversei com a sua professora", ela continua. "O Hal gostaria de vê-lo com mais frequência nas aulas, [Name]."
+		[else]
+			"Eu conversei com a sua professora", ela diz, interrompendo você e levantando a mão. "O professor Hal gostaria de vê-lo com mais frequência nas aulas, [Name]."
+		[end]
+		
+		"Você pode escolher qualquer disciplina, mas quero que você se dedique aos estudos e se esforce ao máximo para se destacar em tudo o que decidir fazer. Esta colônia é muito pequena para sustentar pessoas preguiçosas e aproveitadoras."
+		
+		-
+		
+		Você tenta controlar sua frustração. Nunca é bom discutir com a sua mãe.
+		
+		[if mem_work_geoponics >= 3]
+			O rosto dela suaviza, e ela coloca a mão no seu ombro.
+			
+			"Seu pai e eu agradecemos muito por você estar ajudando aqui na Geoponics. Mas você sabe como eu me sinto em relação à educação, [Name]. O seu futuro é mais importante do que carregar terra."
+		[end]
+
+	
+	
+=== momSchool2 ==============================================
+	~if chara = mom
+	~if story_momSchool1 > 6
+	~if !mem_newShip
+	~if mem_work_engineering < 3
+	
+	~set bg = garden
+	~set right = mom_sad
+	
+	"[Name], venha cá."
+	
+	Hum, hum. Você _conhece_ esse tom de voz, aquelas sobrancelhas levantadas, aquela boca franzida. Sua mãe está _chateada_ com alguma coisa. Você se aproxima dela, esgueirando-se, e cruza os braços.
+	
+	"Eu sei que você não tem ido à escola", ela diz, com um tom cansado. Ela se apoia fortemente na sua enxada. "Já conversamos sobre isso. Você precisa se concentrar nos seus estudos, ou acabará passando o resto da vida carregando terra ou entregando encomendas."
+	
+	-
+	~set right = mom
+	
+	[if !mem_dead_hal]
+		"O Hal quer te ver na aula, droga", ela diz, apontando o dedo para você. "Não pense que ele não me conta tudo sobre como você está faltando às aulas."
+	[else]
+		"A instituição talvez não se importe se você faltar às aulas, mas eu sim", ela disse, apontando o dedo para você.
+	[end]
+	
+	[if mem_work_geoponics >= 5]
+		"Eu sei que você acha que pode simplesmente seguir sua mãe para o negócio da família, mas não é tão simples assim", ela continua. "A agricultura não é apenas trabalho manual, [Name]. Eu tenho dois diplomas em engenharia agrícola!"
+		
+		É verdade; uma das suas primeiras lembranças é dela estudando para obter seu segundo diploma a bordo do navio.
+	[else]
+		"Sua função – sua _única_ função – é desenvolver ao máximo esse cérebro que eu te dei, para que você possa manter essa colônia funcionando quando nós formos embora."
+		
+		Seus olhos se arregalam, mas ela balança a cabeça. "Eu sei que você não quer ouvir isso, mas eu não estarei aqui para sempre. Vocês, jovens, são os governadores, os engenheiros-chefe e os líderes agrícolas do futuro. Talvez mais cedo do que vocês imaginam."
+	[end]
+	
+	* "Eu farei o que eu quiser!"
+		~set skill_rebellion++
+		~set right = mom_angry
+		
+		Sua mãe estreita os olhos e levanta o lábio superior. Ah, um sinal de ameaça. Você já viu isso antes.
+		
+		"Você vai fazer o que eu mandar!", ela diz, elevando a voz. "Por enquanto, você ainda é só uma criança! Deveria estar na escola, aprendendo a se comportar como um adulto, e não brincando como um idiota!"
+		
+		-
+		
+		~set left = dad_sad
+		~set speaker = dad
+		
+		"Calma, calma", seu pai interrompe, levantando os olhos do seu dispositivo eletrônico. "Espere um pouco, vamos diminuir um pouco o ritmo."
+		
+		-
+		
+		~set speaker = mom
+		
+		"Nós vivemos em uma _sociedade_, [Name]!", sua mãe continua, sem se abalar. "Você não pode simplesmente fazer o que quer! Você tem que agir como se se importasse!"
+		
+		-
+		
+		~set right = mom_sad
+		~set speaker = dad
+		
+		"Flulu," seu pai diz, com firmeza. "Vá dar uma volta. Deixe que eu resolva isso."
+		
+		Sua mãe joga a enxada no chão e vai embora, batendo os pés.
+		
+		-
+		~set right = none
+		
+		Seu pai se volta para você.
+		
+		"Ela só quer que você seja uma pessoa inteligente e responsável, querida", ele diz. "Criados nesse ambiente, nós não tínhamos a mesma liberdade. É difícil ficar de lado e deixar você cometer seus próprios erros."
+		
+		Ele te abraça. "Por favor, tente ir às aulas com mais frequência", ele diz. "Escolha algo. Escolha _qualquer coisa_. Isso abrirá muitas portas para você à medida que você for ficando mais velho."
+		
+	* "Sim, sim, mamãããããããã..."
+		~set right = mom_sad
+	
+		Ela não perdeu a ironia na sua voz. "Pare com isso, [Name]", ela disse. "Você vai se comportar e contribuir aqui, ou as coisas vão ficar _muito_ desconfortáveis para você."
+		
+	* "Claro, irei imediatamente para a escola!"
+		~set skill_rebellion--
+		~set right = mom_sad
+		
+		Ela massageia a ponte do nariz, como se estivesse sentindo uma dor de cabeça.
+		
+		"Não gosto desse tom de voz, [Name]", ela disse, lentamente. "Apenas certifique-se de que você vá às aulas."
+		
+	
+=== momSym ==============================================
+	~if chara = mom
+	~if story_exploreSymMeet < 10
+	~if !mem_dead_mom && !mem_dead_dad
+	
+	~set midleft = mom
+	~set left = dad
+	~set speaker = dad
+	
+	Sua mãe e seu pai estão fazendo uma pausa durante o dia, descansando na sombra de uma treliça, e acenam para você quando você se aproxima.
+	
+	"[Name]! [Name], venha cá", diz seu pai, empurrando uma caixa com o pé e batendo na parte de cima de forma convidativa. "Venha passar um tempo com a sua velha mãe e pai. Como foi o seu dia?"
+	
+	* Não está ruim.
+		> continue
+		
+	* Certo, acho que sim.
+		> continue
+		
+	* Um _espetáculo_ extra-solar!
+		= continue
+		
+		~set speaker = mom
+		
+		"Nossa exploradora destemida", sua mãe diz, tomando um gole da sua garrafa de água. Ela limpa a boca com as costas da mão e entrega a garrafa para o seu pai. "Já fez amizade com alguma forma de vida alienígena?"
+		
+		-
+		
+		Seu rosto embarca em uma jornada. Amigos com qualquer _que seja?!_ Eles sabem sobre a Sym? Como poderiam?!
+		
+		-
+		
+		~set speaker = dad
+		
+		Seus pais riem da sua expressão. "Nossa, [Name]", diz seu pai. "Sabe, como aquelas pequenas falhas que aparecem, ou um erro inesperado..."
+		
+		Ah, _esses_ tipos de alienígenas! Você tinha certeza de que eles estavam falando sobre a Sym. Mas, ei... enquanto eles estão perguntando...
+		
+		** "Bem... apenas _um_ alienígena, chamado Sym..."
+			~set mem_toldParentsSym
+			
+			Você conta para eles que conheceu um alienígena – um alienígena inteligente, com duas pernas, dois braços e um rosto que se assemelha ao de um humano! Você teve conversas com ele! Ele gosta de humanos!
+			
+			Seus pais trocam olhares desconfiados.
+			
+			-
+			~set left = dad_sad
+			
+			"Já verificamos, filho," seu pai diz. "Não há nenhuma civilização alienígena em Vertumna; pelo menos, não há nenhuma que ainda esteja viva."
+			
+			"Você não acha que eles teriam entrado em contato conosco, se houvesse algo?"
+			
+			-
+			
+			~set speaker = mom
+			
+			Sua mãe solta uma risada. "Talvez eles tenham medo de nós."
+			
+			Ela dá uma palmada na sua perna de forma condescendente. "Isso é como uma coisa de sonho, certo? Você _sonhou_ que conheceu um alienígena, como costumava fazer quando era mais jovem? Eu sei que você sempre teve dificuldade em distinguir a imaginação da realidade, mas você não acha que já está ficando velho demais para essas histórias?"
+			
+			*** "Eu posso provar!"
+				~set midleft = mom_sad
+				~set mem_delusions++
+				~set card = delusions
+			
+				Sua mãe faz uma expressão de desaprovação. "Não, você não pode. Porque não existe vida alienígena consciente neste planeta."
+				
+				"Verificamos tudo antes mesmo de deixarmos a Terra, porque não queríamos cometer os mesmos erros."
+				
+				-
+				
+				~set left = dad
+				~set speaker = dad
+				
+				Seu pai a interrompe. "E acabou o nosso tempo de descanso! Voltemos ao trabalho, Flulu!"
+				
+				Sua mãe faz uma expressão de desaprovação e guarda as caixas. Eles te abraçam e te dizem para se esforçar muito.
+				
+			*** "O que você sabe? Você nunca sai de casa!"
+				~set skill_rebellion++
+				~set midleft = mom_angry
+				~set mem_delusions++
+				~set card = delusions
+				
+				[if !mem_job_survey]
+					Sua mãe te observa atentamente por um longo tempo, analisando sua atitude. "E você, o que tem a dizer?", ela te desafia. "Melhor você não estar aprontando, [criança|menina|menino]."
+					
+					Ela se vira para o seu pai e diz: "Eu não consigo mais saber quando o [eles são|ela é|ele é] está contando uma história ou falando a verdade..."
+				[else]
+					Sua mãe te observa por um longo tempo, ponderando sobre sua atitude. Eventualmente, ela se vira para seu pai e pergunta: "Será que deveríamos ter deixado a Utopia nos convencer a fazer essa pesquisa com jovens? Mandar crianças para fora, para além dos muros, me assusta muito."
+					
+					Seu pai faz uma expressão de desaprovação ao ouvir a forma como ela fala.
+				[end]
+				
+			*** "Nossa! Estava só brincando!"
+				~set skill_rebellion--
+				~set left = dad
+				
+				Sua mãe e seu pai riem. "Muito bom, [Name]", seu pai diz, com um sorriso. "Você realmente nos enganou."
+				
+		** "Não! Apenas humanos comuns e sem graça!"
+			~set skill_stress - 5
+			
+			Sua mãe e seu pai assentem com a cabeça e voltam para a conversa deles.
+			
+			Você senta-se com eles por um tempo e compartilha a cantina. É um chá gelado! Você não deveria beber, porque ele te deixa meio “animado”, mas faz com que o resto da tarde passe _rapidamente_.
+
+
+=== momLives ==============================================
+	~if chara = mom
+	~if mem_newShip
+	// either during the intro or just preemptively
+	~if !mem_foodSaved
+	
+	~set bg = geoponics
+
+	[if age == 15]
+		Você mal viu sua mãe desde que a Heliopausa chegou. Quando a vê, ela parece... frágil. Como se toda a sua energia tivesse sido consumida no ano passado, e ela está apenas começando a se recuperar. Exceto que, em vez de descansar, ela está trabalhando arduamente na reconstrução das cúpulas de agricultura hidropônica.
+		
+		Deve ser muito difícil para ela superar o medo de que isso possa acontecer novamente.
+	[else]
+		Faz muito tempo desde a grande fome, mas as pessoas ainda olham para sua mãe como se ela fosse uma heroína. Você não percebeu na época, porque _todos_ estavam passando fome, mas sua mãe foi uma das mais afetadas. Ela ficou muito debilitada no final, e dedicou toda a sua energia para reconstruir as cúpulas de hidroponia após a chegada de Helio.
+		
+		Ela está mais saudável agora, mas ainda trabalha _muito_, como se pensasse que isso poderia acontecer novamente.
+	[end]
+	
+	Ainda é um luxo poder carregar uma bandeja cheia de comida no refeitório, algo que não se deve dar como garantido. Às vezes, você prepara uma refeição para sua mãe, para que ela não perca o almoço.
+	
+	-
+	~set left = mom
+	
+	"Olá, [Name]," ela diz, sorrindo ao te ver se aproximar. "É o almoço? Estou sentindo o cheiro das cebolas caramelizadas a manhã toda, estou ansiosa."
+	
+	Você entrega a marmita para ela, que a recebe com gratidão. Ela abre a tampa e inspira profundamente. "Hum...", ela sorri. "Sabe, antigamente, as pessoas agradeciam antes das refeições, lá na Terra. Acho que consigo entender o porquê."
+	
+	* "Estou grato por termos comida novamente."
+		> continue
+	
+	* "Estou apenas grato(a) _por você_ estar aqui, mãe."
+		> continue
+	
+	* "As pessoas da Terra eram, digamos, _estranhas_."
+		> continue
+	
+	*= continue
+		Ela se inclina e bagunça seu cabelo. "Você é um bom garoto, [Name]", ela diz. Ela te olha por um segundo, ponderando se deve continuar.
+		
+		"Eu sei que não falamos muito sobre isso, mas eu sei o quanto você se dedicou naquela época, trabalhando arduamente para garantir que a colônia não passasse fome."
+		
+		[if skill_rebellion >= 75]
+			O sorriso dela se contorce em um humor sombrio. "Eu não achava que você chegaria a acreditar em _bobagens como fazer o que é melhor para a colônia_," ela murmura, como se fosse um segredo. "Mas você realmente se superou."
+		[else if mem_work_engineering < 5]
+			"Você deveria ter tido mais tempo para se dedicar aos seus estudos", ela suspira. "Mas nós realmente precisávamos da sua ajuda."
+		[end]
+		
+		-
+		~set card = mom
+		
+		"Quando você está lutando pela sua vida... é nesse momento que você conhece a verdadeira essência de uma pessoa", ela continua, com solenidade.
+		
+		"Eu gostaria que você não precisasse passar por isso tão cedo, mas você realmente mostrou do que é capaz. Estou muito orgulhoso(a) de você, [criança|minha filha|filho]."
+		
+	
+// doesn't show a speech bubble and repeats all first year (except glow)
+=== momIntroRepeat ==============================================
+	~if chara = low_mom
+	~if age == 10
+	~if repeat
+	
+	Sua mãe está trabalhando arduamente para preparar o terreno para as novas plantações. Como a principal cultivadora da colônia, ela tem se preparado para este ano há tanto tempo que você nem se lembra.
+	
+	"Olá, [Name]", ela diz, apoiando-se com força no leme e limpando a testa. "Você precisa de alguma coisa? Se você não vai para a aula, sempre posso te colocar para trabalhar."
+	
+	>! snippet_momIntro
+	
+	
+// run repeatedly if no other events run above
+=== momRepeat ==============================================
+	~if chara = low_mom
+	~if age > 10 // when not momIntroRepeat
+	~if repeat
+	
+	// background and chara set in code (including glow)
+	// repeat events called directly in glow after high priority events
+	
+	[if season == glow]
+		[if !mem_newShip]
+			Sua mãe lhe lança um olhar severo. "Tenha cuidado," ela o adverte. "Agora que sabemos com certeza que não é seguro lá fora durante o Glow, não quero que você se aventure perto das paredes. Fique onde eu possa vê-lo, perto da nave."
+			
+		[else]
+			"Cuide-se, [Name]", diz sua mãe, com um tom preocupado. Ela está fazendo uma pausa, segurando uma xícara de chá quente, e observa atentamente em direção às paredes. "Não quero que você se afaste muito da colônia, caso sejamos atacados novamente este ano."
+			
+			Ela se volta para você. "Não seja um herói, [Name]. Vocês, jovens, precisam se manter seguros."
+		[end]
+		
+	[else if mem_dead_dad && story_main_shimmerEnd < 15]
+		
+		[if random!]
+			Você cresceu como parte da grande “família” de colonos, então não é como se sua mãe fosse a única família que você tem. Mas vocês dois foram profundamente afetados pela morte insensata do seu pai... é uma terrível experiência que vocês compartilham.
+		
+		[else if !mem_mom_grieveTogether]
+			Exatamente quando você mais precisa dela, sua mãe está distante e passando todo o seu tempo aqui na Geoponics.
+			
+			Ela mal nota a sua presença quando você se aproxima.
+			
+		[else if mem_mom_grieveTogether]
+			Desde a sua conversa com sua mãe, você percebe que o humor dela está melhorando. Ela ainda passa muito tempo no canteiro de flores, mas você também a viu na cantina, conversando com outros agrônomos. Às vezes, ela até sorri.
+			
+			Ela ainda sente falta do pai... e, obviamente, ainda sente falta do parceiro. Mas, pelo menos, parece que ela está se recuperando.
+		
+		[end]
+			
+	[else if mem_starve]
+	
+		[if random!]
+			Você quase nunca vê sua mãe. Ela acorda antes do amanhecer e só chega em casa muito depois do pôr do sol, passando todo o seu tempo em Geoponics.
+			
+			É como se ela pensasse que consegue _superar_ a fome apenas com muito trabalho.
+			
+		[else]
+			Sua mãe sempre foi uma das pessoas mais fortes da colônia, mas é possível perceber que a fome está cobrando seu preço. Entre as longas horas de trabalho, a falta de sono e as rigorosas restrições alimentares, ela está começando a parecer abatida.
+			
+		[else]
+			Sua mãe entrega a você uma barra de proteína de soja que tirou do bolso. "Aqui, [Name]. Coma. Você precisa de energia."
+			
+		[else]
+			"Você deve beber água e dormir bastante", sua mãe diz. "A fome na Terra era uma realidade. Nós tivemos sorte no complexo, mas isso nos tornou um alvo para ataques. Você precisa aprender a controlar sua fome, porque nem sempre terá comida suficiente."
+			
+			Ela gesticula amplamente com o braço. "Até mesmo aqui, neste paraíso."
+			
+		[else]
+			"Você precisa trabalhar para conquistar tudo o que recebeu", diz sua mãe, enquanto enterra a pá na terra. "As coisas não acontecem por acaso. É isso que essa seca nos lembra."
+			
+		[end]
+		
+	[else if mem_starveWarn]
+		
+		[if random!]
+			Sua mãe está olhando com seriedade para um carrinho cheio de plantações murchas e com aspecto enrugado. "Hum", ela diz, para o agrônomo que está registrando a colheita em seu dispositivo portátil. "Espero que isso não seja para sempre. Em breve, estaremos em sérios problemas."
+			
+			Ela levanta a cabeça ao te ver se aproximando. "[Name]! Você precisa de alguma coisa?"
+			
+		[else]
+			Sua mãe murmura para si mesma enquanto retira batatas da terra, em pequenos grupos que mal cabem na sua mão. "Ainda...", você ouve, antes de sua cabeça se levantar e ela perceber que você está ali.
+			
+			"Não te vi por aqui, [Name]. Em que posso ajudar?"
+			
+		[else]
+			Sua mãe entrega a você uma barra de proteína de soja que tirou do bolso. "Aqui, [Name]. Coma. Você precisa de energia."
+			
+		[else]
+			Faz um tempo que você não vê sua mãe nas refeições; você provavelmente _está_ sentindo falta dela; ela trabalha muito aqui, então provavelmente está trabalhando durante o almoço e o jantar e depois implorando por sobras nas cozinhas.
+			
+		[else]
+			O governador Eudicot está aqui, com uma expressão preocupada, observando uma tela holográfica junto com sua mãe. A tela exibe muitos números e gráficos que apontam para baixo.
+			
+			Sua mãe levanta a cabeça e ignora a tela. "Você precisa de alguma coisa, [Name]?"
+			
+		[else]
+			Você encontra sua mãe encostada na parede das cúpulas de geopotencial, com seu dispositivo holográfico aberto, exibindo uma série de gráficos e planilhas. "Oi, querido", ela diz, com um tom cansado. "O que você precisa?"
+		
+		[end]
+		
+	[else if age == 15]
+	
+		[if random!]
+			Sua mãe está trabalhando em turnos duplos e triplos, supervisionando a reconstrução das estufas. "Poderia ter sido pior", ela diz, enquanto examina uma bandeja de mudas em busca de fragmentos de vidro e estilhaços. "E o que perdemos, podemos compensar com o sistema hidropônico a bordo do novo navio."
+			
+		[else]
+			Sua mãe olha para os destroços do Heliopause com uma expressão de desaprovação. "Essa coisa realmente causou um estrago nas nossas estufas", ela murmura. "O que mais você pode esperar de soldados?"
+			
+			Ela se volta para você com uma expressão séria. "Não confie em ninguém cujo sustento dependa de conflitos", ela diz. "Para um soldado, tudo parece uma guerra."
+			
+		[else]
+			"Você precisa de alguma coisa?", pergunta sua mãe, mal levantando os olhos do seu dispositivo eletrônico. "Tem muito trabalho a ser feito para colocar este lugar em funcionamento novamente."
+			
+		[else if !mem_main_newShip_noListen]
+			Você tenta abordar o assunto do governador Lum e da Helios, e de como eles pareciam conhecer sua mãe. Por que ela não reagiu quando eles simplesmente _tomaram o controle_...?
+			
+			"Deixe isso." Ela diz, com a voz que indica que não há espaço para discussão. "Isso é assunto da administração municipal. Você é muito jovem para entender."
+			
+		[else if !mem_foodSaved]
+			Sua mãe improvisou uma mesa perto do canteiro de obras e está revisando algumas planilhas em seu dispositivo holográfico. Ela se vira para você, e você se surpreende ao ver a expressão dela... relaxada, pela primeira vez em mais de um ano.
+			
+			"Sim, tudo está uma bagunça agora", ela diz, "mas esses caras apareceram no momento certo. Eles têm um sistema de hidroponia funcionando, um bom solo e muitas reservas de alimentos. Não deveríamos ter mais problemas." 
+			
+		[else if mem_foodSavedIntro || story_main_starvePreempted]
+			As coisas estão um caos no momento, mas é possível sentir o alívio da sua mãe, que irradia de sua expressão, enquanto ela integra a hidroponia da Heliopause na colônia. Alguém derruba um carrinho cheio de terra, e em vez de explodir, ela apenas ri e os chama de “idiotas”.
+			
+		[else]
+			As coisas estão um caos no momento, mas é possível sentir o alívio da sua mãe, que irradia de sua expressão, enquanto ela integra a hidroponia da Heliopause na colônia. Alguém derruba um carrinho cheio de terra, e em vez de explodir, ela apenas ri e os chama de “idiotas”.
+			
+			Depois de um ano de privações e dificuldades, é bom ver o sorriso dela novamente.
+		
+		[end]
+		
+	[else]
+		[if random!]
+			Sua mãe está trabalhando muito. Você ainda se surpreende com isso? Ela se importa com essas áreas mais do que com qualquer outra coisa.
+		
+		[else]
+			Sua mãe levanta a cabeça do que estava plantando. "O que foi, [Name]? A menos que você esteja aqui para trabalhar, estou ocupada."
+			
+		[else]
+			"Você está comendo o suficiente?", sua mãe pergunta, olhando para você com preocupação. "Está bebendo água suficiente? Está mais quente aqui do que você está acostumado. Você precisa cuidar do seu corpo se quiser que ele cuide de você."
+			
+		[else]
+			Sua mãe está fazendo uma pausa em sua "mesa" improvisada dentro das cúpulas. "O que foi, [Name]?", ela pergunta. "Precisa de alguma coisa?"
+			
+		[else]
+			Sua mãe pisca para você como se não o visse há muito tempo. "Nossa, você está crescendo", ela murmura, balançando a cabeça em descrença.
+			
+		[else]
+			"Não tem algo que você deveria estar fazendo agora, [Name]?"
+			
+		[else]
+			Você aprendeu desde cedo a não assustar sua mãe. Ela é muito nervosa e pode ficar até mesmo irritada se alguém a surpreender. Ela sempre foi assim, e você nunca questionou isso.
+				
+			Você sempre se certifica de andar um pouco mais devagar quando ela ainda não percebeu sua presença.
+			
+		[else if mem_war && mem_leader == lum]
+			Você ouve sua mãe resmungando sozinha enquanto, com raiva, arranca ervas daninhas de um canteiro de flores. "Que homens... egoístas... vão acabar nos matando a todos..."
+			
+			Você tosse, e ela se assusta. "Oh, [Name]," ela diz, "não te vi por aqui. Você está se mantendo longe de problemas, certo? Não quero que você se envolva em nenhuma _guerra_."
+			
+		[else if season == quiet]
+			Sua mãe está aproveitando este momento de tranquilidade para planejar a disposição das plantações deste ano. É importante alternar as culturas para garantir... algo assim, a reposição de nitrogênio? Ela não explica muito bem.
+			
+		[else if season == quiet && age > 13]
+			Você vê sua mãe encostada em sua enxada, olhando para o que restou das paredes que cercam a colônia. Os campos geralmente ficam muito danificados durante os ataques, e é muito trabalho para recuperá-los.
+
+			Ela suspira. "O que você precisa, [Name]?"
+			
+		[else if season == pollen && !mem_shimmerCure]
+			Sua mãe resmunga e esfrega os olhos. Ela não fica doente como outras pessoas durante a época da polinização, mas isso não significa que não seja “um transtorno”, como ela mesma diz.
+			
+			"Eca... é você, [Name]?", ela diz. "Você deveria usar uma máscara."
+			
+		[else if season == pollen && !mem_shimmerCure]
+			Muitas pessoas em Geoponics ficam doentes nessa época do ano, especialmente seu pai. Como o pólen não a afeta tanto, sua mãe precisa trabalhar ainda mais para compensar.
+			
+			"Olá, [Name]", ela diz, limpando a testa. "Você precisa de alguma coisa? Estou um pouco ocupada."
+		
+		[else if season == dust]
+			"Você está se hidratando, certo?", pergunta sua mãe. "Quando está tão quente, você desidrata muito mais rápido do que imagina. Se você sente sede, já está atrasado."
+			
+			Ela interrompe o que estava fazendo e limpa a testa. "Estava bem quente na Terra, quando partimos. Você cresceu em uma nave espacial, mas _eu_ me lembro de como era."
+			
+		[else if season == dust]
+			Você encontra sua mãe examinando o sistema de irrigação. "Quando está tão quente assim, uma falha no sistema de irrigação pode significar a perda de uma área inteira de plantação", ela diz, enquanto enrola fita adesiva em uma conexão. "É algo muito importante para deixar ao acaso."
+			
+		[else if season == dust]
+			"[Name]! Que bom que você está aqui", sua mãe diz. "Eu preciso da sua ajuda para colher essas plantações antes da estação chuvosa! Tem muito trabalho a fazer, se você tiver um tempo."
+		
+		[else if season == wet]
+			Sua mãe parece não se importar com a chuva torrencial. Ela inclina o rosto para o céu e sorri. "A chuva significa que o trabalho mais árduo do ano já foi feito", ela diz. "As estufas são muito mais fáceis de cuidar do que os campos ao ar livre, e não precisamos nos preocupar com o plantio até a época da colheita."
+			
+		[else if age >= 12 && !story_nurseMom]
+			Seu pai costumava brincar que sua mãe conseguiu uma prótese para poder correr mais rápido do que todos os outros, antes de vocês terem acesso à tecnologia genética.
+			
+			Você não acha que isso é verdade. Você imagina que ela perdeu algo importante em alguma briga, mas ela quase nunca fala sobre isso... exceto em dias como hoje, quando ela está desequilibrada, como se uma perna fosse mais curta que a outra.
+			
+			"Que coisa idiota", ela resmunga. "Quando vou ter tempo de fazer com que essa maldita coisa funcione corretamente?"
+			
+		[else if age >= 15 && mem_relationship != monogamous && !mem_calTammyDate]
+		
+			"Então, o que você acha do Cal?", pergunta sua mãe, pensativa. O garoto em questão está trabalhando a uma distância que permite que se ouça o barulho, carregando pedras em um carrinho de mão.
+			
+			"Ele é forte, é um trabalhador dedicado e é atencioso", ela continua. "Essas são qualidades importantes em um parceiro, [Name]. Talvez você ainda não esteja pensando nessas coisas, mas é algo que vale a pena considerar."
+			
+			[if !mem_dead_tammy]
+				Você não sabe como dizer a ela que Cal sempre teve uma paixão por Tammy desde que vocês eram crianças.
+			[end]
+
+		[else if age == 14 && mem_foodSaved]
+			De vez em quando, você tem essa lembrança... como se as coisas pudessem ter sido muito piores. Às vezes, você sente uma sensação vaga de fome, mesmo estando _absolutamente_ certo de que comeu o suficiente.
+			
+			Tudo ocorreu de acordo com os planos que sua mãe elaborou para a colônia, antes mesmo de você nascer. Há mais do que terra fértil suficiente para os campos e estufas, e os sistemas de hidroponia estão funcionando perfeitamente. Você nunca teve dificuldades para produzir comida suficiente para a colônia.
+			
+			Você não sabe se algum dia conseguirá contar a verdade para sua mãe. Você apenas a observa, cantando baixinho enquanto rega as mudas, e sente uma felicidade profunda que parece se estender por todas as dimensões e vidas ao mesmo tempo. 
+			
+		[else if mem_dead_dad]
+			Às vezes, você encontra sua mãe sentada no jardim de flores que ela plantou quando seu pai faleceu. Em algumas ocasiões, você até se senta com ela por um tempo, ouvindo o zumbido dos insetos que voam ao redor, polinizando as flores.
+			
+			"Existiam abelhas, na Terra", ela diz. "Eu era muito jovem para perceber quando elas se extinguiram, mas acho que foi realmente o começo do fim. Foi nessa época que decidimos que precisávamos encontrar uma maneira de sair dali."
+			
+			Ela sorri, embora não esteja olhando para nada em específico. "É bom saber que Vertumna tem algo parecido com abelhas. Que conseguimos recuperá-las."
+		
+		[else if call_dating]
+					
+			[if mem_date_sym]
+				Você jamais poderia contar para sua mãe que está namorando um príncipe alienígena.
+				
+				Bem, tudo bem. Sym não é realmente um príncipe. E, tecnicamente, _você_ é o alienígena, não ele. Mas você ainda acha que sua mãe não seria muito receptiva.
+					
+			[else if mem_date_dys && mem_dysLeft]
+				Sua mãe sempre achou o Dys um garoto um pouco estranho, especialmente quando ele começou a falar sobre como tudo morre e, portanto, todos são livres para fazer o que quiserem.
+				
+				Mesmo assim, ela sabe que deve guardar isso para si agora que ele se foi. É como se ele estivesse morto para ela.
+					
+			[else]
+			
+				[if random!]
+					"Como estão as coisas com [=call_whodate()]?", pergunta sua mãe. "Sabe, você sempre pode conversar comigo sobre... hum... assuntos relacionados a relacionamentos. Só para você saber."
+					
+					Você não consegue imaginar nada que gostaria de fazer menos, mas é bom que ela esteja tentando.
+					
+				[else if mem_date_cal]
+					"O Cal é um bom rapaz", diz sua mãe, parando por um instante para enxugar a testa. "Ele é um trabalhador dedicado, é atencioso e nunca reclama. Essas são qualidades importantes em um namorado."
+					
+					Ela sorri – um sorriso genuíno, de verdade. "Fico feliz que vocês se encontraram."
+					
+				[else if mem_date_nomi]
+					"A Nomi é uma criança estranha", diz sua mãe, parando por um momento para enxugar a testa. "Eu não sei bem o que pensar dela. Será que ela é escritora ou artista? Será que é engenheira ou exploradora? Não dá para ser _tudo_ ao mesmo tempo."
+					
+					Ela encolhe os ombros. "Mas, se eles te fazem feliz..."
+					
+				[else if mem_date_vace]
+					"Tenha cuidado com esse garoto, Vace," sua mãe diz, parando por um instante para limpar a testa. "Eu já me envolvi com pessoas como ele quando era da sua idade... nada de bom vem disso. Sou sortuda por ter tido seu pai... é assim que um verdadeiro parceiro deve agir."
+					
+				[else if mem_date_tammy]
+					"A Tammy é uma menina adorável", diz sua mãe, parando por um instante para enxugar a testa. "Não consigo entender como alguém pode ser feliz tendo filhos e assando bolos pelo resto da vida, mas..."
+					
+					Ela encolhe os ombros. "Ela está feliz, e isso é algo raro nos dias de hoje."
+					
+				[else if mem_date_tang]
+					"Como está a Tangent?", pergunta sua mãe, parando por um instante para limpar a testa. "É estranho dizer isso, mas aquela garota trabalha _demais_. Você deveria garantir que ela faça mais pausas, senão ela vai se esgotar antes dos vinte anos."
+					
+					Sua mãe solta uma risada. "Confie em mim, eu sei do que estou falando."
+					
+				[else if mem_date_marz]
+					[if mem_leader = marz]
+						"Como está o Governador?", pergunta sua mãe, parando por um instante para enxugar a testa. "Deve ser interessante ter a namorada no comando de toda a colônia. Tenho que dizer, fiquei surpresa que os outros membros do Conselho apoiaram a nomeação dela para governadora, mas... ela não é tão ruim."
+						
+						Ela aponta para você e diz: "Você precisa ser gentil com ela."
+					[else]
+						"Aquela Marz é realmente alguém, não é mesmo", diz sua mãe, parando por um instante para enxugar a testa. "Ela ainda está falando sobre construir shoppings e restaurantes sofisticados?"
+						
+						Sua mãe ri. "Vocês, crianças, são mesmo... a história certamente se repete, não é?"
+					[end]
+				
+				[else if mem_date_rex]
+					"O Rex é um trabalhador dedicado", diz sua mãe, parando por um momento para enxugar a testa. "Pelo menos, eu acho que ele quer que as pessoas _pensem_ que ele é um trabalhador dedicado. Você precisa ter cuidado com pessoas como ele, [Name]."
+					
+					Ela faz uma careta e solta um suspiro profundo. "Às vezes, é muito fácil se deixar levar por como alguém te _faz sentir_, e você não presta atenção no que essa pessoa está realmente _dizendo_. Eu só não quero que você se machuque."
+					
+				[else if mem_date_anemone]
+					"Você ainda está namorando com a filha da Anne?" sua mãe pergunta, parando por um segundo para limpar a testa. "Aquela Anemone... estou preocupada com ela. Ela foi _realmente_ muito jovem quando se tornou uma soldado."
+					
+					Sua mãe passa a mão na coxa, onde a prótese encontra a pele. "Eu sei como é, sentir o desejo de fazer parte de algo maior do que você mesma", ela diz, em tom baixo. "Apenas... esteja presente para ela, quando ela perceber que há mais na vida do que lutar."
+					
+				[else if mem_date_dys]
+					"Aquele Dys é um garoto estranho", sua mãe diz, parando por um segundo para limpar a testa. "Eu estava preocupada com ele quando parecia que ele não se encaixava com as outras crianças, mas agora ele simplesmente... vai para onde quer, _faz_ o que quer. É perigoso!"
+					
+					"Você deveria conversar com ele", ela diz. "Se alguém pode fazer com que ele se reconecte e comece a se ver novamente como um membro da nossa comunidade, essa pessoa é você."
+				
+				[end]
+				
+			[end]
+			
+		[end]
+		
+	[end]
+
+	* Conte a ela o que você aprendeu hoje.
+		~ifd skill_organization >= 20
+		~if mem_momUnlock == 0 && !mem_newShip
+		~set mem_momUnlock = 1
+		~set card = paperwork
+		
+		[if story_engineering  > 2]
+			Bem, você não estuda há algum tempo, nem mesmo na área de engenharia, mas você conta para sua mãe sobre alguns documentos com os quais teve que lidar. Você é muito organizada, então foi fácil.
+				
+		[else]
+			Você tem aprendido sobre diferentes métodos de organização na escola – alfabético, cronológico, sistema decimal de Dewey... honestamente, parece muito trabalho. Por que se preocupar em organizar qualquer coisa quando você pode simplesmente pedir à Congruence para encontrar o que precisa? É apenas _burocracia_.
+		
+		[end]
+		
+		-
+		~set skill_organization++
+			
+		"Você sabe por que chamamos isso de papelada?" sua mãe ri. É verdade... não é como se você estivesse separando papel de verdade.
+		
+		"Aqui na Terra, antigamente tínhamos que usar papel para... ah, não importa." Ela dá um tapa nas suas costas. "Parabéns por estar tão... digo, por estar com a cabeça no lugar."
+		
+	* Conte a ela o que você aprendeu hoje.
+		~ifd skill_organization >= 40
+		~if mem_momUnlock == 1 || mem_momUnlock == 0 && mem_newShip
+		~set mem_momUnlock = 2
+		~set card = multitask
+		
+		Você tem estado tão ocupado ultimamente que a única maneira de conseguir fazer todo o seu trabalho é fazendo várias coisas ao mesmo tempo: estudando enquanto come, escovando os dentes no chuveiro, ouvindo _holonovelas_ quando está prestes a dormir... você tem que dobrar _tudo_.
+		
+		-
+		~set skill_organization++
+		
+		Você meio que espera que sua mãe diga para você se acalmar, mas ela apenas ri e bate nas suas costas.
+		
+		"Você é meu [criança|filha|filho], tudo bem," ela diz. "É só que tem muito trabalho, e não há horas suficientes no dia. Eu entendo como você se sente."
+		
+	* Conte a ela o que você aprendeu hoje.
+		~ifd skill_organization >= 80
+		~if mem_momUnlock == 2
+		~set mem_momUnlock = 3
+		~set card = pestControl
+		
+		Você conta para ela sobre a infestação de percevejos que você tem ajudado a Marz a resolver – em segredo, porque a Marz não quer que ninguém saiba que ela tem _percevejos_. Em Vertumna, os “percevejos” são do tamanho do seu dedo e podem regurgitar ácido. É _horrível_.
+		
+		-
+		
+		Era preciso retirar _tudo_ do quarto dela e levar para a lavanderia ou para a incineradora, e então entrar lá e limpar cada canto do quarto, enquanto a Marz gritava a cada vez que via um inseto.
+		
+		Foi uma faxina que durou o dia inteiro, mas, ao final, o quarto da Marz estava impecável e tudo estava organizado de uma forma ainda _melhor_ do que antes.
+		
+		-
+		~set skill_organization++
+		
+		"Bom trabalho, querido", diz sua mãe. "Eu me lembro de percevejos, lá na Terra. Nunca pensei que sentiria _saudade_ deles. Vertumna está numa situação muito _pior_."
+		
+	* Concluído.
+		// get out of here
+	
+/******************************************************************************* }*/
+/** Dad ***********************************************************/
+/******************************************************************************* {*/
+
+		
+=== dadRebuilding ==============================================
+	~if chara = _high_dad
+	~if mem_rebuilding
+	~if repeat
+	
+	~set bg = destroyed
+	~set left = dad_sad
+	
+	[if mem_dead_mom]
+		[if random]
+			Seu pai tem estado bastante quieto desde o funeral da sua mãe. Ele se dedicou de corpo e alma à reconstrução, com uma dedicação que beira a obsessão.
+		[else]
+			Seu pai está cuidando do jardim da sua mãe. Felizmente, a maioria das plantas terrestres, que são insubstituíveis, foram poupadas durante o ataque; você nem imagina o que ele faria se perdesse também essa parte da vida da sua mãe.
+		[else]
+			Tem sido difícil conversar com seu pai sobre... tudo. Perder sua mãe, e logo depois perder a colônia... é demais para suportar. Nenhum de vocês sabe o que dizer.
+		[end]
+		
+	[else]	
+		[if random]
+			"Vai ficar tudo bem", diz seu pai. "Você vai ver, meu filho. O papai pode resolver isso."
+		[else]
+			Assim como os outros moradores de Geoponics, seu pai tem trabalhado incansavelmente, dia e noite, para tentar recuperar o que for possível após o ataque. "Vai ficar tudo bem", ele promete. "Só precisamos trabalhar duro."
+		[end]
+	[end]
+
+
+=== dadMomDied ==============================================
+	~if chara = high_dad
+	~if mem_dead_mom
+	~if story_main_starveDeath < 6
+	
+	// could happen before newShip lands when things still feel hopeless, or afterwards
+	
+	~set bg = geoponics
+	
+	Mesmo que doa, você se vê indo para a Geoponics. É... não é _bom_ estar aqui, no lugar que sua mãe amava e pelo qual, em última análise, deu a vida, mas também não é _ruim_.
+	
+	É como quando você tem um hematoma e não consegue evitar de pressioná-lo, porque a dor te lembra que a lesão é real. É como se a morte da sua mãe fosse uma ferida enorme e invisível, e ao “cutucar” essa ferida, você é forçado a sentir algo, em vez de simplesmente ficar... entorpecido.
+	
+	-
+	~set bg = garden
+	
+	Seu pai está tirando um tempo do trabalho. Seus pais trabalharam em turnos dobrados e triplos durante a última temporada de colheita, e agora que ela acabou... isso parece tão injusto.
+	
+	Quando as pessoas se dedicam ao trabalho, elas deveriam poder olhar para trás e sentir orgulho do que fizeram. Em vez disso, existe apenas essa... enorme _falha_, onde sua mãe deveria estar.
+	
+	-
+	~set bg = garden
+	~set left = dad_sad
+	
+	Você encontra seu pai sentado no jardim particular da sua mãe. Incrivelmente, ele está começando a crescer novamente, apesar de ter sido pisoteado durante o último ataque e negligenciado durante a fome que o precedeu. No entanto, várias flores de Vertumna estão começando a brotar, assim como plantas mais resistentes da Terra, como os dentes-de-leão.
+	
+	Seu pai levanta a cabeça e tenta esboçar um sorriso. Ele bate na bancada ao lado dele, como se a convidasse para se sentar.
+	
+	* Fique quieto.
+	
+		Seu pai é muito bom em ficar em silêncio. Ele segura sua mão e vocês sentam juntos, observando os insetos voando pelo jardim.
+		
+		-
+		
+		Eventualmente, ele começa a cantarolar baixinho. Você reconhece a música: uma antiga favorita deles, que costumavam tocar depois do jantar, quando se sentavam e conversavam por horas sobre o futuro que imaginavam em Vertumna. Você se lembra de estar sentada aos pés deles, brincando com seus blocos, deixando que suas palavras estranhas e adultas passassem por você.
+		
+		Eles tinham tantos planos.
+		
+		Você pensa na sua mãe e em todos os sacrifícios que ela fez pelo futuro que ela nunca poderá ver. Seu pai coloca um braço em volta dos seus ombros e vocês ficam assim por um longo, longo tempo.
+		
+	* Converse com ele.
+	
+		Você hesita algumas vezes antes de começar a falar. É quase impossível encontrar algo a dizer quando existe uma distância tão grande de dor entre vocês. Ele lhe dá tempo.
+		
+		Quando fica claro que você quer conversar, mas não sabe o que dizer, ele pega sua mão com as duas mãos dele, que são maiores. "Eu já te contei como sua mãe e eu começamos a namorar?"
+		
+		Você balança a cabeça. Você sabe que eles cresceram juntos na primeira colônia, na Terra, mas não sabe nada sobre o relacionamento deles.
+		
+		-
+		~set left = dad
+		
+		Ele sorri e olha para o jardim enquanto se lembra. "Sempre pensei que ela era boa demais para mim", ele diz, baixo. "As coisas eram... bem, as pessoas não gostavam muito da gente na Terra, então ela sempre foi meio brigona. Sempre pronta para explodir, mesmo quando tinha a sua idade."
+		
+		"Eles, ela e Rhett, eram muito parecidos naquela época", ele recorda. "Eu sempre achei que eles iriam ficar juntos. Então, sua mãe se machucou quando a primeira colônia foi atacada."
+		
+		"Eu trabalhava em tempo parcial na clínica, e acho que foi nessa época que ela percebeu que eu gostava dela."
+		
+		-
+		
+		"Tivemos que fazer uma inscrição para participar do projeto Stratospheric", ele continua. "Nós nos conhecíamos há apenas algumas semanas, então fiquei surpreso quando ela disse que deveríamos nos inscrever como um casal. Eles queriam todos os tipos de grupos familiares – pessoas solteiras, casais que poderiam ter filhos ou não, grupos de três e de quatro pessoas – mas todos nós tínhamos que ser jovens, e não havia muitos adolescentes dispostos a se comprometer em ser um... sabe, um casal. Isso aumentou nossas chances de sermos selecionados."
+		
+		Ele ri e esfrega o rosto com as mãos. "Ela queria sair daquele planeta mais do que _qualquer coisa_. Acho que ela só percebeu que se apaixonou por mim quando já estávamos no espaço", diz ele, ironicamente. "Sorte minha, certo?"
+		
+		-
+		~set left = dad_sad
+		
+		Seu pai balança a cabeça com carinho. "Não existem muitas pessoas como sua mãe, querido."
+		
+		-
+		
+		Você acena com a cabeça, surpresa ao sentir uma lágrima escorrer pela sua bochecha. Há tanto que você não sabe sobre ela e sobre como ela era, muito mais do que apenas ser “sua mãe”. Você está realmente percebendo que ela foi uma pessoa antes de você a conhecer, e agora você _nunca_ a conhecerá dessa forma.
+		
+		Existe um passado que você nunca conhecerá completamente, assim como existe um futuro que ela jamais poderá vivenciar.
+		
+		Seu pai coloca um braço em volta dos seus ombros e vocês ficam assim por um longo, longo tempo.
+	
+	* Deixe-o em paz.
+	
+		Ele acena com a cabeça, demonstrando que entendeu, mas seu sorriso se transforma em uma expressão triste ao você se virar e ir embora.
+		
+
+=== dadMourning ==============================================
+	~if chara = _high_dad
+	// block any happier events while you're in mourning for something not caught above
+	~if status = mourning
+	~if repeat
+	
+	[if mem_dead_mom && story_main_starveDeath <= 4]
+		// I don't think this is possible but just in case
+		Seu pai está cuidando do jardim da sua mãe. Felizmente, a maioria das plantas terrestres, que são insubstituíveis, foram poupadas durante o ataque; você nem imagina o que ele faria se perdesse também essa parte da vida da sua mãe.
+		
+	[else]
+		Seu pai lhe dá um abraço. "Sinto muito que você esteja se sentindo triste, [Name]", ele diz. "As coisas logo começarão a melhorar."
+	[end]
+	
+
+=== dadMonth1 ==============================================
+	~if chara = high_dad
+	~if month == 10-quiet-1
+	// dys and anemone will appear after this, and dad will disappear
+	~set mem_week1dad
+	
+	~set bg = geoponics
+	~set left = dad
+	
+	[if mem_foodSaved]
+		"[Name]!" Seu pai lhe dá um abraço caloroso. "Estou tão feliz que você finalmente acordou. Bem-vindo a Vertumna!"
+		
+		Você percebe as pequenas pilhas de terra fresca ao redor dele, e as fileiras e fileiras de plantações que já começam a mostrar seus brotos saindo da terra.
+	
+	[else]
+		"[Name]!" Seu pai lhe dá um abraço forte e caloroso. "Estou tão feliz que você finalmente acordou. O médico Instance achou melhor mantê-lo dormindo enquanto seu cérebro se recuperava. Sua mãe e eu pensávamos que você poderia dormir o ano todo, meu pequeno e adorável sonolento!"
+		
+		Ele examina sua cabeça e parece aliviado. Estava claramente muito preocupado com você, mas disfarça isso com piadas e sorrisos.
+	[end]
+	
+	* "Tem algo de _diferente_!"
+		~if mem_foodSaved
+		
+		"_Tudo_ é diferente em Vertumna!", ele sorri abertamente, gesticulando ao seu redor.
+		
+		"Com exceção do solo, que trouxemos da Terra", ele aponta para o campo de plantações. "E é uma boa coisa, porque o solo daqui seria muito difícil para cultivar milho ou arroz."
+		
+		-
+		
+		"Mas quem sabe, talvez um dia estejamos comendo culturas estranhas, de _outros planetas_. " Ele move os dedos em sua direção. "Espero que elas não... causem coceira!"
+		
+		Você solta uma risadinha quando ele entra para te provocar com cócegas.
+		
+		** Que fofo, você ama o seu pai!
+			> continue2
+		
+		** Ele _ainda_ é tão constrangedor!
+			> continue2
+		
+	* Que fofo, você ama o seu pai!
+		~if !mem_foodSaved
+		> continue1
+	
+	* Ele é tão constrangedor!
+		~if !mem_foodSaved
+		> continue1
+	
+	*= continue1
+		
+		~set bg = colony
+		~set right = dad
+		
+		"Bem-vindos à Vertumna!", ele diz, gesticulando ao redor de vocês.
+		
+		Você nunca viu o Stratospheric por fora, a não ser em fotos. A nave foi separada em duas partes, e componentes foram removidos para construir outros edifícios e uma grande parede que cerca toda a colônia.
+		
+		A vegetação exuberante, quase selvagem, se estende até a própria parede. Apenas as estufas geodésicas se projetam para além dela, pontilhando a encosta da colina.
+		
+		** "É lindo!"
+			"Fico feliz que você concorde", ele diz. "Sua mãe e eu... estamos esperando há muito tempo para ver grama e árvores novamente. Mesmo que elas _sejam_ roxas!"
+			
+			> continue2
+		
+		** "Como você conseguiu fazer isso tão rápido?"
+			"Você está dormindo há semanas, minha querida berinjela", ele diz. "E essas estufas geodésicas quase se constroem sozinhas."
+		
+			"Mas algumas dessas soluções são apenas rápidas e temporárias", ele admite. "Continuaremos a crescer e a aprimorar as coisas. Um dia, nossa pequena colônia será tão grande quanto uma cidade inteira!"
+			
+			> continue2
+			
+		** "O que há além das paredes?"
+			~set mem_dadNothingDangerous
+			
+			"Ah, não se preocupe com isso, minha querida berinjela", ele diz. "Não há nada que possa te machucar. Nós só não queremos que você se perca nesse mundo tão grande."
+			
+			> continue2
+		
+	*= continue2
+	
+		"Ah, antes que eu me esqueça...", ele tira um pacote da bolsa e entrega para você. Você pisca e o observa fixamente, sem entender.
+		
+		"Você não sabe que dia é hoje?", ele pergunta.
+		
+		Você realmente não precisa. Apenas lembre-o de que você estava dormindo na enfermaria.
+		
+		-
+		
+		"Feliz aniversário!", ele grita, abraçando você calorosamente.
+		
+		Já é o seu aniversário? Você sente uma sensação vertiginosa de déjà vu.
+			
+		Você observa atentamente o pacote embrulhado. Você... sabe exatamente o que há dentro. Você se _lembra_ disso. Não, você _sonhou_ com esse pacote, há alguns anos, no navio. Dentro, haverá uma pequena medalha em forma de sol, feita à mão pelo seu pai.
+		
+		** Abra a embalagem.
+			~set card = sunMedallion
+			~set bg = hidden_geoponics_blur
+			~set charas = none
+			~set midright = medallion
+		
+			_Como... como você soube disso?_ É exatamente como você imaginou. Como você _sonhou_.
+			
+			Uma sensação de pânico começa a subir pela sua garganta. Sua mão treme. _Mas... como...?_
+			
+			-
+			~set bg = colony
+			~set right = dad
+			
+			Seu pai percebe. "Você está bem, [Name]?"
+			
+			Ele bate os dedos. "O Dr. Instance não deveria ter te deixado sair tão cedo. Às vezes, esses medicamentos para dormir demoram para fazer efeito. Eles podem fazer você se sentir estranho por algumas horas."
+			
+			Você acena com a cabeça. Talvez... talvez seja só isso.
+			
+			-
+			
+			[if mem_foodSaved]
+				"Estou sempre aqui se você precisar de mim, tudo bem, pequena?"
+			[else]
+				Alguém grita o nome do seu pai.
+			
+				"Escute, sinto muito, [Name]", ele diz, "mas preciso voltar ao trabalho. Houve um acidente quando pousamos e..."
+				
+				Ele se interrompe. "Não se preocupe. Nós vamos resolver isso, você, eu e sua mãe."
+			[end]
+		
+			>continue3
+			
+		** Diga a ele que você sabe o que está envolvido.
+			~set card = sunMedallion
+		
+			Você descreve a medalha, e seu pai _resmunga_ enquanto entrega o pacote para você.
+			
+			"Ah, quem estragou a surpresa? Foi o Seeq? Aposto que foi ele, eles odeiam diversão." Ele sorri e acrescenta: "Não digam a eles que eu disse isso."
+			
+			-
+			
+			[if mem_foodSaved]
+				"Estou sempre aqui se você precisar de mim, tudo bem, pequena?"
+			[else]
+				Você começa a explicar que ninguém te avisou, mas alguém grita o nome do seu pai.
+				
+				"Escute, sinto muito, [Name]", ele diz, "mas preciso voltar ao trabalho. Houve um acidente quando pousamos e..."
+				
+				Ele se interrompe. "Não se preocupe. Nós vamos resolver isso, você, eu e sua mãe."
+			[end]
+			
+			>continue3
+			
+		** Não abra a embalagem.
+		
+			Você diz a ele que vai abrir depois, quando a mãe também puder estar presente. A verdade é que... você está com medo de olhar para dentro.
+			
+			[if mem_foodSaved]
+				"Sinto muito que minha esposa e eu estejamos tão ocupados", respondeu seu pai, franzindo a testa. "Houve um acidente quando pousamos, e..."
+				
+				Ele se interrompe. "Mas não se preocupe, vamos resolver isso."
+			[end]
+			
+			>continue3
+			
+	*= continue3
+	
+		// after talking to dad some jobs are unlocked
+		~set mem_job_relaxLounge = true
+		~set mem_job_studyBiology = true
+		// ~set mem_job_studyPhysics = true not yet
+		~set mem_job_studyWriting = true
+	
+		"O Professor Hal espera você nas aulas, se você estiver se sentindo bem", diz seu pai, apontando para a ala de Engenharia, localizada na parte traseira do navio. Em seguida, ele aponta para as grandes portas por onde vocês entraram antes. "Ou você pode descansar em nossos aposentos até se sentir melhor."
+		
+		"Nós conversamos mais tarde, hoje à noite", ele diz, e então beija o topo da sua cabeça e bagunça o seu cabelo. "Tenha um aniversário maravilhoso, [Name]. Eu te amo."
+		
+		** "Eu também te amo, pai!"
+			~call tutorial(doors)
+		
+		** Dê a ele um sinal de aprovação.
+			~call tutorial(doors)
+		
+		
+=== dadIntro ==============================================
+	~if chara = high_dad
+	// week 2 or 3 of the game, you already talked to him in dadMonth1
+	~if age <= 10
+	~if season = quiet
+	~if week > 10-quiet-1
+	
+	~set bg = geoponics
+	~set left = dad
+	
+	"Olá, meu pequeno batata!", seu pai exclama, sorrindo calorosamente. "O que você andou fazendo hoje?"
+		
+	* "Só relaxando com meus amigos."
+	
+		"O Cal é um bom menino", ele diz. "E vocês viram a Anemone? Ela tem estado perto da base militar, praticando esportes. Acho que ela passou todos os dias ao ar livre desde que chegamos."
+		
+		Ele solta uma risada. "Acho que é o que acontece quando você tem tantos irmãos que consegue montar seu próprio time de esportes."
+		
+		> outside
+
+	* "Vou ficar em casa. Está muito frio lá fora!"
+	
+		"Ah, isso não é nada! Na Terra, pode fazer um frio de rachar, seu nariz pode até congelar. Vinte, trinta graus abaixo de zero! Isso aqui mal é um friozinho."
+		
+		"Fomos muito mimados pelo clima perfeitamente controlado do Stratospheric, mas isso não era natural."
+		
+		-
+
+		Ele respira fundo. "É assim que as pessoas deveriam viver – em contato com a natureza! Aproveitando as estações do ano!"
+		
+		Você o olha com desconfiança, franzindo a testa, e cruza os braços para se aquecer.
+		
+		Seu pai ri. "Você vai se acostumar, garoto."
+	
+	* "Brincar ao ar livre."
+	
+		=outside
+		
+		Ele respira profundamente e olha lentamente ao redor. "Vertumna é magnífica, não é?"
+		
+		Você acena com a cabeça.
+		
+		"As estações!" ele grita, abrindo os braços. "Eu perdi as estações!"
+		
+		-
+		
+		"De volta à Terra, a temperatura ficou muito, muito mais baixa. E a neve não era nem de perto tão bonita quanto a nossa neve cintilante."
+		
+		Ele suspira, esticando-se. "Vocês vão ver quando chegar a estação da poeira: ambos os sóis estarão altos no céu e fará um calor _real_. Vocês vão ver!"
+		
+		
+=== dadPollen ==============================================
+	~if chara = dad
+	~if age <= 12
+	~if season = pollen
+	~if !mem_dead_mom
+	
+	~set bg = garden
+	~set midright = dad_angry
+	~set speaker = dad
+	
+	Você encontra seu pai ajustando um sistema de irrigação automático no jardim de flores da sua mãe. Ele está tendo um acesso de espirros, com os olhos lacrimejantes e vermelhos.
+	
+	Você está alarmada – nunca o tinha visto parecer tão _doente_ antes. As pessoas raramente ficavam doentes na Stratosfera, exceto, às vezes, quando as salas de gravidade zero causavam náuseas.
+	
+	-
+	
+	"Não se preocupe, meu pequeno broto," ele diz, com uma voz nasal. "Eu vou ficar bem. É só essa polen que está me causando um leve desconforto na cabeça."
+	
+	[if mem_perk = immunity]
+		"_Você_ não terá que se preocupar com os resfriados, pelo menos. Seu sistema imunológico aprimorado é muito melhor do que o do seu _pai_."
+	[end]
+	
+	Ele limpa o nariz com um lenço e olha ao redor. Em qualquer direção que se olhe, o ar é denso e rosado, devido à grande quantidade de pólen suspensa no ar.
+
+	"Na Terra," seu pai diz a você, "nós costumávamos chamar isso de 'febre do feno'."
+	
+	-
+	
+	~set left = mom
+	~set speaker = mom
+	
+	"Apesar de não ter nada a ver com feno...", sua mãe interrompe, carregando um grande buquê de flores. "As flores nativas parecem estar em plena floração nesta época do ano." Ela cheira profundamente as flores. "E elas têm um cheiro _fantástico_!"
+	
+	Seu pai sorri gentilmente e concorda que elas são realmente bonitas. Em seguida, ele assoa o nariz bem alto.
+	
+	* Cheire as flores com cuidado.
+	
+		Eles têm um cheiro agradável e _parecem_ inofensivos.
+	
+	* Diga a eles que você tem medo do pólen.
+		~set skill_rebellion--
+		~set speaker = mom
+		
+		Sua mãe suspira. "[Name], a vida em Vertumna será muito difícil se você se deixar ser dominada pelo medo de tudo..."
+		
+		-
+		
+		~set midright = dad
+		~set speaker = dad
+		
+		Seu pai interrompe: "Está tudo bem, querido(a). É assim que as plantas se reproduzem! O pólen pode irritar seus olhos, mas você vai ficar bem."
+		
+		[if hog_numLives >= 2]
+			Você quer contar a eles mais coisas, sobre a sensação ruim que você sente no estômago quando olha para aquela tonalidade rosada, mas não consegue expressar isso em palavras.
+		[end]
+		
+	*= end
+		~set midright = dad_sad
+		~set speaker = dad
+		
+		Os olhos do seu pai parecem tão tristes, mas talvez seja apenas por causa das alergias. "Olá, [Name], sei que as últimas semanas foram muito difíceis para você. Talvez este seja um bom momento para relaxar e ficar por perto, na ala de acomodações."
+		
+		[if month == 10-pollen-1]
+			"Minha tia Seedent me contou que haverá uma surpresa especial no refeitório esta tarde!"
+		[end]
+
+
+=== dadDust ==============================================
+	~if chara = dad
+	~if age <= 12
+	~if season = dust
+	~if month = dust-1 // before vertumnalia at the end of dust-1
+	~if !mem_dead_mom
+	
+	~set bg = geoponics
+	~set effect = heathaze
+	
+	A estação da Poeira é um período extremamente seco e quente. Ambos os sóis estão no auge, aquecendo a densa floresta de Vertumna, que normalmente é exuberante. Se houver alguma brisa, ela será quente e, como você já imaginou, _cheia de poeira_.
+	
+	Seus pais acordam todos os dias antes do amanhecer, o que é muito cedo para o seu gosto. Geralmente, eles já saíram de casa quando você acorda e voltam depois que você adormece, então, se você quer vê-los, precisa visitá-los no trabalho.
+	
+	-
+	
+	~set bg = garden
+	~set midright = dad
+	
+	"Bom dia, meu querido!" seu pai o cumprimenta com entusiasmo. "Você veio ver a colheita? Sua mãe e eu estamos colhendo produtos diretamente da terra de Vertumno esta semana!"
+	
+	* "Com certeza, isso parece ótimo!"
+	
+		Ele te mostra as fileiras de milho e feijão plantados diretamente na terra. Todos parecem um pouco amarelados e desgrenhados, não exatamente como você esperava, mas seu pai aponta com entusiasmo os vegetais que estão prontos para a colheita.
+		
+		-
+		
+		"Não se esqueça", ele diz, "que o festival de Vertumnalia está chegando. Haverá um concurso de talentos e uma feira de ciências. Tenho certeza de que você está ansioso para participar, [Name]!"
+	
+	* "Não exatamente..."
+		~set skill_rebellion++
+	
+		"Bem, se isso não te interessar", ele diz com um sorriso, "na próxima semana será o festival de Vertumnalia. Haverá um concurso de talentos e uma feira de ciências. Tenho certeza de que você está ansioso para participar, [Name]!"
+		
+		"Talvez você possa ganhar o prêmio de melhor expressão de desgosto!"
+	
+	* "Eu só sinto falta de vocês, de mim e da minha mãe!"
+		~set midright = dad_sad
+	
+		"Ah, querida," ele suspira, ajoelhando-se para te olhar. "Sinto muito..."
+		
+		"Que tal minha mãe e eu tirarmos o dia de folga e passarmos um tempo juntos em família?"
+		
+		** "Eu gostaria disso."
+			~set bg = colony_wet
+			~set midleft = dad
+			~set midright = mom
+			
+			Como prometido, seus pais saem do trabalho mais cedo e passam o dia com você. Eles te levam para uma longa caminhada ao longo das muralhas da colônia e fazem um piquenique com uma vista da floresta de “mushtree” que se estende além.
+			
+			-
+			
+			~set bg = quarters
+			
+			Em seguida, você volta para a sala de estar para jogar um jogo do Virtspace, um jogo antigo em que os três jogam como ratos e precisam construir coisas para resolver quebra-cabeças juntos.
+			
+			-
+			
+			~set bg = bedroom
+			~set skill_stress - 20
+			
+			Naquela noite, quando seus pais te colocam na cama, você pensa que aquele deve ter sido o melhor dia que você teve em muito tempo.
+		
+		** "Não, o seu trabalho é mais importante."
+			~set midleft = dad
+		
+			Seu pai lhe dá um longo abraço. "Obrigado por entender, meu querido. Teremos mais tempo para ficar juntos quando resolvermos as coisas aqui, eu prometo."
+		
+			"Ah, e não se esqueça," ele acrescenta enquanto você está indo embora, "na próxima semana é o festival de Vertumnalia. Haverá um concurso de talentos e uma feira de ciências. Tenho certeza de que você vai adorar!"
+
+	
+=== dadShimmer13 ==============================================
+	~if chara = high_dad
+	~if month == 13-pollen
+	~if mem_quest_shimmer
+	
+	~set bg = geoponics
+	~set effect = pollen
+	~set left = dad
+
+	Seu pai estava com bastante coriza e espirros esta manhã.
+	
+	Ele teve uma crise de saúde por volta desta época no ano passado, então você tem se sentido ansiosa em relação à saúde dele... especialmente agora, com o retorno da polinização.
+	
+	Ele está trabalhando arduamente nos campos, com o respirador pendurado no pescoço, resmungando enquanto carrega terra para um carrinho de mão. Ao vê-lo se aproximando, ele se levanta, tossindo um pouco enquanto estica as costas. "Olá, garoto! O que te traz por aqui?"
+	
+	* "Pai, você precisa usar seu respirador."
+	
+		Seu pai faz gestos com a mão, como se estivesse falando bobagens. "Eu sim! Eu _faço_! Não me olhe assim. Eu só estou respirando um pouco de ar fresco. É difícil respirar com essa coisa na cabeça!"
+		
+		[if !mem_beansNever]
+			"Estou correndo para plantar essas sementes de ervilha", ele continua. "Estamos preparados para ter uma colheita _excelente_ a tempo do festival de Vertumnalia."
+		[end]
+		
+		> continue
+		
+	* "Trabalhando arduamente, ou trabalhando de forma superficial?"
+	
+		Seu pai ri. "Você pegou essa de mim? Essa frase soa como se eu tivesse dito."
+		
+		[if !mem_beansNever]
+			"Só estou plantando esses feijõezinhos mágicos", ele continua. "Estamos prontos para ter uma _ótima_ colheita a tempo do Vertumnália."
+		[end]
+		
+		> continue
+		
+	*= continue
+	
+		Ele se apoia na pá, colocando um pé atrás do outro e balançando para frente e para trás. "A verdade é que tenho trabalhado como um louco. Adoraria sair daqui por um tempo."
+	
+		[if mem_job_survey >= 2]
+			"Ei, você passa bastante tempo lá fora, não é, meu pequeno explorador!", ele continua, com um sorriso. "Quer dar uma volta comigo? Me mostre os arredores?"
+		[else]
+			"Ei, que tal você e eu darmos uma pequena caminhada?", ele diz, animando-se. "Eu sei que você também não sai muito dos muros, mas poderíamos fazer uma caminhada na natureza! Eu estudo todas as plantas que os coletores trazem, mas eu nunca realmente _vi_ elas na natureza."
+		[end]
+		
+		** "O quê? De jeito nenhum, é perigoso lá fora."
+		
+			"Bobagem", seu pai diz, soltando uma gargalhada. "As pessoas vão para lá o tempo todo! Vamos ficar perto da colônia, não se preocupe."
+			
+			>! continue2
+			
+		** "_Você_ quer sair?"
+		
+			"Claro!", diz seu pai. "As pessoas podem querer experimentar coisas novas, certo?"
+			
+			>! continue2
+			
+		** "Parece ótimo!"
+		
+			"Incrível!" exclamou seu pai. "Eu sabia que você entenderia o que eu estava tentando dizer."
+			
+			>!  continue2
+			
+	*= continue2
+	
+		"Sua mãe não entende a atração disso", ele continua, levantando a pá e colocando-a no ombro, enquanto se move com cuidado para fora dos campos arados. "Ela gosta do que ela pode controlar, sabe? Mas existe um mundo inteiro lá fora, e eu quero ir explorar..."
+		
+		-
+		
+		Ele para e se curva, tomado repentinamente por uma crise de tosse que o impede de falar. Ele tenta algumas vezes recuperar o fôlego, mas a cada tentativa, a tosse só piora.
+		
+		O pólen rosa no ar gira e se agita ao seu redor, envolvendo ambos.
+	
+		** "Talvez você devesse ficar dentro de casa."
+			~set left = dad_sad
+		
+			"Ah", seu pai tosse, "você é igual à Instance, aquela pessoa antiquada! Eu... _cof, cof_... lembro de quando éramos mais jovens; ela sempre andava por aí, metendo o nariz na vida dos outros. Ela sempre acha que sabe o que é melhor para as pessoas."
+			
+			Apesar de suas palavras corajosas, ele precisa se segurar em você para manter o equilíbrio enquanto recupera o fôlego.
+			
+			-
+			~set left = dad
+			
+			"Certo... talvez agora não seja o melhor momento... o melhor momento", ele ofega, finalmente colocando de volta o aparelho respiratório. "Mas! Você e eu! Temos um compromisso com o mundo exterior, garoto! Eu vou remarcar!"
+			
+		** "Uma caminhada fará bem a você!"
+			~set bg = nearby
+			~set midleft = dad
+		
+			Você e seu pai fazem o check-in nos portões para informar que vocês vão sair para uma caminhada, e então partem para a floresta próxima. Seu pai raramente sai dos muros, mas parece tão à vontade aqui! Ele está sempre apontando insetos e plantas estranhas.
+			
+			"Olha, [Name]!", ele te chama, e você se vira para vê-lo olhando através de dois buracos em uma folha enorme, como se estivesse usando uma máscara elaborada. "Eu sou uma quimera! Raaaaawr!"
+			
+			-
+			~set bg = nearby_close
+			~set midleft = dad
+				
+			Você explora as áreas mais remotas da região selvagem controlada pela colônia. O sol está começando a se pôr, e está ficando frio. Você está muito longe da segurança dos portões da colônia.
+			
+			"Ei, o que tem por aqui?", pergunta seu pai, adentrando a região mais selvagem.
+			
+			Este é um lugar onde você não deveria ir sozinho, mas... você está com seu pai, então... provavelmente está tudo bem?
+			
+			*** "Vamos dar uma olhada!"
+				~set skill_rebellion++
+			
+				Você e seu pai começam a abrir caminho pela vegetação densa, mas vocês não conseguem avançar muito antes que uma mensagem importante interrompa a conexão dos seus dispositivos holográficos.
+			
+				> utopia
+				
+			*** "Nós deveríamos voltar para casa."
+				~set skill_rebellion--
+				
+				"Ah, estraga-prazeres", seu pai diz, fazendo beicinho. Ei, espere... _quem_ deveria ser o adulto aqui?!
+				
+				Ele se vira e começa a avançar com dificuldade pela densa vegetação. "Eu só quero ir um pouco mais! Eu volto para vocês mais tarde!"
+				
+				Você está prestes a protestar quando uma mensagem prioritária interrompe a exibição do seu dispositivo holográfico.
+				
+				> utopia
+				
+			***= utopia
+				~set bg = expeditions
+				~set effect = holopalm
+				~set midright = utopia
+				
+				É a Utopia, da Expeditions. Ela é a pessoa com quem você falou antes.
+				
+				"Gerânio, você está bem? Nosso sistema de posicionamento holográfico o colocou muito longe da colônia. Você precisa de ajuda?"
+				
+				-
+				
+				~set bg = nearby_close
+				~set midleft = dad
+				
+				"Não, não, estamos bem, obrigado, Utopia", responde seu pai. Utopia lhe dá as instruções para retornar à colônia e se despede, e seu pai lhe dá um sorriso largo, como se vocês dois estivessem envolvidos em algo juntos.
+				
+				"Pegos!", ele diz, descendo a encosta em sua direção. "Tudo bem, vamos voltar. Acredito que a Big Expeditions não quer que saibamos a verdade!"
+				
+				A verdade sobre _o quê_, pai?!
+				
+				-
+				~set effect = screenshake
+				
+				Você está voltando para casa quando seu pai tem outra crise de tosse forte e convulsiva. Você está preocupado que ele possa desmaiar novamente e que você terá que carregá-lo de volta pelo resto do caminho, mas ele consegue controlar a crise.
+
+				Toda a floresta fica completamente silenciosa por alguns minutos, assustada com a tosse forte e perturbadora dele.
+				
+	*= end
+		
+		"Ah, não!", ele diz, com os olhos vermelhos e lacrimejantes por causa da irritação. "Mal posso esperar até que a empresa Instance encontre um tratamento para essa tal de 'Shimmer'. Ela disse que talvez no próximo ano... ou talvez no ano seguinte. Eu vou ser o primeiro da fila, pode apostar."
+		
+		
+=== dadShimmer14 ==============================================
+	~if chara = high_dad
+	~if month == 14-pollen
+	~if mem_quest_shimmer
+	
+	~set bg = geoponics
+	~set charas = none
+	
+	É possível ouvir o pai espirrando daqui até o departamento de Engenharia. É um espirro explosivo, como se ele estivesse tentando afastar predadores.
+	
+	-
+	~set left = dad
+	
+	Ele está limpando o nariz com um lenço manchado de um rosa brilhante, enquanto você se aproxima. Ultimamente, ele também está coberto por uma fina camada de pólen rosa que gruda nele por onde ele passa. Você continua a remover o brilho das coisas em seus aposentos.
+	
+	-
+	
+	Ele te abraça e então retira o pólen do seu ombro, rindo de forma um pouco tímida.
+	
+	[if mem_starveWarn || mem_starve]
+		Você não o ouviu rir muito ultimamente. Ele tem trabalhado arduamente para melhorar o abastecimento de alimentos da colônia. Ele também está apresentando sinais de desnutrição, embora sua mãe esteja em situação ainda pior. Você está preocupada com ambos.
+	[end]
+	
+	A pele do seu pai está um pouco brilhante em algumas áreas. Ele percebe que você está olhando e esfrega as mãos nos braços. Uma poeira cintilante sai dele em pequenas nuvens, brilhando à luz. "Ah, sim, esse é um novo sintoma", ele diz. "Parece inofensivo, no entanto."
+	
+	* "Você deve ficar dentro de casa."
+		
+		Seu pai ri. "Você e sua mãe! Dois grãos de soja no mesmo vagem. Ela disse a mesma coisa."
+		
+		Você espera que ele entre em contato para dar alguma explicação sobre o motivo pelo qual ele não está ouvindo _ambos_. Ele não faz isso. Ele simplesmente volta a se concentrar no seu trabalho.
+		
+		> continue
+		
+	* "Você deve verificar a instância do Engenheiro-Chefe!"
+	
+		Seu pai acena para você. "Eu vou, eu vou", ele diz, tentando acalmá-la. "Mas ela está tão ocupada quanto nós ultimamente. Não adianta incomodá-la."
+		
+		Ele flexiona os músculos. Ele é bastante forte, embora não se compare à sua mãe. "E eu estou indo muito bem! De verdade!"
+		
+		> continue
+		
+	* "Você deveria estar usando sua máscara!"
+		
+		"E esconder essa linda carinha?", seu pai ri, esfregando o nariz. "Principalmente agora que ela está tão radiante?"
+		
+		Ele faz uma grande demonstração, revirando os bolsos. "Hum... Acho que devo ter deixado meu respirador de volta na estufa."
+		
+		Ah, droga! Por que ele não consegue se cuidar sozinho!
+		
+		> continue
+		
+	* "Mantenha-se seguro, pai."
+		
+		"Não se preocupe comigo, garoto", ele diz, dando um empurrão amigável com o cotovelo. "_Você_ fique seguro por aí. Correndo por todo o planeta, se metendo em confusão!"
+		
+		Ele suspira. "Queria que fosse eu!"
+		
+		> continue
+		
+	*= continue
+		
+		Seu pai espirra. "Nossa! Sinto como se alguém tivesse colocado um pedaço inteiro de algo dentro do meu nariz", ele diz. "É como se eu pudesse enfiar um palito ali e... _ploft!_ Suco fresco!"
+		
+		** "Eca! Pai! Que nojo!"
+
+			Ele apenas sorri. "O quê! É verdade!"
+			
+			[if mem_starveWarn || mem_starve]
+				Você acompanha o olhar dele até os campos e as terras que se estendem além do portão. "Será que os coletores poderiam usar uma mão extra?", ele pensa consigo mesmo. "Sim... talvez eu vá me juntar a eles lá amanhã."
+				
+				Nenhum dos seus pais está cuidando adequadamente de si mesmo. Eles estão muito estressados por causa da má colheita e da escassez de alimentos. Eles tentam não deixar que você perceba, mas... você consegue notar. Talvez seu pai esteja certo... uma pequena doença sazonal não se compara ao perigo de ficar sem comida.
+			[else]
+				Você acompanha o olhar dele até os campos e as terras que se estendem além do portão. Ele permanece olhando por um longo tempo, absorto em seus pensamentos. "Talvez eu dê uma caminhada mais tarde", ele pondera.
+			[end]
+			
+			
+=== dadShimmer15 ==============================================
+	~if chara = high_dad
+	~if month == 15-pollen
+	~if mem_quest_shimmer
+	
+	~set bg = bedroom
+	
+	Como em todas as estações de polinização, seu pai sente os sintomas da alergia.
+	
+	A polinização está muito forte este ano, com densas e pesadas nuvens de pólen rosa. Até seus olhos estão um pouco irritados, e seu pai não é o único colono passando a semana na cama. Você pode ouvir outras pessoas espirrando enquanto caminha pelos alojamentos, levando a ele uma sopa quente.
+	
+	-
+	~set left = dad_sad
+	
+	"Obrigado, filho," seu pai diz, com a voz rouca. Pelo menos, ele está sentado na cama agora.
+	
+	[if mem_dead_mom]
+		"Sua mãe nunca ficou doente, nunca", recorda seu pai. "Não tenho certeza se ela faltou um único dia de trabalho desde o dia em que chegamos até o dia em que..."
+		
+		Ele para e suspira. "Sinto falta da sua mãe."
+	[end]
+	
+	-
+	
+	"Eu queria que a Dra. Instance já tivesse encontrado uma cura", ele resmunga, a mão tremendo enquanto ele levanta a colher. "Três anos se passaram, e tudo o que ela sugere é repouso e líquidos. Qual a utilidade de toda a pesquisa dela se ela não consegue resolver minha dor de cabeça?"
+	
+	Seu pai deve estar se sentindo muito mal; ele nunca reclama de nada. Você verifica a temperatura dele com seu dispositivo portátil, então diminui as luzes e leva uma compressa fria para a testa dele.
+	
+	-
+	~set effect = dim
+	
+	Ele tem uma camada pegajosa rosa brilhante ao redor dos lábios, que parece rachada e nojenta, então você a limpa. O brilho está _em todo_ o seu corpo, como se estivesse saindo dos poros dele. Ele parece iridescente na luz fraca que entra pela janela, filtrada pelo pólen.
+	
+	"Ei, você se importaria de abrir a janela um pouco? Para entrar um pouco de ar fresco? Está cheirando a doente aqui", ele resmunga, empurrando a sopa para longe e se virando na cama.
+	
+	* Abra a janela um pouco.
+	
+		O pólen já está presente em todos os lugares, imagino. É bom garantir uma boa circulação de ar aqui dentro. Tenho quase certeza de que aprendi sobre a teoria do miasma na aula.
+		
+		Seu pai, com os olhos já fechados, respira profundamente e adormece com um sorriso nos lábios.
+		
+	* Não abra a janela.
+	
+		O pólen pode já estar presente em todos os lugares, mas não há razão para piorar a situação. Você finge abrir a janela para ele, e quando você olha de novo, ele já está dormindo novamente.
+		
+	*= end
+		~set effect = none
+		~set charas = none
+		
+		A pior parte da névoa de pólen diminui em alguns dias, e seu pai começa a parecer um pouco melhor. Ele volta ao trabalho, o que é bom, porque há muito a ser feito para reconstruir a colônia e colocar os sistemas hidropônicos da Heliopause em funcionamento.
+		
+		Mesmo semanas depois, você ainda está limpando a poeira brilhante que se espalhou por todos os cantos. Aquela sujeira vai para _todo_ lugar.
+			
+		
+=== dadShimmerSaved ==============================================
+	~if chara = high_dad
+	~if season == pollen
+	~if mem_shimmerCure
+	
+	"Olá, meu pequeno tomate!"
+	
+	A voz do seu pai ecoa pelos campos, forte e saudável. Você não consegue sentir vergonha... especialmente durante a época da polinização. A lembrança dele lutando para respirar ainda está tão presente em sua mente.
+	
+	-
+	
+	"Você vai vir dar uma olhada no seu velho?", ele te provoca. Ele respira fundo, segura a respiração e a solta confortavelmente. "Estou ótimo! Sem congestão, sem espirros, e _definitivamente_ não quero fazer uma caminhada fora daqui."
+	
+	-
+	
+	~set card = dad
+	
+	Seu pai te abraça com força, bagunçando seus cabelos. Ele cheira a sol, terra e suor, e você nunca se sentiu tão feliz em sentir esse cheiro. Ele está _vivo_.
+	
+	"Estou orgulhoso de você", ele disse, em tom suave. "Você é capaz de realizar milagres, garoto."
+	
+	
+	=== dadTendAnimalsUnlock ==============================================
+	~if chara = dad
+	// if your dad survives the shimmer he can shortcut-unlock tendAnimals job for you
+	~if story_dadShimmerSaved
+	~if mem_work_geoponics >= 5
+	// can also be unlocked by catching a bristleslug or floatcow (forage) or unisaur (hunt)
+	~if mem_job_tendAnimals = false
+	
+	"Que bom te ver! Era exatamente você que eu esperava encontrar."
+	
+	Seu pai se aproxima com um sorriso radiante. "Ei, você quer sujar as mãos? Quer dizer, _sujar ainda mais_? As equipes de pesquisa estão trazendo muitos animais que estamos tentando domesticar, e poderíamos usar sua ajuda."
+	
+	-
+	
+	"Você já sabe como usar uma pá, então imaginei que não se importaria de passar de vez em quando e ajudar o seu pai", ele disse, apontando para os cercados dos animais. "O Cal também está ajudando, então você terá um amigo para trabalhar com você."
+	
+	"E, se você estiver acompanhando as equipes de pesquisa, fique atento para encontrar mais animais que possam ser trazidos para casa!"
+	
+	* "Com certeza!"
+		~set mem_job_tendAnimals = true
+		
+		Seu pai sorri. "Ótimo! Até lá!"
+		
+	* "Escravizar animais? De jeito nenhum!"
+		Seu pai faz uma expressão de desaprovação. "Não é _escravidão_, [Name]. Os humanos vivem ao lado dos animais há milênios... nós oferecemos abrigo, comida e cuidados veterinários a eles, e em troca, eles nos fornecem alimentos deliciosos! É ótimo para todos, especialmente para os animais. É por isso que temos cachorros!"
+		
+		Você o olha fixamente, sem entender nada. Você _nunca_ teve um cachorro.
+		
+		-
+		~set mem_job_tendAnimals = true
+		
+		"Você não precisa fazer isso se realmente se sentir muito a respeito," ele continua. "Mas, se você mudar de ideia, eu poderia precisar da sua ajuda."
+	
+	
+=== dadArgueSorry ==============================================
+	~if chara = high_dad
+	~if story_main_birthday13 < 2
+	~if !mem_foodSaved
+	
+	~set bg = greenhouse
+	~set left = dad
+
+	Você encontra seu pai analisando algumas amostras de plantas. Ao te ver, ele coloca os tubos de ensaio de lado e te dá um grande abraço.
+	
+	"Ei, garoto(a)!" ele exclama, e então se ajoelha para olhar nos seus olhos. "Eu estava pensando. Quero dizer que sinto muito que minha esposa e eu estávamos discutindo no seu aniversário."
+	
+	"Nós discordamos às vezes, como acontece em qualquer relacionamento, mas é injusto que você tenha tido que ver como o molho de soja é produzido."
+	
+	* "Tudo bem."
+	
+		Ele coloca a mão no seu ombro. "Obrigado por dizer isso. Você é um ótimo garoto."
+		
+		> continue
+		
+	* "Eu fiquei muito chateado(a)..."
+		~ifd skill_persuasion >= 10
+		~set skill_kudos + 3
+		~set left = dad_sad
+		
+		O rosto do seu pai se entristece. "Eu sei. Sinto muito, querido(a). Aqui, ouvi dizer que a loja está aberta agora; vá comprar um doce ou algo assim, por minha conta."
+		
+		> continue
+	
+	*= continue
+	
+		"Eu e sua mãe conversamos sobre isso", ele continua. "Estamos ambos nos dedicando ao máximo à fazenda neste momento, e isso está nos deixando um pouco irritados. Você não precisa se preocupar com isso, tudo bem?"
+		
+		Ele te abraça com força. "Se você quiser se juntar à equipe de exploração de Utopia... apenas tome cuidado. Lá fora, é perigoso."
+	
+	
+=== dadHelios ==============================================
+	~if chara = dad
+	~if mem_newShip
+	~if age == 15
+	~if season != glow
+	~if !mem_main_newShip_noListen
+	
+	~set bg = geoponics
+	~setif !mem_dead_mom ? left = mom_angry
+	~set right = dad_sad
+	~setif !mem_dead_mom ? speaker = mom
+	
+	[if !mem_dead_mom]
+		Você ouve seus pais murmurando sobre o novo governador e as pessoas de Heliopause. Sua mãe parece estar aborrecida. A palavra “_fascistas_” chama sua atenção.
+		
+		Esta pode ser a sua oportunidade de fazer algumas das perguntas mais importantes que você sempre teve...
+	[else]
+		Você ouve seu pai conversando com um dos outros cultivadores. Parece que ele está chateado com algo relacionado ao novo Governador e a pessoas da região da Heliopausa. 
+		
+		Quando a outra mulher sair, você terá a oportunidade de fazer algumas das perguntas importantes que você vinha pensando em fazer...
+	[end]
+	
+	* "Quem _são_ aquelas pessoas novas?"
+		> continue
+	
+	* "O governador Lum é, de alguma forma, um policial espacial?"
+		> continue
+	
+	* "Por que o Helios sabia sobre a minha mãe?"
+		> continue
+	
+	* "Por que você simplesmente permitiu que eles tomassem o controle?"
+		> continue
+	
+	* Não se preocupe, eles não vão te contar de qualquer maneira.
+		~if hog_dadHelios
+		~if !mem_dead_mom
+		// end
+	
+	* Não se preocupe, de qualquer forma, ele não vai te contar.
+		~if hog_dadHelios
+		~if mem_dead_mom
+		// end
+	
+	* Não, não há perguntas urgentes aqui.
+		~if !hog_dadHelios
+		// end
+	
+	*= continue
+		~setif !mem_dead_mom ? left = mom
+		~set right = dad
+		~set speaker = dad
+		~set hog_dadHelios
+		
+		Seu pai parece surpreso e tenta esboçar um sorriso amigável. "Hum, você nos ouviu, né, garoto?"
+		
+		[if !mem_dead_mom]
+			Sua mãe lança-lhe um olhar de advertência discreto.
+		[end]
+		
+		-
+		
+		"Escute, [Name]", ele hesita, e olha ao redor nervosamente, como se estivesse com medo de que você estivesse sendo observado. "Você simplesmente vai ter que confiar em nós, adultos, nessa situação. Existem coisas que você ainda é muito jovem para entender..."
+		
+		** "Eu _não_ sou muito jovem!"
+			~set skill_rebellion++
+			~set right = dad_sad
+			
+			[if !mem_dead_mom]
+				Sua mãe fica tensa, mas seu pai faz um gesto para acalmá-la.
+				
+				"Eu também pensava assim sobre mim mesmo, certa vez", ele disse, com um tom sério. "Eu estava enganado."
+			[else]
+				"Eu também já pensei assim sobre mim mesmo," seu pai diz, com um tom sério. "Eu estava enganado."
+			[end]
+			
+			> continue2
+		
+		** "Tudo bem, acho que sim."
+			~set skill_rebellion--
+			
+			> continue2
+			
+	*= continue2
+		~set right = dad
+		
+		"Os habitantes de Helios vieram para cá, assim como nós, em busca de uma vida melhor", ele me diz. "Alguns deles tinham outros motivos, mas agora que estão aqui, precisamos aprender a trabalhar juntos."
+		
+		"Quando minha mãe e eu éramos jovens, aqui na Terra, aprendemos uma lição difícil." Ele oferece um sorriso amargo. "Aprendemos _muitas_ lições difíceis."
+		
+		-
+		
+		"Uma delas é que é mais seguro ser liderado por uma única pessoa, mesmo que perigosa, do que ser atacado por um exército delas."
+		
+		Ele permite que isso seja absorvido.
+		
+		"Outra coisa é que, às vezes, quando os adultos dizem para você não se preocupar, você deveria ouvi-los. Aproveite a sua juventude." Ele gesticula em direção à Heliopause. "Vá conhecer alguns desses jovens. Tenho certeza de que você vai descobrir que eles são muito parecidos com você."
+		
+		-
+		~set charas = none
+		
+		[if !mem_dead_mom]
+			Antes que você possa dizer mais uma palavra, eles são chamados de volta para o trabalho. Ainda há muito a ser feito para reconstruir as fazendas e as estufas de cultivo vertical, e você pode ver pessoas da Helio ajudando seus pais. Talvez eles não sejam tão ruins assim...
+		[else]
+			Antes que você possa dizer mais uma palavra, seu pai é chamado de volta para o trabalho. Ainda há muito a ser feito para reconstruir as fazendas e as estufas de cultivo hidropônico, e você pode ver pessoas da Helio ajudando-o. Talvez eles não sejam tão ruins assim...
+		[end]
+
+	
+=== dadStress ==============================================
+	~if chara = dad
+	~if age <= 13
+	~if skill_stress >= 75
+	
+	~set midleft = dad_sad
+	
+	"Você parece um pouco cansada, minha pequena vaga-lume", seu pai diz, com uma expressão preocupada. "Sabe, apesar do que sua mãe possa dizer, _existe_ sim algo como 'demais trabalho'!"
+	
+	"Talvez um pouco de descanso e relaxamento no lounge ajude a recarregar essas células solares, o que você acha?"
+	
+	* "Talvez eu só precise de um abraço."
+		~set midleft = dad
+		~set skill_rebellion--
+		~set skill_stress - 5
+		
+		Seu pai abre os braços. "Então, entre aqui, meu querido!"
+		
+		Depois de um longo abraço, você se sente um pouco melhor. Seu pai dá abraços incríveis.
+	
+	* "Estou bem, obrigado(a)."
+		~set midleft = dad
+	
+		Seu pai sorri com condescendência. "Hum, sei bem como é esse tipo de pressão", ele diz. "Você e sua mãe são iguais... nunca admitem que estão passando por dificuldades."
+		
+		Ele coloca a mão no seu ombro. "Eu só me preocupo com você, garoto. Cuide-se."
+	
+	* "Eu vou dormir quando eu morrer!"
+		~set midleft = dad
+		~set skill_rebellion++
+		
+		Seu pai ri da sua audácia, mas então ele suspira e balança a cabeça. "A _buzzberry_ não caiu longe da videira", ele diz. "Você e sua mãe são a mesma coisa."
+		
+		"Só me prometa que você vai fazer uma pausa _antes_ que a situação chegue a esse ponto, tudo bem?"
+	
+
+=== dadRepeat ==============================================
+	~if chara = low_dad
+	~if repeat
+	
+	[if season == glow]
+		// only in newship
+		
+		Você vê seu pai parado, com os olhos fechados e a cabeça inclinada para ouvir. "Olá, querido," ele diz, reconhecendo você apenas pelo som de seus passos. "Você já prestou atenção no planeta durante o período de floração? É diferente."
+		
+		Ele abre os olhos. "É como um zumbido", ele continua. "Talvez seja das plantas. Ou, quem sabe, do buraco de minhoca?"
+
+	[else if mem_starve]
+		
+		[if random!]
+			Seu pai parece um pouco abatido. Ele já não tinha muito peso, então as restrições estão afetando-o mais do que a maioria das pessoas.
+			
+			Ele continua trabalhando arduamente. Nada impede seu pai de realizar o que precisa ser feito.
+			
+		[else]
+			Seu pai discretamente tira uma barra de proteína de soja amassada do bolso. "Aqui, pegue isso", ele diz. "Eu não terminei de comer no almoço e não estou com fome."
+			
+			Você sabe que isso é mentira, mas mesmo assim você come. Você está com tanta fome.
+			
+		[else]
+			Seu pai lhe entrega uma cantimplora cheia. "Aqui", ele diz. "Você precisa se manter hidratado e descansado se não estiver comendo o suficiente."
+			
+		[else if !mem_beansNever]
+			Você vê seu pai examinando cuidadosamente algumas amostras de plantas. "Não devia ter perdido meu tempo com essas sementes...", ele resmunga. "Eu tinha certeza... Eu as verifiquei _repetidamente_..."
+			
+			Ele suspira e esfrega o rosto. "Já é tarde demais."
+		
+		[end]
+			
+		
+	[else if mem_dead_mom && story_main_starveDeath < 6]
+	
+		[if random!]
+			Seu pai está realizando alguns trabalhos de manutenção no jardim particular da sua mãe. "Não acredito que ela plantou algumas espécies nativas aqui", ele diz, limpando o rosto com o dorso do pulso. "Nós costumávamos discutir _todo_ o tempo sobre o desperdício de recursos da Geoponics com essas plantas. Mas olhe, aqui..."
+			
+			Ele mostra onde algumas trepadeiras verdes estão crescendo, subindo pela mesma estrutura de suporte onde também está uma planta de bobberfruit. "Até ela começou a se interessar."
+			
+		[else]
+			Seu pai está muito ocupado. Agora que ele é o Chefe de Cultivo, há muito trabalho a ser feito para se recuperar da fome. Você o vê em meio a um grupo de agrônomos, dando instruções e parecendo desconfortável.
+			
+			Que pena do seu pai. Ele nunca quis ser responsável por nada... ele sempre contou com sua mãe para isso.
+			
+		[end]
+			
+	[else if age == 15]
+	
+		[if random!]
+			Seu pai está trabalhando arduamente na reconstrução das estufas. Há muito trabalho de replantio a ser feito, além da instalação do sistema hidropônico que veio do novo navio. É quase como era no primeiro ano depois que vocês chegaram.
+			
+		[else]
+			"Olá, filhote!", seu pai o cumprimenta. "Temos muito trabalho pela frente para colocar este guarda-chuva voador de volta em funcionamento. Mas sempre tenho tempo para você."
+			
+			Ele ri e passa a mão no rosto. "Ninguém da Helio entende nada sobre como plantar coisas na terra. Mas eles estão tentando."
+			
+		[else]
+			Seu pai está em uma conversa animada com algumas pessoas que parecem funcionários do novo navio. Você chega a tempo de ouvir ele dizer: "Eles não são _alienígenas_, são _gado_. Eu deveria saber, afinal, eu lido com uma quantidade enorme deles...-"
+			
+			Ele te vê e sorri. "Com licença, pessoal, meu filho está aqui. Teremos que continuar isso mais tarde."
+			
+			Ele coloca o braço em volta dos seus ombros e te leva embora. "Obrigado, garoto. Você apareceu bem a tempo."
+			
+		[else]
+			Você vê seu pai comendo uma porção de soja. "Sabe, essas barras de soja do novo navio são bem gostosas", ele diz. "Eu sei que é basicamente a mesma coisa que temos aqui, mas o sabor é diferente."
+			
+			Ele examina a barra com um olhar crítico. "Provavelmente, algum tipo de impressão química única proveniente da impressora molecular da cozinha."
+			
+		[end]
+		
+	[else if season == pollen && !mem_shimmerCure]
+	
+		[if random!]
+			Seu pai espirra e limpa o nariz com um lenço. "Ufa, essa polen...", ele diz, com a voz embargada pela congestão. "Um dia, vou me acostumar com isso."
+			
+		[else]
+			Você vê seu pai olhando com saudade para a floresta. "Você já parou para pensar no que pode existir lá?", ele reflete. "Poderia haver qualquer coisa. Nós nem sequer sabemos."
+			
+			Ele suspira e se apoia na sua enxada. "E eu estou preso aqui... apenas movendo terra."
+			
+		[else]
+			Seu pai fica radiante quando te vê. "Ora, ora, se não é a minha amora preferida!", ele diz, com a voz rouca. "Estou feliz que você não esteja tão mal quanto seu pai. Essa polinização não é brincadeira."
+			
+		[else]
+			Você vê seu pai fazendo uma pausa dentro das cúpulas de cultivo hidropônico. Ele toma um grande gole de sua cantimplora e, em seguida, despeja o restante sobre o rosto. "Ufa!", ele exclama. "Queria poder tirar meus olhos das órbitas, lavá-los e colocá-los de volta."
+			
+			Ele ri da sua expressão. "Muito forte? Demais? Desculpe, garoto. Essa polen é simplesmente _irritante_."
+			
+		[end]
+			
+	[else]
+
+		[if random!]
+			Seu pai não tem tempo para conversar, mas ele acena para você.
+			
+		[else]
+			Seu pai respira fundo. "Ah! Isso é viver de verdade!" ele diz, grandiosamente. "Às vezes acordo pensando que ainda estamos viajando pelo espaço no Strato, e fico _tão_ animado quando lembro que estamos aqui! Em um planeta real!"
+			
+			Ele lhe dá um tapa nas costas. "Nunca dê isso como garantido, garoto!"	
+			
+		[else]
+			Você vê seu pai deitado na grama macia, olhando para o céu. Ele move a mão rapidamente, como se fosse uma nave espacial, e então olha para você com um sorriso sonhador. "Ei, filho," ele diz. "Às vezes, não consigo acreditar que estamos de volta à Terra. Depois de vinte anos no espaço, ainda não parece real."
+			
+		[else]
+			"Olá, sunberry!" seu pai cumprimenta. "Trabalhando duro, ou malhando?"
+			
+			Ele ri e bagunça seu cabelo.
+
+		[else]
+			Seu pai está examinando alguns relatórios em seu dispositivo eletrônico. "Ah, olá, pequeno broto", ele diz, distraído. "Você sabia que as plantas de watato são parentes das flores de sniffblossom? Nunca teria imaginado..."
+			
+			Ele para o que está fazendo e sorri. "Em que posso ajudar?"
+			
+		[else]
+			Seu pai está coberto de terra marrom e escura. Raramente você o viu tão feliz. "Olá, seu pequeno!", ele diz, franzindo o nariz para você em vez de acenar. "Veio ajudar o seu velho? Eu poderia usar uma ajuda."
+			
+		[else]
+			Você vê seu pai fazendo uma pausa na sombra das cúpulas da Geoponics. "Ah, olá", ele diz, acenando de forma relaxada. "É importante fazer pausas. Não se esqueça de cuidar de si mesmo, tudo bem?"
+			
+		[else]
+			Seu pai tira uma flor do bolso e a entrega para você. "Uma flor para a minha pequena flor?"
+			
+			Ele coloca a planta atrás da sua orelha. "Estou quase cem por cento certo de que isso não é venenoso, mas me avise se você notar alguma erupção estranha ou qualquer outra coisa."
+			
+		[else if !mem_dead_mom]
+			"Se sua mãe já disse não, eu concordo com ela", diz seu pai, sem tirar os olhos do trabalho. "Eu sei que vocês dois discordam sobre algumas coisas, mas ela continua sendo sua mãe."
+			
+		[else if !mem_dead_mom]
+			Seu pai está observando sua mãe trabalhar. Dá para ver o amor nos olhos dele.
+			
+			"Sua mãe é uma mulher incrível", ele diz, com um olhar sonhador. "O verdadeiro amor é se lançar ao espaço com alguém e torcer pelo melhor para seus filhos."
+			
+			Eca, pai! Que nojo!
+			
+		[else if mem_dead_mom]
+			Você encontra seu pai no jardim da sua mãe. O jardim está bem cuidado desde a sua morte, e não apenas por ele: muitos “agricultores” que a ajudaram também contribuíram para isso.
+			
+			É bom que uma parte dela permaneça aqui, e que isso seja mantido vivo pelas pessoas que ela salvou ao se sacrificar.
+			
+			Seu pai enxuga os olhos ao te ver se aproximando. "Oi, filhote," ele diz, em tom suave. "Só estou visitando sua mãe. Você vai ficar um pouco?"
+			
+		[else]
+			Você vê seu pai jogando cartas com outros dois agrônomos. Você não reconhece o jogo, mas observa seu pai descartar suas cartas e gemer, depois tirar a camisa e jogá-la na mesa.
+			
+			"Estou literalmente perdendo tudo o que tenho aqui!", ele diz, e seus dois amigos caem na gargalhada. Seu pai enxuga os olhos, rindo, e então te vê. "Ah, olá, [Name]! Você precisa de alguma coisa?"
+
+		[else]
+			Seu pai está lendo um livro – um livro de verdade! – com as páginas marcadas e tudo, na sombra dos estufas. Ele pisca para você quando sua sombra cobre as páginas. "Ah, olá, pequeno!" ele ri. "Você precisa de alguma coisa?"
+			
+		[else if age == 12]
+			Seu pai está totalmente concentrado em seu trabalho: ele está analisando uma trepadeira vigorosa, com cachos de vagens que brilham levemente. Ele murmura, e depois faz anotações em seu dispositivo eletrônico.
+			
+			"Olha quem está aqui", ele diz, percebendo de repente que você está ali. "Eu encontrei uma planta... _muito_ interessante..."
+			
+		[else if age >= 14]
+			Seu pai está sentado em uma cerca, observando os piquetes onde os animais estão, e está mastigando um pedaço de grama. "Ah, oi, querido", ele diz, batendo na cerca ao lado dele. "Veio dar uma olhada nesses _alienígenas selvagens e perigosos?_"
+			
+			Você observa as vacas flutuantes balançarem pacificamente. De vez em quando, uma delas solta um jato de líquido e se eleva no ar. Seu pai ri toda vez. "Nojento", ele diz. "Mas acho que não é muito mais estranho do que quando costumávamos beber leite de vacas e cabras."
+			
+		[else if age < 15]
+			"Olá, meu filho," seu pai o cumprimenta. "Como estão indo suas aulas? Sei que é difícil ficar sentado em uma sala de aula quando há tanto para explorar, mas tudo na vida ficará mais fácil para você se você dedicar um tempo agora para aprender sobre muitas coisas."
+			
+			Ele ri. "Quem sabe? Talvez um dia você esteja dirigindo este lugar."
+			
+		[else if age == 16]
+			"Hum..." seu pai começa, de forma hesitante. "Então, essa é uma pergunta um pouco estranha. Alguém... já te explicou sobre... essas coisas, certo?"
+			
+			Ao ver sua expressão de confusão, ele cora, ficando vermelho na ponte do nariz. "Sabe, tipo..." Ele faz um gesto complicado com os dedos. "Polinização? Como os tomates nascem?"
+			
+			Chocado, você acena rapidamente com a cabeça. Ele suspira aliviado. "Ah, que bom", ele diz. "Não estava ansioso para isso."
+			
+		[else if age > 17]
+			"O Cal é um garoto muito prestativo, e ele tem um talento natural para lidar com plantas", diz seu pai, fazendo uma pausa para limpar a testa com o lenço. "Será que ele herdou isso de mim?"
+			
+			Ao ver sua expressão de choque, seu pai ri. "Estou apenas brincando! Tenho quase certeza de que a mãe dele não usou doação de óvulos. Se usou, ninguém me contou!"
+			
+		[else if mem_leader = player]
+		
+			Seu pai se vira rapidamente e diz: "Pare tudo, é o chefe!", e então ri. "Ei, meu pequeno... bom, não tão pequeno assim agora, né?"
+			
+			"O que você precisa, senhor?"
+		[else]
+			// all the pet-name greetings go here
+			
+			[if random!]
+				"Olá, batata!"
+			[else]
+				"Hoje você está radiante, meu pequeno tomate!"
+			[else]
+				"Olá, meu pequeno tomate verde, tudo bem?"
+			[else]
+				"Olá, minha pequena berinjela engraçada!"
+			[else]
+				"O que é 'shining sunberry'?"
+			[else]
+				"Boa tarde, que o seu dia seja brilhante!"
+			[else]
+				"Olá, querida!"
+			[else]
+				"Olá, poeira estelar."
+			[else]
+				"Olá, minha adorável frutinha!"
+			[else]
+				"Ora, ora, se não é o famoso mandrágoras."
+			[else]
+				"Bom dia, petúnia."
+			[else]
+				"O que você está aprontando, minha pimentinha?"
+			[else]
+				"Como vai, meu amigo peculiar?"
+			[else]
+				"Olá, minha querida solanácea!"
+			[else]
+				"E aí, meu pequeno tomate?"
+			[else]
+				"Quem poderia ser, senão a minha própria pequena berinjela?"
+			[else]
+				"Bom dia, pulgão-farinhento!"
+			[end]
+		
+		[else if mem_second_geoponics = player]
+		
+			Seu pai lhe dá um tapinha nas costas. "Ora, ora, se não é o nosso Segundo Cultivador", ele diz, com orgulho. "O que vamos fazer hoje, número dois?"
+		
+		[else if mem_work_lookoutDuty >= 5 || mem_work_guardDuty >= 5]
+			"Você tem treinado muito com os jogadores da defesa", seu pai diz, parecendo incomodado. "Sabe... sua mãe era assim também, quando tinha a sua idade. Isso... a mudou."
+			
+			Ele bate na sua omoplate com a mão. "Não vou te dizer o que fazer, garoto", ele diz, "mas fico feliz que ela tenha conseguido sair daquela vida quando saiu."
+			
+		[else if season == pollen && mem_shimmerCure]
+			Seu pai respira fundo, prende a respiração e a solta novamente. "Nunca imaginei que conseguiria respirar durante a sessão," ele diz, com admiração. "O 'Instance' é realmente um milagre. E você também, garoto. Sem você, não sei como eu sobreviveria?"
+			
+		[else if mem_shimmerCure]
+			"Ei, olha só, meu pequeno gênio!", seu pai exclama, abaixando-se para beijar o topo da sua cabeça. "O salvador da colônia! O que você precisa, meu amor?"
+			
+		[else if season == dust]
+			"Ei, garoto," seu pai diz, jogando uma cantimplora em seu peito. "Eu preciso continuar te alimentando, como uma planta? Porque eu vou. Beba isso, ou você vai murchar como uma uva passa!"
+			
+		[else if season == wet]
+			Seu pai está completamente encharcado por causa das chuvas da estação, lá fora, nos campos, longe de qualquer abrigo. "Olá, meu querido!" ele o cumprimenta. "Está molhado o suficiente para você?"
+			
+		[else if mem_war]
+			"Não gosto muito dessa _guerra_", diz seu pai, com a voz carregada de desdém. "Eu achava que tínhamos deixado a Terra para nos afastarmos desse tipo de mentalidade. E então, de repente, um monte de soldados aparecem e voltamos à estaca zero?"
+			
+			Ele balança a cabeça. "Não gosto disso, nem um pouco."
+			
+		[else if call_dating]
+		
+			[if mem_date_sym]
+				Você não pode contar para o seu pai que está namorando um alienígena, mesmo que... você _realmente_ queira. Você acha que ele ficaria surpreso, mas que te apoiaria, como sempre. Ele só quer que você seja feliz.
+				
+				A Sym te faz feliz, mesmo quando as coisas estão tão complicadas no momento.			
+					
+			[else if mem_date_dys && mem_dysLeft]
+				// your dad has nothing interesting to say here
+				
+				"Olá, minha pequena e esperançosa!" seu pai o cumprimenta. "Andando bem, sem aprontar?"
+				
+			[else]
+			
+				[if random!]
+					"Olá, querido(a)!" seu pai diz, colocando o braço sobre seus ombros. "E aí, como estão as coisas com [=call_whodate()]? Sei que você já está numa fase em que não quer contar nada para o seu velho, mas espero que saiba que pode sempre vir conversar comigo sobre qualquer coisa."
+					
+				[else if mem_date_cal]
+					"Ah, olá, querido(a). O seu pai estava me contando tudo sobre você", diz seu pai, com um sorriso travesso. "Aparentemente, você é 'engraçado(a), gentil, atencioso(a) e _incrivelmente_ bonito(a)."
+					
+					Ele bate nas suas costas. "Eu disse a ele, claro que você é; você é _meu_ [criança|filha|filho]. O fruto da _buzberry_ _não_ cai longe da árvore."
+					
+					
+				[else if mem_date_nomi]
+					"Como estão você e a Nomi?", pergunta seu pai, levantando os olhos da bancada. "Para ser sincero, eu não os conheço muito bem. Eles parecem... animados."
+					
+				[else if mem_date_vace]
+					Seu pai o cumprimenta com um sorriso enquanto levanta os olhos da bancada. "Olá, garoto!", ele diz. "Um rapaz passou por aqui mais cedo, procurando por você. Ele parece ser um sujeito forte, não é?"
+					
+					Ele olha para seu trabalho. "Sua mãe também gostava de caras durões, quando tinha a sua idade. Eu sei que é divertido se sentir legal e adulto, mas... tome cuidado. Pessoas assim são imprevisíveis."				
+					
+				[else if mem_date_tammy]
+					Seu pai lhe cumprimenta com um sorriso enquanto levanta os olhos de sua bancada de trabalho. "Olá, querido!", ele diz. "A Tammy e o bebê vieram aqui mais cedo, procurando por você. Ela parecia estar carregando biscoitos."
+					
+					Ele se recosta na cadeira, soltando um suspiro de satisfação. "Queria que alguém trouxesse biscoitos para mim..."
+					
+					
+				[else if mem_date_tang]
+					Seu pai lhe cumprimenta com um sorriso enquanto levanta os olhos de sua bancada de trabalho. "Olá, querido!", ele diz. "Está relaxando? É importante descansar o suficiente, e eu _não_ estou falando apenas de ficar navegando pelos arquivos holográficos e conversando nas redes sociais."
+					
+					Ele balança a cabeça com um sorriso. "Entre você e a Tangent... incrível. São as duas pessoas que trabalham mais arduamente na colônia."
+					
+				[else if mem_date_marz]
+					[if mem_leader = marz]
+						Seu pai lhe cumprimenta com um sorriso enquanto levanta os olhos da bancada de trabalho. "Olá, querido!", ele diz. "A governadora Marz esteve aqui mais cedo, procurando por você. Você está em _apuros_? Ela detesta vir para esta parte da colônia."
+						
+						Ele ri e volta ao trabalho. "Tenho certeza de que você vai descobrir. Ela disse para entrar em contato com ela quando tiver um momento."
+					[else]
+						Seu pai lhe cumprimenta com um sorriso enquanto levanta os olhos de sua bancada de trabalho. "Olá, querido!", ele diz. "A Marz passou por aqui mais cedo, procurando por você. Mas ela não ficou muito tempo."
+						
+						Ele ri e volta ao trabalho. "Aparentemente, lama e mau cheiro não são muito a praia dela, né? Ela deve ter realmente querido encontrá-lo."
+					[end]
+				
+				[else if mem_date_rex]
+					Seu pai o cumprimenta com um sorriso enquanto levanta os olhos da bancada. "Olá, querido!", ele diz. "O Rex passou por aqui mais cedo, procurando por você. Depois, ele me ajudou a organizar algumas coisas e saiu com uma encomenda que eu precisava entregar. Ele é... uma pessoa prestativa, não é?"
+					
+					Ele sorri enquanto volta ao trabalho. "Eu gosto dele. Ele é um bom garoto."
+					
+				[else if mem_date_anemone]
+					Seu pai lhe cumprimenta com um sorriso enquanto levanta os olhos da bancada. "Olá, querido!", ele diz. "A Anemone esteve por aqui mais cedo, procurando por você. Não entendi bem o motivo, mas ela foi embora rapidamente."
+					
+					Ele franze a testa ao voltar ao trabalho. "Não concordo muito com essa pressão que vocês, crianças, estão sofrendo", ele diz. "Eu sei que pode haver uma guerra ou algo assim, mas ainda assim, isso está errado. Sua mãe era assim quando tinha a sua idade, e isso... a mudou."
+					
+				[else if mem_date_dys]
+					Seu pai lhe cumprimenta com um sorriso enquanto levanta os olhos de sua bancada de trabalho. "Olá, querido!", ele diz. "O Dys esteve aqui mais cedo, procurando por você. Quase não o reconheci, ele é tão discreto."
+					
+					Ele sorri com carinho enquanto volta ao trabalho. "Ele adora falar sobre plantas nativas. Queria ter conseguido convencê-lo a ajudar aqui no laboratório."
+					
+				[end]
+			
+			[end]
+			
+		[end]
+		
+	[end]
+	
+	* Ajude-o com os animais.
+		~ifd skill_animals >= 20
+		~if mem_dadUnlock == 0 && !mem_newShip
+		~set mem_dadUnlock = 1
+		~set card = floatcow
+		~set mem_xeno_floatcow++
+		
+		Seu pai está trabalhando com as bóias flutuantes. Uma delas está doente e não está produzindo urina suficiente para servir de lastro, e está constantemente tentando se soltar e flutuar. Seu pai está construindo um dispositivo de fixação para que ele possa prendê-la até que ela se recupere.
+		
+		-
+		~set charas = none
+		~set left = floatcow
+		~set skill_animals++
+		
+		Você segura a guia, sentindo-se como uma criança com um balão. Um balão grande, peludo e que solta gases. Ele olha para você com olhos calmos e fixos. Você consegue ver seu próprio reflexo neles.
+		
+		Estranho. Legal!
+		
+	* Ajude-o com os animais.
+		~ifd skill_animals >= 40
+		~if mem_dadUnlock == 1 || mem_dadUnlock == 0 && mem_newShip
+		~set mem_dadUnlock = 2
+		~set card = helpAnimal // Helping an Animal
+		
+		Seu pai está ajudando duas criaturas semelhantes a lesmas que se enroscaram uma na outra, enquanto...
+		
+		...bem, talvez eles estivessem lutando. Seu pai não quer entrar em detalhes.
+		
+		-
+		~set skill_animals++
+		
+		Ele levanta o espécime maior, e você separa cuidadosamente os espinhos afiados de ambos, tomando cuidado para não se machucar.
+		
+		Dez minutos depois, eles voltaram a começar.
+		
+		Seu pai encolhe os ombros. "Acho que o coração quer o que quer."
+		
+	* Ajude-o com os animais.
+		~ifd skill_animals >= 80
+		~if mem_dadUnlock == 2
+		~set mem_dadUnlock = 3
+		~set card = animalTest // Testing on Animals
+		~set charas = none
+		~set right = dad
+		~set left = trippet
+		
+		Seu pai está realizando algum tipo de teste nos _trippets_. Ele está tocando diferentes acordes e tentando ver se eles possuem _linguagem_ ou se estão apenas emitindo sons instintivos de animais. Você o ajuda segurando objetos aleatórios e tentando determinar se seus sons correspondem a alguma compreensão do que eles estão vendo.
+		
+		-
+		~set skill_animals++
+		
+		"Eles estão dizendo ou _eliminar todos os humanos_ ou _esporte com macarrão linguini_", seu pai diz, olhando para a tela do seu dispositivo holográfico. "Eu simplesmente não tenho certeza."
+	
+	* Concluído.
+		// get out of here

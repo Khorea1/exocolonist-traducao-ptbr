@@ -1,0 +1,3055 @@
+
+/******************************************************************************* }*/
+/** Marz - High Priority *********************************************************/
+/******************************************************************************* {*/
+
+	
+=== marzRebuilding ==============================================
+	~if chara = _high_marz
+	~if mem_rebuilding
+	~if repeat
+	
+	~set bg = destroyed
+	~set left = marz_angry
+	
+	[if random]
+		"Este planeta... miserável", resmunga Marz, observando os destroços da nave Stratosférica. "Aquela era _a minha_ nave!"
+	[else]
+		"Meus pais têm trabalhado _incessantemente_ para tentar consertar o Strato", diz Marz, com um tom de superioridade. "O que _você_ tem feito, [Name]?"
+	[else]
+		Marz cruza os braços e faz beicinho. "Qual é o _propósito_ de ter todos esses 'Kudos' se eu não posso realmente usá-los para, por exemplo, comprar coisas que precisamos? Ei! Não é como se eu pudesse pedir mais suprimentos por correio através do buraco de minhoca!"
+	[else]
+		Marz examina suas unhas. "O quê? Eu? Estou supervisionando. É um trabalho muito importante."
+	[end]
+	
+	
+=== marzTammyDead ==============================================
+	~if chara = high_marz
+	~if mem_dead_tammy
+	~if story_main_tammyDie <= 2
+	
+	~set midleft = marz // marz is never sad
+	
+	~set mem_quest_marzFetch = false
+	
+	Marz está olhando para o vazio, com uma expressão séria. Ela nem percebe quando você se aproxima dela, e mal reage quando você a cumprimenta.
+	
+	-
+	
+	"Estou... pensando na Tammy", ela diz em voz baixa. "Ela costumava sentar ali, na encosta, naquele lugar ensolarado. Todas as manhãs, ela simplesmente ficava sentada ali por horas, aproveitando o sol, sem fazer nada. Apenas sendo feliz."
+	
+	Você olha para baixo, em direção à área próxima à entrada dos alojamentos. Você consegue imaginá-la ali, trabalhando em algum pequeno projeto artesanal, murmurando para si mesma.
+		
+	* "Eu também sinto a falta dela."
+		> continue
+	
+	* "Ela era muito gentil com todos."
+		> continue
+	
+	*= continue
+		
+		"E agora ela está morta", diz Marz, fazendo uma careta. "Como é que isso pode ser justo? De todas as pessoas... por que tinha que ser a _minha_ amiga?"
+		
+		Você não tem a resposta. Você nunca ouviu Marz chamar Tammy de amiga antes... mas, claro, ela era. Tammy era a irmã mais nova que todos protegiam, mesmo sendo mais velha do que a maioria de vocês.
+		
+		** ...
+			~if !mem_job_delivery
+			~set mem_deliveryUnlock
+			
+			Marz bate a língua. "Ah, sim... O administrador Seeq está procurando por você. Acho que eles precisam de alguém para fazer entregas."
+			
+			Ela acena vagamente em direção à porta atrás dela, distraída por seus pensamentos.
+			
+	
+=== marzTammyDeadRepeat ==============================================
+	~if chara = _high_marz
+	~if mem_dead_tammy
+	~if story_marzTammyDead < 1
+	~if repeat
+	
+	~set midleft = marz // marz is never sad
+	
+	// blocks happier events while marz mourns tammy's death
+
+	[if random]
+		É possível perceber que Marz ainda está abalada pela morte de Tammy. Ela não quer falar sobre isso, ou... sobre qualquer coisa, na verdade.
+		
+		Talvez seja melhor deixar Marz em paz.
+	[else]
+		Marz brinca com sua pulseira: contas azuis grandes e irregulares, amarradas com um fio. Parece algo que a Tammy poderia ter feito, antes...
+		
+		...bem. _Antes_.
+		
+		Marz não quer conversar com você.
+	[end]
+	
+	
+=== marzMourning ==============================================
+	~if chara = _high_marz
+	// block any happier events while you're in mourning for something not caught above
+	~if status = mourning
+	~if repeat
+	
+	[if mem_dead_dad && story_main_shimmerEnd <= 2]
+		Marz se aproxima e lhe dá um beijo em cada bochecha. "Sinto muito pela sua perda", ela diz, mantendo uma certa distância.
+		
+		[if love_marz < 50]
+			"Se houver algo em que eu possa ajudar, por favor, não hesite em me perguntar", ela continua. "Faria o possível e o impossível por você, querida. Quer dizer, metaforicamente. Você entende."
+		[end]
+		
+	[else if mem_dead_mom && story_main_starveDeath <= 4]
+		Marz segura as duas mãos de vocês e olha para vocês com um olhar compreensivo. "O sacrifício da sua mãe não será em vão", ela diz, de forma estranhamente formal, como se tivesse ouvido isso em algum vídeo antigo.
+		
+	[else]
+		Marz lhe dedica um sorriso compreensivo, mas distraído.
+		
+	[end]
+	
+	
+=== marzDeliveryUnlockStart ==============================================
+	~if chara = high_marz
+	~if age <= 11
+	~if !mem_dead_tammy
+	
+	// doubles as Marz's intro
+	~set bg = colony
+	~set left = marz
+	
+	Um apito agudo interrompe seus pensamentos.
+	
+	"Ei! [Name]!" Marz chama você. "Venha cá, tenho um trabalho para você."
+	
+	-
+	
+	[if season = quiet]
+		Você se aproxima de Marz, que está se protegendo da neve sob a parte saliente do navio. "Está tão horrível aqui", ela reclama. "Essa neve suja vai estragar minhas roupas! Pelo menos no navio tínhamos controle de temperatura, que horror."
+	[elseif season = pollen]
+		Você se aproxima de Marz, que está abanando-se na sombra da nave. "Está tão desagradável aqui", ela reclama. "Tanta poeira, que nojo! Pelo menos na nave tínhamos controle de temperatura, que horror."
+	[else if season = wet]
+		Você se aproxima de Marz, que está se abrigando da chuva sob a parte saliente do navio. "Está tão molhado aqui", ela reclama. "Pelo menos no navio tínhamos controle de temperatura, que horror."
+	[else]
+		Você se aproxima de Marz, que está abanando-se na sombra do navio. "Está tão quente aqui", ela reclama. "Pelo menos no navio tínhamos ar condicionado, que horror."
+	[end]
+		
+	"A Tammy fez alguns doces de soja para mim, mas _não_ tem como eu sair para lá com essa... _condição climática_," ela continua. "Já que você gosta de correr por aí, você poderia buscá-los para mim?"
+	
+	* "Ok!"
+		~set mem_quest_marzFetch = start
+		~set left = marz_happy
+		
+		[if season = pollen]
+			"Que bom!" Marz bate palmas. "Eu a vi com o Cal mais cedo. _Finalmente_, ele conseguiu convencê-la a sair da nave e ir _para o exterior_. Tenho certeza de que ela está apavorada."
+		[else]
+			"Ótimo!" Marz bate palmas. "Ela provavelmente está logo abaixo, perto dos nossos alojamentos."
+			
+			Marz suspira. "Ela está com medo de se afastar mais do que alguns passos da porta. Tudo o que ela quer é se esconder dentro de casa e fazer doces."
+		[end]
+		
+	* "Conquiste-os você mesmo."
+		~set mem_deliveryUnlock
+		~set left = marz_angry
+		
+		Marz suspira e revira os olhos. "Ah, nem sei por que perguntei."
+		
+		"Se você _realmente_ quiser ser útil, vá conversar com a Administradora Seeq", ela disse, gesticulando para a porta do Comando atrás dela. "Eles estão procurando pessoas para trabalhar na área de logística, e eu, sinceramente, _não_. Estou muito ocupada."
+		
+		"Estou muito ocupado(a) _buscando meus próprios doces de soja_."
+		
+		
+=== marzDeliveryUnlockEnd ==============================================
+	~if chara = high_marz
+	~if mem_quest_marzFetch != false // either true/started or done
+	~if !mem_dead_tammy
+	~if repeat
+	
+	~set left = marz
+	
+	Marz estende a mão, esperando. _Entregue aqui._
+	
+	* "Eu ainda não os tenho."
+		~if mem_quest_marzFetch != done
+		
+		"Então, o que você está fazendo aqui?", repreende Marz. "Ela está logo ali, na parte de baixo da colina, na outra extremidade do navio."
+		
+		Marz aponta para Tammy, que está olhando para o céu, alheia ao que está acontecendo.
+		
+	* "Aqui está!"
+		~if mem_quest_marzFetch == done
+		~set skill_rebellion--
+		~set left = marz_happy
+		
+		Você entrega a caixa de doces de soja com um sorriso.
+		
+		Marz pega o objeto e solta uma risadinha. "Você é um ótimo companheiro, fazendo tudo o que eu digo!"
+		
+		-
+		
+		Ela abre a caixa e entrega um doce de soja para você. "É uma gorjeta," ela diz. "Ah, e o Administrador Seeq está procurando alguém para fazer entregas para o depósito," ela continua. "Eu não quero fazer isso... porque, sabe, correr por aí? Nem pensar."
+		
+		"Simplesmente vá por ali," ela disse, gesticulando para a porta atrás dela, "e diga a eles que eu os indiquei."
+		
+		>! done
+		
+	* "Eu os comi."
+		~if mem_quest_marzFetch == done
+		~set skill_rebellion++
+		~set skill_toughness++
+		~set left = marz_angry
+		~set card = atethem
+		
+		"Você fez _o quê_?!" Marz grita. "Aqueles eram _meus_! A Tammy fez eles _para mim_!"
+		
+		Ela cruza os braços e suspira, olhando para você. "Eu _sabia_ que você não seria bom em entregas", ela diz. "É o que eu disse ao Administrador Seeq."
+		
+		-
+		~set left = marz
+		
+		Marz gesticula em direção à porta atrás dela. "Acho que eles ainda estão contratando entregadores, se você quiser me compensar", ela diz. "Diga para a Seeq que fui eu quem te indiquei."
+		
+		"Só tente não comer a sua _próxima_ entrega, seu idiota."
+		
+		>! done
+		
+	* "Eu quero metade."
+		~if mem_quest_marzFetch == done
+		~ifd skill_persuasion >= 5
+		
+		~set left = marz_angry
+		~set card = sharing
+		
+		A audácia! Ela te encara com um olhar desafiador, e você retribui o olhar, demonstrando sua própria ousadia.
+		
+		"Ah, que chato. Tudo bem, está bem", ela finalmente cede, com um pequeno sorriso. "Você _trouxe_ eles, afinal."
+		
+		-
+		~set left = marz
+		~set love_marz++
+		
+		Você dividiu a caixa de doces de soja com a Marz e sentou-se para comer alguns com ela. Estão deliciosos!
+		
+		"A Tammy é uma boa confeiteira", suspira Marz. "Mas eu gostaria que ela não tivesse tanto medo de tudo que está acontecendo aqui. Sim, o clima é horrível, mas não é _perigoso_."
+		
+		-
+		
+		"Ah, certo. A administradora Seeq está procurando alguém para fazer entregas para o depósito", ela diz. "Eu não quero fazer isso... porque, sabe, correr por aí? Nem pensar."
+		
+		"Simplesmente vá por ali," ela disse, gesticulando para a porta atrás dela, "e diga a eles que eu os indiquei."
+		
+		>! done
+		
+	* "Se você quer, tem que pagar."
+		~if mem_quest_marzFetch == done
+		~ifd skill_persuasion >= 10
+		
+		~set left = marz_angry
+		~set card = social2
+		
+		Marz te olha com desaprovação. "Isso é extorsão", ela reclama. "Você não aprendeu nada na aula de História da Terra? Foi por causa de pessoas gananciosas como você que tivemos que deixar a Terra."
+		
+		Você tem quase certeza de que isso não é o que você aprendeu sobre ativismo trabalhista.
+		
+		-
+		~set left = marz
+		~set skill_kudos + 10
+		~set love_marz++
+		
+		"Tudo bem", resmunga Marz. "Mas só porque eu _posso_ pagar. Vocês sabem, não é certo me intimidar só porque eu tenho tantos 'Kudos'."
+		
+		Você entrega os doces de soja e Marz transfere o valor com um sorriso discreto. Parece que ela aprecia o fato de você ter pedido o pagamento.
+		
+		-
+		
+		"A Seeq está procurando pessoas para fazer entregas", ela disse, gesticulando para o depósito atrás dela. "Considerando que tudo o que _você_ se importa são os elogios, você é perfeito para a vaga."
+		
+		"Apenas diga a eles que fui eu quem o(a) indiquei!"
+		
+		>! done
+		
+	*= done
+		~set mem_quest_marzFetch = false
+		~set mem_deliveryUnlock
+	
+	
+=== marzDeliveryUnlockOlder ==============================================
+	~if chara = marz
+	~if age > 11
+	~if !mem_deliveryUnlock
+	
+	~set left = marz
+	
+	Marz apita alto para chamar sua atenção do outro lado do pátio. "[Name]! Venha cá! Tenho um trabalho para você."
+	
+	Você se aproxima, e ela coloca a mão no seu ombro com uma expressão séria. "Eu _não_ vou mais entregar encomendas por toda essa colônia idiota", ela diz.
+	
+	-
+	~set mem_deliveryUnlock
+	
+	"O administrador da Seeq disse que eu _tenho_ que fazer as entregas para o depósito, a menos que eu encontre outra pessoa para fazer isso. Então, parabéns! Essa pessoa é você."
+	
+	Você começa a protestar, mas ela simplesmente lhe dá um tapinha reconfortante. "Bobagem, [Name], você vai se sair muito bem. É só passar pelo setor de Recursos Humanos e se candidatar à vaga. Vai ser fácil."
+	
+	
+=== marzBffs ==============================================
+	~if chara = high_marz
+	// did it happen during the most recent random event (1 month ago?)
+	// or did it somehow happen this month (0) eg due to debugging
+	~if story_main_bffsStart < 2  // must have happened (won't match -1)
+	~if mem_bff = null
+	~if repeat
+	
+	~set left = marz
+	
+	[if first]
+		É evidente que Marz está esperando que alguém a convide para ser sua melhor amiga, mas ela está tentando manter a calma, demonstrando ao mesmo tempo expectativa e indiferença.
+		
+		Ela está batendo o pé enquanto olha ao redor, meio distraída, sem prestar atenção em nada em particular.
+	[else]
+		Marz continua batendo o pé, enquanto olha ao redor de forma distraída, sem prestar atenção em nada em particular.
+	[end]
+	
+	* "Queremos ser melhores amigos?"
+		~set mem_bff = marz
+		~set love_marz++
+		
+		"Hum...", ela murmura, abrindo seu dispositivo holográfico. "Deixe-me verificar para ter certeza de que não prometi ajuda a _demais_ amigos."
+		
+		Ela cutuca o visor holográfico que segura, mantendo-o de forma que você não consiga ver o que ela está fazendo.
+		
+		"Vamos ver. Você tem muitas qualidades que eu procuro em uma amiga. Hum... Sim. De todos os candidatos, você é a mais qualificada para a vaga."
+		
+		-
+		~set left = marz_happy
+		
+		"Certo, [Name]... Eu te escolho como minha melhor amiga."
+		
+		-
+		~set left = marz
+		
+		Você se lembra da história dos doces, e tira alguns caramelos do bolso de trás para oferecer a ela. Eles ficaram um pouco moles e quentes.
+		
+		"Qual o sabor deles?", ela pergunta, segurando cada um deles e observando-os sob a luz para avaliar. "Ah! Um sabor verde e efervescente, esses são raros."
+		
+		-
+		
+		Então, ela te surpreende ao te entregar uma barra inteira de chocolate. Uma quantidade que dura uma semana inteira, embrulhada como um presente em um pedaço de tecido iridescente.
+		
+		"A Marzipan sempre se lembra de seus amigos", ela disse, assentindo com um sorriso amável.
+		
+	* "Nos meus sonhos, estamos apaixonados."
+		~if hog_love_marz
+		~set mem_bff = marz
+		~set love_marz++
+		~set mem_flirt_marz
+		~set left = marz_angry
+		
+		Ela cora e olha freneticamente ao redor, e por um momento você pensa que ela vai fugir. Então, rapidamente, ela se aproxima e lhe dá um beijo rápido na bochecha.
+
+		"Meu Deus, isso é super romântico!", ela exclama, e então: "estão para você, _melhor amiga_."
+		
+		Ela coloca algumas barras de chocolate na sua mão. _Em seguida_, ela corre.
+		
+	* Repensando...
+	
+		Marz parece estar visivelmente magoada por um momento, e então diz: "De qualquer forma, estou lotada, não tem espaço para mais amigos! Adeus!!"
+		
+	
+=== marzBffsEnd ==============================================
+	~if chara = high_marz
+	~if mem_bff != null
+	~if mem_bff != marz
+	~if story_main_bffsStart < 3
+	
+	Marz está muito irritada. Ah... porque você não a escolheu para o Dia dos Namorados?
+
+	Hum. Parece que _ninguém_ a escolheu.
+	
+	-
+	
+	~set love_marz - 1
+	
+	Ela cruza os braços e faz uma expressão de desaprovação ao te encarar.
+	
+	[if mem_bff = anemone]
+		"Por que a Anemone está tão popular de repente? Ela nem se esforça! Tudo o que ela pensa é em esportes."
+	[elseif mem_bff = tang]
+		"Você escolheu o _Tang_? Em vez de _mim_? Ela nem gosta de _pessoas_! O que vocês vão fazer, serem colegas de estudo? Que chato!"
+	[elseif mem_bff = tammy]
+		"Vocês, Cal e Tammy, quebraram as regras – vocês só deveriam ter _um_ melhor amigo, não sabiam?"
+	[elseif mem_bff = cal && !mem_dead_tammy]
+		"Vocês, Cal e Tammy, quebraram as regras – vocês só deveriam ter _um_ melhor amigo, não sabiam?"
+	[elseif mem_bff = cal && mem_dead_tammy]
+		"Ah, você só sentiu pena do Cal, não é? Olha, nós _todos_ sentimos falta da Tammy, ok?"
+	[elseif mem_bff = dys]
+		"Não acredito que você escolheu a _Dys_! Em vez de _mim_?!"
+	[endif]
+	
+	"Que seja," Murmura Marz, jogando o cabelo para trás. "Eu simplesmente sou muito madura para crianças da minha idade. As crianças mais velhas me entendem, mesmo que você não."
+	
+	
+=== marzDepotUnlock ==============================================
+	// no exclamation point even though it is high priority
+	~if chara = _high_marz
+	~if !mem_job_depot
+	// your parents mention Marz works at the depot on your birthday
+	~if story_main_birthday12
+	
+	~set midleft = marz
+	
+	[if first]
+		// brief high priority Marz event once you turn 12
+		
+		"Ah, oi, [Name]", diz Marz, passando por você. "Desculpe, não posso conversar agora. Estou a caminho do trabalho, em _Command_."
+		
+		Ela para quando percebe que você não parece suficientemente impressionado. "Você sabe... o depósito de suprimentos?", ela esclareceu. "É o trabalho mais importante de toda a colônia. Tudo o que é produzido aqui passa por _mim_ primeiro."
+		
+	[else]
+		// triggered via an option during marzRepeat
+		
+		"Ah? Você quer ouvir mais?"
+		
+		Ela _humph_ e joga o cabelo por cima do ombro. "Sabe, dá muito trabalho. Eu praticamente administro todo o centro de comando. Os pedidos e a nanotecnologia são a base de toda a colônia."
+	[end]
+	
+	-
+	
+	[if first]
+		O sorriso convencido de Marz parece, de alguma forma, ainda mais arrogante. "Além disso, eu tenho o direito de escolher primeiro todas as melhores coisas."
+	[else]
+		Uau... ela parece a Administradora Seeq.
+	[end]
+	
+	* "Eu poderia trabalhar lá com você?"
+		~ifd love_marz >= 10
+		
+		"Hum... bem..." Marz hesita. "Eu acho que _é_ muito trabalho para fazer sozinho... e eu _gosto_ de você. Deveríamos ficar juntos."
+		
+		-
+		
+		~set midleft = none
+		~set mem_job_depot = true
+		
+		Não importa o que Marz faça para influenciar o Administrador Seeq, sempre funciona, porque uma hora depois você recebe uma mensagem deles no seu dispositivo holográfico.
+
+		Eles têm dúvidas de que você será capaz de assumir as responsabilidades do cargo, mas isso não é novidade. A Seeq é cética em relação a tudo e a todos. No entanto, eles concordam que Marz seria mais eficiente se tivesse alguém para supervisioná-la.
+	
+	* "Nossa, Marz, isso é incrível!"
+		~set midleft = marz_happy
+		
+		Você exagera muito: como a Marz é tão legal, como tudo o que ela faz é totalmente ótimo, e como ela é, obviamente, _a_ pessoa mais importante da colônia. Você vai criar um clube de fãs da Marz em sua homenagem.
+		
+		Ela apenas ri. "Tentativa interessante, [Name]. Mas obrigado pelos elogios."
+		
+		-
+		~set charas = none
+		
+		Então, ela simplesmente vai embora, sem sequer oferecer ajuda para conseguir um emprego. Que frustrante! A tentativa de me aproximar da Marz não funcionou?! O que vem a seguir, ter que _realmente_ pedir o que eu quero? _Que horror._
+		
+		Talvez você possa perguntar novamente mais tarde.
+	
+	* Vá diretamente à empresa Seeq e candidate-se para uma vaga de emprego.
+		~ifd skill_rebellion < 20
+		~set mem_job_depot = true
+		
+		~set bg = depot
+		~set midright = seeq
+		~set speaker = seeq
+		
+		Se a Marz tem algo, você também quer.
+		
+		O administrador Seeq o observa por um longo tempo. "Hum... sim", ele diz, finalmente. "Você é uma criança educada e que segue as regras. Talvez você possa ficar de olho naquele Marz."
+		
+		Eles se afastam, resmungando e dizendo, "aquela garota, sinceramente..."
+	
+	* Ignore-a.
+		~set love_marz--
+		~set midleft = marz_angry
+		
+		Marz fica sem palavras. "É... _é_ isso? Você não ficou impressionada? Meu Deus, o que _é preciso_ para impressionar você?"
+		
+		Ela se afasta, provavelmente para escrever uma postagem raivosa nas redes sociais da colônia sobre _pessoas que simplesmente não entendem o quanto ela trabalha_. Você revira os olhos.
+		
+		Marz está irritada, por enquanto... mas você pode tentar pedir uma recomendação a ela mais tarde, caso mude de ideia.
+	
+	
+=== marzSecretAdmirer ==============================================
+	~if chara = high_marz
+	~if mem_quest_secretAdmirer
+	
+	~set bg = colony
+	~set left = marz
+	
+	Marz está pintando as unhas do lado de fora da base, balançando a cabeça no ritmo de algo que só ela consegue ouvir através de seus fones de ouvido. Ela lhe lança um sorriso distraído quando te vê, fazendo um gesto para que você desligue a música.
+	
+	"E aí, [Name]? Tudo bem?"
+	
+	_Alguém_ lhe deu uma pulseira de dados. Talvez tenha sido a Marz...
+	
+	* "Você é meu admirador secreto?"
+		~if mem_quest_secretAdmirer == marz
+		~set mem_quest_secretAdmirer = false
+		
+		Marz sorri de forma travessa. "Você descobriu, hein? Eu sabia que você conseguiria."
+		
+		** "Eu também gosto de você!"
+			~set love_marz++
+			~set mem_flirt_marz
+			~set mem_marzSecretAdmirer_like
+			~call story(marzConfess)
+			
+		** "Eu não sinto o mesmo."
+			
+			Marz encolhe os ombros. "Que seja," ela diz, despreocupadamente. "Era apenas um banco de dados. Façam o que quiserem com ele."
+			
+			Será que tudo não passa de um _jogo_ para Marz? Que loucura...
+			
+	* "Você é meu admirador secreto?"
+		~if mem_quest_secretAdmirer != marz
+		
+		Marz mal levanta os olhos da sua manicure. "Hum... o quê...?", ela ri. "[Name], se eu gostasse de você, você saberia. Confie em mim."
+		
+	* Deixe-a em paz por enquanto.
+		~set charas = none
+		// run again next time you talk to the chara, 'if first' will still be true, won't log story
+		~call keep
+		
+		Você se desculpa. Sempre pode perguntar novamente mais tarde... se tiver coragem.
+		
+	* Isso não tem sentido. Eu não quero saber.
+		// end secret admirer phase
+		~set mem_quest_secretAdmirer = false
+		~set charas = none
+		
+		Você guarda a fita de dados no bolso e decide que tem coisas mais importantes para fazer do que descobrir quem a lhe entregou.
+
+		
+=== marzMutinyGroundhog ==============================================
+	~if chara = high_marz
+	// same requirements as commandClubMutiny
+	~if !story_commandClubMutiny
+	~if story_main_vertumnalia18
+	~if !story_main_vertumnalia19
+	~if hog_leaderPlayer || hog_leaderMarz
+	
+	~set bg = colony
+	~set midright = marz
+	
+	Você está conversando com Marz quando ouve gritos, e o Governador Lum sai furiosamente do Quartel-General e se dirige em direção à guarnição. O Administrador Seeq está logo atrás, tentando falar com ele.
+	
+	Você não consegue ouvir o que eles estão dizendo, mas parece que Lum está prestes a descontar sua frustração em alguém.
+	
+	Marz te chama para perto. "Olha, ele está começando de novo", ela diz, revirando os olhos. "Eu não acredito que ele realmente me faz _sentir falta_ do Governador Eudicot."
+	
+	-
+	
+	"Ele age assim _sempre_", ela continua. "É como se ele nunca tivesse realmente exercido autoridade antes. Ele tem carisma, mas _no momento_ em que algo dá errado..."
+	
+	Ela gesticula na direção onde Lum e Rhett estão tendo uma discussão acalorada do lado de fora do quartel.
+	
+	"Quando ele está _na defensiva_, ele se torna _ofensivo_. Literalmente."
+
+	* "Eu sonhei que _você_ era o governador."
+		~if hog_leaderMarz
+		
+		> mutiny
+	
+	* "Eu sonhei que _eu_ era o governador."
+		~if hog_leaderPlayer
+		
+		> mutiny
+	
+	* "Ele é terrível, mas o que podemos fazer?"
+	
+		Marz suspira. "Nada... ainda. Mas um dia, as pessoas vão perceber que existem opções melhores. Como uma de nós."
+		
+		Você se controla e não diz nada.
+	
+	*= mutiny
+		~set midright = marz_angry
+	
+		Marz escuta enquanto você conta seu sonho, e então te segura pelos ombros. "M-D-S, [Name]... Eu não imaginava que mais alguém sentisse o mesmo sobre Lum. E se... e se _nós_ fizéssemos algo a respeito?"
+		
+		Você não sabe como dizer que tem _certeza_ de que já possui algo, pelo menos uma vez, então você se cala.
+		
+		-
+		~set midright = marz
+		
+		Olhando ao redor para ter certeza de que ninguém está ouvindo, ela te puxa um pouco mais perto. "Eu preciso te contar um segredo. Já estou trabalhando nisso!"
+		
+		[if story_commandClubHelios]
+			 "Eu ainda não estava pronta para discutir isso com o restante da equipe da SFC, mas..."
+		[elseif mem_club]
+			"Você se lembra do Secret Funtimes Club? Sei que você parou de frequentar depois que o Helios chegou, mas..."
+		[else]
+			"Vocês se lembram do clube que tínhamos quando éramos crianças... o Clube dos Momentos Divertidos? Eu meio que... mantive ele funcionando. No começo, era só uma forma de nos divertirmos, mas..."
+		[end]
+			
+		"...Estava pensando, se o clube conseguir convencer um número suficiente de membros do conselho de que Lum é uma pessoa problemática, nós _podemos_ realmente afastá-lo do poder."
+	
+		** "Sim! Eu concordo!"
+			// foreshadowed in gameStartIntro
+			~set bg = colony
+			~set charas = none
+			~set midright = marz_angry
+			
+			"É hora de convocar uma reunião de emergência da SFC."
+			
+			Ela agarra sua mão e sorri. "Depressa, não vou deixar você perder isso!"
+			
+			-
+			~set effect = fadeToBlack
+			~call story(commandClubMutiny)
+	
+		** "Foi só um sonho, Marz!"
+			
+			Marz bate o pé. "Que revolução que não começou com um _sonho_, [Name]!", ela diz. "Você não se _importa_ com o que Lum está fazendo com essa colônia? Você não se importa com _nada?_"
+			
+			Ela sai furiosa.
+	
+	
+=== marzLeader ==============================================
+	~if chara = high_marz
+	~if mem_leader = marz
+	
+	~set bg = bridge
+	
+	// Marz thanks you for helping to make her governor, vows to be a good one, maybe asks some advice. Really just an excuse to feature her gaga wow pinup.
+
+	Você recebe uma ordem para comparecer ao Comando – ao _novo escritório de Marz_.
+	
+	-
+	~set bg = pinup_marz
+
+	Você a encontra reclinada no assento do capitão, que antes era a cadeira do Governador Lum, folheando distraidamente algumas anotações em seu dispositivo holográfico.
+	
+	-
+	
+	Marz afasta a tela holográfica e se recosta para te observar. "[Name]", ela sorri. "Exatamente o tipo de rebelde que eu queria encontrar. Mas antes: você não vai liderar uma revolta contra _mim_, certo?"
+	
+	* "Claro que não!"
+	
+		Ela se aproxima para lhe dar beijos em cada uma de suas bochechas. "É exatamente o que eu diria, se estivesse no seu lugar."
+		
+		> continue
+		
+	* "É melhor estar sempre atento!"
+		~set love_marz++
+	
+		Marz ri e se levanta para te dar um abraço. "Eu não esperaria nada menos de você, querida."
+		
+		> continue
+		
+	*= continue
+	
+		Ela se vira e olha pelas janelas, que dão para a colônia. "Na verdade, eu a chamei aqui porque não tive um _segundo_ de folga desde o festival de Vertumnalia. Nós sabíamos que Lum era um sujeito complicado, mas a cada dia parece que descubro mais um problema que ele simplesmente estava ignorando."
+		
+		"E os _chefes de departamento!_" ela resmunga. "Metade deles me trata como uma governadora interina – boa o suficiente para derrubar o Lum, mas não o suficiente para ficar e fazer o trabalho real de governar esta colônia."
+		
+		** "Eles vão acabar concordando."
+		
+			"Você está certa, claro", ela suspira. "Eu só gostaria de saber em quem posso confiar."
+			
+			"Eles estão tão presos em sua mentalidade de sobrevivência: _apenas_ sobreviver até que a comida acabe, ou até que os animais finalmente destruam a colônia. _Apenas_ sobreviver até que possamos votar para destituir Marz. Eu não quero que meu tempo como Governador seja apenas sobre sobrevivência."
+			
+			> continue2
+			
+		** "Faremos o que for possível no tempo disponível."
+			~set love_marz--
+			
+			Marz faz uma expressão de descontentamento. "Acho que você está certa", ela suspira. "É assim que essa colônia funciona... _simplesmente_ sobreviver até a comida acabar, ou até que os animais destruam a colônia. _Simplesmente_ sobreviver até que possamos votar para que Marz saia. Eu não quero que meu tempo como Governadora seja _apenas_ sobre sobrevivência."
+			
+			> continue2
+			
+	*= continue2
+		~set bg = bridge
+		~set speaker = marz
+
+		Ela faz um gesto para que você se aproxime das janelas e observe a movimentação da colônia lá embaixo. "Eu só queria agradecer por tudo o que vocês fizeram para me trazer até aqui", ela diz, com seriedade.
+		
+		Lá embaixo, você observa uma equipe se preparando para partir em uma expedição. Há obras em andamento na próxima fase das unidades residenciais. Um grupo de crianças pequenas – as primeiras crianças nascidas em Vertumna – atravessa a praça da colônia como um rebanho, irradiando esperança. Em todos os lugares, você vê a agitação de uma colônia próspera e saudável.
+		
+		"Agora, tudo é meu", ela diz. Em vez de soar presunçosa, ela parece quase assustada com a perspectiva.
+		
+		-
+		~set left = marz
+		
+		Ela pega sua mão sem se virar para te olhar, seus olhos ainda fixos em seu reino. "Posso confiar em você para me ajudar?", ela pergunta. "Preciso de pessoas ao meu redor que acreditem em mim, mas que também me digam se estou tomando a decisão errada."
+		
+		** Promessa selada com um beijo.
+			~if mem_date_marz
+			~set left = marz_happy
+			~set love_marz++
+			
+			Você pressiona Marz contra a janela e a beija suavemente, depositando todo o seu carinho e dedicação naquele beijo.
+			
+			"Hum," diz Marz, abrindo os olhos lentamente quando você se afasta. "Não era exatamente o que eu esperava, mas agradeço."
+			
+		** "Você pode contar comigo."
+		
+			Ela aperta sua mão. "Obrigada, [Name]", ela diz. "Estou feliz por ter você."
+		
+		** "Eu faria qualquer coisa por você, Marz."
+			~if mem_relationship != monogamous
+			~if !mem_dateMarzNever
+			~if !mem_date_marz
+			~set mem_flirt_marz
+			~set left = marz_happy
+			
+			Marz sorri de forma travessa. "É isso mesmo?", ela pergunta, voltando-se para você. "Absolutamente _tudo_?"
+		
+			*** Beije-a.
+				~set mem_flirt_marz
+			
+				Você se aproxima e beija Marz. O aroma floral do hidratante dela invade seu olfato, e a forte _presença_ dela se faz sentir enquanto ela apoia as mãos em suas bochechas e aprofunda o beijo.
+				
+				"Hum," diz Marz, quando vocês se despedem. "Eu sempre quis fazer isso."
+				
+				-
+				
+				~set mem_date_marz
+				~set hog_love_marz
+				~set mem_relationship = open
+				
+				Ela te observa com carinho. Tão perto, a atenção total dela é... avassaladora. Ela tem uma maneira de fazer com que o resto do ambiente desapareça.
+				
+				"Eu ouvi dizer que o poder é um afrodisíaco", ela disse. "Olhem para nós: o primeiro casal influente da colônia."
+				
+			*** Ignore e siga em frente.
+				~set mem_flirt_marz = false
+			
+				Marz revira os olhos. "Ah, [Name], você é tão estranho", ela ri. 
+				
+	*= end
+		~set bg = bridge
+		~set left = marz
+		~set card = marzLeader
+	
+		Você e Marz observam a colônia por mais um tempo, até que o dispositivo holográfico de Marz emite um sinal sonoro e ela suspira. "Bem, o dever chama", ela diz.
+		
+		"Obrigada, mais uma vez, por toda a sua ajuda", ela acrescenta, enquanto você se despede. "Você sempre terá um amigo em posições importantes."
+
+	
+=== marzEarthShipsLum ==============================================
+	~if chara = high_marz
+	~if mem_leader = lum
+	// set via assistantUltimate (or leaderUltimate if leader = player or marz)
+	~if mem_earthShips
+	
+	// same setting from gameStartIntro
+	~set bg = colony
+	~set left = marz
+	
+	[if story_assistantStart]
+		Sua maior aliada contra Lum e suas milhares de naves colonizadoras é Marz. Não apenas ela é sua amiga (e, portanto, mais propensa a acreditar em você), mas, como sua colega assistente de Lum, ela está na posição ideal para fazer algo a respeito.
+	[else]
+		Sua maior aliada contra Lum e suas milhares de naves colonizadoras é Marz. Não apenas ela é sua amiga (e, portanto, mais propensa a acreditar em você), mas, como assistente de Lum, ela está na posição ideal para tomar alguma atitude a respeito disso.
+	[end]
+	
+	Então, novamente... talvez ela seja como todo mundo e simplesmente ache que você está delirando. Ou, pior, talvez ela _queira_ que a Terra venha colonizar Vertumna e traga aquela “cultura” que ela tanto deseja.
+	
+	Você conta para ela o que você aprendeu?
+	
+	* Diga a ela.
+		~set mem_toldMarzEarthShips
+	
+		Você encontra a Marz sozinha e conta a ela tudo o que você sabe. Ela ouve atentamente, sem interromper, e quando você termina, ela pergunta se você tem _certeza_ de que suas informações estão corretas.
+		
+		Você diz a ela que sim. Você ouviu com seus próprios ouvidos!
+		
+		-
+	
+		Marz apoia a cabeça nos dedos. "A Terra está chegando...", ela diz, em voz baixa. "Finalmente, poderíamos ter algum _apoio_ na colonização deste planeta e deixar de viver à sombra dos nossos pais."
+			
+		Ela levanta a cabeça. "Mas... cem mil pessoas? Quem estará no comando, então? O _Lum_, ou alguém _pior_?"
+		
+		-
+			
+		"Nós estivemos aqui primeiro", ela insiste. "Não vou permitir que um bando de uniformes da Terra venha aqui e comece a nos dar ordens, achando que são superiores a nós!"
+		
+		Ela suspira. "O que devemos fazer?"
+			
+		** "Eu não acho que possamos fazer nada."
+			= right
+		
+			Marz se recosta no sofá. "Eu odeio ter que admitir que você está certa", ela diz. "Vai ser impossível convencer mil navios a simplesmente... _dar meia volta_. Nem sequer conseguimos nos governar, como vamos conseguir enfrentar eles?"
+			
+			Ela, em silêncio, passa os dedos sobre o esmalte descascado de suas unhas por alguns segundos.
+			
+			"Se eu fosse governadora, isso não teria acontecido", ela resmunga.
+		
+		** "Precisamos contar para alguém!"
+			
+			Marz faz uma careta. "Não há como eles acreditarem em nós", ela responde. "Confie em mim, Lum tem um controle absoluto sobre o Conselho. Ele é tão burro quanto uma caixa de lenha, mas é quase como se, ele fosse _tão_ incompetente que eles passam todo o tempo apenas tentando lidar com ele."
+			
+			"E você não tem nenhuma prova", ela acrescenta. "Eu _não_ vou me arriscar por causa disso. Você tem certeza de que vale a pena tentar?"
+			
+			*** "Sim!"
+				~set bg = command
+				
+				Na próxima reunião do Conselho, você se levanta e declara que você sabe a verdade: Lum convocou mil naves colonizadoras para tomar o controle de Vertumna! Você ouviu isso com seus próprios ouvidos!
+				
+				-
+				
+				~set left = lum
+				~set speaker = lum
+			
+				A situação se desenrola mais ou menos como Marz havia previsto. O Conselho observa Lum com preocupação, mas ele apenas ri. "Você é aquele garoto que tem alucinações, não é?", ele diz, balançando a cabeça.
+				
+				-
+				
+				~set mem_delusions++
+				~set card = delusions
+				
+				O Conselho se acalma. A Chefe de Engenharia, com um olhar de pena, demonstra que ela sabe o quão intensas podem ser suas “alucinações”. Nem mesmo a Congruência consegue ajudar. Como você ouviu, Lum a forçou a esquecer a existência das comunicações.
+				
+				Sem provas, o Conselho não quer acreditar em você. Não é que eles acreditem em Lum, também; eles provavelmente acham que ele é muito incompetente para esconder um segredo como este por muito tempo.
+			
+			*** "Na verdade... é melhor não."
+			
+				> right
+			
+		** "Precisamos recuperar a colônia dele."
+			// mirrored in marz8Lum
+			~if !story_commandClubMutiny
+			// this event is min age 17 (from assistantUltimate) but can't start mutiny until vertumnalia18
+			~if story_main_vertumnalia18
+			~if !story_main_vertumnalia19
+		
+			Marz permanece em silêncio por um longo tempo, parecendo estar ponderando algo. Finalmente, ela afasta as mãos do rosto. "Tudo bem... vou contar um segredinho para vocês", ela diz.
+			
+			-
+			
+			[if story_commandClubHelios]
+				Olhando ao redor para ter certeza de que ninguém está ouvindo, ela te puxa um pouco mais perto. "Eu já estou trabalhando nisso", ela confessa. "Eu ainda não estava pronta para discutir isso com o restante da equipe, mas..."
+			[elseif mem_club]
+				Olhando ao redor para ter certeza de que ninguém está ouvindo, ela te puxa um pouco mais perto. "Eu já estou trabalhando nisso", ela confessa. "Você se lembra do Clube Secreto de Diversão? Sei que você parou de ir depois do grande ataque e da chegada da Helios, mas..."
+			[else]
+				Olhando ao redor para ter certeza de que ninguém está ouvindo, ela te puxa um pouco mais perto. "Eu já estou trabalhando nisso", ela confessa. "Você se lembra do clube que tínhamos quando éramos crianças... o Clube dos Momentos Divertidos? Eu meio que... mantive ele funcionando. No começo, era só uma forma de nos divertirmos, mas..."
+			[end]
+			
+			"...recentemente, tenho pensado que deveríamos realmente tentar fazer a diferença. Se conseguirmos convencer um número suficiente de membros do conselho de que Lum é uma pessoa problemática, nós _podemos_ realmente removê-lo do poder."
+			
+			-
+			~set left = marz_happy
+			
+			// foreshadowed in gameStartIntro
+		
+			"É hora de convocar uma reunião de emergência da SFC."
+			
+			Ela agarra sua mão e sorri. "Depressa, não vou deixar você perder isso!"
+			
+			-
+			
+			~call story(commandClubMutiny)
+	
+	* Não conte a ela.
+	
+		Você observa Marz rindo enquanto assiste a um vídeo no seu dispositivo e pinta as unhas. Sim... não há como uma garota como Marz querer viver para sempre em uma comunidade isolada. Ela provavelmente vai assumir o controle das comunicações e ordenar que eles cheguem _mais rápido_.	
+	
+	
+=== marzEarthShips ==============================================
+	~if chara = high_marz
+	~if mem_leader = marz
+	~if mem_earthShips
+	
+	~set bg = bridge
+	
+	[if mem_toldMarzEarthShips]
+		Agora que Marz é governadora, talvez vocês tenham uma chance de impedir a frota terrestre.
+		
+		Talvez, agora que ela está no comando, ela tenha simplesmente aceitado que eles virão e esteja focada em consolidar seu poder enquanto pode.
+	[else]
+		Sua maior aliada contra Lum e suas milhares de naves colonizadoras é Marz. Agora que ela é Governadora, talvez _ela_ possa impedir sua frota.
+	
+		Então, novamente... talvez ela seja como todo mundo e simplesmente ache que você está delirando. Ou, pior, talvez ela _queira_ que a Terra venha colonizar Vertumna e traga aquela “cultura” que ela tanto deseja.
+	
+		Você conta para ela o que você aprendeu?
+	[end]
+	
+	* Pergunte a ela sobre os navios.
+		~if mem_toldMarzEarthShips
+		
+		~call story(leaderUltimate)
+	
+	* Diga a ela.
+		~if !mem_toldMarzEarthShips
+		// lum and seeq enter during leaderUltimate
+		~set right = marz
+		
+		Você marca uma reunião com Marz e, de forma direta, informa a ela o que você sabe: que Lum convidou mais mil naves da Terra para virem colonizar Vertumna, que elas chegarão em vinte anos, e que, se a colônia não estiver estável até então, eles destruirão tudo no planeta e começarão tudo de novo.
+		
+		-
+		
+		~call story(leaderUltimate)
+	
+	* Não conte a ela.
+		~set charas = none
+	
+		Sim... o que ela poderia fazer a respeito, afinal? Ela é apenas uma criança. Vocês _todos_ são apenas crianças, brincando em um parquinho intergaláctico.
+		
+		O que eles vão fazer... desistir? Não agora que eles sabem que Vertumna pode sustentar a vida. A máquina do progresso humano vai continuar avançando, quer você goste ou não.
+				
+		Quem sabe: talvez isso seja bom para Vertumna. Com o apoio da Terra, talvez vocês possam parar de lutar pela sobrevivência e, finalmente, construir um futuro para a humanidade em Vertumna.
+		
+		
+=== marzBreakup ==============================================
+	~if chara = marz
+	// dating marz is not monogamous so if you start dating someone else she breaks it off
+	~if mem_date_marz
+	~if mem_relationship = monogamous
+	~if call_dating
+	
+	Marz lhe cumprimenta com um abraço caloroso, depois desliza as mãos pelos seus braços para mantê-lo a uma distância. "Querido!", ela diz, sorrindo. "Os _boatos_ estão _circulando_: você e [=call_whodate()]?!"
+	
+	Uau! A notícia se espalha rápido!
+	
+	-
+	
+	~set !mem_date_marz
+	
+	"Eu queria ser a primeira a dizer o quanto estou feliz por você", ela disse. "Mas me diga... isso significa que você está _definitivamente_ fora de mercado agora, não é?"
+	
+	Você acena com a cabeça, sentindo as bochechas corarem.
+	
+	Marz solta um grito de alegria e faz uma pequena dança. "Que bom! Desejo a você toda a felicidade neste planeta tão complicado!"
+	
+	
+=== marzAssistantUnlock ==============================================
+	~if chara = high_marz
+	~if mem_leader = marz
+	~if !mem_job_assistant
+	
+	~set bg = command
+	~set midleft = marz
+	
+	"[Name]!", Marz exclama, com um tom doce. Você sabe imediatamente que ela quer algo de você.
+	
+	"Estou _tão_ sobrecarregada de trabalho ultimamente", ela diz, com um sorriso afetado e piscando os olhos. Ela está realmente exagerando. "Tenho _tantos_ comunicados para redigir e discursos para escrever, e sou uma mulher _muito_ ocupada. Você poderia me ajudar, por favor?"
+	
+	-
+	~set mem_job_assistant = true
+	~set midleft = marz_happy
+	
+	Antes que você possa responder, ela afaga sua bochecha carinhosamente. "Eu sabia que podia contar com você, [Name]! Eu preciso de alguém para me ajudar, e essa pessoa _tem_ que ser você."
+	
+	Ela sorri. "Além disso... em quem mais posso confiar para saber que tomo meu chá blep com xarope extra de açúcar?"
+	
+		
+/******************************************************************************* }*/
+/** Marz - Direct Calls ***********************************************************/
+/******************************************************************************* {*/
+
+=== marzConfess ==============================================
+	~if location = none
+	
+	// here from marzSecretAdmirer (she asked you)
+	// or directly from marzRepeat (you asked her)
+	
+	~set bg = colony
+	~set left = marz_happy
+	
+	[if mem_marzSecretAdmirer_like]
+		// coming in from marzSecretAdmirer, age 16
+		"Nossa, _que_ conveniente!" Ela afasta o cabelo do ombro e se levanta com mais firmeza. Quando ela ficou tão... alta?
+		
+	[else]
+		// coming in directly from marzRepeat after missing marzSecretAdmirer, age 17
+		"Que _coragem_, [Name]!" Marz sorri, encantada. "Você não fica enrolando, fazendo uma confissão estranha, você vai direto ao ponto. É essa atitude confiante que eu admiro em você."
+	
+	[end]
+	
+	"Sabe, eu acho que o que essa colônia precisa é de um casal exemplar", ela continua, "para que as pessoas possam nos admirar e pensar: _nossa, isso poderia ser eu, um dia._"
+	
+	-
+	
+	Ela se aproxima e sorri de forma encantadora. Tão perto, a sua atenção total é... avassaladora. Ela tem uma maneira de fazer com que o resto do mundo desapareça.
+	
+	-
+	
+	"O que você acha, [Name]? Que tal você e eu mostrarmos a todos o que eles estão perdendo?"
+	
+	* "Tipo assim... encontros românticos?!"
+		~if mem_marzSecretAdmirer_like
+	
+		"Claro!", responde Marz. "Mas antes que você comece a ficar muito sentimental comigo, [Name], eu não estou declarando meu amor eterno aqui."
+		
+		Ela pisca o olho. "Eu acho que somos as duas pessoas mais atraentes da colônia, e deveríamos fazer algo a respeito."
+		
+		>>>
+		
+	* "Bem... digamos que estou saindo com o Rex."
+		~if mem_date_rex
+		
+		Marz ri. "Eu _sei_, [Name]. _Todo mundo_ sabe. Mas Rex não se importará de me emprestar você, certo?"
+		
+		>>>
+		
+	* "Você não está namorando o Rex?"
+		~if mem_marzRexDate && !mem_date_rex
+		
+		[if mem_rex_casualsex]
+			"Não mais do que _você_!" responde Marz, e então ri. "Vamos lá, eu sei sobre você e Rex também. Acho ótimo que ele tenha alguém para mantê-lo ocupado quando eu não estou por perto."
+		[else]
+			"Ah, ele?", diz Marz, e depois encolhe os ombros. "Quer dizer, às vezes ficamos juntos. Por que, você também está interessada nele?"
+		[end]
+		
+		** "Não posso sair com você se você estiver com o Rex."
+		
+			Marz tenta conter uma risada. "Meu Deus, [Name], você é tão _dramática_ às vezes. É adorável, mas eu realmente _não preciso_ de mais drama na minha vida."
+			
+			>! decline
+			
+		** "Não, só você. Mas não me importo."
+			~if !mem_rex_casualsex
+			
+			> accept
+			
+		** "Os dois? Que interessante!"
+			~set mem_flirt_marz
+
+			> accept
+	
+	* "Pensando melhor... não, obrigado."
+		~if !mem_marzSecretAdmirer_like
+		> decline
+		
+	* "Obrigado, mas... não, obrigado."
+		= decline
+		~if mem_marzSecretAdmirer_like
+		~set mem_dateMarzNever
+		
+		"Tem certeza?" Ela encolhe os ombros e gira um dedo entre seus cabelos. "Você _não_ imagina o que está perdendo."
+		
+		** "Espere, na verdade...!"
+			~set left = marz_angry
+		
+			Marz levanta a mão. "Esqueça isso, [Name]. Eu te achei um [pessoa|mulher|homem] que não sabe o que é [eles querem|ela quer|ele quer]. Eu mereço alguém que reconheça o quão valiosa eu sou."
+			
+			> marzDecline
+			
+		** "Não é nada pessoal."
+		
+			Marz joga o cabelo por cima do ombro. "Eu sei. Não tenho nada a esconder."
+			
+			>! marzDecline
+			
+		**= marzDecline
+			[if mem_marzSecretAdmirer_like]
+				"A propósito, você pode ficar com aquela faixa holográfica que eu fiz para você", diz Marz. "Ou pode jogá-la fora. Tanto faz para mim."
+			
+			[else]
+				Ela te dispensa com um gesto de mão.
+			[end]
+		
+	* "Parece divertido! Eu topo."
+		= accept
+		~set mem_date_marz
+		~set mem_relationship = open
+		~set hog_love_marz
+		~set mem_flirt_marz
+		
+		"Então, está decidido!", ela diz. "Fico feliz que você concorde. Eu _sabia_ que você tem um ótimo senso de estilo."
+		
+		Ela se aproxima e te beija, bem ali, onde qualquer pessoa pode ver. Você ouve Rex assobiando de longe, mas Marz, é claro, não sente vergonha. Ela simplesmente enlaça os dedos na sua fivela e te puxa para mais perto.
+		
+		-
+		
+		Depois de um minuto que parece uma eternidade, ela pega sua mão. "Atenção, meu bem, eu sou uma namorada _exigente_", ela diz. "Joias, roupas, doces... eu quero _tudo_."
+		
+		Ela toca levemente a ponta do seu nariz. "Por enquanto, vou ser gentil com você. Tenho a tarde livre. O que você quer fazer com ela?"
+		
+		** "Meu lugar."
+			~set bg = bedroom
+			~set left = marz
+			~set mem_flirt_marz
+			
+			"Seu quarto é muito mais agradável que o meu", reclama Marz enquanto se senta na sua cama. "Espero que não se importe se passarmos _muito_ tempo aqui."
+			
+			> marzKiss
+			
+		** "É o seu lugar?"
+			~set bg = otherQuarters
+			~set left = marz
+			~set mem_flirt_marz
+			
+			"Não se preocupe com meus pais", Marz sussurra enquanto te deixa entrar no quarto. "Eles realmente não se importam com quem eu convido para cá."
+			
+			Ela senta na cama e bate com a mão em um lugar ao lado dela. "Então... você já beijou alguém antes? Porque eu já. _Muitas_ pessoas. Venha cá, deixa eu te mostrar..."
+			
+			> marzKiss
+			
+		**= marzKiss
+			~set effect = fadeSexy
+			~set bg = darkness
+			~set card = makeout
+			
+			Você e Marz aproveitam ao máximo a sua tarde.
+			
+			No final do dia, você terá algumas marcas... digamos... _interessantes_ que terá que aprender a disfarçar.
+			
+		** "Eu não sou muito apegada... a coisas físicas."
+			~set !mem_date_marz
+			~set mem_dateMarzNever
+			~set left = marz_angry
+			
+			Marz enruga o nariz. "Sério? Sem beijos, sem toques, nada?"
+			
+			"Bem... talvez seja melhor sermos amigos, então. Sem querer ofender, [Name], eu _realmente_ te respeito, e... tudo mais... mas eu sou uma pessoa que tem necessidades físicas."
+			
+			-
+			~set left = marz
+			
+			[if mem_marzSecretAdmirer_like]
+				Ela te beija na bochecha. "Mas, por favor, não jogue isso fora, _você_ sabe que eu fiz isso para você."
+			
+			[else]
+				Ela te beija na bochecha e se despede.
+			
+			[end]
+
+
+=== date_marz ==============================================
+	~if location = none
+	
+	~set bg = colony
+	~set left = marz
+	
+	Marz levanta uma sobrancelha e sorri, com um ar misterioso. "Para você, querida? Claro. O que você tinha em mente?"
+	
+	* Você a segue...
+		~if random
+	
+		Você abre a boca para sugerir algo mais tranquilo, como sair para jantar, mas Marz te interrompe antes que você consiga dizer qualquer coisa. "Espere, não, apenas me siga."
+		
+		-
+		~set bg = quarters
+		~set left = marz_happy
+		~set skill_stress - 20
+		
+		Você concorda, e ela o conduz até a ala das dependências privadas. Você já estava quase chegando ao quarto de Marz quando ela o empurra contra a parede – em público! – e deposita beijos ardentes no seu pescoço. "Qualquer coisa que você tenha planejado, eu tenho uma ideia melhor", ela sussurra. "O que você acha?"
+		
+		O que você acha? Você passa algumas horas agradáveis nos braços de Marz, saindo dali com o rosto corado, um pouco desarrumado, e muito mais relaxado.
+	
+	* Você assiste a um vídeo holográfico...
+		~if random
+		
+		"Na verdade, espere um pouco", diz Marz, colocando o dedo nos seus lábios. "Estou completamente exausta. Que tal colocarmos um vídeo e relaxarmos? Se você massagear meus pés, prometo compensar você mais tarde."
+		
+		-
+		~set bg = otherQuarters
+		~set left = marz
+		~set skill_stress - 20
+		
+		Isso parece uma ótima ideia. Vocês podem acampar nos aposentos de Marz e colocar um vídeo que ambos já viram centenas de vezes, e Marz pode apoiar os pés no seu colo. É bom fazer algo de bom para Marz, e ela tem razão: ela sempre te recompensa generosamente pela sua atenção e cuidado.
+	
+	* Você jantou...
+		~if random
+		~set bg = bedroom_newship_night
+		~set left = marz_happy
+	
+		Não há muitos lugares na colônia onde se possa levar uma pessoa culta como Marz, mas você tem algumas cartas na manga. Você imagina que pode preparar um jantar romântico bem especial na sua varanda para uma namorada com bom gosto.
+		
+		-
+		~set skill_stress - 20
+		
+		Marz sorri enquanto você puxa a cadeira dela na pequena mesa que você decorou com velas e _utensílios_ de jantar elegantes. Ela emite _sons_ de admiração ao você revelar o jantar, o que é muito gentil da parte dela, considerando que é apenas comida da cantina.
+		
+		"É lindo", ela diz, enquanto você começa a jantar. Pode ser o mesmo tipo de comida que você sempre comeu, mas a companhia torna a experiência muito mais agradável.
+		
+	* Você caminha pelas paredes...
+		~if random
+		~set bg = walls
+		~set left = marz
+		
+		Você e Marz passeiam pelas muralhas da colônia, onde Marz aponta tudo o que ela sonha para a colônia. "Dois museus, um para a história da Terra e outro para Vertumna", ela diz, gesticulando para onde atualmente está a área de engenharia. "Bistrôs e cafés por toda parte, é claro. Acabou a obrigação de comer na cozinha do refeitório três vezes ao dia. Dois teatros, obviamente: um para exibições em holografia e outro para apresentações ao vivo, incluindo música e dança."
+		
+		-
+		~set skill_stress - 20
+		
+		Ela gesticula em direção à região selvagem. "Teremos que expandir, é claro, mas não faz parte da nossa natureza?"
+		
+		Ela demonstra tanto entusiasmo genuíno que é impossível não querer beijá-la, e ela retribui o beijo com o mesmo entusiasmo. 
+		
+	* Rex se junta a vocês dois...
+		~if random
+		~if mem_date_rex
+		
+		"Espere um pouco", diz Marz, enquanto retira seu dispositivo holográfico. "Deixe-me verificar se Rex está disponível, então podemos fazer algo juntos."
+		
+		-
+		~set bg = otherQuarters
+		~set right = marz_happy
+		~set left = rex_happy
+		~set effect = fadeSexy
+		~set skill_stress - 20
+		
+		Rex _está_ livre, e ele te cumprimenta com um sorriso na porta de Marz, vestindo... bem, ainda menos do que o normal. Ele te dá um beijo rápido e, em seguida, olha para Marz em busca de instruções. Marz estala os dedos e aponta para os pés dela. "Sente-se."
+		
+		Que bom menino.
+		
+	* Você tenta se afastar de suas responsabilidades...
+		~if random
+		~if mem_leader = marz
+		
+		Você entrelaça os braços com Marz, mas vocês só estão caminhando há alguns minutos quando um dos outros colonos se aproxima. "Governadora Marzipan!", ele diz. "Desculpe incomodá-la, mas poderia me conceder alguns minutos do seu tempo?"
+		
+		Marz suspira e, de forma muito profissional, evita revirar os olhos. "Claro", ela diz, com um tom suave.
+		
+		Ela lhe dá um beijo na bochecha. "Vá em frente sem mim, querida", ela diz, "eu logo alcanço vocês."
+		
+		-
+		~set bg = otherQuarters
+		
+		Você entra no quarto de Marz e se arruma para parecer o mais atraente possível, mas Marz está fora por tanto tempo que você acaba adormecendo.
+		
+		-
+		~set left = marz_happy
+		~set skill_stress - 20
+		~set effect = fadeSexy
+		
+		Você acorda horas depois com Marz deslizando na cama ao seu lado, beijando você se desculpando. "Lamento que tenha demorado tanto", diz ela, "estou aqui agora. Onde estávamos?"
+	
+	
+/******************************************************************************* }*/
+/** Marz ***********************************************************/
+/******************************************************************************* {*/
+
+=== marz1Dys ==============================================
+	~if chara = marz
+	~if love_marz >= 10
+	~if age <= 17
+	~if !mem_dead_dys
+	
+	~set bg = colony
+	~set right = marz
+	
+	"Você sabe, [Name], você é uma pessoa legal", diz Marz enquanto você se aproxima.
+	
+	Você pisca para ela, tentando entender o que ela quer dizer. Você é um _tipo_ de pessoa?
+	
+	-
+	
+	Diante do seu silêncio surpreso, Marz ri e joga o cabelo por cima do ombro. "Você é legal", ela repete. "Você realmente tem bom gosto, diferente de todos esses outros indivíduos sem cérebro. Desde que chegamos, só ouço: '_Marz, me ajude com isso_' e '_Marz, não gaste recursos nisso_'. É _chato_."
+	
+	"Pelo menos _você_ entende a importância da sofisticação."
+	
+	-
+	
+	~set left = dys
+	~set speaker = marz
+	
+	Você conversa um pouco mais com Marz. Em determinado momento, Dys sai sorrateiramente do quarto e precisa passar por vocês dois, tentando claramente evitar chamar a atenção.
+	
+	"Ah, para onde ele está indo agora?", Marz murmura para você, e então eleva a voz para que Dys possa ouvir.
+	
+	-
+	
+	"Tente não ser devorado por alienígenas", ela grita para Dys. "Se você morrer lá fora, eles não poderão usar seu corpo para fertilizante! Não seja desperdiçado!"
+	
+	* "Ah, vai lá, Dys!"
+		~set love_dys--
+		
+		Dys não responde, mas olha para você com os olhos arregalados antes de correr em direção às paredes.
+		
+		-
+		~set charas = none
+		~set right = marz
+		~set love_marz--
+		
+		Marz revira os olhos. "Olha só o que você fez. Eu estava tentando convencê-lo a _não_ se matar tentando escapar, e aqui você vem e diz para ele _sumir_."
+		
+		"Bem, a minha forma de fazer as coisas também não está funcionando", ela suspira. "Ele simplesmente não se importa em contribuir para a colônia, em ser popular, em ganhar reconhecimento, ou em fazer qualquer coisa que seja _importante_."
+		
+		> continue
+		
+	* "Eu acho que ele _é_ um pouco estranho..."
+	
+		Dys corre em direção às paredes, sem olhar para trás.
+		
+		-
+		~set charas = none
+		~set right = marz
+	
+		"Não se trata de ser _estranho_, é mais que... ele simplesmente nunca quer fazer nada conosco. Será que ele não percebe que está se isolando? Estamos todos presos aqui juntos, então... se controle, Dys, você entende?"
+		
+		Marz olha para as unhas. "Ele não se importa em contribuir para a colônia, em ser popular, em ganhar reconhecimento, ou em fazer qualquer coisa que seja _importante_."
+		
+		> continue
+	
+	* "Cala a boca, Marz! Isso é muito legal."
+		~set love_dys++
+		
+		Você fala alto o suficiente para que Dys ouça. Ele olha para você com os olhos arregalados antes de correr em direção às paredes.
+		
+		-
+		~set charas = none
+		~set right = marz
+		~set love_marz++
+		
+		"Hum," diz Marz, com um sorriso discreto. "Não se pode agradar a todos." Parece que ela respeita o fato de que você discordou dela.
+		
+		Ela observa Dys desaparecer de vista e, então, encolhe os ombros. "Talvez você consiga falar com ele. Eu tentei, mas ele não se importa em contribuir para a colônia, em ser popular, em ganhar reconhecimento, ou em fazer qualquer coisa que seja _importante_."
+		
+		> continue
+		
+	*= continue
+	
+		// Marz' Ambition I
+		~set card = marz1
+	
+		** "O que _você_ contribui, Marz?"
+			~set right = marz_happy
+			
+			Marz ri e cruza os braços. "Eu contribuo bastante, e você sabe disso, [Name]. As pessoas precisam de _alguém_ para dizer o que fazer, não é?"
+				
+		** Sair.
+		
+			
+=== marz2Eudicot ==============================================
+	~if chara = marz
+	~if love_marz >= 20
+	~if age >= 12
+	~if mem_leader = eudicot
+	
+	~set bg = colony
+	~set left = eudicot
+	~set right = marz
+	~set speaker = eudicot
+	
+	"...e, além disso, sua atitude em relação aos seus mais velhos, de modo _geral_, é completamente desrespeitosa..."
+	
+	Você vê Eudicot repreendendo Marz com severidade, enquanto esta tenta, aparentemente, parecer que preferiria estar em qualquer outro lugar.
+	
+	"Você fala fora de lugar; questiona as decisões do conselho; e, se discorda de uma ordem, simplesmente não a cumpre. Eu poderia continuar. Preciso continuar?"
+	
+	-
+	~set speaker = marz
+	
+	Marz faz uma expressão de descontentamento. "Não", ela responde.
+	
+	-
+	~set speaker = eudicot
+	
+	Eudicot bate a língua. "Sinceramente, eu esperava mais de você, Marzipan", ela repreende. "Você tem um tipo de habilidade de liderança natural que me lembra de quando eu era criança, muitos anos atrás."
+	
+	Marz não revira os olhos, mas dá para perceber que ela está quase fazendo isso.
+	
+	"Você precisa dar um exemplo melhor para as outras crianças", continua Eudicot. "É normal ter suas próprias opiniões, mas vocês, crianças, não podem simplesmente fazer o que querem. Vocês precisam seguir as regras e respeitar os mais velhos."
+	
+	-
+	~set speaker = marz
+	
+	"Eu _estou_ dando um bom exemplo!", rebate Marz, batendo o pé. "Olá! A única razão pela qual estamos _aqui_ é porque um grupo de pessoas sabia que viver na Terra era uma _absurdidade_ e decidiu fazer algo diferente!"
+	
+	Eudicot parece estar chocada, mas Marz continua: "Talvez as crianças _deveriam_ ter mais poder! _Nós_ somos aqueles que têm as novas ideias que nos levarão ao futuro!"
+	
+	* "Marz está certa!"
+		~set skill_rebellion++
+		~set love_marz++
+		
+		"Viu?", insiste Marz. "Todo mundo concorda comigo. Você pode estar em Vertumna, mas seu cérebro antiquado ainda está preso na Terra."
+		
+		Ela respira fundo e, por um momento, parece muito mais velha. "Governador Eudicot. Precisamos de muros mais altos e de uma limpeza mais agressiva das áreas de cultivo, e precisamos disso agora. Estamos aqui para ficar neste planeta, ou vamos apenas ficar parados até que a selva nos engula novamente?"
+		
+		-
+		
+		= duties
+		~set speaker = eudicot
+		
+		A boca de Eudicot se abre e fecha algumas vezes, e então ela coloca a mão na testa. "Vocês dois, voltem aos seus deveres", ela suspira. "Marzipan, nós conversaremos sobre isso mais tarde, _em particular_."
+		
+	* "Ei! Não fale em nome de todos nós!"
+		~set skill_rebellion--
+		
+		Marz lança um olhar desconfiado em sua direção, demonstrando claramente que não ficou impressionada com sua interrupção.
+		
+		> duties
+		
+	* Mantenha a calma e seja respeitoso.
+		~set skill_rebellion--
+		~set speaker = eudicot
+		
+		Eudicot se endireita um pouco. "Com licença, senhorita?", ela pergunta, com a voz rouca. "A _quem_, você acha que está se referindo quando invoca a coragem daqueles que deixaram a Terra e sonharam com um novo mundo?"
+		
+		"Estive no comando desta colônia por mais tempo do que você viveu", ela continua. "Ao contrário de você, eu vejo isso como uma força, não como uma fraqueza. Por exemplo, lembro de uma época em que as crianças permaneciam em silêncio e aprendiam com a experiência de seus mais velhos. Antigamente, na Terra, na minha época..."
+		
+		-
+		
+		Marz cruza o olhar com você e lhe dá uma expressão sutil de _você acredita nisso?_, enquanto Eudicot continua com seus divagações sem forma sobre como a vida na Terra não era _totalmente_ ruim, e como essa colônia poderia se beneficiar de um pouco de disciplina humana tradicional.
+		
+		-
+		
+		Depois de um tempo, Eudicot perde o fio da conversa e coloca a mão na testa. "Vocês dois, voltem às suas tarefas", ela suspira. "Marzipan, não quero ter essa conversa com você novamente."
+		
+		Marz faz um som de desgosto e sai furiosamente.
+		
+
+=== marz3Earth ==============================================
+	~if chara = marz
+	~if !mem_newShip
+	~if love_marz >= 30
+	
+	Marz está assistindo a um vídeo da Terra em seu dispositivo holográfico. Ela faz um gesto para você se aproximar, e você sincroniza seu próprio dispositivo holográfico com o dela. O áudio do vídeo é transmitido diretamente para seus fones de ouvido.
+	
+	-
+	
+	A Marz sabe cada palavra. Ao seu lado, ela recita o diálogo perfeitamente, acompanhando os atores.
+	
+	"Desde o dia em que nos conhecemos, dediquei minha vida a encontrá-la. Procurei em todas as estações de trem, em todos os cafés, em todos os museus e parques, em busca dela", ela diz. "Cada pensamento que tive, enquanto estava acordada, foi apenas sobre ela."
+	
+	A voz dela se eleva: "E eu sonhei com você", ela diz. "Todas as noites, meu coração clamava pelo seu na escuridão. Nunca imaginei que sonharia em te encontrar novamente."
+	
+	"Estou aqui agora", ela diz, repetindo a primeira parte. "Estou aqui. E nunca mais vou deixar seu lado."
+	
+	-
+	
+	Marz passa as mãos pelo rosto enquanto o casal no vídeo se beija apaixonadamente. "Eca!", ela exclama. "Eu já vi esse vídeo umas cem vezes e o final sempre me deixa com vontade de chorar. Eles se conheceram em um trem _uma vez_ e passam _uma eternidade_ procurando um pelo outro."
+	
+	"Sabe, siga em frente! Não é como morar aqui, onde só existem, sei lá, umas cem pessoas para escolher – você está em uma cidade enorme! Vá procurar _qualquer outra pessoa_!"
+	
+	* "Por que você continua assistindo isso?"
+		Marz suspira, visivelmente frustrada. "Eu já vi tudo o que vale a pena ser visto."
+		
+		> continue
+	
+	* "Sim, esse filme é muito ruim."
+		"Certo?!" exclama Marz. "E não tem mais nada para assistir, porque estamos presos neste planeta idiota!"
+
+		> continue
+	
+	*= continue
+	
+		Antes que ela possa protestar, ela levanta a mão. "Tudo bem, _entendo_, eu gosto das partes que se passam na cidade. Não é meio que irreal imaginar cidades tão grandes que você pode se perder nelas? Tantas pessoas que você pode conhecer alguém e nunca mais vê-la na vida?"
+		
+		Marz afasta a tela de vídeo. "Às vezes, penso que deveria ter nascido na Terra, e não nesta nave espacial ridícula!"
+		
+		Ela simula socos no casco do navio que está atrás dela.
+		
+		-
+		
+		"Todas aquelas cidades e pessoas! E as coisas que você podia fazer... assistir a _novos_ vídeos! Ir a shows! A única cultura que existe aqui é aquela produzida em laboratório."
+		
+		Marz suspira, sonhadora. "E as compras. Eles têm tantas _coisas_ na Terra! Tudo o que você possa imaginar, não apenas o lixo que nossas antigas impressoras nanométricas podem produzir."
+		
+		-
+		
+		"Estou entediada com tudo o que tenho", reclama Marz.
+		
+		"Falando em compras... você gostaria de trocar alguns “Kudos” por uma das minhas jaquetas antigas? Meus pais disseram que eu não posso imprimir mais nada até que eu me livre de alguma coisa. Eu diria que... 50 “Kudos” parece um preço justo?"
+			
+		** "Sim, claro, por que não?"
+			~ifd skill_kudos >= 50
+			~set card = jacket
+			~set skill_kudos - 50
+			
+			Marz tira o casaco e observa atentamente enquanto você o experimenta. "Bem, a cor combina com o seu cabelo", ela diz, "mas parece que fica um pouco apertado nos ombros. Na verdade, foi feito sob medida para mim..."
+			
+			Ela quase parece que vai voltar atrás por um segundo, antes de levantar as mãos em sinal de rendição. "Não, eu admito, fica bem em você. Faz você parecer _elegante_."
+			
+		** "Não... Eu não posso pagar por isso..."
+			~if skill_kudos < 50
+			
+			Marz enruga o nariz. "Sério?", ela diz. "O que você tem _feito_? Eu dou elogios só por levantar da cama pela manhã."
+			
+			-
+			~set card = jacket
+			
+			"Aqui, tanto faz, pode ficar com isso; eu ia jogar fora de qualquer jeito." Marz entrega o objeto para você. "Você deveria vir trabalhar comigo no depósito. A administradora Seeq me elogia só para que eu não cause problemas."
+			
+			Marz te observa atentamente enquanto você experimenta a jaqueta. "Sim, ela combina com o seu cabelo", ela comenta. "Faz você parecer _sofisticada_."
+			
+		** "Não, fica melhor em você."
+			"Sim, _é_, não é?", ela diz. "Foi _feito_ para mim."
+			
+		** "Não, isso é feio."
+			"Humph. O que você sabe?" Marz resmungou. "Simplesmente não há desculpa para o mau gosto."
+		
+		
+=== marz4Fashion ==============================================
+	~if chara = marz
+	~if love_marz >= 40
+	~if mem_leader = lum
+	
+	~set left = marz
+	~set right = tang
+	~set speaker = tang
+	
+	Você se aproxima de Marz, que está envolvida em alguma negociação com a empresa Tangent. Quando Tang te vê por cima do ombro de Marz, ela aponta para você e diz seu nome.
+	
+	"Obrigado, forças do acaso e do caos", Tang murmura, afastando-se enquanto a atenção de Marz se volta para você. "Agora, ela é _seu_ problema, [Name]."
+	
+	-
+	
+	~set right = none
+	~set speaker = marz
+	
+	Marz finge não ouvir. "[Name]!", ela exclama. "Você está horrível hoje, querida! Felizmente, estou oferecendo sessões de maquiagem e consultoria de moda, sem custo algum."
+	
+	* "Qual é o problema?"
+		Marz sorri. "Não há pegadinha", ela diz, com naturalidade. "Você só precisa experimentar minha nova coleção de roupas e me dar sua opinião sincera."
+		
+		> yes
+		
+	* "Eu não sou sua boneca."
+		Marz estica o lábio inferior, provocando. "Oh, será que o bebê precisa de uma soneca? Vamos lá, [Name], você não _quer_ que eu te deva um favor?"
+		
+		Seus olhos percorrem seu corpo, descendo e depois voltando para cima. "Na verdade, estou _fazendo_ um favor _a você_ ao resolver tudo isso", ela diz, gesticulando para você por inteiro. "Então, tecnicamente, estaremos quites."
+		
+		>>>
+		
+	* "Certo... isso é algo que estamos fazendo agora."
+		= yes
+	
+		"Venha comigo", diz Marz, indicando o caminho para o seu quarto. "Estou trabalhando nesses projetos há semanas. Eles acabaram de sair da impressora e estou _muito_ curiosa para ver como ficam em uma pessoa comum, como você."
+		
+		-
+		
+		~set bg = otherQuarters
+		~set right = marz
+		
+		O quarto de Marz é um festival de tecidos brilhantes. "Minha primeira coleção de moda é sobre se vestir de acordo com as estações de Vertumna", diz Marz, enquanto a convida para entrar.
+		
+		"Amarelo e anguloso para representar a poeira, leve e rosa para representar o pólen, coisas assim. Se algum dia voltarmos para a Terra, quero ser conhecido como o visionário que trouxe a Vertumna de volta para casa."
+	
+		** "Essa é uma ótima ideia!"
+			Marz encolhe os ombros. "Eu sei."
+			
+			> continue
+		
+		** "As pessoas na Terra não se importarão com Vertumna."
+		
+			Marz pondera sobre isso. "Sabe... você provavelmente está certo - por que ficar lamentando o quão entediante este mundo é?"
+			
+			"Ainda assim, não é ruim começar pelo que você já conhece", ela conclui. "Não há razão para não podermos criar protótipos e iterar."
+			
+			> continue
+		
+	*= continue
+		~set left = marz
+
+		Marz aponta para a pilha de roupas na cama dela. "Então, o que você está esperando? Vamos logo!"
+		
+		-
+		
+		Você experimenta roupa após roupa, permitindo que Marz examine sua silhueta e sua postura. Ela parece estar genuinamente interessada em como as roupas se ajustam ao seu corpo.
+		
+		Finalmente, você experimenta todas as opções de roupa. "Acho que o macacão Glow é o ideal, pode colocá-lo de volta", instrui Marz. "Depois, faremos o seu cabelo e a maquiagem."
+		
+		-
+		
+		~set bg = otherQuarters
+		~set right = marz
+		
+		Você senta na cama dela enquanto Marz pega sua caixa de cosméticos. "Uma maquiagem para o dia," ela pergunta, "ou algo mais marcante para a noite?"
+
+		** "Algo sutil."
+			~set var_makeup
+		
+			Marz suspira. "_Que chato..._"
+			
+			> continue2
+			
+		** "Algo chamativo."
+			~set var_makeup
+			~set love_marz++
+			~set left = marz_happy
+		
+			Marz sorri para você, exibindo todos os seus dentes perfeitos. "[Alguém|Uma mulher|Um homem], você é a minha cara."
+			
+			> continue2
+			
+		** "Ah... não, obrigado(a), não preciso de maquiagem."
+			Marz faz beicinho. "É só um pouco de cor, mas tudo bem... faça como quiser."
+			
+			> continue2
+			
+	*= continue2
+	
+		[if var_makeup]
+			Marz faz a maquiagem de forma eficiente e, em seguida, pega um frasco de esmalte azul vibrante. "Só mais uma coisa, e o visual estará completo."
+		[else]
+			Marz pega uma garrafa de esmalte azul vibrante. "Mais uma coisa, e o visual estará completo."
+		[endif]
+		
+		Marz faz as unhas, cantarolando sem ritmo enquanto trabalha. "E pronto!", ela diz quando termina.
+		
+		** "Isso foi divertido."
+			Marz sorri e fecha a tampa do esmalte. "E, espero, informativo. Azul é _definitivamente_ a sua cor."
+		
+		** "Eu gosto de me vestir... para _você_."
+			~set mem_flirt_marz = true
+		
+			Marz não se importa com o seu tom de voz e sorri enquanto fecha a tampa do frasco de esmalte. "É mesmo?", ela diz, com uma voz calorosa e provocadora. "O que _mais_ você faria por mim?"
+
+			Ela começa a rir antes que você possa responder: "Nem _pense_ nisso! Suas unhas estão molhadas! Se você estragá-las, eu vou gritar."
+			
+		** "Eu nunca mais farei isso de novo."
+			Marz sorri calmamente enquanto fecha a embalagem do esmalte. "Nunca se sabe, querida. Acho que o azul é a sua cor."
+	
+
+=== marz5DateHint ==============================================
+	~if chara = marz
+	~if love_marz >= 50
+	~if age >= 14
+	~if mem_leader = lum
+	
+	~set left = marz
+
+	Marz está trabalhando no depósito hoje. Você a encontra sentada em cima de uma pilha de caixas, batendo os pés nelas enquanto folheia distraidamente uma revista em seu dispositivo holográfico. De vez em quando, ela solta um riso abafado ao ler algo e revira os olhos.
+	
+	"Ah, olá, [Name]", ela diz quando você se aproxima. "Você preferiria ter um cheiro corporal muito ruim durante todo o dia, ou ter que passar o dia inteiro sem roupa?"
+	
+	* "Mau cheiro corporal, imagino?"
+	
+		Marz faz uma expressão de desaprovação. "Sério? Você faz o que quiser, suponho. Pelo menos, ficar nu não vai incomodar outras pessoas."
+	
+		> continue1
+		
+	* "Eu me sentiria bem estando nua."
+	
+		"Eu também!" diz Marz. "Quer dizer, se alguém ainda consegue ser incrível sem roupas, provavelmente somos nós."
+	
+		> continue1
+		
+	* "Hum... por quê?"
+		= continue1
+		~set left = marz_angry
+
+		"Estou lendo algumas revistas para adolescentes da antiga Terra", diz Marz. "Sabe, aquelas que falam de moda, maquiagem, namoro e coisas assim?"
+		
+		Ela vira para uma nova página e lê em voz alta: "_Não tenha medo de usar corretivo verde! Você pode _parecer_ a Bruxa Má no início, mas não clique nos seus saltos e vá para casa! Persista e você estará no caminho certo para uma pele clara e bonita._"
+		
+		Marz ri, incrédula. "O que isso _significa_?!"
+		
+		-
+		~set left = marz
+		
+		"O Papa me ensinou a usar maquiagem porque eu queria ser bonita, como ele", diz Marz. "Mas nunca foi sobre esconder as imperfeições! Fazer o nariz parecer menor! Disfarçar os poros! E é só disso que eles falam nessas coisas!"
+		
+		-
+		
+		"E parece que a moda na Terra se resumia a fazer com que todos parecessem o menor possível. O que havia de _errado_ com eles?!"
+		
+		Marz gesticula para si mesma. "Eu sempre fui a criança mais alta durante toda a nossa infância, e sempre fui _linda_. E isso _não_ é só por causa da minha melhoria genética."
+		
+		-
+		
+		~call charafact(marz, enhancement)
+		
+		"Às vezes, penso que deveriam simplesmente fazer com que _ninguém_ sentisse vergonha", diz Marz. "Todas essas revistas só falam sobre como corrigir suas imperfeições ou agir de forma diferente para que as pessoas gostem de você. É um desperdício de tempo!"
+		
+		Marz joga o cabelo por cima do ombro. "Se as pessoas não gostam de mim, que _vão_ se dar mal. Eu, literalmente, não me importo com o que elas pensam."
+		
+		-
+		
+		Marz toca na caixa ao lado dela, e você sobe e senta ao lado dela. "As dicas de relacionamento que estão nesses materiais são bem boas", ela diz, folheando algumas páginas. "Meus pais me ensinaram sobre reprodução e coisas do tipo, mas eles ficaram _muito_ desconfortáveis quando eu perguntei como você realmente consegue convencer alguém a ter relações sexuais com você."
+		
+		Ela revira os olhos.
+		
+		-
+		
+		"Aparentemente, os adolescentes na Terra estavam _muito_ preocupados em fazer com que os garotos gostassem deles", diz Marz. "Por exemplo, olhem para este teste: 'Dez maneiras de saber se ele está muito interessado em você'."
+		
+		Marz sorri e inclina a tela holográfica, afastando-a de você. "Hum, vamos ver o quão _apaixonado_ você está por mim, [Name]. Primeira pergunta: você tem algum apelido carinhoso para mim?"
+
+		** "Eu aceito!"
+		
+			Marz ri. "Sério?! Me conte! Na verdade, não, não, não me conte!"
+	
+			> continue2
+	
+		** "...não?"
+		
+			"Isso é justo", diz Marz. "Eu não tenho nada para você."
+
+			> continue2
+	
+	*= continue2
+
+		"Segunda pergunta: você fica nervosa perto de mim?"
+
+		** "Nunca!"
+		
+			"Nem um pouco?", diz Marz, como se estivesse ofendida.
+		
+			> continue3
+	
+		** "Bem... às vezes...
+		
+			Marz te cutuca suavemente com o cotovelo. "Não! Sério?", ela exclama. "Bem, eu acho que isso é compreensível."
+		
+			> continue3
+			
+	*= continue3
+
+		"Última pergunta: você se esforça para me encontrar?"
+
+		** "Um pouco..."
+		
+			"Ah, [Name]!" Marz exclama, radiante. "Eu _fico_ feliz sempre que você vem conversar comigo. Nós, pessoas sofisticadas, precisamos ficar juntos."
+		
+			> continue4
+
+		** "Não... nós só conversamos porque você está aqui."
+		
+			"Hum," diz Marz, pensativamente. "Então, o que você está dizendo é: sempre que você ME vê, sente-se compelido a conversar comigo. Posso lidar com isso."
+		
+			> continue4
+	
+	*= continue4
+	
+		Marz faz um som de frustração e desliga a tela holográfica. "Ah, que coisa mais fraca!", ela reclama. "O que aconteceu com os adolescentes da Terra? Se você quer saber se alguém gosta de você, simplesmente pergunte! É fácil, a menos que você seja um _covarde!_"
+		
+		-
+		
+		// Marz' Ambition 2
+		~set card = marz2
+		// Loves to be in charge so don't get in her way.
+		~call charafact(marz, more)
+	
+		Marz se vira para você e se aproxima, envolvendo suas pernas com os braços. Você sente o aroma suave e floral do hidratante corporal dela e sente o calor do peito dela contra o seu braço.
+		
+		Ela faz um biquinho e olha para você por entre os cílios. "E você, [Name]? Você gosta de mim?"
+	
+		** "O que não há de admirável em você, linda?"
+			~set love_marz++
+			~set mem_flirt_marz = true
+			
+			Marz sorri e inclina a cabeça para trás. "Eu não disse 'amor'", ela provoca. "Mas eu aceito."
+			
+		** "O quê? Não! Não, nós somos apenas... amigos."
+			~set mem_flirt_marz = false
+			
+			Marz nem parece decepcionada. Ela se recosta e passa a mão pelas mangas do seu casaco, como se estivesse tirando a poeira.
+			
+			"Veja? É tão simples assim", ela diz, com um tom despreocupado.
+		
+		** "Eu prefiro o [=call_mostlovename]."
+			// call_mostlovename returns localized capitalized Name, call_mostlove returns lowercase ID
+			~if call_mostlove != marz
+			
+			Marz inclina a cabeça. "Ah, é mesmo? Bem, eu não sou uma pessoa ciumenta. Não me importo de dividir."
+			
+			
+=== marz6Kudos ==============================================
+	~if chara = marz
+	~if love_marz >= 60
+	~if mem_met_nomi
+	~if mem_leader = lum
+	
+	~set left = marz
+	~set right = nomi
+	~set speaker = marz
+	
+	Marz e Nomi estão inclinados sobre um dos cadernos de esboços de Nomi. Marz está falando animadamente, gesticulando amplamente. Nomi está assentindo e fazendo anotações.
+	
+	"Não, não, não!" exclama Marz. "Este decote precisa de linhas mais marcantes, e aqui embaixo, muito, muito mais tecido. E faça essa parte em _ouro_. Quero que seja evidente: eu não preciso trabalhar como todo mundo! Estou aqui apenas para ser bonita e para que as pessoas me admirem!"
+	
+	-
+	
+	~set speaker = nomi
+	
+	"Mas... nós _precisamos_ trabalhar", Nomi faz beicinho. "A nanotecnologia de impressão é limitada para esses tipos de materiais. Isso custa muito!"
+	
+	Marz revira os olhos. _É exatamente isso_.
+	
+	Nomi suspira. "Nem todo mundo tem tantos 'Kudos' quanto você, Marzipan! Principalmente nós, da Helios... nós não tínhamos nenhum quando chegamos. Se eu quero usar algo diferente de uniformes... geralmente troco ou modifico roupas antigas, em vez de imprimir novas."
+	
+	-
+	
+	~set speaker = marz
+	
+	Marz parece estar chocada. "Vocês trocam de roupa? Vocês nem sequer as _vendem_ umas para as outras em troca de Kudos?!"
+	
+	-
+	
+	~set speaker = nomi
+	
+	Nomi encolhe os ombros e empurra o cabelo para trás da orelha.
+	
+	"É que... algumas crianças não têm condições de comprar roupas desse tipo, certo? Então, você está perdendo esses clientes em potencial... talvez, em vez disso, você pudesse criar roupas bonitas, mas feitas de materiais mais comuns? Assim, todo mundo poderia ter acesso a elas?"
+	
+	Nomi sorri abertamente. "Então, talvez quando você estiver no comando, você possa acabar com o sistema de 'Kudos' completamente! Não parece justo que troquemos 'Kudos' por coisas extras, quando deveríamos ter apenas o que precisamos."
+	
+	-
+	
+	~set charas = none
+	~set left = marz
+	
+	Nomi guarda seu caderno de esboços e vai embora, e Marz se volta para você com uma expressão pensativa. "Ah... A Nomi-Nomi não sabe que _eu_ fui a primeira a começar a vender coisas em troca de Kudos... Meus pais sempre dizem que eu não deveria fazer isso, porque acumular Kudos e tratá-los como dinheiro causará...", ela faz aspas com os dedos no ar, "..._desigualdade de riqueza_."
+	
+	"Você acha que eles podem estar certos?"
+			
+	** "A Nomi está certa... os da Helios estão falidos."
+	
+		"Ah...", diz Marz, tocando o queixo. "Quer dizer, eu _sabia_ que os membros da Helios eram pessoas com histórias trágicas, mas eu simplesmente achava que eles tinham um gosto terrível – sabe, as uniformes? Os cortes de cabelo? Eu não sabia que era porque eles eram _pobres_."
+		
+		> continue
+	
+	** "Bem, eu também não tenho muitos elogios para dar."
+		~ifd skill_kudos < 100
+	
+		Marz parece estar considerando isso. "Bem, você é inútil. _Eu_ tenho trabalhado muito a vida toda, e _sou_ rico."
+		
+		Marz cruza os braços e coloca as mãos nos quadris. "Você, [Name], pode não se importar em ter coisas boas, mas algumas pessoas sim. Não é justo que eu seja privada de acesso à cultura só porque isso não é considerado _essencial para a vida_. Hum, olá!"
+		
+		> continue
+		
+	** "Não! Os Kudos nem sequer são dinheiro de verdade!"
+	
+		Você argumenta que, se você não tem “Kudos” aqui no Vertumna, isso simplesmente significa que você não pode saborear seu sabor favorito de “soysweet” todas as noites da semana. E daí? Tudo o que realmente importa é gratuito.
+		
+		-
+		
+		Marz cruza os braços e coloca as mãos nos quadris. "Exatamente! Os elogios são ótimos, porque nos proporcionam um alívio da nossa vida miserável, permitindo que compremos algo agradável!"
+		
+		"Nem todo mundo se importa com moda e cultura, e isso é compreensível. Mas _eu_ não deveria ser penalizado por isso! Só porque algo não é considerado _essencial para a vida_ não significa que não valha a pena ter."
+		
+		> continue
+		
+	*= continue
+			
+		"Eu realmente não acho que a plataforma Kudos torne tudo injusto", continua Marz. "Afinal, sempre podemos nos esforçar mais se queremos algo bom, certo? É isso que eu faço."
+		
+		Marz parece genuinamente preocupada. "É ótimo que tenhamos tudo o que precisamos... bem, desde que não haja uma doença estranha, uma fome ou algo assim. Mas nós ainda somos _pobres_, sabe?"
+		
+		Ela suspira. "Somos pobres em _cultura_. Sim, todos os colonos têm uma porção fumegante de miúdos amassados todas as manhãs, ao meio-dia e à noite, mas o que acontece se eu quiser assistir a um vídeo holográfico que não tenha visto um milhão de vezes?"
+		
+		-
+		
+		Marz coloca as mãos na cabeça. "Quando nos concentramos apenas na sobrevivência, quem está _produzindo_ os vídeos holográficos? E as sinfonias? E a comida gourmet?"
+		
+		Ela levanta os braços para o alto e grita: "Temos tudo o que precisamos, mas somos pobres! Pessoas pobres não se importam com a arte!"
+		
+		-
+		
+		Marz bate os dedos. "Não! Não, não, não, eu entendi! Eu sou um gênio! Se os adultos não incentivarem a classe criativa, nós precisamos fazer isso nós mesmos!"
+		
+		"Precisamos convencer os adultos a adotarem o Kudos e utilizá-lo para pagar produtos de luxo. Em vez de trabalhar arduamente no depósito ou na cozinha, pessoas como a Nomi poderiam se tornar artesãs!"
+		
+		Ela te segura pelos ombros. "Se tivermos uma turma de estudos realmente criativa, talvez possamos trazer um pouco de cultura para esta pedra insignificante!"
+		
+		-
+		
+		"Não acredito que nunca pensei nisso antes...", ela diz, claramente tomada por uma ideia brilhante. "Sou a adolescente mais rica da colônia, mas qual a graça disso se não há nada para comprar?!"
+		
+		"Estou aqui, com mais elogios do que jamais conseguiria usar... e eu poderia estar usando-os para impulsionar a economia criativa! Eu poderia ser um mecenas das artes!"
+		
+		-
+		
+		Marz libera você e exibe a tela de informações financeiras em seu dispositivo holográfico. Você consegue vislumbrar seu saldo, que é muito maior do que qualquer valor que você já tenha acumulado em um ano, pelo menos. "Sim, ótimo", diz Marz, pensando em voz alta. "É mais do que suficiente para começar."
+		
+		Ela olha para você. "Então, [Name]?", ela pergunta, com um tom imperioso. "Você vai se juntar a mim, certo? Vamos distribuir alguns elogios."
+		
+		** "Ah... claro. Aqui estão dez elogios."
+			~ifd skill_kudos >= 10
+			~set skill_kudos - 10
+			~set love_Marz++
+		
+			Marz acena com a cabeça enquanto você transfere dez Kudos para a conta dela. "Não é muito, mas é um começo."
+			
+		** "Com certeza! Aqui, receba cem elogios."
+			~ifd skill_kudos >= 100
+			~set skill_kudos - 100
+			~set love_Marz++
+		
+			Os olhos de Marz se arregalam quando ela vê cem Kudos em sua conta. "Ooh, _papai,"_ ela ri, olhando para você com um sorriso malicioso, "Eu não sabia que você era tão... generoso."
+			
+				*** "Tem muito mais por aí, _querida_."
+					~set love_marz++
+					
+					Marz joga a cabeça para trás e ri, ficando feliz por você ter participado. "Ah, você é tão _divertido_," ela diz.
+					
+					[if mem_date_marz]
+						Ela passa o dedo na sua clavícula e desce pelo centro do seu peito. "Estou _muito_ grata."
+					[endif]
+					
+				*** "Não, não é nada... não se preocupe com isso."
+				
+					"Você está certa", diz Marz, com o rosto ficando sério. Dá para quase ver ela já planejando seu próximo movimento. "É só uma questão de reconhecimento. É isso que importa."
+			
+		** "Eu não tenho margem para dar elogios."
+			~if skill_kudos < 10
+		
+			"Sério?" Marz diz, franzindo a testa para você. "Em que você gasta? Porque _claramente_ não são roupas."
+			
+			-
+			
+			~set skill_kudos + 100
+			
+			Ela insere algumas informações no seu dispositivo holográfico, e alguns segundos depois, você sente uma vibração no seu próprio dispositivo holográfico, indicando que cem “Kudos” foram depositados na sua conta.		
+			
+			"Que situação", diz Marz. "Eu não sabia que você é exatamente o tipo de pessoa que estou tentando ajudar."
+			
+		** "Esta é uma ideia terrível."
+		
+			"Ah, hum...", diz Marz, pensativa. "Você acha isso mesmo?"
+			
+			Ela olha novamente para o seu dispositivo holográfico, franzindo a testa ao observar os números. "Está tudo bem. Não preciso da sua ajuda."
+			
+		** "Mas ninguém aqui recebe pagamento."
+		
+			Você explica que, assim como as pessoas não recebem pagamento por serem agricultores ou soldados, as pessoas que criam arte também não deveriam receber. A colônia deveria simplesmente apoiar os artistas diretamente, mesmo que eles não sejam essenciais para a vida.
+			
+			Marz olha para você como se você estivesse falando uma língua alienígena. "Bem, sim, _obviamente_", ela diz. "Quando eu estiver no comando, a colônia apoiará artistas, assim como apoiamos todos os outros. Mas, até lá..."
+			
+			>>>
+				
+		
+=== marz7Aspirations ==============================================
+	~if chara = marz
+	~if love_marz >= 70
+	~if mem_leader = lum
+	~if age >= 16
+	~set mem_marzSocialism
+	
+	Você encontra Marz franzindo a testa enquanto olha para um livro didático em sua tela holográfica. Ela folheia as páginas com crescente desgosto, até que, finalmente, ela gesticula com raiva para fechar a tela e depois passa as mãos pelo rosto.
+	
+	"Arg!" ela exclama. "As pessoas são terríveis!"
+	
+	-
+	
+	Você se senta no assento ao lado de Marz, e ela suspira. "Eu contei para meus pais sobre meu plano de fazer com que os adultos adotassem o Kudos como uma forma de incentivar as artes, e eles ficaram muito _estranhos_ com isso. Eles acham que é uma boa ideia, mas depois me disseram que eu deveria pesquisar sobre a história da Terra."
+	
+	"Então, eu fiz isso, e vocês sabem o que eu descobri? As pessoas são terríveis! O motivo pelo qual deixamos a Terra foi porque trocar dinheiro por bens era uma ideia ruim. Isso enriqueceu algumas pessoas e deixou todo o resto da população _pobre_, e destruiu toda a cultura, e as pessoas brigavam e matavam umas às outras por causa disso..."
+	
+	"Na época em que nossos pais deixaram a Terra, quase _todas_ as pessoas trabalhavam incansavelmente e eram _extremamente_ pobres, enquanto cerca de cem pessoas mal trabalhavam e possuíam espaçonaves particulares. Isso é muito absurdo!"
+	
+	-
+	
+	"Esta colônia é o lugar onde os humanos chegaram mais perto da igualdade de renda em milhares de anos, mas nós não temos _paixão_. E a história da Terra está cheia de pessoas apaixonadas que acabam se tornando supervilões, enquanto todos os outros passam fome", diz Marz, cruzando os braços. "É isso que somos capazes de fazer? Mesmo?"
+	
+	Ela olha para você com atenção e coloca a mão sobre o coração. "Sou uma pessoa apaixonada, [Name]", ela diz. "Ser uma tirana é tudo o que _eu_ sou capaz de fazer?"
+	
+	* "Não há nada de errado com a paixão!"
+		~set love_marz--
+	
+		Marz aperta os lábios. "Eu concordo, mas... ninguém pode estar sempre certo."
+		
+		"Se eu realmente vou administrar este lugar um dia, não posso estar cercada de pessoas que só concordam comigo", ela repreende. "Preciso que você tenha um pouco mais de firmeza, [Name], ou acabarei sendo exatamente como um político da Terra!"
+		
+		> continue
+		
+	* "Você... vai ter que se esforçar."
+		~set love_marz++
+	
+		Marz acena com convicção. "Você está certo, [Name]. Fico feliz por poder sempre contar com você para me lembrar de ser uma pessoa melhor."
+		
+		> continue
+		
+	*= continue
+		
+		"É preciso encontrar um equilíbrio entre a austeridade e a desigualdade", continua Marz. "Eu não quero ter _tudo_ enquanto todos os outros têm _nada_."
+		
+		-
+		
+		"Sim, obviamente que eu quero colonizar essa pedra idiota", continua Marz. "Eu quero cidades enormes, arranha-céus de vidro e carros voadores; eu quero não ter que lutar contra alienígenas todos os anos! Eu quero cobrir todas essas árvores de pólen com asfalto e matar esses insetos inúteis! Eu quero _ar-condicionado_!"
+		
+		"Eu só quero que _todas_ as pessoas tenham _tudo_ – até mesmo aquelas coisas que os adultos acham que não importam. Não podemos viver como animais apenas por causa dos fantasmas do nosso passado."
+	
+		-
+		
+		[if mem_mutiny]
+			"Como governadora, não vou permitir que repitamos os mesmos erros que cometemos na Terra", afirma Marz. "Temos que cuidar uns dos outros e dominar este planeta, mas também não podemos esquecer o que torna a vida digna de ser vivida: o luxo!"
+		[else]
+			"Um dia, eu vou estar no comando daqui", diz Marz. "Espere só, [Name]. Eu não vou permitir que caiamos nos mesmos padrões que tínhamos na Terra. Precisamos cuidar uns dos outros e dominar este planeta, mas também não podemos esquecer o que torna a vida digna de ser vivida: o luxo!"
+		[endif]
+	
+		-
+		
+		"O que você acha, [Name]?", pergunta Marz. "Você acha que estou no caminho certo?"
+	
+			** "Sim, eu acho que sim."
+			
+				Marz sorri. "Ótimo. Porque eu vou fazer acontecer."
+			
+			** "Como podemos evitar os erros do passado?"
+			
+				"Bem, quero dizer..." Marz começa, franzindo a testa em reflexão. "Quero dizer, eu imaginei que, já que estamos começando em igualdade, as pessoas simplesmente... seriam melhores?"
+				
+				Ela franze a testa. "Você tem razão. Parece mais um desejo do que uma realidade, não é? Bem, pelo menos tenho você para me trazer de volta à realidade... Quer dizer, Vertumna!"
+				
+				-
+				
+				Marz sorri e coloca a mão no seu ombro. "Obrigado, [Name]. Você sempre pensa em coisas que eu não penso. Eu realmente aprecio isso em você."
+			
+			** "Isso nunca vai funcionar, Marz."
+			
+				Marz cruza os braços. "Você que diz", ela rebate. "Nós somos uma sociedade completamente diferente de qualquer coisa que existiu na Terra. Você consegue, nem por um instante, _imaginar_ um futuro melhor para todos em Vertumna?"
+			
+			** "Na verdade, eu acho que o capitalismo é bom."
+				// both of these are used for Marz's third chara stat fillbar
+				~set !mem_marzSocialism
+				~set mem_marzCapitalism
+				
+				"Ah", diz Marz, com uma expressão de desapontamento. "Mesmo? Mas tudo o que eu li..."
+				
+				Você lembra a Marz que a história é escrita pelos vencedores, e que tudo o que ela sabe sobre a Terra foi filtrado pelos preconceitos dos adultos na colônia.
+				
+				"Eu não tinha pensado nisso dessa forma", ela responde, após refletir. "Vou ter que repensar a questão. Obrigada, [Name]. Agradeço muito quando as pessoas me chamam a atenção para algo que eu não tinha considerado."
+				
+								
+=== marz8Lum ==============================================
+	~if chara = marz
+	~if love_marz >= 80
+	~if age >= 14
+	~if mem_leader = lum
+	
+	~set bg = command
+	~set left = marz
+	~set right = lum
+	~set speaker = marz
+	
+	Você está procurando por Marz, então basta seguir o som da discussão até encontrá-la do lado de fora da ponte.
+	
+	"Eu não acredito como vocês estão sendo tão míopes!", ela exclama. "Vocês acham que podemos simplesmente tomar este planeta à força, matando tudo o que nos ameaça? É como se vocês nunca tivessem pensado em nada além do próprio ego _durante_ um único segundo em suas vidas estúpidas!"
+	
+	-
+	~set speaker = lum
+	
+	"Quem você pensa que é?", ruge Lum. "Vocês estariam todos mortos e enterrados se não fosse por mim e pelos meus soldados... nós somos a única coisa que impede a destruição desta colônia!"
+	
+	-
+	~set speaker = marz
+	
+	"É aí que está o problema!", rebate Marz, colocando o dedo no rosto de Lum. "Você só se preocupa com a defesa, e não com o crescimento!"
+
+	Ela gesticula freneticamente ao seu redor. "Este lugar é um reduto isolado! Não há nada aqui que valha a pena proteger!", ela continua. "Precisamos começar a pensar em políticas econômicas e sociais que incentivem o crescimento e a criatividade, ou tudo o que faremos será sobreviver a uma existência miserável nesta rocha estúpida."
+	
+	-
+	~set speaker = lum
+	
+	"O que vocês acham que estamos fazendo?", rebate Lum. "Não podemos _progredir_ enquanto o inimigo não for derrotado! Teremos tempo para todas as suas..." ele gesticula em direção à roupa extravagante de Marz, "...joias bonitas e roupas elegantes, quando o nosso trabalho estiver concluído."
+	
+	Ele cruza os braços, com uma expressão de superioridade. "Você acha que pode simplesmente entrar aqui e me dizer o que fazer, garotinha? Você não faz ideia do que é administrar uma colônia. Você só está fingindo."
+	
+	-
+
+	Com a expressão de choque de Marz, ele continua: "Sim, eu sei sobre você e seu pequeno _grupo_," Lum zomba. "Você é uma princesinha rica que está se metendo em política. Deveria voltar para o que você faz bem... ser bonita."
+	
+	* "Ei, isso não é justo!"
+		~set speaker = marz
+	
+		"Eu consigo lidar com isso, [Name]", diz Marz, cerrando os dentes.
+		
+		> quiet
+		
+	* Deixe-a lutar suas próprias batalhas.
+		= quiet
+		~set speaker = marz
+	
+		"Pelo menos eu estou envolvido em política, e não apenas conversando com meus amigos sobre como matar coisas", Marz dispara.
+		
+		Se antes não fosse todos os olhares da sala que estavam fixos nela, agora com certeza estão.
+		
+		Enquanto Lum está resmungando, Marz joga o cabelo por cima do ombro e sorri. "Viu? Não é tão legal quando outras pessoas fazem isso, não é? A política de ataques é _tão_ antiquada, típica da Terra antiga", ela diz com um tom doce. "Mas, não se preocupe: eu não levo sua falta de educação para o lado pessoal."
+		
+		-
+		~set speaker = lum
+		
+		"Saia! AGORA!" Lum rosna, e Marz se vira e sai do quartel-general, te puxando consigo.
+		
+	*= continue
+		~set bg = colony
+		~set left = marz
+		~set speaker = marz
+		
+		"Você consegue _acreditar_ nesse sujeito?", Marz exclama, furiosa. "A forma como ele fala com qualquer pessoa que o desafia é _totalmente_ inadequada. Como vamos conseguir viver em sociedade se ele insiste em ser um governador que só se preocupa com um único assunto?"
+
+		Ela para e coloca as mãos na cabeça. "Eu não sei o que fazer, [Name]. Eu não conseguiria viver comigo mesma se simplesmente permitisse que ele destruísse tudo o que construímos aqui."
+		
+		** "Você quer discutir isso?"
+			~if mem_date_marz
+			
+			Marz afasta as mãos do rosto, com uma expressão pensativa. "Hum... sabe? Sim. Sim, eu sei."
+			
+			_Com certeza_.
+			
+		** "Ninguém faz isso melhor do que você, meu amor."
+			~set mem_flirt_marz
+		
+			Marz lhe lança um sorriso discreto. "Obrigada, gata," ela diz. "Você também é muito legal."
+			
+		** "Você é incrível. Você vai descobrir."
+		
+			Marz lhe dedica um pequeno sorriso. "Obrigada, [Name]", ela diz.
+		
+		** "Talvez você devesse se concentrar em outra coisa."
+
+			"De forma alguma", diz Marz, lançando um olhar de desgosto. "Se eu não me posicionar contra ele, quem vai? E, mais importante, o que _eu_ faria? Isso é praticamente a única coisa em que sou boa, [Name]."
+			
+		** "Precisamos recuperar a colônia dele."
+			~if !story_commandClubMutiny
+			~if story_main_vertumnalia18
+			~if !story_main_vertumnalia19
+		
+			Marz permanece em silêncio por um longo tempo, parecendo estar ponderando algo. Finalmente, ela afasta as mãos do rosto. "Tudo bem... vou contar um segredinho para vocês", ela diz.
+			
+			-
+			
+			[if story_commandClubHelios]
+				Olhando ao redor para ter certeza de que ninguém está ouvindo, ela te puxa um pouco mais perto. "Eu já estou trabalhando nisso", ela confessa. "Eu ainda não estava pronta para discutir isso com o restante da equipe, mas..."
+			[elseif mem_club]
+				Olhando ao redor para ter certeza de que ninguém está ouvindo, ela te puxa um pouco mais perto. "Eu já estou trabalhando nisso", ela confessa. "Você se lembra do Clube Secreto de Diversão? Sei que você parou de ir depois do grande ataque e da chegada da Helios, mas..."
+			[else]
+				Olhando ao redor para ter certeza de que ninguém está ouvindo, ela te puxa um pouco mais perto. "Eu já estou trabalhando nisso", ela confessa. "Você se lembra do clube que tínhamos quando éramos crianças... o Clube dos Momentos Divertidos? Eu meio que... mantive ele funcionando. No começo, era só uma forma de nos divertirmos, mas..."
+			[end]
+			
+			"...recentemente, tenho pensado que deveríamos realmente tentar fazer a diferença. Se conseguirmos convencer um número suficiente de membros do conselho de que Lum é uma pessoa problemática, nós _podemos_ realmente removê-lo do poder."
+			
+			-
+			// foreshadowed in gameStartIntro
+			~set bg = colony
+			~set charas = none
+			~set midleft = marz_angry
+		
+			"É hora de convocar uma reunião de emergência da SFC."
+			
+			Ela agarra sua mão e sorri. "Depressa, não vou deixar você perder isso!"
+			
+			~call story(commandClubMutiny)
+			
+			
+=== marz9Memory ==============================================
+	~if chara = marz
+	~if love_marz >= 90
+	~if age >= 17
+	
+	~set bg = quarters
+	~set left = marz
+	
+	Você encontra Marz olhando fotos holográficas antigas, de quando vocês eram todos crianças a bordo da Stratospheric. Ela lhe dá um sorriso triste e ajeita o sofá ao lado dela, como se o estivesse convidando para se sentar.
+	
+	"Venha dar uma olhada nas fotos comigo", ela diz. "Eu tinha esquecido de algumas dessas..."
+	
+	-
+	
+	~set bg = creche
+	~set right = cal1 // young
+	~set midright = anemone1 // young
+	~set effect = holopalm
+	~set speaker = marz
+	
+	Marz mostra uma foto de [=mem_anemoneNick] e Cal quando eles provavelmente tinham quatro ou cinco anos. Os dois estão vestidos apenas com a calça e têm rostos de monstros pintados no peito, e estão em cima da mesa da creche, agitando espadas acima de suas cabeças. Você se lembra que aquela mesa servia de forte, de navio pirata, de casa assombrada e de caverna na selva... dependendo do dia.
+	
+	"Olhem para eles", diz Marz, sorrindo. "Eles costumavam ser os melhores amigos, certo? Sempre que você via um, o outro estava sempre por perto, acompanhando-o."
+
+	-
+
+	Ela suspira. "É tão estranho que eles, sabe, não conversam mais. Entendo; a Anemone ficou muito estranha depois que seu irmão morreu, e o Cal realmente se aprofundou nessa estética hippie."
+	
+	* "Ela nunca deveria ter se juntado àqueles da Helios."
+		> continue
+		
+	* "Cal sempre foi tão ingênuo..."
+		> continue
+		
+	* "Sim, é triste que eles tenham se distanciado."
+		> continue
+	
+	*= continue
+		~set bg = cafeteria
+		~set midright = none
+		~set right = tammy1 // young
+		~set effect = holopalm
+		~set speaker = marz
+	
+		Marz murmura algo sem se comprometer e passa para a próxima imagem. O rosto gentil de Tammy sorri para você. Ela está na cozinha da nave, aprendendo a fazer doces de soja com a tia Antecedent. Ela está usando um avental, mas quase todo o seu corpo está coberto de pós de diferentes cores, usados para dar sabor e cor aos doces. Até as pontas de suas orelhas pontudas estão cobertas por esse pó.
+		
+		"Ah", suspira Marz, "Olhe para este..."
+	
+		-
+	
+		[if mem_dead_tammy]
+			"Eu sei que já se passaram anos, mas ainda não consigo acreditar que ela simplesmente... tenha morrido assim", ela diz, com tristeza. "Foi algo tão sem sentido. Ela foi a primeira, mas... não foi a última. Pelo menos, ela não teve que testemunhar toda essa morte e destruição. Ela era uma pessoa tão boa para isso."
+			
+			[if story_commandClubMystery]
+				"Pelo menos descobrimos o motivo da morte dela", continua Marz. "Não é exatamente um alívio, mas é algo."
+			[end]
+			
+		[elseif mem_calTammyDate]
+			[if mem_tammyBaby]
+				"Não acredito que a Tammy agora tem um filho. Para mim, ela sempre será aquela menininha tímida, sabe?" Marz continua. "Pelo menos ela tem o Cal para ajudar."
+
+				Seus lábios se curvam em um sorriso enigmático. "A Echinacea se parece muito com o Cal quando ele era bebê, não é mesmo? É uma coincidência bem grande, na minha opinião."
+			[elseif mem_tammyPregnant]
+				"Não acredito que a Tammy vai ser mãe em breve", continua Marz. "Para mim, ela sempre será aquela menininha tímida, sabe?"
+				
+				Marz toca a tela com carinho. "Estou feliz que ela tenha o Cal para ajudar. Eles serão ótimos pais. Você pode ter certeza disso."
+			[else]
+				"Olhem para essa carinha tão adorável!" Marz canta. "Uma bebê tão pequena! Nossa, ela é simplesmente a mais fofa. Uma doçura! Ela e Cal são simplesmente perfeitos um para o outro."
+				
+				Ela toca a tela com carinho. "Espero que ele mime aquela menininha adorável ao máximo. Ela merece."
+			[end]
+			
+		[elseif mem_date_tammy]
+			"Olhem para a carinha dela!" Marz canta. "Vocês conseguem acreditar que ela está toda crescida e agora tem um bebê próprio?"
+			
+			Ela lhe dá um olhar sério. "É melhor você estragar aqueles dois anjinhos absolutamente", diz ela, levantando o dedo para você. "Se você deixar Tammy ou Echinacea tristes, eu _pessoalmente_ irei levá-la até o meio das planícies empoeiradas e deixá-la lá."
+			
+		[else]
+			[if mem_tammyBaby]
+				"Olhem para essa carinha tão adorável!" Marz canta. "Vocês conseguem acreditar que ela está toda crescida e agora tem um bebê? Ela é a mais madura de todas nós, para mim, ela sempre será essa menininha tímida, sabe?"
+				
+				Marz toca a tela com carinho. "A Tammy sempre esteve ao nosso lado. Nós não a valorizamos o suficiente."
+			[elseif mem_tammyPregnant]
+				"Olhem para a carinha adorável dela!" Marz canta. "Eu não consigo _acreditar_ que ela logo será mãe. Ela é a mais madura de todas nós, mas para mim, ela sempre será essa menininha tímida, sabe?"
+				
+				Marz toca a tela com carinho. "A Tammy sempre esteve ao nosso lado. Nós não a valorizamos o suficiente."
+			[else]
+				"Ela é tão _jovem_ aqui!" Marz canta. "Uma bebezinha! Olhem só as orelhinhas dela! Nossa, ela é simplesmente a mais adorável. Uma doçura!"
+				
+				Marz toca a tela com carinho. "A Tammy sempre esteve ao nosso lado. Nós não a valorizamos o suficiente."
+			[end]
+			
+		[end]
+			
+		** "Eu não a conhecia muito bem."
+			~if mem_dead_tammy
+			
+			> continue2
+			
+		** "Sinto muita falta dela."
+			~if mem_dead_tammy
+			
+			> continue2
+			
+		** "Não sei o que faríamos sem ela."
+			~if !mem_dead_tammy
+			
+			> continue2
+			
+		** "Ela parece ser simpática, acho."
+			~if !mem_dead_tammy
+			
+			> continue2
+			
+	*= continue2
+		~set bg = otherQuarters
+		~set midright = tang1 // young
+		~set right = dys1 // young
+		~set effect = holopalm
+		~set speaker = marz
+		
+		Marz desliza por mais algumas fotos, franzindo os lábios. "Juro que tem pelo menos _uma_ foto da Dys aqui", ela murmura. Leva quase um minuto, mas ela finalmente encontra uma: a festa de aniversário de 5 anos de Tang e Dys, com bolos de soja idênticos. A mãe delas, Besk, está apenas fora do enquadramento, segurando uma bebida.
+		
+		"Ah, isso foi antes do Dys começar a ficar estranho em relação ao aniversário dele..." Marz murmura. "Eu ainda não faço ideia do que aconteceu _ali_. Quer dizer, quem não gosta de _aniversários_?"
+		
+		-
+		
+		"É estranho vê-los tão felizes juntos", ela continua. "Não me lembro da última vez que vi algum dos dois sorrir assim, de verdade."
+	
+		[if mem_dysLeft]
+			Marz suspira profundamente e esfrega os olhos. "E agora ele simplesmente... desapareceu. Espero que, onde quer que ele esteja, ele esteja feliz."
+		[else]
+			Marz suspira. "E agora, a Tang passa todo o tempo trancada no departamento de Engenharia, e o Dys passa mais tempo _fora_ da colônia do que dentro dela! É simplesmente muito triste!"
+		[end]
+		
+		-
+		~set bg = quarters
+		~set left = marz
+		
+		Marz olha para o pequeno holograma em sua mão. "Eu não queria ser tão agressiva com ele", ela admite, em voz baixa. "Eu achei que estava ajudando-o a aprender a se encaixar, sabe... tentando fortalecê-lo um pouco, para que ele não chorasse tanto."
+		
+		Seus lábios tremem com um sorriso triste. "Mas, acho que acabei apenas afastando-o ainda mais. Quando era pequena, não entendia que as palavras _podiam_ magoar as pessoas, porque elas não me magoavam."
+	
+		** "Você poderia ter sido mais gentil com ele."
+			
+			> continue3
+			
+		** "Ele _também_... era uma criança muito estranha."
+						
+			> continue3
+		
+	*= continue3
+	
+		Marz se recosta e suspira. "Isso é verdade."
+		
+		-
+		~set bg = pinup_marz_holopalm
+		~set speaker = marz
+	
+		"É estranho pensar em quando éramos crianças", reflete Marz. "Éramos tão... inocentes. Não tínhamos ideia sobre o buraco de minhoca, nem sobre Vertumna. Não havia mortes, nem fome, nem pólen mortal, nem ataques de animais... Quer dizer, nem sequer tínhamos _mau tempo_ na nave. Tudo o que nos importava era brincar e ser populares."
+		
+		-
+		
+		Marz gesticula para si mesma. "Olhem para mim! Estou trabalhando na ponte. E vocês sabem que tudo isso é política; é como uma competição de popularidade profissional!"
+		
+		-
+		
+		[if mem_leader = marz]
+			"Consegue imaginar aquela menina mandona que só se importava com vestidos e maquiagem se tornando governadora?" Marz ri. "Bem, quer dizer... consigo. É tudo o que eu sempre quis. É, na verdade, tudo em que sou _boa_!"
+		[elseif mem_leader = lum]
+			"O Lum é um idiota, mas ele tem uma coisa a seu favor", Marz ri, "o cara domina as redes sociais de uma forma impressionante. Pelo menos, ele sabe como fazer as pessoas votarem nele. Na verdade, é só isso que importa."
+		[else]
+			"Ainda acho que tenho uma chance de ser governador algum dia", suspira Marz. "É tudo o que eu sempre quis. É, na verdade, o que eu faço de melhor!"
+		[end]
+		
+		-
+		
+		Marz se inclina e apoia a cabeça no seu ombro. O cabelo dela cheira a jasmim. "Obrigada por rever aquelas fotos comigo", ela diz, em voz baixa. "Eu tento manter o foco no futuro, mas, às vezes... é bom lembrar de onde você veio."
+			
+			
+=== marz10Ultimate ==============================================
+	~if chara = marz
+	~if love_marz >= 100
+	~if age >= 17
+	
+	~set bg = darkness
+	
+	Você se surpreende com as mãos delicadas de Marz cobrindo seus olhos. "[Name]!", ela sussurra. "Venha comigo! Tenho uma surpresa para você!"
+	
+	-
+	
+	~set bg = bedroom
+	~set left = marz_happy
+	
+	Com um sorriso no rosto, Marz te guia até o seu quarto e tira as mãos dos seus olhos. Ainda sorrindo, ela gesticula em direção a um cavalete coberto por uma tela, que está no meio do quarto. "Pronto!"
+	
+	* "Um presente? Para mim? Nossa, Marz..."
+		
+		> continue
+		
+	* "Ah, você vai me levar para a cama agora?"
+		~if mem_date_marz
+	
+		"[Name]", Marz suspira, sorrindo mesmo enquanto lhe dá um _leve tapa_ no braço. "Por favor, tente tirar esses pensamentos da sua cabeça por, tipo, cinco minutos."
+		
+		> continue
+		
+	*= continue
+		
+		Marz agarra a tela e a retira do cavalete com um gesto dramático.
+		
+		[if mem_leader = player]
+			[if mem_date_marz]
+				Na pintura, você está no topo de uma montanha, erguendo o punho para o céu enquanto raios caem ao seu redor. Marz está deitada de forma sensual aos seus pés, com o braço envolvendo possessivamente sua perna, olhando para o espectador como se dissesse: _sim, [eles são|ela é|ele é], ela é minha_. Marz está vestida apenas com uma bandeira com o logotipo da SFC.
+			[else]
+				Na pintura, você está no topo de uma montanha, erguendo o punho em direção ao céu, enquanto raios caem ao seu redor. Marz está logo abaixo de você, segurando uma bandeira com o logotipo da SFC. Ambos parecem majestosos e heroicos.
+			[end]
+		[elseif mem_mutiny] // ends at vertumnalia19 win or lose
+			[if call_bestSkillSuit = physical]
+				Na pintura, Marz está no topo de uma montanha, erguendo o punho em direção ao céu enquanto raios a cercam. Em sua outra mão, ela segura uma bandeira com o logotipo da SFC. Você também está presente, posicionado logo abaixo dela, brandindo uma pistola a laser que você sabe, com certeza, ser muito mais avançada do que qualquer equipamento da corporação de defesa da colônia.
+				
+				[if mem_leader = lum]
+					Marz percebe que você está olhando para a bandeira. "Um dia nós vamos conseguir", ela promete. "Ele não pode ser governador para sempre."
+				[end]
+			[elseif call_bestSkillSuit = mental]
+				Na pintura, Marz está no topo de uma montanha, erguendo o punho em direção ao céu enquanto raios a cercam. Em sua outra mão, ela segura uma bandeira com o logotipo da SFC. Você também está presente, parado logo abaixo dela, digitando algo em um dispositivo holográfico, algo que nunca pareceu heroico na história de se usar dispositivos holográficos, mas, de alguma forma, o artista conseguiu transmitir essa ideia.
+				
+				[if mem_leader = lum]
+					Marz percebe que você está olhando para a bandeira. "Um dia nós vamos conseguir", ela promete. "Ele não pode ser governador para sempre."
+				[end]
+			[else call_bestSkillSuit = social]
+				Na pintura, Marz está no topo de uma montanha, erguendo o punho em direção ao céu, enquanto raios a cercam. Você também está presente, segurando uma bandeira com o logotipo da SFC, que se agita heroicamente ao seu redor.
+				
+				[if mem_leader = lum]
+					Marz percebe que você está olhando para a bandeira. "Um dia nós vamos conseguir", ela promete. "Ele não pode ser governador para sempre."
+				[end]
+			[end]
+		[else]
+			[if call_bestSkillSuit = physical]
+				Na pintura, Marz está no topo de uma montanha, erguendo o punho em direção ao céu enquanto raios a cercam. Em sua outra mão, ela segura uma bandeira com a imagem da Stratospheric. Você também está presente, posicionado logo abaixo dela, empunhando uma pistola a laser que você sabe, com certeza, ser muito mais avançada do que qualquer equipamento da corporação de defesa da colônia.
+			[elseif call_bestSkillSuit = mental]
+				Na pintura, Marz está no topo de uma montanha, erguendo o punho em direção ao céu enquanto raios a cercam. Em sua outra mão, ela segura uma bandeira com a imagem da Stratospheric. Você também está presente, parado logo abaixo dela, digitando algo em um dispositivo holográfico. Essa ação, que nunca pareceu heroica na história de interações com dispositivos holográficos, de alguma forma, o artista conseguiu retratar de forma impactante.
+			[else call_bestSkillSuit = social]
+				Na pintura, Marz está no topo de uma montanha, erguendo o punho em direção ao céu, enquanto raios a cercam. Você também está presente, segurando uma bandeira com a imagem da Stratospheric, que se agita heroicamente ao seu redor.
+			[end]
+		[end]
+		
+		-
+	
+		Marz passa o dedo pela moldura elegante do quadro. Parece madeira de verdade, não uma impressão em nanoescala! "Eu encomendei esta obra de arte da Nomi", ela diz, "como uma verdadeira mecenas das artes."
+		
+		"Pode ser a primeira obra de arte de qualidade já criada nesta rocha tão comum. O que vocês acham?"
+	
+		** "É lindo, muito obrigado(a)."
+		
+			Marz sorri. "Claro, querida. Só o melhor para você."
+			
+			> continue2
+			
+		** "Eles sempre erram quando desenham meu nariz."
+		
+			Marz olha para você, depois para a pintura, e volta a olhar para você. Ela ri. "[Name], você quase me enganou por um momento. Está perfeita, querida, assim como você!"
+			
+			> continue2
+			
+	*= continue2
+		~set left = marz
+	
+		Marz dobra a tela e a coloca de lado, depois senta na sua cama. Ela o(a) convida a sentar ao lado dela e pega suas mãos. "Eu só queria fazer algo para agradecer por tudo que você fez por mim", ela diz. 
+		
+		[if story_main_vertumnalia19]
+			[if mem_leader = player]
+				"Você será um governador incrível", ela continua. "Eu farei de tudo para que isso aconteça. Você sempre terá o meu apoio."
+				
+				Ela inclina a cabeça para o lado e lança um olhar sugestivo. "Bem, até que chegue a próxima época de eleições. Mas não é nada pessoal."
+			[elseif mem_leader = marz]
+				"Você foi fundamental na luta para tirar aquele idiota do poder", ela continua. "Eu não teria conseguido fazer isso sem você. Eu nunca esquecerei a dívida que tenho com você por me ajudar a realizar meus sonhos para a colônia."
+			[else]
+				"Um dia, nós duas estaremos administrando este lugar", ela promete. "Lum não pode permanecer no poder para sempre. Nós vamos garantir que isso aconteça."
+			[end]
+		[elseif mem_mutiny]
+			"Não há mais ninguém em quem eu confiaria tanto neste momento", ela continua, apertando suas mãos. "Os dias de Lum no poder estão contados, e ele sabe disso."
+		[else] // you didn't help her start her mutiny at all
+			Ela aperta suas mãos. "Você é minha melhor amiga em todo o planeta", ela continua. "Você realmente me entende. Somos BFFFE - Melhores Amigas Para Sempre."
+		[end]
+		
+		[if mem_date_marz]
+			Ela se aproxima e te beija. "E você também não é nada feio."
+		[end]
+		
+		** "Eu sempre vou te apoiar, Marz."
+		
+			"Estou contando com você para me _desafiar_", responde Marz. Ela parece genuinamente sincera. "O problema com as pessoas que estão no poder é que ninguém tem a coragem de confrontá-las e dizer a elas quando estão erradas."
+			
+		** "Eu prometo que vou mantê-lo sempre alerta."
+		
+			"Eu não esperaria menos", responde Marz. Ela parece genuinamente sincera. "O problema com as pessoas que estão no poder é que ninguém tem a coragem de confrontá-las e dizer quando elas estão erradas."
+
+	*= end
+		~set bg = bedroom_newship_night
+		
+		[if season !=glow]
+			Vocês conversam por horas sobre suas vidas e planos para o futuro, e então, quando o sol da tarde, de cor amarela, começa a se pôr, vocês dois saem para a varanda para observar os jardins do complexo.
+		[else]
+			Vocês conversam por horas sobre suas vidas e planos para o futuro, e eventualmente saem para a varanda para observar os jardins do complexo.
+		[end]
+		
+		-
+		~set left = marz
+	
+		Marz puxa uma garrafa de vidro de onde ela a escondeu debaixo da sua cama. "Não é um Château Mouton-Rothschild de 1945", ela diz, destampando a garrafa nanoprintada com um satisfatório _thoump_, "mas serve."
+		
+		-
+		~set left = marz_happy
+		~set card = marz3
+		
+		Você despeja o que restava na sua cantimplora em uma planta em vaso próxima, e Marz a enche com vinho de cogumelos fermentados. "Um brinde a nós", ela diz, batendo a garrafa na sua cantimplora.
+		
+		"Juntos, não há nada que não possamos realizar."
+	
+	
+/******************************************************************************* }*/
+/** Marz - Low Priority ***********************************************************/
+/******************************************************************************* {*/
+
+=== marzRepeat ==============================================
+	~if chara = low_marz
+	~if repeat
+	
+	[if age == 10]
+		[if random!]
+			"Hoje, [Name]", diz Marz, olhando você de cima a baixo com um sorriso sarcástico. "Seus sapatos estão _horríveis_. É o que acontece quando se anda na sujeira por aí."
+			
+			Ela enruga o nariz. "Não, não sou eu. Vou ficar a bordo do navio até que cubram toda aquela lama nojenta."
+			
+			Você se pergunta se talvez ela tenha medo de algo mais do que apenas se sujar.
+			
+		[else]
+			"Ah, olá, [Name]." Marzipan parece entediado. "Meus pais me obrigaram a sair para 'tomar um ar fresco'. Não sei o que há de tão _fresco_ nisso. Sempre está cheio de neve ácida, pólen ou água, e não sei qual é pior."
+			
+		[else]
+			"Ah, tenho todos esses pontos de reconhecimento, mas ainda não tenho onde gastá-los...", disse Marz, suspirando. "O Seeq disse que a loja da base só abrirá no ano que vem. Como vou mostrar o quanto sou mais eficiente e dedicada do que todo mundo?"
+			
+		[else]
+			"Estou _entediada!_ Isso é _muito chato!_" reclama Marz, batendo o pé. "Tudo o que os adultos querem é _trabalhar_, e eles não estão prestando atenção _em mim!_"
+			
+		[else if mem_dead_tammy && season == pollen]
+			Marz arrasta a ponta do sapato na terra. "Não acredito que ela se foi...", ela diz, abraçando os braços contra o peito. "Parece que foi ontem que eu estava zombando dela por ser tão tímida e estranha, mas isso não significa que eu quisesse que ela _morresse_..."
+			
+		[else if season == pollen]
+			"Você já ouviu falar das Vertumnálias, certo?", pergunta Marz. "Sabe, o festival que estamos organizando durante a estação de Dust? Eu já preparei minha apresentação para o concurso de talentos."
+			
+			Ela joga o cabelo por cima do ombro e ri. "Se você tem alguma chance de competir comigo, vai precisar ser muito criativa!"
+			
+		[else if season == wet]
+			Marz faz uma careta, protegida por um guarda-chuva transparente.
+			
+			"De jeito nenhum", ela resmunga. "Nem sequer _peça_ para eu fazer _nada_. Se o meu cabelo molhar, você vai se arrepender amargamente."
+			
+		[end]
+		
+	[elseif age == 11]
+		
+		[if random!]
+			Marz está inclinada sobre uma tela holográfica, com o queixo apoiado na mão. Ela suspira e empurra um fio de cabelo para longe dos olhos. "Eu odeio os trabalhos escolares", ela diz, "mas meus pais me disseram que uma boa educação é necessária para todas as _pessoas cultas_, então acho que preciso fazer isso."
+			
+			Ela desliza, sem muito entusiasmo, pelos documentos do trabalho com um dedo. "Estou deixando as partes relacionadas à ciência para o final."
+		
+		[else]
+			Você vê Marz digitando em uma tela holográfica. Parece que ela está experimentando diferentes opções de roupas em um programa de criação de bonecas digitais. "Olha, [Name]", ela diz, mostrando o que fez. "Você pode ter a aparência que quiser. Eu sempre pensei que ficaria bem com... talvez, chifres."
+			
+			Ela murmura. "Talvez eu possa perguntar ao departamento de engenharia sobre isso."
+			
+		[else]
+			Marz está observando a tela holográfica com muita atenção. Ela faz um gesto para que você se cale antes que você possa dizer qualquer coisa.
+			
+			"Eles estão prestes a _beijar_," Marz sibila, mal te dando uma segunda olhada.
+			
+		[else]
+			Marz boceja ao se aproximar, sem tentar disfarçar. "É tão entediante aqui. Eu só assisto a vídeos holográficos o dia todo e a noite toda. Por que eu me preocuparia em dormir? Não é como se eu precisasse economizar energia para alguma coisa."
+			
+			Ela suspira. "Queria estar _dentro_ de um holovid, talvez assim algo interessante acontecesse."
+			
+		[else if mem_shopUnlocked]
+			Os bolsos de Marz estão cheios de doces. "Estou _tão_ feliz que a loja está aberta", ela diz, puxando um pedaço de _caramelo de soja_ com os dentes até que ele se quebre. "Sinceramente, não vale a _pena viver_ se eu não puder fazer compras."
+			
+		[else if season == pollen]
+			Marz está dançando ao som da música que chega através do seu dispositivo de comunicação, executando os passos de uma coreografia complexa. Quando ela se vira e percebe que você está observando, ela grita e gesticula para que você desligue a música silenciosa.
+			
+			"[Name]!", ela o repreende, "Estou ensaiando para as celebrações de Vertumnalia deste ano! Não ouse _imitar_ meus movimentos!"
+			
+		[end]
+		
+	[elseif age == 12]
+	
+		[if random!]
+			"Azul royal, ou azul pavão?", pergunta Marz, segurando duas jaquetas diferentes. "Ou será que devo simplesmente descartar as duas e pedir para a loja fazer uma impressão em nanoescala em uma cor completamente diferente?"
+			
+			Ela dobra as duas jaquetas e coloca sobre os braços, suspirando. "Ou talvez um material diferente? Transparente, quem sabe? Ah, tantas opções... pelo menos eu tenho Kudos de sobra para gastar."
+			
+		[else]
+			"[Name]! Venha cá," Marz exige. Quando você se aproxima, ela coloca o braço sobre seus ombros e levanta seu dispositivo holográfico para tirar uma foto. "Fique com uma pose legal," ela instrui. "Eu preciso tirar uma selfie com alguém todos os dias, senão perco minha sequência!"
+			
+			Ela pressiona a bochecha contra a sua e fecha os lábios. A foto fica boa. Marz aplica um filtro e a publica no mural de avisos da colônia.
+			
+		[else]
+			Marz está se arrumando em uma tela holográfica que ela configurou para funcionar como um espelho. "Você _nunca_ sabe quando alguém importante vai querer falar com você", ela diz, torcendo e destorcendo os cabelos ao redor do dedo. "E, não, não estou falando de alguém importante como um membro do Conselho, _que nojo_."
+			
+			Ela sorri timidamente para você. "Eu _quero_, quem quer que seja, a pessoa que vai ser meu primeiro _beijo!_ Não quero que ela se lembre daquela vez em que me viu quando éramos crianças e eu não estava exatamente no meu melhor!"
+			
+		[else]
+			"Meus pais são tão... sem graça", reclama Marz. "Marz, faça seus deveres. Marz, você deveria ajudar mais. Maaaaarz, vamos cortar sua mesada..."
+			
+			Ela debocha. "Como se fosse, não é? Esse dinheiro é meu. Eu o _ganhei_."
+			
+			Com um movimento de cabelo por cima do ombro, ela parece estar acima de tudo. "O que estou fazendo? Você precisa mesmo perguntar? Minha presença anima essa colônia tão monótona. Sou a filha amada deles, e eles _me devem_."
+		
+		[else]
+			"Você realmente acha que existem alienígenas aqui?", pergunta Marz, olhando para as paredes da colônia. "Tipo, não aquelas criaturas monstruosas, mas... seres semelhantes a humanos?"
+			
+			Ela suspira e cruza os braços. "Quase que eu gostaria de conhecer um alienígena só porque seria algo para _fazer_."
+			
+		[else if season == wet]
+			"Ainda _está_ chovendo!", reclama Marz. "Eu odeio ficar aqui!"
+		
+		[end]
+		
+	[elseif age == 13]
+	
+		[if random!]
+			Marz faz um pequeno giro, exibindo seu vestido brilhante.
+			
+			"Vocês _não_ iam _acreditar_ em quantos 'Kudos' eu precisei usar para imprimir este vestido em nanoescala", ela diz, com um tom de superioridade. "Nem vou contar para vocês, isso só faria vocês ficarem com inveja."
+		
+		[else]
+			Marz ajustou sua tela holográfica para refletir seu rosto e está testando diferentes sombras de olho em seu antebraço. "Só porque estamos aqui, lutando para sobreviver nesse canto úmido e insalubre do espaço, isso não significa que não podemos nos divertir um pouco."
+			
+			Ela gesticula em direção à sua paleta de sombras. "Se eu tenho a capacidade de produzir produtos de luxo, por que eu não deveria?"
+			
+		[else]
+			"[Name], o que você acha disso?"
+			
+			Marz se aproxima de você com um ar de superioridade, para, posa a mão na cintura e, em seguida, vira-se e vai embora.
+			
+			"Eu chamo isso de minha 'caminhada relaxante'", diz Marz, olhando por cima do ombro. "Eu também tenho uma 'caminhada entediante' e uma 'caminhada sedutora'. É importante variar de vez em quando."
+			
+		[else]
+			Marz está franzindo a testa e olhando atentamente para o seu dispositivo holográfico, digitando uma nova mensagem. "Ah, desculpe, [Name], preciso esclarecer uma coisa", ela diz, lançando um olhar rápido em sua direção. "A Anemone postou suas respostas para a pesquisa 'Tudo Sobre Você' no quadro de mensagens da colônia, e ela disse que acha que seu irmão, _Kom_, é a pessoa mais legal da colônia?"
+			
+			Marz revira os olhos. "Como se! O Kom é um dos _mais populares_, mas ele não é _sofisticado!_"
+			
+		[else if season == pollen]
+			"Uma máscara facial deve combinar com a sua roupa, ou deve criar um contraste?", pergunta Marz, segurando duas máscaras de tecido.
+			
+			Ela amassa os papéis e os joga no chão, depois pisa neles. "Ah, estou tão cansada de toda essa poeira de skungie que está voando por aqui! Por que este planeta não pode ser normal, só uma vez?"
+		
+		[end]
+		
+	[elseif age == 14]
+	
+		[if random!]
+			Marz faz uma careta enquanto faz a lição de casa. "Hoje é biologia", ela suspira. "Isso é tão... bobo. Só existe um tipo de biologia que me interessa, e eles _não_ falam sobre isso na escola."
+			
+		[else]
+			"O que você acha do meu cabelo?", pergunta Marz, mexendo na ponta de uma das tranças. "Percebo que você está olhando. Estou deixando-o crescer."
+			
+			Ela suspira e cobre o rosto com as mãos. "É tão entediante aqui, parece que estou vendo meu cabelo crescer."
+			
+		[else]
+			"Você vai muito à faculdade de Engenharia?" Marz pergunta. "Eu tentei ir conversar com a Tangent porque ela não quer mais _simplesmente sair_ com ninguém, desde que começou a trabalhar naquele grande projeto."
+			
+			Marz estala o chiclete. "Você sabe disso, certo? Ou será que só eu sei?"
+		
+		[else if mem_starve]
+			Marz aperta a barriga e parece desmaiada. "Estou morrendo de fome", ela choraminga, "eles não veem que estou _literalmente_ definhando, aqui?"
+			
+			Você poderia oferecer a ela uma barra de proteína, mas ela provavelmente reclamaria que está sendo forçada a aceitar ajuda, então você simplesmente guarda para si.
+			
+		[else if mem_starve]
+			"Se eu não posso usar os 'Kudos' para comprar mais comida, qual é o _propósito_ de ser rico?", reclama Marz.
+			
+			Ela se inclina para trás, apoiando-se nos calcanhares, e coloca as mãos nos quadris. "Por que ainda não conseguimos imprimir materiais orgânicos em nanoescala? Não estamos vivendo no _futuro_? Só me deem a minha comida do futuro! _Que horror!_"
+			
+		[else if mem_starve && season == pollen]
+			"Estou _muito_ chateada por não haver um festival de Vertumnalia este ano", reclama Marz. "Olha, só porque não temos um festival da _colheita_ não significa que não possamos ter uma _festa_."
+			
+			Ela suspira e enrola os cabelos em volta do dedo. "Olha, literalmente, essa é a _única_ cultura que temos neste planeta ridículo. Não podemos pelo menos _fingir_ que as coisas estão bem?"
+			
+		[else if mem_dead_mom]
+			"Sinto muito pela sua mãe", diz Marz, e apoia a mão no seu ombro. "Ela era meio mandona às vezes, mas eu gostava muito disso nela. Me dava um exemplo a seguir, sabe?"
+			
+			Ela aperta seu ombro e lhe oferece um sorriso triste. "Se houver algo que eu possa fazer, me avise."
+			
+		[else]
+			"Uuuuuuuuuuugh", reclama Marz. "Nunca acontece _nada_ aqui! Por favor, por favor, _por favor_, qualquer coisa, eu estou _morrendo_ de tédio. Já assisti a todos os vídeos e fiz todos os questionários de todas as revistas, e estou! Tão! Cansada! De ser uma adolescente neste planeta idiota! Já se passaram quase cinco anos e eu nem sequer tenho um _namorado!_"
+		
+		[end]
+		
+	[elseif age == 15]
+	
+		[if random!]
+			Marz bate palmas de alegria ao te ver. "[Name]!", ela exclama. "Hoje eu tive uma conversa com alguém que eu _nunca_ tinha conhecido, literalmente desde o dia em que nasci! Foi incrível!"
+			
+			Ela junta as mãos no peito. "Eles não sabiam daquela vez em que eu interpretei a personagem Ingenuity na peça da creche e esqueci todas as minhas falas, ou da vez em que a calça do Cal caiu, ou da briga de comida que tivemos no refeitório da Strato! Eles não sabiam de _absolutamente nada_!"
+			
+			"Nós apenas... conversamos!", ela exclama. "E não nos faltaram assuntos para discutir!"
+		
+		[else]
+			Marz está examinando um _livro de verdade_, feito de _papel de verdade_. Vocês se aproximam para dar uma olhada. "Isso pertence àquela garota nova, Nomi-Nomi?", diz Marz, com a voz carregada de dúvida. "Eu disse a eles que estava procurando alguém para desenhar os projetos para minha nova linha de moda, e eles simplesmente _me entregaram_ isso."
+			
+			O livro está repleto de desenhos de personagens, robôs gigantes e fotos de personagens se beijando. "É muito bom", diz Marz, virando as páginas. "É isso que precisamos... pessoas com _talento_."
+			
+		[else]
+			Marz agarra seu braço e te leva para um lugar um pouco mais tranquilo. "Meu Deus," ela diz. "Então, eu estava beijando uma das meninas do grupo Helio – não faça essa cara, [Name], não é nada demais – e ela me disse que elas não podem usar suas impressoras nanométricas para nada além de uniformes?"
+			
+			Ela coloca a mão no peito. "Com licença? Não é de _surpresa_ que sejam tão... _chatos_. As roupas são a _fachada_ da _alma_, [Name]."
+			
+		[else]
+			Marz observa os trabalhos de construção nas novas paredes com um olhar crítico. "Isso é ótimo, e tudo mais", ela diz, "mas vocês notaram que temos uma total falta de liderança aqui? Quem está no comando? O Conselho é apenas um grupo de adultos assustados, como qualquer outro. Se as pessoas de Helio quisessem, elas poderiam controlar essa colônia."
+			
+			Marz fecha o punho. "A colônia deve ser governada _pela própria colônia_, e não por alguém de fora."
+		
+		[else if mem_dead_eudicot]
+			"O que vamos fazer com Eudicot?" Marz pondera, fungando em um lenço. "Sem um governador... estamos completamente sem lei! E se alguém tentar pegar _meus pertences_?"
+			
+		[else if !mem_dead_eudicot]
+			"Ah, não acredito, a Eudicot," Marz resmunga, digitando freneticamente em seu dispositivo holográfico. "Ela é uma burocrata velha e desgastada que _não_ tem a menor ideia de como nos liderar em uma crise. Ela já desistiu completamente. Ela deveria simplesmente renunciar, para que alguém mais possa realmente fazer as coisas acontecerem."
+			
+		[else if !mem_date_marz]
+			"O que você acha dos novos alunos?", pergunta Marz. "A maioria deles parece muito... militar, sabe? E suponho que isso seja aceitável. Se você gosta desse tipo de coisa. Mas o Rex é um gato, e pelo que ouvi, ele é..."
+			
+			Ela faz uma expressão marcante com as sobrancelhas, transmitindo... algo.
+			
+			"Bem, você sabe", ela continua, "só acho que tenho uma chance com ele."
+		
+		[end]
+		
+	[elseif age == 16]
+	
+		[if random!]
+			Marz está navegando pelo fórum de mensagens da colônia em seu dispositivo holográfico. "[Name], você acha que sou arrogante?", ela pergunta. "Tem, como, uma discussão inteira no fórum da colônia sobre como sou pretensiosa e acho que sou muito melhor do que todo mundo."
+			
+			Ela continua rolando a tela. "Se eu sentisse vergonha, isso seria muito doloroso."
+			
+		[else]
+			"Não me toque!" Marz ordena, levantando as mãos. "Eu _acabei_ de fazer minhas unhas, e se você estragá-las, eu vou _gritar_ até que os adultos venham e te joguem na prisão espacial por crimes contra a sofisticação."
+			
+		[else]
+			Marz joga uma sacola grande no chão. "Adeus ao que é velho", ela anuncia. "Todas essas peças estão prontas para a reciclagem de tecidos. Se você quiser examiná-las, fique à vontade. Todas são da estação passada, então são perfeitas para alguém que não entende muito de _moda_, como você."
+			
+			"Estou ansiosa para comprar algumas roupas novas. Parece que estou usando as mesmas coisas há _anos_."
+			
+		[else]
+			Marz está usando o headset de realidade virtual da Nomi e sorrindo. Quando você toca em seu ombro, ela se assusta, tira o aparelho rapidamente e faz uma careta.
+			
+			"Ah, é você", ela diz, ajeitando o cabelo. "Eu pensei que fosse mais um adulto vindo me dizer para fazer algo _útil_."
+			
+			Ela levanta o headset de realidade virtual. "Ah, isso? A Nomi percebeu que é possível carregar os antigos tours guiados do museu neste aparelho, então você pode _realmente_ ter a sensação de estar caminhando pelo _Louvre_ ou pelo _Guggenheim_. Super legal, não é? Finalmente, um pouco de cultura!"
+			
+		[else]
+			Marz observa a colônia como uma rainha observando seus súditos. "Tenho pensado em maneiras de melhorar este lugar", ela diz. "O problema é conseguir que as pessoas ouçam minhas ideias. Eles ainda pensam que sou apenas uma criança."
+			
+			Ela debocha. "Como se. Se eles me veem como uma criança, ficarão ainda mais surpresos quando eu estiver dirigindo este lugar."
+			
+		[else if mem_date_marz]
+			Marz se aproxima de você e lhe dá um beijo na bochecha. "Eu estive pensando em você _o_ dia todo", ela diz, com um tom carinhoso.
+
+		[else if season == dust]
+			Marz está sentada em uma poltrona, tomando uma bebida gelada e observando as pessoas passarem. "Esta é a minha estação favorita", ela diz. "Todo mundo usa a menor quantidade de roupa possível. Marz _gosta!_"
+			
+			Ela lhe dá um olhar cúmplice e levanta as sobrancelhas.
+		
+		[end]
+		
+	[elseif age == 17]
+	
+		[if random!]
+			"Então, acho que estamos _realmente_ em guerra agora, porque acabei de tentar usar meus “Kudos” para imprimir uma nova tiara. E me disseram que _não posso_, porque já tenho _suficientes_ tiaras e eles precisam reservar a impressora de nanopartículas para coisas que são _importantes_."
+			
+			Marz cruza os braços e bate o pé. "Hum, olá! Vocês _viram_ o meu cabelo? Acessórios são muito im-por-tantes, ok!"
+			
+		[else]
+			Você vê Marz deitada, com os pés em uma bacia de água, uma substância colorida no rosto e fatias de “dustmelon” (uma fruta fictícia) sobre os olhos. Ela retira uma das fatias de “dustmelon” de um de seus olhos quando você se aproxima.
+			
+			"Eu conseguiria identificar o barulho dos seus horríveis sapatos, mesmo quando estou profundamente dormindo, querida", ela diz. "Você ainda está correndo por todos os lugares? Parece exaustivo. É importante cuidar de si mesma."
+			
+			Ela coloca a fatia de melancia de volta sobre os olhos e sorri. "Você deveria fazer anotações."
+			
+		[else]
+			"Por que eu deveria me importar com a natureza?", pergunta Marz, jogando o cabelo por cima do ombro. "A única coisa que a _natureza_ fez foi matar meu povo. Eu _me recuso_ a ser refém de um planeta que não quer que estejamos aqui."
+			
+			Ela sorri, embora sua expressão geral seja ameaçadora. "Se a natureza quer nos matar, então é justo que nós tentemos matá-la de volta."
+			
+		[else]
+			"Eu não sou muito fã de alienígenas", diz Marz, enquanto examina suas unhas. "Por que eu seria? Humanos são muito mais interessantes. Ah, e se os alienígenas são tão incríveis, por que eles não têm cidades ainda?"
+			
+			Ela joga o cabelo para trás. "Xeque-mate, alienígenas."
+		
+		[else]
+			Marz está assistindo holovids, apoiando a cabeça com a mão. "Maldita maçã de Newton", ela xinga, "temos que começar a produzir nosso próprio entretenimento em breve, ou vou literalmente enlouquecer."
+			
+		[else if mem_date_marz]
+			Marz está conversando com outra pessoa, mas quando ela te vê, imediatamente interrompe a conversa e vai até você, beijando-a apaixonadamente. "Olá, linda", ela diz, colocando as mãos nos seus bolsos traseiros. "Você estava pensando em mim? Eu estava pensando em você."
+		
+		[else if mem_tammyPregnant]
+			"Vocês _acreditam_ que a Tammy está _grávida_?" Marz exclamou, levando a mão ao peito. "Quer dizer, a _Tammy_? Com licença, desde quando ela ficou tão... destemida?"
+			
+			Marz fareja, com o nariz no ar. "Mas, honestamente, seria melhor para ela do que para mim. Conseguem imaginar, eu, com um bebê? Absolutamente não. Tenho _muitas_ coisas mais importantes para fazer do que trocar fraldas e limpar narizes, que nojo."
+			
+		[else if mem_tammyPregnant]
+			"Olha, eu não estou dizendo", diz Marz, olhando para a barriga grávida de Tammy, "eu estou apenas _afirmando_: que bom que existem métodos contraceptivos, não é? Imaginem estar grávidas agora? Que nojo."
+		
+		[end]
+		
+	[elseif age == 18]
+	
+		[if random!]
+			Marz está escovando seu cabelo longo e luxuoso. "Eu sei que é um luxo ter um cabelo tão trabalhoso quando tecnicamente estamos em guerra", ela diz, fazendo um gesto de mão desdenhoso com a palavra 'guerra', "mas honestamente, se não lembrarmos de nos tratar de vez em quando, qual é o sentido?"
+			
+			"Além disso", ela disse, voltando a escovar os dentes, "é meu dever elevar o nível de sofisticação daqui."
+			
+		[else]
+			Marz está digitando em uma grande tela holográfica que exibe os projetos da colônia. "Uma galeria de arte aqui", ela pondera, movendo alguns modelos de edifícios, "e um restaurante sofisticado, aqui. Um passeio pela orla, passando pelas lojas, que termina no teatro."
+			
+			Ela coloca o dedo no queixo. "O que você acha, [Name]? Tudo isso é uma fantasia por enquanto, mas você me conhece... Sou muito focada em objetivos."
+			
+		[else]
+			Marz está abanando-se com a mão, cuidadosamente bem cuidada. "Ah, não," ela diz, "podemos, por favor, diminuir a temperatura deste planeta inteiro? Está sempre muito quente e seco, ou fresco e úmido, e eu já estou cansada disso."
+			
+		[else if !mem_dead_dys]
+			"Você viu o Dys por aí?" pergunta Marz. "Eu estava pensando, não o vejo há séculos. Hum, ele ainda está por aí, explorando? _Por quê?_"
+			
+		[else]
+			"Não vejo nada de errado em levar uma vida de ócio", reflete Marz. "Claro, o fato de eu não estar plantando mudas na terra ou atirando com uma arma não significa que eu não _contribua_."
+			
+			Marz gesticula em direção à estrutura de Engenharia. "São necessários _anos_ para que a pesquisa científica traga benefícios concretos, e mesmo assim, continuamos a financiá-la, certo? É a mesma coisa para a produção cultural. É preciso ter fé de que isso trará benefícios no futuro."
+			
+		[else]
+			Marz folheava as atas mais recentes da reunião do conselho em seu dispositivo holográfico, com uma sobrancelha arqueada em descrença. "Lum é um desastre", ela resmunga. "Vocês não imaginam algumas das reformas que ele impediu."
+		
+		[else if mem_date_marz]
+			"Olá, querida," Marz ronrona, lançando um sorriso malicioso. "Você está aqui a trabalho, ou por diversão?"
+		
+		[else if mem_tammyBaby]
+			Marz esfregou suavemente os cantos dos olhos com a ponta dos dedos. "A filha da Tammy chora _literalmente_ a noite toda e durante todo o dia", ela resmunga. "Não importa onde eu esteja ou o que eu esteja fazendo. Tentando dormir? Eu consigo ouvi-la. Assistindo a vídeos holográficos? Eu consigo ouvi-la."
+			
+			Ela pressiona a ponta do nariz com o dedo. "Nada te faz valorizar mais os métodos contraceptivos do que estar perto de um bebê."
+			
+		[else if mem_mutiny && mem_mutinyVotes <= 2]
+			"Vocês já começaram a campanha?" Marz pergunta de forma aparentemente inocente, mas seus olhos transmitem uma ordem. "Vocês terão que fazer mais do que apenas visitar cada local. Dediquem-se a isso. Trabalhem um pouco, estabeleçam um bom relacionamento com os membros do conselho. Isso é _importante_, [Name]."
+		
+		[else if mem_mutiny && mem_mutinyVotes > 2 && mem_mutinyVotes < 6]
+			Marz sorri ao te ver se aproximando. "Aqui está a minha pequena ativista! Com o apoio do Conselho, vamos tirar aquele governador da prefeitura e substituí-lo por alguém mais competente. Quer dizer, eu mesma, é claro!"
+		
+		[else if mem_mutiny && mem_mutinyVotes >= 6]
+			"Você tem o apoio do conselho? Ótimo! Mal posso _esperar_ para ver a expressão no rosto de Lum quando o surpreendermos com isso durante a festa de Vertumnalia."
+		
+		[end]
+		
+	[elseif age == 19]
+	
+		[if random!]
+			Marz observa as paredes da colônia. "Espero que seja suficiente", ela diz, em voz baixa. "Mas não consigo evitar a sensação de que somos capazes de fazer mais."
+			
+		[else]
+			Marz navega pelo diretório de vídeos em seu dispositivo holográfico. "Com tudo o que tem acontecido, honestamente, não tive tempo de assistir a séries inteiras de vídeos. Talvez tenha passado tempo suficiente para que eles pareçam novos de novo."
+			
+			Ela suspira. "Provavelmente não..."
+			
+		[else]
+			Marz está conversando com um soldado elegantemente vestido. Você a observa se aproximar e remover um pequeno fiapo de sua farda, enquanto a olha com um sorriso malicioso.
+			
+			Você tosse, e Marz te vê. Ela se ajeita e te oferece um sorriso profissional. "Olá, [Name]", ela diz. "Eu e Verbena estávamos conversando sobre como os alojamentos dos soldados estão começando a vazar. É simplesmente _horrível_ acordar _molhado_", ela diz, e Verbena ri de forma desconcertante.
+			
+			"Você precisava de alguma coisa?", pergunta Marz.
+			
+		[else]
+			Marz estreita os olhos ao olhar para o céu. "Acho que é melhor do que ficar presa em uma nave espacial", ela diz, a contragosto. "Está quente, sujo, tem um cheiro horrível e não tem nada para fazer... se não fosse pelo risco constante de que todos nós possamos morrer, seria um paraíso!"
+			
+			Ela suspira, e seus ombros caem. "Ah, eu odeio este lugar."
+			
+		[else if mem_wallGoBoom]
+			Marz chuta um pedaço de entulho que antes fazia parte das paredes. "Eu simplesmente não consigo entender como alguém pôde fazer isso...", ela diz, em voz baixa. "Depois de tudo que passamos juntos... de tudo que sofremos... para simplesmente destruir isso? Seria mesmo tão ruim aqui?"
+	
+		[else if mem_second_command = marz]
+			Marz está concentrada em algo que está vendo em seu dispositivo holográfico. "Se for mais uma reclamação, pode simplesmente me enviar por holograma. Estou completamente ocupada..."
+			
+			Ela para e olha para cima. "Oh!", ela exclama. "É você. O que você precisa, [Name]?"
+			
+		[else if mem_leader = marz]
+			Marz estava cercada por outros membros do conselho, todos falando ao mesmo tempo e se interrompendo.
+			
+			"Basta!" ela diz, fazendo um gesto de reprovação com a mão. O conselho fica em silêncio. "Vocês são todos um bando de covardes", ela dispara, "vocês _sempre_ foram covardes. Agora é a minha vez."
+			
+		[else if mem_leader = marz]
+			Marz está olhando para a sua tela holográfica. "Bem... há muito mais em ser governadora do que eu imaginava", ela admite, em voz baixa. "Mas... é um trabalho muito bom, [Name]. Finalmente, posso fazer a diferença."
+			
+			Ela franze a testa. "Tem muito mais planilhas do que eu imaginava."
+			
+		[else if mem_leader = player]
+			Marz se aproxima de você e segura seus braços no cotovelo. "Querida. Maravilhosa. Líder destemida. Governante do meu coração", ela diz. "Como você provavelmente esperava, tenho algumas ideias sobre a colônia. Você acha que poderíamos marcar uma pequena conversa, em algum momento? Prometo que valerá a pena."
+			
+		[else if mem_leader = player]
+			"Fiquei um pouco surpreso com a forma como você assumiu o controle", diz Marz, olhando para você com atenção. "Eu tinha certeza de que você me escolheria para ser governador."
+			
+			Ela encolhe os ombros. "Tudo bem, mesmo assim. Ninguém pode ser governador para sempre. Eu vou garantir que isso não aconteça. E se você fizer alguma besteira, terá problemas."
+			
+		[else if mem_leader = lum]
+			Marz está sentada, com a cabeça apoiada na mão. "Eu acho que seria uma governadora melhor", ela suspira. "Em vez disso, esse sujeito cabeça-oca, que anda armado, acha que sabe o que é melhor para a colônia."
+			
+			Ela revira os olhos. "Tipo, tudo bem, ele é mais velho, mas eu morei aqui quase metade da minha vida? Então, em quem você vai confiar, aqui?"
+			
+		[else if mem_date_marz]
+			Marz sai pela porta que dá acesso aos aposentos privados, e parece surpresa ao me ver. "Oh, olá, [Name]! Você não costuma estar tão perto daqui a essa hora. Aconteceu alguma coisa?"
+			
+			Ela se aproxima de você com um andar elegante e brinca com a barra da sua camisa. "...ou você só queria me ver?"
+			
+			Por cima do ombro dela, é possível ver dois soldados de Helio, com uma aparência desgrenhada, saindo da porta.
+			
+		[else if mem_mutiny && mem_mutinyVotes <= 2]
+			"Vocês já começaram a campanha?" Marz pergunta de forma aparentemente inocente, mas seus olhos transmitem uma ordem. "Vocês terão que fazer mais do que apenas visitar cada local. Dediquem-se a isso. Trabalhem um pouco, estabeleçam um bom relacionamento com os membros do conselho. Isso é _importante_, [Name]."
+		
+		[else if mem_mutiny && mem_mutinyVotes > 2 && mem_mutinyVotes < 6]
+			Marz sorri ao te ver se aproximando. "Aqui está a minha pequena ativista! Com o apoio do conselho, vamos conseguir tirar aquele governador da prefeitura e substituí-lo por alguém mais competente. Quer dizer, eu mesma, é claro!"
+		
+		[else if mem_mutiny && mem_mutinyVotes >= 6]
+			"Você tem o apoio do conselho? Ótimo! Mal posso _esperar_ para ver a expressão no rosto de Lum quando o surpreendermos com isso durante a festa de Vertumnalia."
+		
+		[end]
+	
+	[else]
+		
+		"O que você quer?", pergunta Marz, irritada. "Estou ocupada."
+		
+	[end]
+	
+	* "Posso... te convidar para sair?"
+		// you're single or dating rex
+		~if mem_relationship != monogamous
+		~if !mem_date_marz
+		// don't show if you have never shown interest
+		~if mem_flirt_marz 
+		// secret admirer event is done but you didn't see marz's part
+		~if !story_marzSecretAdmirer
+		~if story_main_secretAdmirer
+		~if age >= 17
+		~if love_marz >= 30 // she just has to like you, not love you
+		~if !story_marzConfess
+		~set mem_flirt_marz // for the icon
+		~call story(marzConfess)
+		
+	* "Eu encontrei algo que você pode gostar..."
+		~if mem_foundCollectible
+		~ifd call_canGift(marz)
+		~call preventSeenSkip
+		~call chooseGift(marz)
+		
+		**= card_whiteFlower
+			"Que linda!" Marz admira a Astrantia.
+			
+			"Uau, [Name], você poderia ter dado isso para _qualquer pessoa_, mas você escolheu eu. Não posso dizer que estou surpreso, mas... obrigado."
+		
+		**= card_crystal
+			[if call_charaBirthday(marz)]
+				"Hah!" Marz ri, pegando o cristal e virando-o nas mãos, examinando-o. "Bem, recebi presentes de aniversário melhores este ano... mas admito, este cristal _é_ realmente fantástico. Vou adicioná-lo à minha coleção."
+			[else]
+				Ela levanta o cristal em direção à luz e o observa atentamente. "No ângulo certo, consigo ver meu rosto refletido nele! Que lindo!"
+			[end]
+				
+		**= card_yellowflower
+			[if call_charaBirthday(marz)]
+				"Bem, já ganhei presentes de aniversário melhores..." Marz suspira, esfregando uma das pétalas, "...mas acho que isso vai ficar bonito no meu cabelo. Obrigada."
+			[else]
+				Ela levanta a flor para observá-la. "Hum... uma flor? Um presente simples... mas imagino que ficará bem no meu cabelo. Obrigada."
+			[end]
+				
+		**= card_wood
+			> card_roots
+		**= card_egg
+			> card_roots
+		**= card_roots
+			"Eca." Marz faz uma careta. "O que você espera que eu faça com isso? Vou colocar onde deve ser. Lá fora. Na _terra_."
+			
+		**= card_cake
+			[if call_charaBirthday(marz)]
+				"Um bolo de aniversário? A cobertura é um pouco _irregular_", observa Marz, "e não há velas. Mas continue praticando e você vai melhorar."
+			[else]
+				Marz pega o objeto de você sem realmente olhar para ele. "Obrigado(a)."
+			[end]
+			
+		**= card_default
+			[if call_charaBirthday(marz)]
+				"Bem, recebi presentes de aniversário melhores este ano, mas este não é ruim. Vou adicioná-lo à minha coleção."
+			[else]
+				Marz pega o objeto de você sem realmente olhar para ele. "Obrigado(a)."
+			[end]
+	
+	* Conte a ela sobre o seu dia.
+		~ifd skill_persuasion >= 20
+		~if mem_marzUnlock == 0 && !mem_newShip
+		~set mem_marzUnlock = 1
+		~set card = boring
+		
+		Marz está _sempre_ falando sobre como ela está entediada e como gostaria que houvesse mais coisas para fazer aqui, mas existem centenas de razões pelas quais Vertumna não é um lugar entediante! Tente listar todas elas.
+		
+		Existem todas aquelas plantas incríveis, e novas constelações para observar, e _ontem_ você viu uma mariposa “adorável” se espremer por uma fenda na parede, por onde _nenhum_ animal deveria conseguir passar...
+		
+		-
+		~set love_marz++
+		~set skill_persuasion++
+		
+		Marz ouve educadamente, mas começa a bocejar pela metade da conversa. Mesmo que Marz esteja _menos entediada_, ela ainda está _entediada_, quando se trata de Marz e Vertumna.
+		
+	* Participe de um debate.
+		~ifd skill_persuasion >= 40
+		~if mem_marzUnlock == 1 || mem_marzUnlock == 0 && mem_newShip
+		~set mem_marzUnlock = 2
+		~set card = debatable
+		
+		Marz nunca se rebaixaria a usar seus _punhos_ para conseguir o que quer, mas ela adora uma boa briga, mesmo assim.
+		
+		Você pergunta a ela o que _ela_ teria feito de diferente se tivesse sido a capitã da Stratospheric no momento do pouso, e os olhos dela se arregalam. Ela começa a listar uma série de “poderia ter feito”, e, independentemente do que ela diz que teria feito, você oferece argumentos explicando por que isso não teria funcionado.
+		
+		-
+		~set left = marz_happy
+		~set love_marz++
+		~set skill_persuasion++
+		
+		Depois de um tempo, Marz parece revigorada. "Nossa, você realmente pensou em tudo isso, não é?", ela diz, esboçando um pequeno sorriso. "Você está totalmente certa – é muito mais complicado do que apenas tomar decisões e dizer às pessoas o que fazer. Obrigada; é muito importante ter pessoas como você por perto para me manter alerta."
+		
+		[if mem_leader = marz]
+			Ela estala os dedos e ri. "Agora que sou Governadora, no entanto... _minha_ palavra é lei! Que pena!"
+		[else]
+			Ela estala os dedos. "Tudo bem, mas, quando eu for governadora, eu farei _muito_ melhor do que os adultos conseguem."
+		[end]
+
+	* Compartilhe algumas fofocas com a Marz.
+		~ifd skill_persuasion >= 80
+		~if mem_marzUnlock == 2
+		~set mem_marzUnlock = 3
+		~set card = gossip // Dishing the Dirt
+
+		Os olhos de Marz se arregalam quando você lhe diz que sabe algo que ela não sabe. "Impossível", ela exclama. "Eu sou a rainha de saber todos os segredos de todos. Tente me desafiar!"
+
+		-
+		~set left = marz_happy
+		~set love_marz++
+		~set skill_persuasion++
+		
+		Quando você termina de contar seus segredos, Marz fica sem palavras.
+		
+		"Eu... o que... _sério?_" ela exclama, colocando a mão no peito. "Não acredito, isso parece ter saído _diretamente_ de um vídeo holográfico. _Eles_ realmente disseram isso?"
+
+		Ela balança a cabeça, incrédula. "Uau. Muito obrigada, [Name]."
+			
+	* "Então... sobre mim e o Rex..."
+		~if !mem_date_marz && mem_date_rex && mem_marzRexDate
+		
+		"Eu _ouvi!_" exclama Marz, batendo palmas. "Você _não_ imagina o quanto ele fala de você. Ele é _tão_ gentil, não é?"
+		
+		** "Então, você não está com ciúmes?"
+		
+			"Com ciúmes? Por que eu teria?" Marz ri, jogando o cabelo por cima do ombro. "Nós não somos _exclusivos_, querida. Ele é um rapaz grande, pode roer _qualquer_ osso que quiser."
+			
+		** "Bem... e você e eu? O que você acha?"
+			~set mem_flirt_marz // for the icon
+			~setif !mem_dateMarzNever ? mem_date_marz // can't have rejected her on Vertumnalia, though leave it open for her to still hook up w/ you and Rex
+			~if love_marz < 50
+			
+			[if mem_dateMarzNever]
+				"Que proposta interessante", diz Marz. "Você pensou nisso antes ou depois de me rejeitar durante os festivais de Vertumnalia?"
+				
+				Você abre a boca para protestar, mas Marz levanta a mão para silenciá-la. "Oh, [Name], você é tão fácil de provocar! Claro que quero me envolver com você. _Com ambos_. _Às vezes_."
+				
+				Ela joga o cabelo por cima do ombro. "Só não finja que sou sua namorada ou algo assim. Você perdeu a oportunidade."
+			[else]
+				"Que proposta interessante!", diz Marz.
+				
+				Ela se aproxima e passa o dedo pelo seu peito. "Sabe, eu não sei por que não percebi antes. Você é fofa, inteligente, trabalhadora... você é uma pessoa muito interessante, [Name]. Com certeza, mais do que o Rex."
+				
+				Marz se aproxima e te beija. O gosto dela lembra batom com sabor de frutas vermelhas. "Nós três, eu, você e nosso amigo peludo. Parece divertido. Pode contar comigo."
+			[end]
+			
+	* "Você gostaria de passar um tempo juntos?"
+		~if mem_date_marz
+		~if !story_date_marz || story_date_marz > 6
+		~if season != glow
+		~set mem_flirt_marz // for the icon
+		~call preventSeenSkip
+		~call story(date_marz)
+		
+	* "Me fale novamente sobre como é trabalhar no depósito."
+		~if story_MarzDepotUnlock
+		~if !mem_job_depot
+		
+		~call story(marzDepotUnlock)
+		
+	* "Precisamos conversar sobre o governador Lum."
+		~if story_marz8Lum
+		~if !story_commandClubMutiny
+		~if story_main_vertumnalia18
+		~if !story_main_vertumnalia19
+		
+		Marz fica em silêncio por um bom tempo, parecendo estar ponderando algo. "Tudo bem... vou contar um segredinho para vocês", ela diz.
+		
+		[if story_commandClubHelios]
+			Olhando ao redor para ter certeza de que ninguém está ouvindo, ela te puxa um pouco mais perto. "Eu já estou trabalhando nisso", ela confessa. "Eu ainda não estava pronta para falar sobre isso com o restante da equipe, mas..."
+		[elseif mem_club]
+			Olhando ao redor para ter certeza de que ninguém está ouvindo, ela te puxa um pouco mais perto. "Eu já estou trabalhando nisso", ela confessa. "Você se lembra do Clube Secreto de Diversão? Sei que você parou de ir depois do grande ataque e da chegada da Helios, mas..."
+		[else]
+			Olhando ao redor para ter certeza de que ninguém está ouvindo, ela te puxa um pouco mais perto. "Eu já estou trabalhando nisso", ela confessa. "Você se lembra do clube que tínhamos quando éramos crianças... o Clube dos Momentos Divertidos? Eu meio que... mantive ele funcionando. No começo, era só uma forma de nos divertirmos, mas..."
+		[end]
+		
+		"...recentemente, tenho pensado que deveríamos realmente tentar fazer a diferença. Se conseguirmos convencer um número suficiente de membros do conselho de que Lum é uma pessoa problemática, nós _podemos_ realmente removê-lo do poder."
+		
+		-
+		// foreshadowed in gameStartIntro
+		~set bg = colony
+		~set charas = none
+		~set midleft = marz_angry
+		
+		"É hora de convocar uma reunião de emergência da SFC."
+		
+		Ela agarra sua mão e sorri. "Depressa, não vou deixar você perder isso!"
+		
+		~call story(commandClubMutiny)
+		
+	* "Não quero mais te ver."
+		~if mem_date_marz
+	
+		Marz olha para você com curiosidade, depois encolhe os ombros. "Tudo bem, faça como quiser."
+		
+		** "Espere, na verdade...!"
+		
+			Ela revira os olhos. "Meu Deus, [Name], decida-se!"
+			
+		** "Muito bem! Eu farei!"
+			~set !mem_date_marz
+			~set mem_relationship = single
+			
+			Ela volta à atividade que estava realizando antes, como se nada tivesse acontecido.
+	
+	* Concluído.
+		

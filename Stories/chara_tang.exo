@@ -1,0 +1,2832 @@
+
+/******************************************************************************* }*/
+/** Tang - High Priority **********************************************************/
+/******************************************************************************* {*/
+	
+	
+=== tangRebuilding ==============================================
+	~if chara = _high_tang
+	~if mem_rebuilding
+	~if repeat
+	
+	~set bg = destroyed
+	~set left = tang_angry
+	
+	[if random]
+		Tangent franze a testa. "Eu simplesmente _não entendo_", ela diz. "Por que agora? Por que a situação continua a piorar?"
+	[else]
+		Tangent caminha pelos arredores da ala de Engenharia, o único edifício que ainda está de pé. "Com todos vivendo aqui... mal há espaço suficiente para _pensar_."
+	[else]
+		Tangent para de andar de um lado para o outro quando te vê. "Sim? Você trouxe alguma tarefa para mim?"
+	[else]
+		Tangent está perplexa, analisando simulações em seu dispositivo holográfico. "Se tivéssemos tentado... não, isso não teria funcionado... a maçã de Newton! Não importa o que eu tente, _nada_ funciona!"
+	[end]
+
+
+=== tangTammyDeadRepeat ==============================================
+	~if chara = _high_tang
+	~if mem_dead_tammy
+	~if story_main_tammyDie <= 2
+	~if repeat_today
+	
+	// blocks happier events while mourning tammy's death
+	
+	~set midleft = tang_angry
+	
+	[if first]
+		
+		Tang está andando de um lado para o outro em frente ao prédio de Engenharia. Ela parece estar perturbada.
+		
+		"Isso não deveria ter acontecido", ela diz. "A Tammy... o que... o que aconteceu com a Tammy. Não deveria ter sido possível."
+		
+		"Não havia _nenhuma_ razão para aquele projetor holográfico quebrar. O professor Hal disse que ele havia sido revisado recentemente e que não havia nada de errado com ele antes de simplesmente... " ela gesticula com raiva, "simplesmente explodir sem motivo! Ninguém teria _querido_ machucá-la... então, por quê? Como? Não faz sentido."
+		
+	[else]
+		[if random]
+			Tang ainda parece estar perdido em seus pensamentos. "Desculpe, [Name]; quero pensar mais sobre isso. Odeio quando não consigo encontrar a resposta."
+		[else]
+			Tang está olhando para o céu. Quando ela olha para você, seus olhos estão marejados – por causa do sol? Talvez... ou talvez não.
+			
+			"Eu ainda não sei por que isso aconteceu", ela diz. "Não consigo aceitar a ideia de que provavelmente... simplesmente nunca saberemos. A Tammy estará morta, e nós nunca... nunca..."
+			
+			Ela pigarreia e desvia o olhar.
+		[end]			
+	[end]
+
+	* ...
+		~if first
+	
+		"Desculpe, [Name]; gostaria de pensar um pouco mais sobre isso. Detesto quando não consigo encontrar a resposta."
+	
+	
+=== tangMourning ==============================================
+	~if chara = _high_tang
+	// block any happier events while you're in mourning for something not caught above
+	~if status = mourning
+	~if repeat
+	
+	[if mem_dead_dad && story_main_shimmerEnd <= 2]
+		A Tangent parece estar à beira do colapso. "Sinto muito pela perda do seu pai", ela murmura. "Nós nos esforçamos muito..."
+		
+		"É tão difícil", ela repete para si mesma, como se você nem estivesse presente.
+		
+	[else if mem_dead_mom && story_main_starveDeath <= 4]
+		Tangent levanta os olhos do seu dispositivo holográfico, pisca para você com uma expressão vazia, antes de franzir a testa em simpatia. "Sua mãe era incrível", ela diz. "Você deveria ter visto ela discutindo com o Engenheiro-Chefe. _Ninguém_ fala daquela maneira com a Instância."
+		
+	[else]
+		Tangent lança um olhar distraído. "Desculpe", ela diz. "Eu... não sou muito boa em animar as pessoas."
+		
+	[end]
+	
+		
+=== tangIntro ==============================================
+	~if chara = high_tang
+	~if age <= 13
+	
+	~set midleft = tang
+	
+	Tangent está curvada sobre seu dispositivo holográfico, franzindo a testa e cutucando o ar com raiva. Ela fala sem olhar para você.
+	
+	"O professor Hal quer que preparemos uma lista da flora nativa, com fotos. Deveria haver um catálogo na rede interna da colônia... mas não consigo encontrá-lo em lugar nenhum."
+	
+	* "Plantas? Já tentou olhar para fora?"
+		~set midleft = tang_angry
+	
+		Ela olha para baixo, depois levanta a cabeça e estreita os olhos ao te encarar.
+		
+		"Isso foi uma piada?"
+		
+		** "Hum..."
+		
+			"Ora, não é engraçado, [Name]. Preciso terminar este trabalho de biologia para poder começar os experimentos do laboratório de engenharia depois do almoço, e depois tenho uma prova de física para estudar."
+			
+			Ela revira os olhos. "Se você não vai ajudar, vá chutar uma bola ou fazer alguma outra coisa com as _outras_ crianças."
+			
+			À medida que você se afasta, Tangent já se esqueceu de você e voltou a se ocupar com seu dispositivo holográfico.
+		
+	* "Eu vou te ajudar a encontrar aquele catálogo!"
+		~set skill_organization++
+		~set love_tang++
+		
+		Você ativa seu próprio dispositivo de projeção holográfica e começa a pesquisar nos arquivos da rede holográfica da colônia em busca de uma lista de plantas e animais da estação Vertumnal.
+		
+		Dez minutos depois, você o encontrará enterrado em meio à seção de logística de expedições na rede Expeditions.
+		
+		-
+		
+		~set midleft = tang_angry
+		~set right = anemone
+		~set speaker = anemone
+		
+		Anemone passa por perto e faz uma careta para vocês dois.
+		
+		"Olá, pessoal!" ela grita. "As aulas terminaram! Venham jogar esportes ao sol!"
+		
+		Tang apenas revira os olhos.
+		
+	* "Vamos criar nossa própria lista."
+	
+		Tangent demonstra certa hesitação, mas concorda em tentar sua ideia. Vocês dois percorrem o pátio da colônia, fotografando todas as diferentes plantas de Vertumnan que conseguem encontrar, e inventando nomes científicos falsos para elas, como _Wonkius shrubbius_ e _Purpleus grassium_.
+		
+		-
+		~set midleft = tang_happy
+		~set love_tang++
+		~set skill_biology++
+		
+		Depois de uma hora, você conseguiu classificar cinquenta e uma espécies diferentes. Tang não acredita que seja uma lista muito completa, nem um método muito científico, mas ela acha que você deve ter aprendido _alguma coisa_.
+
+
+=== tangDysMissing1 ==============================================
+	~if chara = high_tang
+	~if !mem_job_survey
+	~if story_tangIntro > 1
+	
+	~set left = tang
+	
+	"[Name]", diz Tangent, aproximando-se de você com determinação. "Precisamos conversar sobre meu irmão."
+	
+	* "Quem é você, Dys?"
+		~ifd love_dys < 20
+		> continue
+	
+	* "Você está falando do meu amigo Dys? Que legal!"
+		~ifd love_dys >= 10
+		> continue
+	
+	*= continue
+		~set left = tang_angry
+		
+		"Sim, sim. _Dys_," ela diz, impacientemente.
+		
+		"Preciso que você descubra para onde ele está indo e sumindo. Desde que chegamos, eu mal o vejo. Às vezes, ele nem volta para casa à noite, e eu..." ela hesita e olha para os pés. "Bem, eu não estou tendo uma boa _relação_ com meu irmão ultimamente, mas... bem, as pessoas estão ficando preocupadas."
+		
+		Você sente que Tang é quem está preocupada, mas ela não quer admitir.
+		
+		** "Eu sei para onde ele vai."
+			~if story_sneakStartDysBoss
+			~set mem_quest_dysSneak = false
+			~set left = tang
+			
+			// copied from tangDysMissing2
+			
+			Você conta para ela que o Dys tem escapado para explorar a selva. Não muito longe, mas fora dos muros.
+			
+			Tang parece preocupada. "Sério?", ela pergunta, apertando as mãos. "Ele está... seguro?"
+			
+			*** "Provavelmente não."
+				~set love_tang++
+				~set left = tang
+				
+				Ela lhe lança um olhar de frustração e sofrimento.
+				
+				"Obrigada por ser sincera, acho", ela responde.
+			
+			*** "Eu vou protegê-lo."
+				~set love_tang++
+				~set left = tang
+				
+				Ela te olha com desconfiança. "Sem rodeios, [Name], mas você é só uma criança", ela responde. "No entanto, suponho que seja bom saber que ele não está sozinho."
+				
+		** "Eu vou conversar com ele."
+			~set mem_quest_dysSneak = start
+			~set left = tang
+			
+			"Provavelmente, ele não vai te contar", diz Tangent, com raiva. "A _maçã_ de Newton", ela jura, "ele nem sequer quer mais falar _comigo_."
+			
+			Ela suspira. "Talvez você precise segui-lo. Eu faria, mas... todos no laboratório saberiam que eu não estava. Ninguém se importa para onde _ele_ vai durante o dia."
+			
+		** "Eu vou descobrir."
+			~set mem_quest_dysSneak = start
+			~set left = tang
+			
+			"Obrigada, [Name]", ela diz, parecendo aliviada por um instante, antes de sua expressão se endurecer novamente. "Eu quero dizer, seria um desperdício absurdo de recursos se algo acontecesse com ele, e ninguém soubesse onde ele está ou como encontrá-lo."
+			
+			Certo, claro: Tang não fica _preocupado_.
+		
+		** "Isso é assunto dele."
+			~set love_tang--
+			~set mem_quest_dysSneak = canceled
+			~set left = tang
+			
+			Você diz a Tangent que, se Dys quisesse que ela soubesse para onde ele estava indo, ele a contaria diretamente.
+			
+			Ela lhe lança um olhar confuso. É evidente que ela está preocupada com o irmão, e frustrada por ter demonstrado essa fragilidade para você. Ela se recompõe, adotando uma expressão neutra.
+			
+			"Talvez você esteja certo", ela diz de forma neutra.
+
+	
+=== tangDysMissing2 ==============================================
+	~if chara = high_tang
+	~if mem_quest_dysSneak = done
+	~if story_tangDysMissing1
+	~set mem_quest_dysSneak = false
+	
+	// copied to tangDysMissing1
+	
+	Você diz a Tangent que sabe para onde Dys tem ido. Você conta a ela que ele tem estado escapando para explorar a selva, não muito longe, mas fora dos muros.
+			
+	Tang parece preocupada. "Sério?", ela pergunta, apertando as mãos. "Ele... é seguro?"
+			
+	* "Provavelmente não."
+		~set love_tang++
+		
+		Ela lhe lança um olhar de frustração e sofrimento.
+		
+		"Obrigada por ser sincera, acho", ela responde.
+	
+	* "Eu vou protegê-lo."
+		~set love_tang++
+		
+		Ela te olha com desconfiança. "Sem rodeios, [Name], mas você é só uma criança", ela responde. "No entanto, suponho que seja bom saber que ele não está sozinho."
+		
+	
+=== tangBffs ==============================================
+	~if chara = high_tang
+	~if story_main_bffsStart < 2
+	~if mem_bff = null
+	~if repeat
+	
+	[if first]
+		Tangent está gesticulando animadamente, agitando as mãos no ar. Ela está jogando um jogo educativo em seu dispositivo holográfico, onde é preciso combinar números que caem para formar equações corretas.
+		
+		Ela mal nota quando você se aproxima.
+	[else]
+		A Tangent ainda está jogando aquele jogo de aprendizado de matemática no seu dispositivo holográfico. Você a vê através das projeções holográficas de números que caem.
+	[end]
+
+	* "Logicamente, nós deveríamos ser amigos."
+		~ifd skill_reasoning >= 10
+		~set mem_bff = tang
+		~set love_tang++
+		
+		Você expõe o raciocínio: a força está no número, a negociação como base da sociedade humana, e assim por diante.
+		
+		Tang interrompe o jogo e seus olhos se fixam em você.
+		
+		"Melhores amigos? Isso soa tão _infantil_. Mas... suponho que nós, os mais inteligentes, deveríamos ficar juntos. E isso fará com que a Marz pare de me perguntar se eu já escolhi um melhor amigo."
+		
+		-
+		
+		Ela volta para o jogo. "Eu aceito sua proposta."
+		
+	* "Ei, você quer ser minha melhor amiga?"
+		
+		Tang pausa o jogo e seus olhos se fixam em você. "Eu acho que o conceito é infantil. E, se eu tivesse que escolher uma _melhor_ amiga, eu gostaria de alguém com quem eu pudesse estudar. Alguém que se preocupe mais em aprender. Desculpe."
+		
+		Ela volta para o jogo. Não parece estar arrependida.
+	
+	* "Às vezes, sonho que envelhecemos juntos."
+		~if hog_love_tang
+		~set mem_bff = tang
+		~set love_tang++
+		
+		Você tenta explicar sobre um sonho recorrente que você tem, onde os dois estão muito mais velhos e... próximos.
+		
+		Ela lhe lança um olhar profundamente cético. "Como se fôssemos [amantes|namoradas|namorado e namorada]? Isso é algum tipo de brincadeira?"
+		
+		** "Não, estou falando sério."
+			// no mem_delusions here because she isn't offended
+			
+			Você diz a ela que você está falando muito a sério, e que, no sonho, é como se vocês estivessem _casados_. Além disso, não é realmente um _sonho_, mas mais como uma memória do futuro, e como ela às vezes deseja ser uma inteligência artificial. Você também fala sobre a pequena marca de nascença fofa na barriga dela, em formato de um ponto de interrogação. Você diz a ela que vocês simplesmente _precisam_ ser melhores amigas, para garantir que isso aconteça.
+			
+			-
+			
+			Você para para respirar. Tang levanta uma sobrancelha.
+			
+			"Você é mais estranho do que eu imaginava, [Name]. Não tenho certeza de como você poderia saber todas essas coisas, mas tudo bem. É intrigante, devo admitir."
+			
+			"Eu aceito essa ideia de sermos melhores amigos e vamos ver aonde isso nos leva."
+		
+		** "Pensando melhor..."
+		
+			Ela encolhe os ombros e volta para o seu jogo.
+			
+	* Repensando...
+	
+		Ela encolhe os ombros e volta para o seu jogo.
+
+		
+		
+=== tangHalDied ==============================================
+	~if chara = high_tang
+	~if love_tang >= 20
+	~if mem_dead_hal
+	// hal dies during 11-glow
+	~if age < 12-wet
+	
+	Tangent está andando de um lado para o outro no pátio em frente ao prédio de Engenharia, consultando anotações em seu dispositivo holográfico, gesticulando e resmungando de frustração. "Ah, não! Isso é horrível!"
+	
+	* "O que aconteceu?"
+		~set love_tang++
+		
+		"Eu simplesmente não posso...", ela diz, com a voz embargada. Ela parece tão abalada que nem consegue explicar o motivo.
+		
+		"Professor Hal...", ela tenta novamente, "Hal. Ele estava me ajudando com este capítulo de física, e agora ele..."
+		
+		Ela levanta as mãos em sinal de desespero, enquanto as telas holográficas virtuais voam por todos os lados.
+		
+		"Eu não consigo entender nada disso sem ele! Isso é impossível!", ela exclama, com a voz embargada. "Por que ele teve que morrer?"
+		
+		** "Eu também sinto a falta dele."
+		
+			Tang balança a cabeça com raiva. "Ele era um bom professor", ela diz. "Ele não merecia... morrer. Eu gostaria de ter feito algo para salvá-lo."
+			
+			Vocês dois ficam em silêncio por alguns segundos.
+			
+			Eventualmente, Tang suspira. "Bem, não podemos contar com os adultos para nos proteger, disso tenho certeza", ela diz. "Teremos que fazer isso nós mesmos."
+			
+			> help
+			
+		** Dê um abraço na Tang.
+		
+			Ela fica tensa, mas depois permite que você a abrace. Você consegue sentir que ela está tremendo. Você pensa que ela pode estar chorando, mas quando ela finalmente se afasta, seus olhos estão secos.
+			
+			"Obrigada, [Name]", ela diz. "Eu sei que você também está tendo dificuldades com isso. Nada é fácil em Vertumna. Quando nem mesmo os adultos conseguem se proteger... fica claro que estamos sozinhos aqui."
+			
+			> help
+	
+		** "Todos nós vamos morrer eventualmente."
+		
+			Tang se acalma. É uma calma fria, quase robótica.
+			
+			"Você está certa", ela concorda. "E vamos morrer mais cedo ou mais tarde, a menos que alguém faça algo a respeito. Acho que preciso aprender a confiar em mim mesma."
+			
+			> help
+			
+		**=help
+		
+			*** "Posso te ajudar a estudar?"
+				~ifd skill_engineering >= 30
+				~set love_tang++
+				~set mem_tangHelp++
+				
+				Tang parece que está prestes a recusar, mas então lança um olhar pensativo.
+				
+				"Obrigado, [Name]. Talvez não possamos contar com os adultos, mas não estamos sozinhos nessa... Eu tenho você."
+				
+			*** "Bem... boa sorte?"
+				
+				Tang acena com a cabeça e volta a consultar suas anotações. "Obrigada", ela murmura.
+	
+	* "Nossa, quanta coisa relacionada a hormônios!"
+		~set love_tang--
+		
+		Tang lança um olhar que poderia perfurar a parede de uma nave espacial.
+		
+		"Não é assim que os hormônios funcionam", ela disse, com frieza. "E você, obviamente, não sabe disso, seu idiota. Provavelmente você nem se importa que ele esteja morto!"
+		
+		Ela se afasta, batendo os pés com raiva.
+		
+		Ela parte rapidamente, antes mesmo que você possa perguntar quem é.
+
+	
+=== tangShimmer ==============================================
+	~if chara = high_tang
+	~if mem_quest_shimmer == start
+	
+	~set bg = medbay
+	~set effect = holopalm
+	~set left = tang
+	
+	Seu dispositivo Holopalm exibe uma mensagem de Tang:
+	
+	_Olá, [Name],_
+	
+	_Se você não estiver ocupado, poderia me ajudar no laboratório?_
+	
+	_Agradeço antecipadamente,_
+	
+	_Tangente_
+	
+	-
+	
+	~set bg = colony_quiet
+	
+	É a típica Tang, mas... o fato de ela estar pedindo ajuda é algo tão incomum que você não consegue evitar e precisa ir ajudar imediatamente.
+	
+	-
+	~set bg = medbay
+	~set left = tang
+	
+	Você a encontra curvada sobre um espectrômetro, fazendo anotações em uma tela holográfica. "Ah! Você chegou!", ela diz, piscando rapidamente. Ela parece que não dorme há dias: com o rosto marcado, um pouco brilhante, e com o olhar fixo de alguém que precisa de uma xícara de chá de blep.
+	
+	* "Eu vim assim que pude!"
+		> continue
+	
+	* "Eu simplesmente estava por perto."
+		> continue
+	
+	* "Como posso ajudar?"
+		> continue
+	
+	*= continue
+		
+		[if story_plantsShimmer]
+			"Estou trabalhando em um tratamento para o 'Shimmer', baseado na hipótese de que a amostra fúngica que você coletou está relacionada", ela diz. Você conhece bem a situação: você foi quem fez a pesquisa inicial, antes do Doutor Instance ter passado o caso para Tang!
+			
+			"Relutantemente, devo admitir que preciso da sua ajuda novamente", confessa Tang.
+		[else if story_biologyShimmer]
+			"Estou trabalhando em um tratamento para o 'Shimmer'," ela disse. "Sabe, aquele projeto que você me ajudou a fazer para ganhar pontos extras na aula de biologia?"
+			
+			Ah, certo: “o trabalho que uma pessoa com esperança poderia fazer”. Você se lembra bem disso.
+			
+			"Relutantemente, devo admitir que preciso da sua ajuda novamente", confessa Tang.
+		[else]
+			"Estou pesquisando sobre o 'Shimmer', uma doença respiratória que algumas pessoas relatam durante a época da polinização", ela diz. "Relutantemente, devo admitir que preciso da sua ajuda."
+		[end]
+
+		-
+
+		Ela pega quatro frascos contendo cotonetes e os entrega para você. "Preciso de amostras recentes de saliva, tanto de você quanto do seu pai", ela diz. "Deve haver uma razão pela qual ele é tão suscetível ao 'Shimmer', e você não. Vocês compartilham metade do código genético... deve haver algum marcador que possamos comparar entre as duas amostras."
+		
+		"Em seguida," ela continua, retirando outro frasco de um suporte de tubos de ensaio, "administrem isso a vocês mesmos, esperem três dias e coletem as amostras novamente. O teste deverá ser capaz de determinar se houve alguma alteração na composição química do seu organismo."
+		
+		-
+		
+		Tang olha para você com muita seriedade, apesar de sua expressão cansada. "Tem algo acontecendo aqui", ela sussurra. "Algo realmente, _realmente_ grande. Comecei a perceber... isso é sobre muito mais do que apenas curar uma doença."
+		
+		Ela aperta suas mãos com tanta força que quase dói. "Desvendar os segredos do Brilho – quem ele afeta e _por quê_ – pode levar a uma compreensão mais profunda de _toda_ a vida em Vertumna."
+		
+		"E o conhecimento... o conhecimento é mais do que poder, [Name]. É _controle_."
+		
+		** "Você está bem? Você parece... perturbado."
+		
+			Tang pisca novamente. "Estou perfeitamente bem", ela diz, com desdém. "Esta é a expressão de total concentração e foco. Estou no _auge_, [Name]."
+			
+			>>>
+
+		** "Tudo bem, eu farei isso."
+			~set mem_shimmerHelp++
+			~set mem_tangHelp++
+			~set love_tang++
+
+			"Obrigado", diz Tang. "Estudei tanto que acho que meus olhos vão sair das órbitas – e para quê?"
+			
+			Bem, o fim de uma doença debilitante é um motivo bastante válido, mas Tang apenas balança a cabeça, como se estivesse repreendendo a si mesma, antes que você possa responder. "Estamos em desvantagem aqui", ela murmura. "Estamos lutando no escuro. Precisamos entender este planeta se queremos controlá-lo."
+			
+		** "De jeito nenhum!"
+
+			A retórica exaltada de Tang está indo um pouco _demais_ na direção de “_dominar toda a vida no planeta_”, o que não te agrada. [if story_plantsShimmer] Além disso, ela _realmente_ assumiu o controle da sua pesquisa... e isso ainda te incomoda um pouco.[end]
+			
+			Tang faz uma careta. "Tudo bem", ela resmunga. "Eu mesma farei tudo, como _sempre_."
+			
+			É engraçado, ela soa _exatamente_ como a Engenheira-Chefe Instance.
+
+
+=== tangSecretAdmirer ==============================================
+	~if chara = high_tang
+	~if mem_quest_secretAdmirer
+	
+	~set bg = engineering
+	~set left = tang
+	
+	Tangent está trabalhando arduamente no laboratório, inserindo cálculos em seu dispositivo holográfico e franzindo a testa ao analisar uma série de amostras. Ela mal nota sua entrada. "Olá, [Name]", ela diz, distraída, antes de voltar ao seu trabalho.
+	
+	_Alguém_ lhe deu uma pulseira de dados. Talvez tenha sido a Tangent...
+	
+	* "Você é meu admirador secreto?"
+		~if mem_quest_secretAdmirer == tang
+		~set mem_quest_secretAdmirer = false
+		
+		Tangent continua a analisar o trabalho dela, embora as pontas de suas orelhas fiquem rosadas. "Hum... não, e-então, claro que não", ela diz. "Eu jamais faria isso. A i-ideia toda de... eu simplesmente estou muito ocupada para..."
+		
+		** "Tudo bem, eu não vou contar."
+			~set love_tang++
+			~set mem_flirt_tang
+			
+			Tang acena com a cabeça, finalmente encontrando seu olhar. "Bom", ela diz, "não quero dar muita importância a isso."
+			
+			*** Vá lá e dê um beijo!
+				~set love_tang--
+			
+				Você se inclina para beijá-la, mas Tangent dá um passo para trás. "Eu preciso voltar ao trabalho", ela diz, e sai do quarto.
+				
+			*** Deixe o momento passar.
+				
+				Parece que Tangent ficou aliviada por você estar disposto a deixar o assunto de lado, e ela rapidamente volta ao trabalho.
+				
+		** "Não se preocupe, eu também não."
+			
+			Tangent acena rapidamente. "Obrigada pela sua sinceridade", ela diz, e volta ao trabalho, sem conseguir manter contato visual com você.
+			
+	* "Você é meu admirador secreto?"
+		~if mem_quest_secretAdmirer != tang
+		
+		Tang levanta os olhos do seu dispositivo holográfico, com uma expressão de desaprovação no rosto. "Seus... o quê? _Estrelas_, [Name]? Você acha que eu tenho tempo para brincadeiras infantis?"
+		
+		Hum... parece que não.
+		
+	* Deixe-a em paz por enquanto.
+		~set charas = none
+		// run again next time you talk to the chara, 'if first' will still be true, won't log story
+		~call keep
+		
+		Você se desculpa. Sempre pode perguntar novamente mais tarde... se tiver coragem.
+		
+	* Isso não tem sentido. Eu não quero saber.
+		// end secret admirer phase
+		~set mem_quest_secretAdmirer = false
+		~set charas = none
+		
+		Você guarda a fita de dados no bolso e decide que tem coisas mais importantes para fazer do que descobrir quem a lhe entregou.
+
+
+=== tangVirusStart ==============================================
+	~if chara = high_tang
+	// age 16+, you had the chance to sleep with her and bomb your chances
+	// you must be friends for her to wreck the world, it's part of HER plot now
+	~if story_tang8Depressed >= 3
+	// there are 10 ways to help and you must say no every single time to avoid this event
+	~if mem_tangHelp >= 1
+	// shimmer must be fixed one way or another - dad dies in year 17 but could cure it earlier
+	~if !mem_quest_shimmer
+	// Lum must still be Governor
+	~if mem_leader = lum
+	
+	// point of no return - virus will now happen if you don't stop it
+	~set mem_tangVirus = true
+	
+	~set bg = medbay
+	~set left = tang
+	~set right = instance
+	~set speaker = tang
+	
+	Você encontra Tangent após uma consulta de rotina na enfermaria. "[Name]! Você poderia esperar um momento? Estou quase terminando, vamos sair juntos."
+	
+	A Dra. Instance lança um olhar curioso em sua direção enquanto Tang se apressa para alcançá-la, mas ela volta ao trabalho.
+	
+	-
+	
+	~set bg = colony_quiet
+	~set left = tang
+	
+	Você se pergunta se Tang precisa de algo de você, ou se apenas quer passar um tempo. Ultimamente, parece que ela tem menos tempo para seus amigos, preferindo trabalhar até mais tarde no laboratório. Talvez ela esteja se sentindo sozinha.
+	
+	"Ah... que tempo bom estamos tendo", diz Tang, enquanto você sai. Você olha ao redor. Parece bem normal, para a época do ano.
+	
+	-
+	
+	Ela pigarreia. "É tão diferente aqui em comparação com o que era no espaço", ela diz. "Crescer em uma nave espacial era tão... limpo e organizado. Aqui, estou constantemente removendo pólen, poeira, esporos ou o que quer que seja de tudo."
+	
+	"Havia um cogumelo crescendo no canto do banheiro outro dia."
+	
+	* "Sinceramente, eu meio que gosto."
+		~set left = tang_sad
+	
+		"Que nojo", diz Tang, franzindo o nariz. "Pode ficar com isso."
+		
+		> continue
+		
+	* "Sim, está muito desagradável aqui."
+		~set left = tang_sad
+	
+		"Certo?", diz Tang, com os olhos arregalados. "Tudo está simplesmente... crescendo o tempo todo, em _todos_ os lugares, sem nenhum planejamento? Eu detesto até mesmo pensar nisso."
+		
+		> continue
+		
+	*= continue
+		~set left = tang
+	
+		Você continua caminhando por mais alguns minutos. Tang claramente está pensando em algo, então você a deixa processar isso até que ela finalmente se prepare para falar.
+		
+		"Eu... não sou muito boa com esse tipo de coisa", ela diz, lentamente. "Ah... então, você sabe que eu tenho trabalhado em um projeto grande com o Engenheiro-Chefe?"
+		
+		** "Sim..."
+		
+			Você acena com a cabeça, e ela continua: "Bem, as coisas estão indo muito bem. Acho que finalmente superamos o último obstáculo. O governador Lum diz que isso vai mudar tudo aqui, na colônia, para melhor."
+		
+			> continue2
+		
+		** "Que projeto grande é esse?"
+		
+			"É... por isso que eu não tenho estado por perto ultimamente", ela diz. "Sinto muito não poder contar mais detalhes."
+			
+			"As coisas estão indo muito bem. Acho que finalmente superamos o último obstáculo. O governador Lum disse que isso vai mudar tudo aqui, na colônia, para melhor."
+		
+			> continue2
+			
+	*= continue2
+		~setif hog_tangVirus ? bg = ending_special_virus
+		~setif hog_tangVirus ? effect = dream
+		
+		[if hog_tangVirus]
+			Você tem uma visão repentina de Lum desencadeando uma terrível doença no mundo. Campos e florestas onde todas as criaturas vivas morreram. Uma devastação completa e absoluta... apenas a humanidade permanece, tentando sobreviver em meio aos destroços, com seus dias contados.
+
+			Você está nesse caminho agora, e tem certeza disso. Para o bem da humanidade, Tang está trabalhando em algo que vai destruir o planeta.
+		[else]
+			Tang parece estar mais à vontade do que a vimos nos últimos anos.
+		[end]
+		
+		-
+		~set bg = colony_quiet
+		~set midleft = tang_happy
+		
+		"Sinceramente... eu não teria conseguido fazer isso sem você", diz Tang, um leve sorriso iluminando seu rosto, geralmente tão inexpressivo. "Eu sei que posso ser uma pessoa difícil de lidar, mas eu aprecio tudo o que você fez por mim."
+		
+		"E, em última análise... para a colônia, e para toda a humanidade."
+		
+		** "Você precisa interromper o experimento!"
+			~if hog_tangVirus
+			~set mem_tangConfrontShortcut
+			
+			~call story(tangConfront)
+		
+		** "O que está realmente acontecendo com você?"
+			Tang encolhe os ombros. "Não é nada", ela diz. "Acho que é bom dedicar um momento para reconhecer quando alguém nos ajudou. Estou... tentando fazer isso mais vezes. Se a última década me ensinou alguma coisa, é que não se deve esperar até que seja tarde demais."
+			
+			Ela sorri, de forma enigmática.
+			
+			>>>
+		
+		** "É um prazer ajudar um amigo!"
+			~set mem_flirt_tang = false
+			
+			Tang acena com a cabeça e enfia as mãos nos bolsos do seu jaleco de laboratório, aparentemente tendo esgotado sua capacidade para conversas emocionantes.
+			
+		** É hora de agir...
+			~set mem_flirt_tang
+			~call story(tangConfess)
+			
+
+=== tangConfront ==============================================
+	~if chara = high_tang
+	~if mem_tangVirus
+	~if hog_tangVirus or mem_tangEvidence
+	
+	~set bg = colony_quiet
+	~set left = tang_sad
+	
+	[if mem_tangConfrontShortcut]
+		// shortcut here from engineeringTangVirusStart with hog_tangVirus
+		// you just had a prophetic vision, learned what she's planning to do and told her to stop
+		"Eu preciso parar o quê?", ela pergunta.
+		
+	[else]
+		Tang parece particularmente perturbada hoje, então você a convida para uma longa caminhada ao redor da muralha interna. Caminhar enquanto pensa é uma das coisas que ela gosta de fazer. Ela fica emocionada por você a conhecer tão bem.
+		
+		Ela fala em frases curtas e interrompidas, depois mergulha em longos silêncios. Finalmente, ela para e coloca a mão na parede, como se estivesse se preparando. "[Name]... algo tem me incomodado", ela diz, cerrando a outra mão ao lado do corpo. Ela reúne as palavras com grande dificuldade. "Será que... é moralmente justificável fazer algo que as pessoas não aprovariam, se você está fazendo isso pensando no bem delas?"
+		
+		"E se você não tiver escolha?"
+	[end]
+	
+	* "Eu sei sobre a praga artificialmente criada."
+		// change her to happier but only the first time
+		~setif !var_knowFirst ? left = tang
+		~set var_knowFirst
+		
+		Tang sorri, embora o sorriso não alcance seus olhos. "Eu suponho que era só uma questão de tempo", ela diz, em tom baixo. "Às vezes, parece que você sabe tudo o que acontece na colônia."
+
+		"Obrigada, mais uma vez, pela sua ajuda", ela continua. "Vocês foram realmente fundamentais para superar vários obstáculos, quer vocês soubessem ou não."
+		
+		** "Lum está apenas _usando_ você e a Instance!"
+			~set left = tang_angry
+			
+			"E daí!" Tang retruca. "Eu faria qualquer coisa por Instance! Você acha que é fácil ser tão inteligente quanto sou e ser constantemente retido porque sou _apenas_ uma criança? Instance é a _única_ pessoa na colônia que já me tratou com respeito."
+			
+			Tang aperta os lábios. "Sem ela, quem eu seria? Uma alcoólatra, como minha mãe? Uma pessoa fracassada e problemática, como meu irmão?"
+			
+			>>>
+		
+		** "Você está cometendo um _genocídio_, Tang!"
+			~set left = tang_angry
+		
+			"Errado em comparação com o quê, [Name]?", pergunta Tang, com raiva. "Todos nós vamos _morrer_ aqui se não fizermos nada. Nossas reservas de explosivos vão acabar e os ataques continuarão, a menos que o ar, a comida ou o clima nos matem primeiro!"
+			
+			"Não me fale sobre _moralidade_", ela continua. "Estou fazendo o que preciso fazer. Se você quer sobreviver, precisa tomar decisões difíceis."
+		
+			>>>
+			
+		** "Eu te apoio."
+			~if !mem_tangConfrontShortcut
+			~set mem_tangStop = support
+			~set left = tang_happy
+		
+			Tang abre a boca para responder, mas então percebe o que você disse. Ela pisca os olhos e se senta de forma mais ereta. "Você acha?", ela pergunta. "B-bem, claro que você acha. É a decisão certa."
+			
+			Ela fica em um silêncio atônito enquanto você a acompanha até os alojamentos. Na porta, ela para por um longo tempo, pensativa. "Obrigada, [Name]. Isso significa muito para mim."
+		
+		** "Eu _sei_ a destruição que você vai causar!"
+			~if hog_tangVirus
+			~set left = tang_happy // surprised
+			
+			Utilizando o que você consegue lembrar de suas visões de uma vida passada, você explica a Tang como o vírus devastará não apenas os animais perigosos, mas _todo_ o planeta Vertumna.
+			
+			O crescimento descontrolado de fungos, a enorme mortalidade de polinizadores, o resfriamento global que causa padrões climáticos caóticos... as plantas, o solo, tudo.
+			
+			Tang ouve você atentamente. Quando você termina, ela estreita os olhos, ainda não totalmente convencida. "Como você sabe tudo isso, [Name]?"
+			
+			*** "Isso me veio em um sonho."
+				~set midleft = tang
+			
+				Tang espera a piada de vocês, mas parece que não há uma conclusão engraçada.
+				
+				"Você... quer que eu interrompa _anos_ de pesquisa porque você _teve um pesadelo?_" ela diz, lentamente. "Ir contra não apenas a Instance, mas também o Governador Lum? Você está louco, [Name]?"
+				
+				-
+				
+				Ela se afasta da parede e começa a se distanciar de você. Alguns passos depois, ela para e seus ombros caem. "Eu estaria mentindo se dissesse que não estou preocupada com essa possibilidade", diz Tang, com tristeza. "Eu não quero fazer isso, [Name]. Se eu não ajudar a Instance..., a Lum vai matá-la. A colônia precisa dela... _eu_ preciso dela. Eu não sei o que faria sem ela."
+			
+				Ela suspira. "Eu não sei... talvez possamos convencê-lo a parar?"
+				
+				> convince
+			
+			*** "Eu tenho estado fazendo minhas próprias pesquisas."
+				~ifd skill_biology > 40
+				~set love_tang++
+				~set midleft = tang
+				
+				Tang parece hesitante. "Você... tem? Quando?"
+				
+				Antes que ela pudesse responder, ela agitou as mãos como se estivesse afastando um inseto irritante. "Não importa. Vou ter que acreditar em você. Além disso... eu estaria mentindo se dissesse que não estou preocupada com essa mesma possibilidade, eu mesma."
+				
+				"Se sua pesquisa confirmar isso... talvez seja o que precisamos para convencer o governador Lum a interromper o projeto."
+				
+				> convince
+				
+			*** "Isso aconteceu aqui há milhares de anos."
+				~if hog_overseer // c-c-combo hogs!
+				~set love_tang++
+				~set midleft = tang
+				
+				Sem mencionar o Supervisor, você conta para Tang tudo o que aprendeu sobre a história do Domínio Convergente, e como eles destruíram o planeta e quase a si mesmos, levando toda a vida em Vertumna à beira da extinção. Quando você termina, Tang olha para você com uma expressão de incredulidade.
+				
+				"Você... sabia de tudo isso? E não contou para ninguém antes? [Name], isso é uma descoberta científica incrível!"
+				
+				-
+
+				Você encolhe os ombros. Afinal, ninguém acreditaria em você, certo?
+				
+				Tang se afasta da parede. "Isso muda tudo. Eu não consigo impedir a governadora Lum sozinha, mas... talvez o Conselho possa? Pelo menos, deveríamos ganhar algum tempo para estudar isso... Você disse 'Domínio Convergente', certo?"
+				
+				> convince
+
+		** "Como sua amiga, por favor... não faça isso."
+			~ifd love_tang >= 90
+			~set left = tang
+			
+			"Como, _minha amiga_?", Tang responde, incrédula. "Uma verdadeira amiga entenderia por que eu preciso fazer isso – eu preciso proteger a Dra. Instance! Eu preciso proteger _a colônia_!"
+			
+			-
+			
+			Ela se afasta da parede e começa a se distanciar de você. Depois de alguns passos, ela para e seus ombros caem. "Eu não quero fazer isso, [Name]", ela diz, com tristeza. "Mas... se eu não ajudar a Instance... a Lum vai matá-la. A colônia precisa dela... _eu_ preciso dela. Eu não sei o que eu faria sem ela."
+			
+			Ela suspira. "Eu não sei... talvez possamos convencê-lo a parar?"
+					
+			> convince
+	
+		** "Esta é uma ideia terrível."
+		
+			Tang revira os olhos. "O que _você_ sabe?", ela rebate. "Você é apenas mais um primata ignorante, resmungando 'fogo é ruim' sem perceber que está vendo o futuro da humanidade."
+			
+			Ela se afasta da parede e vai embora, ignorando seus protestos.
+			
+			-
+			
+			[if !story_dysTangVirus]
+				Parece que Tang não vai se convencer. Se você quer ter alguma chance de impedir que ela e Instance liberem o vírus, precisará contorná-la e implorar diretamente ao Governador... ou fazer algo um pouco mais drástico. Talvez você devesse perguntar a outra pessoa que conheça bem a Tang.
+			[else]
+				Parece que Tang não será convencida. Se você quer ter alguma chance de impedir que ela e Instance liberem o vírus, precisará contorná-la e apelar diretamente ao Governador.
+			[end]
+			
+	* "Ah... não importa. Esqueça o que eu disse."
+		~if mem_tangConfrontShortcut
+		
+		Tang lança um olhar estranho. "Ah... hum. Tudo bem, então."
+	
+		[if !story_dysTangVirus]
+			Você a acompanha até a cafeteria e se despedem. Se você quiser convencer Tang a não liberar o vírus, precisará contatar alguém acima dela e implorar diretamente ao Governador... ou fazer algo um pouco mais drástico. Talvez você deva perguntar a outra pessoa que conheça bem a Tang.
+		[else]
+			Você a acompanha até a cafeteria e se despedem. Se você quiser convencer Tang a não liberar o vírus, precisará contorná-la e apelar diretamente ao Governador.
+		[end]
+		
+	* "Eu não sei do que você está falando."
+		~if !mem_tangConfrontShortcut
+		
+		Tang suspira. "Esse é o problema. Ninguém entende do que estou falando."
+		
+		Ela se afasta da parede e continua andando, alguns passos à frente de você. "Esqueça que eu perguntei."
+		
+	* "Sim. É isso."
+		~if !mem_tangConfrontShortcut
+		
+		Tang respira profundamente e solta o ar lentamente. "Tudo bem", ela diz, e se afasta da parede, retomando o caminho. "Obrigada, [Name]. Peço desculpas pela minha crise de consciência. Não espero que isso aconteça novamente."
+		
+	*= convince
+		~set midleft = tang_sad
+		~set mem_tangStop = convinced
+	
+		Tang esfrega as mãos nos olhos e se vira para você. Ela parece tão incrivelmente cansada... e, por um momento, tão jovem quanto realmente é. "Lum está nos forçando a trabalhar no vírus", ela diz. "Eu não sei o que fazer."
+	
+		** "Nós deveríamos ir conversar com ele agora."
+			~call story(commandTangStop)
+		
+		** "Eu vou encontrar uma maneira de convencê-lo."
+		
+			Visite o Comando para impedir o plano genocida do Engenheiro-Chefe. Tang estará ao seu lado.
+	
+		
+/******************************************************************************* }*/
+/** Tang - Direct Calls ***********************************************************/
+/******************************************************************************* {*/
+
+=== tangConfess ==============================================
+	~if location = none
+	
+	// called from tangVirusStart (after you go outside) 
+	// or directly on tangRepeat after tangVirusStart has run
+	// you can run repeatedly, need 80 love to be successful
+	// if you "awkwardly give up" it'll disappear from tangRepeat until you flirt again
+	~set var_fromUltimate = mem_tang10Ultimate_confess
+	~set mem_tang10Ultimate_confess = false
+	~setif var_fromUltimate ? bg = colony_dusk : bg = colony_quiet
+	~set midleft = tang
+	
+	[if !var_fromUltimate]
+		Você e Tangent se encontram sozinhos na trilha que liga o departamento de Engenharia à ala dos alojamentos. Você se aproxima de Tangent enquanto caminham.
+		
+		Ela parece não perceber e se afasta, mantendo a distância entre vocês.
+	[else]
+		Tangent lança um olhar curioso. "Sabe, romantismo não é exatamente a minha praia, [Name]...", ela começa.
+	[end]
+
+	* "Você está _muito_ quente hoje."
+		~if !var_fromUltimate
+		~set mem_flirt_tang // for the romance icon
+		
+		"Está ficando mais frio agora que a noite está chegando", ela diz, alheia. "E este jaleco é mais leve do que parece. Estou bem."
+		
+		>>>
+	
+	* "Tang... eu tenho sentimentos por você."
+		~if !var_fromUltimate
+		~if !mem_tangConfess_feelings
+		~set mem_flirt_tang
+		~set mem_tangConfess_feelings
+		~set midleft = tang_sad
+		
+		"Mmhmm?", responde Tang, sem parar. Após alguns segundos, ela solta um riso e vira a cabeça para te olhar. "Espera, você está... me _confessando_ algo?" Seus lábios se curvam. "_Por quê?_"
+			
+		Tang encolhe os ombros e coloca as mãos nos bolsos do seu jaleco. "Eu não _sinto emoções_, [Name]. Não como você. Você não entende."
+		
+		Após uma pausa, ela acrescenta, como um pensamento tardio: "Desculpe."
+		
+		>>>
+		
+	* "Tang... eu tenho sentimentos por você."
+		~if !var_fromUltimate
+		~if mem_tangConfess_feelings
+		~set mem_flirt_tang // for the icon
+		~set !mem_flirt_tang // remove the option from tangRepeat until you flirt again
+		~set midleft = tang_angry
+		~set love_tang--
+		
+		"Isso _de novo_?", ela pergunta, irritada. "[Name], eu já deixei bem claro. Eu _não_ estou interessada em suas sentimentalidades piegas."
+	
+	* "Somos uma boa equipe. Vamos oficializar isso."
+		~ifd love_tang >= 80
+		~if mem_relationship != monogamous
+		
+		~set mem_flirt_tang
+		~set midleft = tang_happy
+		
+		Você propõe uma parceria amorosa formal entre vocês, da mesma forma que se propõe uma tese científica. Ela teria vantagens mutuamente benéficas, você diz a ela, e...
+		
+		Tang para abruptamente. "Eu... não sei o que dizer", ela diz, lentamente.
+		
+		-
+		~set midleft = tang
+		~set mem_date_tang
+		~set hog_love_tang
+		~set mem_relationship = monogamous
+		
+		[if mem_tangConfess_feelings]
+			"Você está adotando uma abordagem diferente desta vez", ela diz, esboçando um pequeno sorriso involuntário. "Você está aprendendo."
+		[else]
+			Ela lhe lança um olhar pensativo. "Você não é a primeira pessoa a sugerir uma parceria... mas devo admitir, você é o primeiro que desperta meu interesse."
+		[end]
+		
+		"Sabe... sim," ela decide. "Você está completamente certo. Eu gosto de você, você gosta de mim... não há nada que nos impeça de desenvolver um relacionamento."
+		
+		** "Como devemos começar?"
+			~set midleft = tang_happy
+		
+			Tang sorri – um sorriso genuíno, mostrando os dentes. "Oh, [Name], se você gosta de mim, certamente espera nada menos do que uma resposta completamente racional que leve em consideração tanto nossos _sentimentos_ quanto nossa _situação_?"
+			
+			*** "Sim, eu espero nada menos..."
+		
+				Tang desliza a mão na sua e se aproxima. "Você vai me beijar agora, ou devo ser eu a te beijar?"
+				
+				>! smooch
+				
+		** "Hum... quer beijar?"
+			= smooch
+			~set midleft = tang_happy
+	
+			Você se aproxima e junta seus lábios. Os lábios de Tang estão um pouco secos, e ela sorri quando vocês se tocam. "Quase perfeito", ela provoca, lambendo os lábios. Ela leva a mão ao seu rosto e te guia novamente para um beijo que é _muito_ melhor do que o primeiro.
+			
+			-
+			
+			Tang é uma beijadora melhor do que você esperava – confiante, sem constrangimentos e metódica. Vocês se beijam até que ela se canse, e ela se afasta, tocando seus lábios com um leve sorriso. "Estou ansiosa para continuar essa conversa", ela diz.
+
+	* Entregar-se de forma desajeitada.
+		~set mem_flirt_tang = false
+
+		Tang acena com a cabeça e enfia as mãos nos bolsos do seu jaleco de laboratório.
+		
+
+=== date_tang ==============================================
+	~if location = none
+	
+	~set bg = colony_quiet
+	~set left = tang
+	
+	Tang murmura algo e verifica a hora em seu dispositivo holográfico. "Acho que...", ela diz com um sorriso irônico, e então sorri novamente. "Se você me fornecer a motivação adequada."
+	
+	* Você passa tempo no laboratório...
+		~if random
+		~set bg = medbay
+		~set left = tang
+		
+		Tang limpa sua estação de trabalho para se preparar para ir embora com você, mas, no momento em que você a pega pelo braço, um alarme dispara.
+		
+		Tang pragueja e corre para um experimento, desligando o alarme. "Eu... parece que esqueci que este experimento exige muita supervisão", ela diz. "Peço desculpas, mas... poderíamos ficar no laboratório?"
+		
+		-
+		~set skill_stress - 20
+		
+		Não há muito o que fazer quando se está namorando alguém tão inteligente como a Tang, então você simplesmente se senta e se junta a ela. Ainda assim, é bom passar tempo com ela!
+		
+	* Você caminha lentamente em direção aos seus aposentos...
+		~if random
+		
+		Você e Tang saem para uma caminhada, que eventualmente os leva de volta ao caminho que dá para seus alojamentos. "Isso dificilmente é um incentivo", diz Tang, quando percebe para onde vocês estão indo. "Eu não preciso dormir, como você."
+	
+		-
+		~set skill_stress - 20
+	
+		Você para e a observa, se perguntando se precisa explicar tudo mais claramente. Ela mantém o contato visual, não revelando nada além de um leve tremor no canto da boca. Finalmente, ela cede. "Ah, você quer dizer, para fins de _reprodução_," ela diz. "Por que não disse isso antes?"
+		
+		Quem diria que o Tang poderia ser tão provocante! Literalmente!
+	
+	* Você vai dar uma caminhada...
+		~if random
+		~if mem_tangStop = success
+		~set bg = colony_wet
+		~set left = tang
+		
+		Você e Tang caminham ao longo do muro de proteção, de mãos dadas, observando em silêncio a paisagem selvagem ao redor.
+		
+		"Eu nunca pensei no que a Instance estava realmente me pedindo para fazer", diz Tang, quando você faz uma pausa para sentar. Suas pernas ficam penduradas na beira da parede. "Eu só pensei em como era _bom_ ter um adulto me dizendo que eu era inteligente e que eu era importante. Ela me _manipulou_."
+		
+		-
+		~set skill_stress - 20
+		
+		Tang suspira. "E eu quase cometi um genocídio por causa disso. A humanidade realmente é imperfeita."
+		
+		Você aperta a mão de Tang, e ela lhe oferece um sorriso triste. "Espero poder compensar. Obrigada por acreditar no meu melhor."
+	
+	
+/******************************************************************************* }*/
+/** Tang ***********************************************************/
+/******************************************************************************* {*/
+		
+=== tang1Insight ==============================================
+	~if chara = tang
+	~if love_tang >= 10
+	~if age <= 12
+	
+	A empresa Tangent está observando uma equipe de construção que está montando andaimes para o novo pavilhão de engenharia. Eles estão utilizando um material chamado “mushwood”, que é tão leve que uma pessoa consegue facilmente levantar uma barra de dez metros de comprimento e colocá-la no lugar.
+	
+	-
+	
+	Ela aponta para eles. "Os seres humanos são tão incríveis, não acham? Antes de chegarmos aqui, tudo isso era apenas uma floresta densa e selvagem. Agora, é civilização."
+	
+	"Tenho estudado sobre adaptabilidade nas aulas de escrita e biologia. Os livros dizem que é o que nos diferencia dos animais. Por exemplo, não precisamos de pelos, porque podemos fazer roupas quentes, e se estiver muito calor, podemos usar aparelhos de ar condicionado."
+	
+	* "Sim, sim, com certeza."
+		Tangent acena distraidamente, absorta em seus próprios pensamentos.
+		
+		"Os humanos são um dos poucos animais nativos da Terra que conseguem suar. Fico me perguntando: parece muito mais quente aqui do que na Terra... será que os animais daqui desenvolveram a capacidade de suar, ou eles se adaptaram ao calor de alguma outra maneira?"
+		
+		> continue
+		
+	* "Além disso, nós podemos suar!"
+		~ifd skill_biology >= 15
+		~set love_tang++
+		
+		Tang acena vigorosamente. "Sim! E também isso. Eu li que poucos animais transpiram, exceto os humanos, e isso nos torna naturalmente mais adaptados a lugares quentes. É como se fôssemos feitos para ser exploradores!"
+		
+		> continue
+
+	* "Talvez os animais possuam adaptações notáveis!"
+		Tangent revira os olhos para você. "Talvez. Mas, mesmo que haja, eu não vi nenhum sinal de vida inteligente por aqui. São apenas aquelas criaturas alienígenas grandes e burras."
+		
+		** "Mas eu conheci um alienígena inteligente!"
+			~if story_exploreSymMeet
+			
+			Ela olha para você em silêncio enquanto você explica sobre a empresa Sym.
+			
+			"Não, você deve estar enganada", ela finalmente diz. "Os adultos teriam nos avisado se houvesse vida inteligente em Vertumna. Teríamos visto suas cidades quando pousamos."
+
+			"E por que um alienígena teria a aparência de uma pessoa, afinal? Provavelmente era apenas algum animal com duas pernas. Você provavelmente teve sorte por ele não ter te comido."
+			
+			> continue
+		
+		** "Alguns dos animais aqui são inteligentes e amigáveis!"
+		
+			Tang parece cético. "Eles ainda são animais, [Name]. Talvez eles estejam apenas fingindo ser amigáveis para que você os alimente. Você teve sorte que não foi _você_ que eles comeram."
+			
+			Ela cruza os braços. "As criaturas Dorbsmoth podem parecer fofas, mas uma delas consegue comer um saco inteiro de arroz em menos de trinta minutos. Até mesmo um herbívoro pode ser perigoso aqui. Não precisa querer _comer_ você para conseguir te machucar."
+			
+			> continue
+		
+		** "Sim, os animais são muito burros."
+		
+			"Os humanos mandam, os alienígenas babam", diz Tang. "Literalmente. Se existe vida inteligente aqui, por que não vimos nenhuma cidade quando pousamos?"
+			
+			Ela debocha. "Xeque-mate, alienígenas."
+			
+			> continue
+			
+	*= continue
+	
+		Juntos, vocês observam enquanto o supervisor coloca os projetos da estrutura de andaimes na tela do dispositivo holográfico dela e o levanta para que ele possa verificar o andamento dos trabalhos.
+		
+		"Eu gostaria de ver um alienígena fazer isso", diz Tang, com um tom de superioridade. "Os humanos parecem indefesos e fracos, mas somos a espécie mais forte da galáxia. Quem mais consegue, literalmente, dobrar a realidade à sua vontade? Definitivamente, não é um alienígena qualquer."
+		
+		-
+		
+		Ela coloca um dedo no queixo. "Sou a prova viva de que a humanidade é maior do que nossa biologia", ela diz. "Todos nós somos, na verdade, com nossos aprimoramentos genéticos. Somos o próximo passo na evolução da humanidade, desde o grande primata até uma superespécie galáctica."
+		
+	
+=== tang2Quiet ==============================================
+	~if chara = tang
+	~if season = quiet
+	~if love_tang >= 20
+	~if !mem_newShip
+	
+	Tangent está imóvel, com o rosto voltado para o céu, permitindo que flocos de neve azuis caiam em suas bochechas. Eles derretem quase imediatamente. Ela não se move enquanto você se aproxima.
+	
+	Depois de um minuto, ela faz uma careta e esfrega os olhos. "Está ardendo", ela diz, "porque é feito de ácido."
+	
+	* "Ácido... neve?"
+		Tang acena com a cabeça.
+		
+		[if !mem_dead_hal]
+			"O professor Hal afirma que a substância não é prejudicial e faz parte de um processo natural importante na região. Ela congela a 12 graus Celsius e se transforma em pequenos cristais que são tão pesados que caem das nuvens. É possível observá-los sob um microscópio."
+		[else]
+			"De acordo com a entrada na rede de informações, a substância não é prejudicial. Ela congela a 12 graus Celsius e se transforma em pequenos cristais que são tão pesados que caem das nuvens. É possível observá-los sob um microscópio."
+		[end]
+		
+		Ela estica a língua e deixa que alguns dos flocos caiam sobre ela.
+		
+		"Tem um sabor... meio azedo, mas também doce", ela observa. "É fascinante."
+		
+		> continue
+	
+	* "Parece nojento!"
+		"Essa não é uma visão muito científica", ela diz, com um tom de reprovação, "e, na verdade, tem um gosto meio parecido com bala azeda."
+		
+		Ela estica a língua e deixa que alguns dos flocos caiam sobre ela.
+		
+		"É fascinante", ela observa.
+		
+		> continue
+	
+	* "Aaaah!! Corram! Fujam da neve ácida!"
+		~set charas = none
+		
+		Tang balança a cabeça para você enquanto você se esconde, e volta a observar a neve.
+		
+		-
+		
+		~set right = dys
+		
+		Você avista Dys na penumbra de uma marquise próxima. Ao perceber que você o está observando, ele esconde furtivamente as mãos atrás das costas. Conforme seus olhos se acostumam com a pouca luz, você percebe o olhar quase luminoso de um “hopeye” (uma espécie de ave) espiando por baixo de uma lona.
+		
+		-
+		
+		~set left = hopeye
+		~set speaker = dys
+		
+		"Eu não estava fazendo nada!", diz Dys.
+		
+		A forma como os grãos de milho estavam espalhados aos seus pés contava uma história diferente.
+		
+		"Bem, eu... estava apenas preocupado que os peixes-das-toras estivessem se acostumando a comer comida humana", ele admite. Ele se ajoelha e estende a mão, e o peixe-das-toras pisca com seus quatro olhos, demonstrando desconfiança.
+		
+		-
+		
+		"A Tang me mataria se ela me visse fazendo isso", murmura Dys. "Ela provavelmente diria algo como: _'oh, deveríamos observar qual efeito nossa presença tem na vida selvagem local_', sabe?"
+		
+		"Este é o efeito que estamos causando neles", ele continua. "A Tang não entende que você não pode _observar_ algo sem _alterá-lo_. Ela acha que é tão esperta, mas não pensa que tem a responsabilidade de fazer o que é certo."
+		
+		-
+		
+		Dys olha para o chão. "Nós costumávamos ser amigos," ele diz, em tom baixo. "Agora, eu nem a entendo mais."
+		
+	*= continue
+	
+		Tang tira um frasco de amostra do bolso do casaco. "Sabemos do que ele é feito, mas nosso conhecimento é incompleto", ela diz, e coloca o frasco em uma rocha saliente.
+		
+		"Os grandes cogumelos mudaram de forma e cor _antes_ de começar a nevar; fico me perguntando se existe algum tipo de sinal que precede a mudança das estações. O que acontece se eu expuser amostras coletadas durante a estação seca à neve da estação tranquila?"
+		
+		-
+		
+		Um pequeno sorriso, carregado de entusiasmo, surge no rosto de Tang. "Há tanto para aprender sobre este planeta. Mal posso esperar."
+		
+		** "Você e seu irmão são muito parecidos."
+			~if love_dys >= 10
+		
+			Tang estreita os olhos. "Sim. Isso acontecia com frequência", ela diz. "Acho que ainda é verdade, se você considerar que _escapar da colônia_ é o mesmo que pesquisa científica válida."
+			
+			Ela franze a testa para você. "Ele é tão burro", ela murmura, e cruza os braços. "Ele só se importa com _sentimentos_. Principalmente os dele."
+	
+		
+=== tang3Mistakes ==============================================
+	~if chara = tang
+	~if love_tang >= 30
+	// no age restriction because card (tang1) awarded
+	
+	~set bg = medbay
+	~set left = tang
+	
+	Tangent está envolvido em uma conversa profunda com uma das outras cientistas. Ele parece estar a consolá-la, embora a expressão de Tangent não revele nenhuma emoção enquanto ele a toca no ombro e a tranquiliza, dizendo que ela está indo muito bem para alguém tão jovem, e que todos comprometeram _algumas_ de suas amostras quando estavam começando.
+	
+	Ele vai embora, e Tangent suspira enquanto coloca a cabeça nas mãos – parando abruptamente quando percebe que ainda está usando luvas. Ela as tira e enterra os dedos nos olhos.
+	
+	* "Você está bem, Tangent?"
+		"Estou bem", responde Tangent imediatamente. "Comprometi um experimento em que estava trabalhando porque a ventilação ainda estava aberta quando eu estava desinfetando a área de trabalho."
+		
+		Ela enruga o nariz. "Está tão desagradável aqui", ela diz. "Provavelmente fiz um favor àquele fungo."
+		
+		> continue
+		
+	* "E aí, Tang?"
+		Tang faz uma careta. "Ótimo. Olha só, eu comprometi um experimento em que estava trabalhando porque a ventilação ainda estava aberta quando eu estava desinfetando a área de trabalho."
+		
+		Ela enruga o nariz. "Está tão desagradável aqui", ela diz. "Provavelmente fiz um favor àquele fungo."
+		
+		> continue
+		
+	*= continue
+		Tangent pega uma embalagem de álcool em gel que estava embaixo de sua bancada e limpa enquanto fala. "Tem esporos de pólen por toda parte", ela reclama. "E ele vem aqui e me diz _'vai ficar tudo bem, Tang'_, como se fosse da conta dele me consolar e me tratar com condescendência."
+		
+		** "Eu também detesto ser tratado com condescendência."
+			~set skill_rebellion++
+			~set left = tang_sad
+			
+			Vocês dois suspiram em uníssono.
+			
+			"Eu detesto ser jovem", ela diz com amargura. "Por que eles não entendem que nós temos expectativas maiores para nós mesmos do que eles têm? Eu preciso aprender com meus próprios erros."
+		
+			> continue2
+		
+		** "Qual o problema de ele ser gentil?"
+			~set skill_rebellion--
+			~set left = tang_angry
+			
+			"Eu não preciso que as pessoas sejam _boas_ comigo", ela murmura. "Eu preciso que elas me respeitem. Existe uma diferença."
+		
+			> continue2
+		
+		** "Mas _é_ aceitável cometer erros!"
+			~set left = tang_angry
+		
+			Tangent empurra o desinfetante de volta para baixo da bancada. "Você não entende?", ela diz, com a frustração evidente em sua voz. "Se nunca sentirmos a dor do fracasso – se não houver um _preço_ a pagar por ele – por que iríamos melhorar? Preciso assumir a responsabilidade pelos meus próprios erros."
+			
+			> continue2
+		
+	*= continue2
+		~set left = tang_angry
+		
+		// Tangent's Focus I
+		~set card = tang1
+
+		"O que eu _não_ preciso", ela continua, com um tom frio, "é de alguém que venha me fazer carinho na cabeça e me diga que está tudo bem e que os adultos vão resolver tudo."
+		
+		"Eu _cometi um erro_", ela diz. "Só me deixe consertar. Não faça disso uma grande questão, como se eu fosse uma criança que se machucou."
+	
+
+=== tang4Hair ==============================================
+	~if chara = tang
+	~if love_tang >= 40
+	~if age >= 14 // second age stage
+	~if age < 17 // but not the third one
+	
+	Tangent levanta os olhos do seu dispositivo holográfico, piscando enquanto seus olhos se ajustam à distância e, em seguida, fixam-se em você. O cabelo longo que ela tinha antes desapareceu, sendo raspado bem rente ao couro cabeludo. Quase não a reconheci quando a vi pela primeira vez! Você se pergunta se foi por causa de um acidente no laboratório ou algo assim.
+	
+	"Olá, [Name]", ela disse, já demonstrando desconfiança. "Você precisa de alguma coisa?"
+	
+	* "Não... eu só... vim dar um “oi”!"
+		~set love_tang++
+	
+		Uma leve expressão de alívio cruza o rosto de Tang. Dá a impressão de que não insistir sobre sua aparência pessoal foi uma decisão acertada.
+		
+		"Ah, olá", responde Tang. Ela levanta a mão como se fosse afastar o cabelo do rosto, mas para quando percebe o que está fazendo. "Na verdade, estou bastante ocupada no momento, então, se não se importar...?"
+		
+		Você pode tirar uma lição disso.
+		
+	* "Cabelo! Quer dizer, o que aconteceu com o seu cabelo?"
+		Tang encolhe os ombros. "Está muito calor aqui", ela diz, de forma desdenhosa. "Se a evolução não encontrou uma solução para o problema, então comportamentos adaptativos terão que resolver."
+		
+		** "Vamos lá, qual é a verdadeira história?"
+			~ifd skill_empathy >= 40
+			~set love_tang++
+			
+			Tang morde o lábio enquanto manipula a tela holográfica, deslizando o dedo sem prestar atenção. "Eu não conseguiria pensar com tanto cabelo", ela confessa. "Eu sentia o peso, como um cobertor envolvendo meu cérebro. Era só... quente, nojento e pesado. Então, eu cortei tudo."
+			
+			A boca de Tang se contorce em diversão. "...em um _momento de emoção descontrolada_", ela diz, imitando a Dra. Instance.
+			
+			Ela revira os olhos. "No fim das contas, é apenas material orgânico morto. Quase um subproduto. De qualquer forma, parece muito melhor assim."
+			
+			>>>
+		
+		** "Eu gosto!"
+			> opinion
+		
+		** "Eu... sou atraído por mulheres com cabelo curto..."
+			~set mem_flirt_tang = true
+		
+			Tang olha para você fixamente por alguns segundos, tentando entender se você está zombando dela. "Entendi sua opinião", ela diz, finalmente. "Obrigada."
+			
+			Tang volta a se concentrar em seus relatórios. "Não se trata de parecer bom", ela diz. "É simplesmente mais eficiente."
+		
+		** "Você parece o traseiro de uma enguia."
+			= opinion
+			
+			Ela encolhe os ombros novamente. "Gostaria que eu a adicionasse à lista de pessoas que têm uma opinião sobre a minha aparência? É bastante interessante, se você gosta desse tipo de coisa."
+			
+			Tang volta a se concentrar em seus relatórios. "Não se trata de parecer bom", ela diz. "Isso é mais eficiente."
+
+			
+=== tang5Sleepy ==============================================
+	~if chara = tang
+	~if love_tang >= 50
+	~if age >= 14
+	
+	Você vê Tangent encostada na parede, em frente ao prédio de engenharia. Ela está bocejando, esfregando os olhos e olhando para o nada.
+	
+	Ela se assusta ao me ver me aproximando. "Oh! [Name], eu estava apenas... fazendo uma pequena pausa."
+	
+	* "Cansado(a)?"
+		"Sim", ela responde, de forma simples. "Eu não dormi ontem à noite, nem na noite anterior. Estava trabalhando em um trabalho extra para a aula de biologia."
+		
+		** "Você não dorme há dois dias??"
+			> continue
+	
+	* Os bocejos são contagiosos – participe e boceje também.
+		"Você também ficou acordada a noite toda?", ela pergunta. "Eu nem me lembro da última vez que dormi... pode ter sido há alguns dias."
+		
+		** "Você não dorme há dois dias??"
+			>continue
+			
+	*= continue
+		~call charafact(tang, enhancement)
+		
+		"Mais para três," ela responde, e então faz uma pausa para mais um bocejo enorme. "Mas, como eu disse, estou cansada. Até mesmo o meu corpo aprimorado tem seus limites."
+		
+		Você a observa com curiosidade.
+		
+		"Eu não preciso dormir tanto quanto outras pessoas. É uma questão genética... sei lá, algo assim", ela diz, com a voz hesitante. "É uma espécie de aprimoramento genético. Acho que, às vezes, até eu esqueço de fazer isso. Eu deveria... colocar um lembrete para mim mesma."
+		
+		-
+		
+		"_Holo - adicionar à agenda: horário de dormir, todas as noites, às 23:00, por três horas._"
+		
+		O dispositivo “holopalm” emite um sinal sonoro em resposta.
+		
+		-
+		
+		Tangent acena com a cabeça, meio sonolenta. "Acho que isso resolve," ela murmura. Seus olhos estão quase fechados.
+		
+		** Encontre um lugar onde ela possa tirar uma soneca.
+			Tang o segue obedientemente até a ala de engenharia, exausta demais para reclamar.
+		
+			Você entra na sala de enfermagem para pegar uma manta e um travesseiro de uma prateleira. Quando você retorna, Tang já está dormindo, enrolada em uma poltrona em forma de ovo na área de espera.
+			
+			Você a cobre delicadamente com o cobertor, e ela murmura alegremente antes de adormecer profundamente, finalmente descansando.
+		
+		** Compre uma bebida energética para ela.
+			~set love_tang++
+		
+			Quando você retorna com uma bebida energética, Tang já se recompôs e parece mais alerta. "Obrigada", ela diz, ainda um pouco sonolenta, mas fazendo um esforço. "Isso deve ser suficiente para que eu finalize meu projeto e volte para meus aposentos."
+		
+		** Deixe-a em paz.
+			Você se afasta, permitindo que Tang durma em pé, se ela quiser. A cabeça dela está em um ângulo estranho contra a parede, mas... isso é um problema para a Tang do futuro, você imagina. Ela não gostaria que você a mimasse, certo?
+			
+			Certo.
+	
+
+=== tang6Work ==============================================
+	~if chara = tang
+	~if love_tang >= 60
+	~if age >= 14 // second art stage
+	
+	~set bg = colony
+	~set left = tang
+	
+	Você vê Tang sentada em uma grande rocha, em frente ao laboratório. Ela está comendo uma barra de proteína de soja com determinação, intercalando as mordidas com grandes goles de água para engolir o alimento o mais rápido possível.
+	
+	* "O que você está fazendo aqui?"
+	
+		Ela interrompe seu trabalho árduo por um momento para responder à sua pergunta. "Eu atingi o limite de horas consecutivas que me permitem trabalhar no laboratório", ela diz.
+		
+		"Então, estou de _férias_," ela disse, fazendo aspas com os dedos para enfatizar a ironia da frase. 
+		
+		** "Talvez eles estejam certos."
+		
+			~set love_tang--
+		
+			Tang faz uma careta e dá uma mordida enorme na barra de proteína, demonstrando desafio enquanto mastiga.
+			
+			"Eles acham que podem me dar ordens só porque sou mais nova", ela diz, e toma um grande gole de água.
+			
+			Ela debocha. "Sou mais inteligente do que a soma de todos eles."
+			
+			> continue
+		
+		** "Como ousam!"
+		
+			"Foi isso que _eu_ disse", responde Tang. "Eles acham que podem me dar ordens só porque sou mais jovem."
+			
+			Ela debocha. "Sou mais inteligente do que a soma de todos eles."
+			
+			> continue
+			
+	*= continue
+	
+		"Ah, não!" Tang geme e esfregada seus olhos vermelhos. "Eu só quero _trabalhar_, sabe? É tão frustrante estar totalmente concentrada, sentindo que estou prestes a fazer uma descoberta, e então alguém me diz que, aparentemente, minha _genialidade_ está _demorando demais_."
+		
+		"Eu quero que eles me tratem como se eu pertencesse a esse lugar, como a Dra. Instance faz", murmura Tang. "Ela realmente me respeita. Eles estão apenas _com inveja_ porque ela gosta mais de mim."
+		
+		-
+		
+		Tang escorrega na rocha e você a vê perder a cor no rosto enquanto ela tropeça e quase cai, esbarrando em você.
+		
+		"Ah", ela diz, com a voz embargada, inclinando-se enquanto a tontura passa. "Eu pensei que a absorção dos nutrientes daquela barra seria mais rápida do que uma refeição completa, especialmente considerando o tempo necessário para ir até o refeitório..."
+
+		Ela hesita, percebendo que está segurando sua jaqueta, e se afasta de você.
+		
+		-
+		
+		"Peço desculpas", ela diz, sacudindo a poeira da roupa. "Eu sou – infelizmente, parece – apenas uma pessoa."
+		
+		Tang passa as mãos no rosto. "Ah, às vezes parece que sou uma prisioneira dentro do meu próprio corpo. Sinto como se estivesse _presa_ a ele; a essa massa fedorenta, suada e cheia de impulsos ruins, condenada a manter essa coisa viva todos os dias, pelo resto da minha vida, e..."
+
+		A voz dela embarga.
+		
+		** "Tang, espere... você está... chorando?!"
+		
+			Tang faz uma careta e limpa os olhos, com raiva. "A lacrimejamento reflexo é uma resposta evolutiva ao estresse emocional e físico", ela diz, irritada. "Em outras palavras: não, eu não estou _chorando_."
+			
+			> continue2
+		
+		** Não diga nada.
+		
+			Tang leva alguns segundos para se recompor, limpando delicadamente os olhos com as pontas dos dedos.
+			
+			> continue2
+
+	*= continue2
+		
+		"É... essa sensação de ressentimento em relação ao meu corpo... me lembra de quando eu era pequena, e a Instance usou a tecnologia genética para me dar este corpo. O _corpo certo_."
+
+		"Só... este corpo também está errado", ela acrescenta, em tom baixo. "Está correto em muitos aspectos, mas ainda é imperfeito; ainda é _humano_."
+		
+		-
+		
+		"Se eu fosse uma inteligência artificial, tudo seria... mais simples. Eu poderia apenas fazer o meu trabalho; eu poderia apenas fazer o que faço bem. Sem as complexidades das funções biológicas, sem emoções, apenas um propósito claro e belo."
+		
+		"Eu _odeio_ isso", Tang soluça. "Eu odeio sentir-me assim."
+
+		** "Eu acho que você é linda do jeito que você é."
+			~set mem_flirt_tang = true
+			~set love_tang--
+
+			Tang faz uma careta. "Que bom para você", ela diz com sarcasmo. "Você está certa. O fato de as pessoas me acharem atraente torna tudo _muito_ melhor."
+			
+			"Não importa. Eu não esperaria que _você_ entendesse a dor de estar preso em seu próprio corpo."
+			
+		** "Estou sempre aqui para ouvir, Tang."
+			~set love_tang++
+			
+			Tangent tenta esboçar um sorriso enquanto enxuga os olhos. "Obrigada", ela diz. "Peço desculpas por ter... molhado você. Isso não vai acontecer de novo."
+			
+		** "Se controle, não é _tão_ ruim assim."
+			
+			A boca de Tang se fecha em uma linha, e ela acena com a cabeça. "Certo", ela murmura. "Certo, você está certo. Tudo é simplesmente..."
+			
+			Ela respira fundo, com um tremor na voz. "Eu só preciso me esforçar mais. Obrigada pela clareza, [Name]."
+				
+	*= end
+		// Tang's Focus 2
+		~set card = tang2
+		// Devoted to helping the colony thrive via science.
+		~call charafact(tang, more)
+		
+		Ela enxuga os olhos e ajeita a jaqueta, depois respira profundamente e segura a respiração por dez segundos, com os olhos fechados. Quando os abre novamente, ela parece pronta para voltar ao trabalho, como se nada tivesse acontecido.
+		
+		Você admira a determinação da Tangent, mas, às vezes, você pensa que isso pode ter um custo.
+	
+	
+=== tang7Holoeye ==============================================
+	~if chara = tang
+	~if love_tang >= 70
+	~if age >= 14
+	~if season != wet
+	
+	~set left = tang
+	
+	Tangent está prestes a voltar para a área de engenharia quando você se aproxima. Ela faz uma careta e protege os olhos do sol. Ela olha para você com uma expressão de sofrimento, e você percebe que o olho direito dela está emitindo um brilho fraco.
+	
+	-
+	
+	"É meu novo implante de holoeye", diz Tang. O brilho fantasmagórico aparece e desaparece enquanto ela pisca. "Parece que estou sentindo alguns efeitos colaterais desagradáveis, semelhantes aos de uma enxaqueca ocular", confessa Tang. "A Instance me alertou que esse nível de informação visual pode ser difícil de processar para o cérebro humano, no início."
+	
+	Você concorda em segui-la até a área de engenharia para se proteger do sol.
+	
+	-
+	
+	~set bg = engineering
+	~set left = tang
+	
+	"É parecido com um holopalmeira," ela explica, ainda segurando a testa e franzindo a testa, "mas com uma tela de tamanho infinito, porque ela projeta a imagem diretamente no visor. Antigamente, ela pertencia à Dra. Instance, mas ela me passou para me ajudar no meu trabalho."
+	
+	* "Tenho certeza de que você vai se acostumar logo."
+	
+		Tang aperta os lábios e acena com a cabeça, determinada. "Eu sei que vou conseguir. É só dor."
+		
+		> continue1
+	
+	* "Talvez... você devesse tirar isso?"
+		~set love_tang--
+	
+		"Você está dizendo que ela é _deficiente_?", Tang pergunta, irritada. "Demorei _um ano_ para convencê-la a instalar o implante. Eu não vou permitir que as limitações do meu corpo me vençam."
+	
+		> continue1
+		
+	*= continue1
+	
+		"Isso é mais do que um implante", continua Tang, enquanto você a acompanha até os laboratórios da ala médica. "Os Holoeyes estão na vanguarda da aprimoramento humano. Eles representam nossos próximos passos em direção à evolução da nossa espécie."
+		
+		Ela toca a cicatriz vermelha onde antes havia seu dispositivo holográfico. "Não mais telas volumosas. Sem preocupações com a privacidade", ela diz, em tom baixo. "Um design elegante e integrado. Ele detecta o movimento das minhas mãos e usa essa informação para gerar uma interface de realidade aumentada para todo o meu campo de visão. É parcialmente alimentado pelo meu próprio metabolismo, através dos ímãs embutidos no meu crânio. É... lindo."
+		
+		-
+		
+		~set bg = medbay
+		~set left = tang
+		
+		Não há mais ninguém aqui. Você ouve o suave zumbido dos experimentos em funcionamento no canto.
+		
+		"Essa tecnologia está muito além do que somos capazes de reproduzir aqui na colônia." Tang suspira, massageando a têmpora sob o implante. "Uma vez que elas se desgastam, simplesmente desaparecem. Talvez a Terra nos envie um carregamento de novas, um dia, mas imagino que eles tenham desenvolvido algo mais avançado desde que deixamos a Terra."
+		
+		"Imagino que seja mais provável que eles tenham nos esquecido completamente..."
+		
+		-
+		~set effect = screenShake
+		
+		_BRRRNG! BRRRNG!_
+		
+		O silêncio do laboratório é interrompido por um alarme. Tang se assusta com o barulho repentino e fecha os olhos com força. "Eu preciso resolver isso", ela murmura, gesticulando no ar para silenciar o som.
+		
+		"A simulação que estou executando é sensível ao tempo", ela explica. "As amostras exigem pequenas alterações em seu ambiente a cada duas horas. Temperatura, umidade, níveis de iluminação..."
+		
+		Ela faz uma careta. "Se tivéssemos uma automação melhor, isso não seria um problema."
+		
+		** "Eu conseguiria fazer isso!"
+			~ifd skill_biology > 40
+			~set var_success
+			
+			Tangent considera isso. "Sim, você _demonstrou_ ser confiável no laboratório", ela diz. "É o Experimento 2-A, que está ali na parede."
+			
+			Ela se senta no chão, ao seu lado, e apoia a cabeça nos braços. "Me diga o que você vê, e eu te explicarei tudo."
+			
+			-
+			
+			Com a ajuda de Tang, você definiu os novos parâmetros ambientais para o experimento dela, que parece envolver o crescimento de algum tipo de fungo. É algo desconhecido para você, mas você consegue seguir as instruções de Tang com facilidade.
+			
+			[if skill_biology > 60]
+				Enquanto você examina alguns dos espécimes, percebe que poderia fazer melhorias no modelo de Tang.
+			[endif]
+			
+			[if hog_tangVirus]
+				...ou, você poderia sabotar o experimento de Tang. Você não tem certeza do porquê, mas parece uma boa ideia. Algo saído de um sonho... você sente que ela fez algo terrível, ou que está prestes a fazer. Seu cérebro está em chamas, tentando _lembrar_.
+			[endif]
+			
+			*** Aprimore o experimento de Tang.
+				~if skill_biology > 60
+				~set love_tang++
+				
+				Você faz as alterações e as registra cuidadosamente no computador.
+
+				Tang suspira aliviada quando você retorna, sem saber de suas interferências – por enquanto. "Isso deve me dar mais duas horas", ela diz.
+			
+				> continue2
+				
+			*** Sabote o experimento de Tang.
+				~if hog_tangVirus
+				~set mem_tangHelp--
+				
+				Você insere alguns dados incorretos no computador. Cegada pela enxaqueca, Tang não percebe que você está alterando os resultados dela.
+				
+				Ela suspira aliviada quando você volta. "Isso me dará mais duas horas."
+			
+				> continue2
+				
+			*** Retorno a Tang.
+			
+				[if skill_biology > 60 OR hog_tangVirus]
+					É melhor você não interferir no experimento de Tang.
+				[endif]
+				
+				Tang suspira aliviado quando você retorna. "Isso me dará mais duas horas."
+			
+				> continue2
+			
+			
+		** "Posso ajudar com a sua enxaqueca."
+			~ifd skill_empathy > 40 or skill_reasoning > 40
+			~set var_success
+			
+			Você está, afinal, na enfermaria. Você procura por uma garrafa de triptanos e uma toalha fria.
+			
+			Tangent, a contragosto, engole o remédio para a enxaqueca e deita-se em uma cama médica, cobrindo os olhos com a toalha. Você balança a cabeça – _essa garota precisa cuidar melhor de si mesma_ – enquanto aplica pressão nas têmporas dela. Ela respira lentamente, inspirando e expirando.
+			
+			Após alguns minutos, a tensão em seu rosto diminui.
+			
+			-
+			
+			"Agora, sinto-me menos _humana_, obrigada", ela diz com um sorriso discreto. Ela se aproxima, cambaleando um pouco, do seu experimento, onde utiliza o computador para definir os parâmetros ambientais para o que parece ser uma comparação do crescimento de algum tipo de fungo.
+			
+			Quando ela termina, Tang se joga no chão, em um canto, onde está tudo escuro. Ela cruza os braços e apoia a cabeça neles. "Isso deve me dar mais duas horas."
+			
+			> continue2
+			
+		** "Que pena. Sinto muito não poder ajudar."
+			~set var_fail
+			
+			Ela se desculpa por não saber o que fazer, e Tang suspira. Ela manca até seu experimento. Ela pressiona alguns botões na interface do computador, com a mão direita pressionada contra o implante ocular, como se tentasse bloquear a entrada de informações.
+
+			Quando termina, Tang se joga no chão, em um canto, onde está tudo escuro. Ela cruza os braços e apoia a cabeça neles. "Eu fiz o meu melhor", ela murmura para si mesma.
+			
+			> continue2
+			
+		**= continue2
+		
+			Tang se move para o lado, convidando-o silenciosamente a sentar-se ao seu lado. O braço dela está fresco ao toque enquanto repousa contra o seu.
+			
+			[if var_success]
+				Tang se volta para você e diz: "Obrigado pela sua ajuda."
+			[else]
+				Os olhos de Tang estão fechados. "Espero que isso não afete os resultados do meu experimento", ela sussurra.
+			[endif]
+			
+			*** "Tang... deixe-me cuidar de você."
+				~if var_success
+				~set mem_flirt_tang
+				
+				Tang lhe dedica um sorriso discreto, quase imperceptível no brilho fraco de seu visor holográfico. "As pessoas sempre me dizem que eu deveria cuidar melhor de mim mesma", ela diz. "E elas têm razão, porque quando _outras_ pessoas tentam cuidar de mim, geralmente erram. Só _eu_ sei o que preciso."
+				
+				"Mas... você ajudou", diz Tang. "Obrigado."
+				
+				"Por favor, não diga para a Instance que meu corpo está se adaptando mal ao dispositivo de visualização holográfica", ela acrescenta. "É apenas temporário. Essa tola prisão de carne _não_ pode definir os limites da minha forma."
+				
+			*** "Tang... deixe-me cuidar de você."
+				~if !var_success
+				
+				Tang franze a testa. "Não consigo entender como você poderia fazer isso", ela diz, sem abrir os olhos.
+				
+				Ela se afasta, criando distância entre vocês. "Por favor, não me toque", ela diz. "A sensação de qualquer coisa de origem natural em contato com minha pele me causa náuseas."
+			
+				Tang vira a cabeça para você e abre os olhos lentamente. Seu olho holográfico brilha como uma estrela fantasmagórica. "E se você contar para a Instance que estou tendo problemas com o olho holográfico, eu nunca mais falo com você."
+				
+			*** "Não foi nada."
+				~if var_success
+				
+				Tang lhe dedica um sorriso discreto, quase imperceptível no brilho fraco de seu visor holográfico. "Então, suponho que não tenha sido de muita ajuda", ela diz.
+				
+				-
+				
+				"Por favor, não diga para a Instance que meu corpo está se adaptando mal ao dispositivo de visualização holográfica", ela acrescenta. "É apenas temporário. Essa tola prisão de carne _não_ pode definir os limites da minha forma."
+			
+			*** "Sinto muito não ter podido ajudar mais."
+				~if var_fail
+			
+				"Está tudo bem", diz Tang, sem abrir os olhos. "Não preciso da sua ajuda – nem da de mais ninguém, aliás."
+				
+				Ela se afasta, criando distância entre vocês. "Por favor, não me toque", ela diz. "A sensação de qualquer coisa de origem natural em contato com minha pele me causa náuseas."
+				
+				-
+				
+				Tang vira a cabeça para você e abre os olhos lentamente. Seu olho holográfico brilha como uma estrela fantasmagórica. "E se você contar para a Instance que estou tendo problemas com o olho holográfico, eu nunca mais falo com você."
+	
+	
+
+=== tang8Depressed ==============================================
+	~if chara = tang
+	~if love_tang >= 80
+	~if age >= 17 // pinup!
+	
+	~set charas = none
+	
+	Você vê Tang indo em direção à ala de engenharia e a segue, mas descobre que ela desapareceu.
+	
+	Então, você olha para cima e vê uma escada de acesso que leva a uma plataforma de manutenção, localizada próxima às turbinas do motor, que permanecem silenciosas há muito tempo e começam a enferrujar.
+	
+	-
+
+	~set bg = pinup_tang
+	~set speaker = tang
+	
+	Você sobe até a plataforma. Tang está ali, deitada de costas e olhando para o céu. Uma escotilha ao lado dela leva de volta para a área de engenharia. Deve ser assim que ela descobriu este lugar.
+	
+	-
+	
+	Ela não demonstra reconhecê-lo até que você esteja quase em cima dela, sua sombra lutando contra a luz nublada. Ela pisca lentamente, como alguém que só agora se lembra que é necessário, e lambe os lábios antes de falar: "Eles precisam de mim lá dentro?"
+	
+	Você balança a cabeça, e Tang não _suspira_ de alívio, exatamente, embora seus olhos se fechem novamente. "Bom", ela murmura. "É tudo demais agora. Eu pensei..."
+	
+	Seus lábios tremem. "Eu não sei o que estava pensando. Eu não sei por que estou aqui."
+	
+	* "Você está bem?"
+		> goingOn
+	
+	* "O que está acontecendo, Tangent?"
+		= goingOn
+	
+		Tang solta uma risada discreta e cruza os braços sobre a barriga. "Sabe... acho que posso estar exausta? Ou deprimida."
+		
+		"Nos filmes da época, adolescentes deprimidos costumavam se esgueirar para os telhados", ela diz. "Confesso que não entendo o apelo disso. Talvez fosse melhor se eu tivesse álcool ou cigarros."
+		
+		-
+		
+		Ela balança a cabeça. "Usar substâncias para bloquear a mente é o que minha mãe costumava fazer, não eu."
+	
+		** "Eu sei como te ajudar a esquecer os problemas..."
+			~if mem_date_tang
+			~set mem_flirt_tang
+	
+			"Uma proposta interessante", diz Tang, pensativamente. "O orgasmo libera endorfinas que podem proporcionar alívio temporário dos sintomas da depressão", ela explica, e então inclina a cabeça em sua direção com um sorriso malicioso. 
+			
+			"Claro, não quero colocar nenhuma pressão para que você se apresente. Simplesmente, eu poderia usar essa distração."
+				
+			*** "Funciona para mim!"
+				> sexy
+				
+			*** "Não importa, era mesmo uma ideia ruim."
+				> nosexy
+				
+		** "Eu sei como te ajudar a esquecer os problemas..."
+			~if !mem_date_tang
+			~set mem_flirt_tang
+		
+			O nariz de Tang se enruga. "Espere, você não pode estar falando sério...", ela diz, e então ri. "Talvez em outra oportunidade. Agradeço a intenção, mas, não consigo imaginar me envolver romanticamente agora... com tudo o que está acontecendo."
+			
+			*** "E se eu não estiver procurando um relacionamento romântico?"
+			
+				"Uma proposta interessante", diz Tang, pensativamente. "Você teve essa ideia por causa dos boatos sobre mim e Marz?"
+				
+				Tang se senta e tira o casaco dos ombros. "O orgasmo libera endorfinas que podem proporcionar alívio temporário dos sintomas da depressão", ela diz, e então inclina a cabeça em sua direção com um sorriso travesso. "Claro, não estou colocando pressão para que você tenha um bom desempenho. Simplesmente, eu poderia usar uma distração."
+				
+				-
+				
+				Tang estende a mão para você e te puxa para perto, colocando-o de joelhos ao seu lado. "Isso _não_ significa que estamos namorando, ou que eu sinta algo por você dessa forma", ela diz. "Isso é um acordo mutuamente vantajoso, nada mais."
+				
+				**** "Funciona para mim!"
+					=sexy
+					~set card = tangbang
+					// for some tangRepeat references to this
+					~setif !mem_date_tang ? mem_casualsex_tang
+					
+					"Ótimo", diz Tang. Sua mão fria toca sua bochecha. "Sem mais conversas."
+					
+					-
+					
+					Tang te beija de forma direta, mordendo seus lábios e te puxando para mais perto, até que você se deite embaixo dela. A plataforma de metal pressiona sua pele; o peso e o calor dela são intensos, incentivando você a tocá-la em resposta.
+					
+					"Vamos lá", ela ordena, arrancando sua camisa. "Se vamos fazer isso, eu não vou mais perder tempo."
+					
+					-
+					
+					~set bg = darkness
+					
+					Uma hora se passa, e depois outra. Se alguém perceber que você sumiu, eles não vão procurá-lo.
+					
+					Depois, você adormece nos braços de Tang.
+					
+					-
+					
+					~set bg = colony_newship_wet
+					~set left = none
+					
+					Você acorda sozinho, com uma vaga lembrança da fria ausência do corpo de Tang, enquanto ela se afastava para pegar suas roupas. O ar parece úmido, como se estivesse prestes a chover.
+					
+					-
+					
+					~set bg = medbay
+					~set left = tang
+					~set right = instance
+					
+					Uma escotilha no teto dá acesso ao laboratório, onde você vê Tang e Instance em uma conversa profunda e séria. O rosto de Instance se fecha em uma carranca quando ela te vê passar. Ela parece querer te repreender, mas Tang coloca a mão no braço dela.
+					
+					Tang olha para você por cima do ombro. Seu rosto está completamente inexpressivo, embora seus olhos a sigam enquanto você se afasta.
+				
+				**** "Não... eu não quero fazer assim."
+			
+					Tang pisca para você. "Você... gosta de mim?"
+					
+					Ela se afasta de você, franzindo a testa. "Sinto muito", ela diz. "Não acho que... sinto o mesmo. Bem... quero dizer... eu teria que pensar a respeito."
+					
+					-
+					
+					Tang desvia o olhar, sentindo-se desconfortável sob seu olhar. "As coisas estão muito complicadas agora", ela diz, em voz baixa. "Não quero te arrastar para essa situação."
+					
+					***** "Você não pode me dizer o que está acontecendo?"
+					
+						Tang sorri, de forma discreta, e não olha para você. "Não acho que sim", ela diz. "Talvez. Você gostaria de sentar-se comigo?"
+						
+						> continue
+					
+			*** "Não importa, era mesmo uma ideia ruim."
+				=nosexy
+			
+				Tang sorri com condescendência. "A maioria está; isso não significa que você não esteja... às vezes, no caminho certo. Você gostaria de sentar-se comigo por um momento?"
+			
+				> continue
+
+		** "Você quer conversar sobre isso?"
+			
+			Tang sorri, de forma discreta, e não olha para você. "Não acho que sim", ela diz. "Talvez. Você gostaria de sentar-se comigo?"
+			
+			> continue
+
+	*= continue
+		
+		Você se deita ao lado de Tang e observa, por alguns minutos, a suave movimentação do céu. Você consegue sentir a tensão de Tang diminuir enquanto vocês permanecem em silêncio, até que, finalmente, ela começa a falar.
+		
+		"Você já parou para pensar... na humanidade?", ela pergunta, lentamente.
+		
+		-
+		
+		"Os seres humanos são algo tão grandioso, belo e, ao mesmo tempo, completamente autodestrutivo", ela continua. "Eles só conseguem criar destruindo, e, por sua vez, aceleram sua própria extinção."
+
+		Tang finalmente olha para você, e o brilho de seu visor holográfico ilumina suas maçãs do rosto. Ela parece abatida. "Foi a crença na supremacia humana e a inovação desenfreada que levaram a humanidade à ruína na Terra", ela diz.
+		
+		"Parece que estamos seguindo o mesmo caminho aqui, no projeto Vertumna?"
+		
+		** "E daí se formos? Este é o nosso lar."
+			~set mem_tangHelp++
+			
+			A testa de Tang se enruga. "É _realmente_ a nossa casa", ela repete. "Você está certo. Não podemos mudar isso, e não deveríamos ter que nos desculpar por querer morar aqui, assim como em qualquer outro lugar."
+			
+			> continue2
+			
+		** "Acredito que podemos fazer melhor aqui."
+			~set mem_tangHelp--
+			
+			Tang respira fundo e solta o ar. "Eu também acho. Só que... não sei como. Não sei se algum de nós sabe. Somos apenas humanos."
+			
+			> continue2
+			
+	*= continue2
+
+		"Às vezes, me pergunto...", ela continua, fazendo uma pausa. "Às vezes, me pergunto por que enviamos _humanos_ para explorar o espaço. Considerando nosso histórico, a gente poderia pensar... talvez uma inteligência artificial teria sido uma escolha mais sensata. Sem vaidade para atrapalhar... sem questionamentos sobre ética ou moralidade..."
+		
+		"Afinal, aprendemos na disciplina de História da Terra que, quando os colonos europeus viajaram para as Américas, eles quase... exterminaram todos que já viviam ali, porque eles disseminaram doenças..."
+		
+		-
+		
+		Tang olha para as mãos. "Eu... simplesmente não consigo deixar de me perguntar se estamos fazendo a coisa certa."
+		
+		-
+		
+		~set right = instance
+		~set speaker = instance
+		
+		A porta do laboratório se abre com um estrondo, e Tang se assusta.
+		
+		"Aqui está você", diz Instance, com apenas a cabeça e os ombros visíveis pela escotilha. "Você já terminou de recalibrar aquele sequenciador de DNA?"
+		
+		-
+		
+		~set speaker = tang
+		
+		Tang se levanta rapidamente e sacode a calça. "Não, ainda não", ela diz. "Eu estava esperando pelos resultados do teste BH-4316, e..."
+		
+		-
+		
+		~set speaker = instance
+		
+		Instance bate a língua contra os dentes e levanta a mão para interromper Tang. "Eles estão prontos", ela diz. "Preciso que esse sequenciador esteja pronto para as amostras do G-4100."
+		
+		Seus olhos se voltam para você. "...se você já _terminou_," ela acrescenta, com frieza.
+		
+		-
+		
+		~set speaker = tang
+		
+		"Sim, senhora", diz Tang, com um tom submisso, e entra na escotilha logo atrás de Instance. Quando a cabeça dela desaparece por cima da borda, você percebe rapidamente uma expressão em seu rosto que não consegue identificar.
+			
+
+=== tang9Family ==============================================
+	~if chara = tang
+	~if love_tang >= 90
+	~if age >= 14
+	
+	~set midleft = tang_sad
+	
+	Você encontra Tang concentrada em uma grande tela holográfica, fazendo anotações em seu visor holográfico e franzindo a testa ao examiná-las. Ao se aproximar, ela gesticula para limpar a tela holográfica e começar de novo. "Ah, não," ela suspira, fazendo uma pausa para massagear as têmporas. "Ok, Tang, vamos lá, pense."
+	
+	Você se aproxima dela e ela se assusta. "Oh! [Name], olá", ela diz. "Estou no meio de simulações sobre a diversidade genética nas próximas gerações. Você pode observar; provavelmente isso afetará a todos nós."
+	
+	-
+	~set midleft = tang
+	
+	Tang exibe a simulação do próximo genograma: uma árvore genealógica que abrange todas as pessoas da colônia, seus relacionamentos familiares e condições genéticas. Ela o analisa com uma expressão de preocupação. "Temos uma quantidade anormalmente alta de doenças cardíacas hereditárias, não importa como você olhe para isso", ela murmura. "Uma questão de sorte. Perdemos muito mais diversidade genética do que os geneticistas originais do projeto Vertumna previram, e isso sem contar aqueles que não querem ou não podem se reproduzir."
+	
+	Ela cruza os braços. "É possível, de certa forma, corrigir a situação, mas isso exigirá escolhas cuidadosas de cruzamento, pelo menos por cinco a seis gerações."
+	
+	* "Posso verificar seus dados?"
+		> what
+	
+	* "Do que você está falando, afinal?"
+		= what
+		
+		Tang lhe dedica um sorriso rápido e direciona a tela holográfica em sua direção.
+		
+		"Pode parecer grosseiro", ela admite, "mas a colônia precisará aceitar um certo nível de supervisão nesse assunto se queremos sobreviver, do ponto de vista genético. Por exemplo, a inseminação artificial com material de doadores da Terra, mesmo em casos de casais apaixonados."
+		
+		[if age > 17 && mem_calTammyDate]
+			"E realmente colocando em prática," ela sorri, "não como _algumas_ pessoas que conhecemos."
+		[end]
+		
+		> continue1
+		
+	*= continue1
+		
+		Você fixa o olhar no genograma até seus olhos se cruzarem, e balança a cabeça. Tang ri. "É incrivelmente complexo, não é?", ela diz. "Imagine, esse processo acontece o tempo todo, naturalmente. Qualquer criatura pode gerar um filho. É tudo questão de proteínas e sorte, mas o resultado final é... isso."
+		
+		Ela gesticula em direção ao enorme gráfico. "É lindo, de certa forma. Em um período de tempo suficientemente longo, podemos prever a deriva genética de uma espécie. Diante disso, qual é a importância dos laços familiares?"
+		
+		Tang ri, amargamente. "Não é como se compartilhar genes com alguém garantisse que você terá uma família unida. Será que alguém _realmente_ gosta dos próprios pais?"
+		
+		** "Eu sim."
+			~if !mem_dead_mom && !mem_dead_dad // as long as both of them aren't dead
+			
+			> yes
+			
+		** "Eu fiz."
+			~if mem_dead_mom || mem_dead_dad
+			= yes
+			
+			[if !mem_dead_mom && !mem_dead_dad]
+				Você diz a Tang que, de fato, você ama seus pais, e ela revira os olhos.
+			[elseif mem_dead_dad && mem_dead_mom]
+				Você diz a Tang que sente falta de seus pais e que faria qualquer coisa para tê-los de volta. Tang desvia o olhar e aperta os lábios. "Sinto muito", ela murmura. "Ser órfão é horrível. Eu tive mais tempo para lidar com isso."
+			[else if mem_dead_dad]
+				Você diz para a Tang que sente falta do seu pai, e embora a relação com sua mãe esteja um pouco tensa, você ainda a _ama_. A Tang revira os olhos. 
+			[else]
+				Você diz a Tang que você ama seu pai, e que também amava sua mãe, de certa forma – ela era uma pessoa difícil, mas morreu abnegadamente por aqueles que amava. Isso tem que valer alguma coisa. Tang revira os olhos.
+			[end]
+			
+			>! continue2
+			
+		** "Não exatamente."
+		
+			"Isso porque você tem bom senso", murmura Tang.
+			
+			>! continue2
+			
+		** "Isso soa um pouco... como se estivesse relacionado à eugenia."
+			~ifd skill_reasoning >= 10
+			~set midleft = tang_angry
+		
+			Tang parece ofendida. "Eu... o que?", ela exclama. "[Name], certamente há um ponto de equilíbrio entre a _eugenia_ e _a morte de todos por doenças genéticas evitáveis_, especialmente nessas primeiras gerações cruciais."
+			
+			*** "Motivo interessante, mas ainda envolve eugenia."
+			
+				Tang revira os olhos. "De qualquer forma, eu ainda vou executar as simulações. E quando seus bisnetos-netos-netos-netos, com sua linhagem tão restrita, interagirem com a minha consciência, que eu carreguei na inteligência artificial da colônia, poderei dizer a eles que eu estava certa."
+				
+				> continue2
+				
+			*** "Eu acho que..."
+			
+				Tang revira os olhos. "Você não precisa adivinhar. Eu _sei_. É exatamente por isso que eu estou aqui."
+				
+				> continue2
+			
+	*= continue2
+		~set midleft = tang
+	
+		"Quanto à minha própria família", continua Tang, "não sinto nenhuma ligação com nenhum deles baseada em laços de sangue. Se eu não tivesse família alguma, isso seria aceitável."
+		
+		** "E o Dys?"
+			~set var_dys
+		
+			"Eca", diz Tang. "Tenho vergonha de sequer sermos parentes."
+			
+			[if age < 16]
+				"Tudo o que ele faz é ficar deprimido na colônia o dia todo, chorando e lamentando sobre como ninguém gosta dele."
+			[else]
+				"Literalmente, tudo o que ele faz é sair em expedições e conversar com árvores. Quem _sabe_ onde ele está agora?"
+			[end]
+			
+			>>>
+			
+		** "Você sente falta da sua mãe?"
+			~set var_mom
+		
+			"Você está falando daquele bêbado deprimido que morreu quando eu era criança?", rebate Tang. "Não. De forma alguma. Se não fosse pela chefe de cabine Anne, provavelmente eu nem estaria viva hoje."
+			
+			>>>
+			
+		** "Você quer ter filhos, um dia?"
+			~if var_dys && var_mom
+		
+			[if mem_dead_tammy]
+				Tang observa atentamente o genograma. "Para ser honesta, não tenho certeza se consigo ter filhos. Deve haver limites para o meu corpo geneticamente modificado. Certamente, eu não passei pela puberdade da mesma forma que a Marz, por exemplo."
+			[else]
+				Tang observa atentamente o genograma. "Para ser honesta, não tenho certeza se consigo ter filhos. Deve haver limites para o meu corpo geneticamente modificado. Certamente, eu não passei pela puberdade da mesma forma que Marz e Tammy, por exemplo."
+			[end]
+			
+			"Além disso", continua Tang. "As crianças só me distrairiam do meu trabalho. Afinal, a Engenheira-Chefe nunca teve filhos. Acho isso admirável."
+			
+			-
+			
+			O olhar de Tang se volta para onde o Engenheiro-Chefe Instance está conversando com um dos outros assistentes de laboratório. "De certa forma, sou a filha que ela nunca teve, e ela é a mãe que eu sempre desejei ter", ela diz, em voz baixa.
+			
+			"Nos tornamos próximas quando comecei meu processo de afirmação de gênero", ela continua. "Naquela época, era óbvio que éramos almas gêmeas. Durante minhas consultas e acompanhamentos, conversávamos sobre a ciência por trás do processo... naturalmente, eu demonstrei interesse, e a Instance incentivou isso em mim. Ela me _apoiou_."
+			
+			-
+			~set midleft = tang_sad
+			
+			Tang olha para o chão. "Diferentemente da minha própria mãe, que, naquela época, já havia deixado de encontrar alegria em quase tudo."
+			
+			-
+			
+			"O que eu seria, sem a Instance?" Tang pergunta. "As únicas coisas que tenho na vida são aquelas que ela me deu – não apenas este corpo, mas também minha paixão, meu esforço, minhas conquistas... Sem ela, eu não teria nada. Eu lhe devo tudo."
+			
+			[if mem_tangVirus]
+				Tang fecha os punhos com tanta força que seus braços tremem. "Não importa o que a Instance faça... eu a apoiarei."
+			[end]
+			
+			*** "Você é muito mais do que o que ela te fez acreditar."
+				~set midleft = tang_happy
+			
+				"Você não entende, [Name]", responde Tang. "Eu não me sinto sobrecarregado por essa dívida com a Instance. Eu sou grato pelo que ela me ajudou a ser... Eu sou grato."
+				
+				>! continue3
+				
+			*** "Parece que ela é muito importante para você."
+				~set midleft = tang_happy
+		
+				Tang sorri. "Ela é," ela responde. "Mais do que qualquer outra pessoa."
+				
+				>! continue3
+				
+	*= continue3
+		
+		"Agora, se me permite," ela disse, voltando a atenção para o genótipo que estava analisando. "Tenho que planejar o nosso futuro."
+		
+	
+=== tang10Ultimate ==============================================
+	~if chara = tang
+	~if love_tang >= 100
+	~if age >= 17 // 3rd card stage
+	
+	~set bg = medbay_night
+	~set midleft = tang
+
+	Tang está trabalhando até tarde no laboratório esta noite, como de costume. O que é incomum, no entanto, é o sorriso que ilumina seu rosto quando ela levanta a cabeça do microscópio e te vê.
+	
+	"[Name]! Ah, que bom que você está aqui, eu estava justamente... não, na verdade, por que você não vem para cá e vê com seus próprios olhos?"
+	
+	-
+	
+	Você olha pelo microscópio dela. "Observe o formato dos esporos", diz Tang. "Eu já vi isso apenas uma vez, quando estávamos estudando o fungo cintilante, mas _este_ fungo não é nenhum daqueles que identificamos como capazes de espalhar o cintilamento."
+	
+	Ela te empurra para o lado e olha novamente pelo microscópio, depois faz mais anotações em seus óculos de realidade aumentada. "Justamente quando eu acho que estamos começando a entender algo... [Name], isso pode mudar tudo! Se mais espécies forem capazes de espalhar os esporos, então a resposta "shimmer" é mais generalizada do que pensávamos... possivelmente até mesmo um fenômeno planetário!"
+	
+	-
+	~set midleft = tang_happy
+	
+	Tang parece estar muito animado. "Como se trata de uma nova espécie, tenho a oportunidade de sugerir um nome para ela. O que você acha... devo chamá-la com o seu nome?"
+	
+	* "Seria uma honra!"
+	
+		Tang sorri e digita seu nome no visor holográfico.
+		
+		>! continue
+		
+	* "Você deveria dar a ele o seu próprio nome!"
+	
+		"Não seja ridícula", Tang ri, enquanto digita seu nome em seu visor holográfico. "Eu já nomeei seis coisas em minha homenagem. É o que os cientistas _fazem_ quando fazem descobertas."
+		
+		>! continue
+		
+	* "Não posso ter algo mais interessante?"
+	
+		"É verdade, é um fungo", responde Tang, pensativo. "Mas eu preciso escrever _alguma coisa_..."
+		
+		Ela sorri e digita algo em seu visor holográfico. "A administradora Seeq ainda não teve nada nomeado em sua homenagem..."
+		
+		> continue
+		
+	*= continue
+		~set midleft = tang
+	
+		Com um leve movimento da mão, o visor holográfico de Tang se desliga. Ela suspira e, em seguida, passa o polegar e o indicador sobre os olhos. "Está ainda mais tarde do que o normal para mim, não é? É hora de arrumar as coisas e ir embora antes que a equipe de limpeza chegue pela manhã."
+		
+		Ela boceja, depois pisca rapidamente, surpresa. "Parece que até eu estou cansada."
+		
+		Você a ajuda a organizar seus pertences na estação de trabalho. Ela apaga as luzes, lançando um último olhar carinhoso para seu laboratório.
+		
+		-
+		
+		~set bg = colony_dusk
+		~set left = tang
+		~set effect = night
+		
+		Você e Tang seguem um caminho mais longo pela colônia, caminhando em silêncio, em uma companhia agradável, em direção geral aos alojamentos. Você passou a apreciar esses passeios com Tang, movendo-se como duas almas gêmeas em um mundo adormecido.
+
+		Tang a impede antes que ela entre nos aposentos. "Na verdade... vamos não voltar direto para lá", ela diz. "Eu quero ficar um pouco mais."
+		
+		-
+		
+		Você e Tang sobem até as muralhas, onde o vento que sopra da floresta é mais forte, e continuam caminhando. A região selvagem é escura e intransponível além do perímetro defensivo. Tang mantém você na borda externa, de forma subconsciente – ou, possivelmente, consciente – colocando você entre ela e a área. 
+		
+		"Eu detesto pensar no que existe lá fora", ela disse, em tom baixo. "Predadores, perigos, doenças... todos os monstros que aterrorizaram a humanidade desde os primórdios, e eles estão bem ali, do lado de fora dessas paredes."
+		
+		** "Enquanto formos capazes de impedi-los."
+			> continue2
+		
+		** "Não está tão ruim por aí..."
+			> continue2
+			
+	*= continue2
+		~set left = tang_sad
+			
+		[if mem_tangVirus]
+			Ela envolve os braços ao redor do corpo enquanto caminha, olhando para o chão. "E... por dentro também. A monstruosidade é, de certa forma, a condição humana. Cada coisa terrível que é inerente à humanidade: inveja, agressão, medo, orgulho... tudo isso ainda está presente em nós. Nós trouxemos isso, assim como trouxemos batatas e milho."
+			
+			"É aterrorizante pensar nas atrocidades que somos capazes de cometer aqui, assim como cometemos na Terra."
+		[else]
+			Ela entrelaça os dedos nas costas enquanto caminha. "No fim das contas... acho que finalmente comecei a valorizar o que isso realmente é: uma oportunidade. Quantos cientistas realmente tiveram a liberdade de fazer descobertas? Uma fonte aparentemente ilimitada de conhecimento?"
+			
+			Tang olha para a região selvagem e sorri, com um certo pesar. "Vertumna é cheia de perigos, sim, mas... sinto também uma estranha sensação de... admiração. Talvez até de reverência."			
+		[end]
+		
+		-
+		~set left = tang
+		
+		Você caminha um pouco mais quando Tang, aparentemente absorto em seus pensamentos, para e se vira para você. "[Name]... você está feliz aqui?"
+		
+		Ela faz uma careta, depois morde o lábio. "Não, não quero dizer exatamente _felicidade_. A felicidade é irrelevante em uma situação de sobrevivência. O que quero dizer é... você consegue imaginar um futuro aqui – um futuro que você teria escolhido para si mesma, caso tivesse tido a opção? Você se sente _realizada?_"
+		
+		** "Sim, sou eu."
+		
+			"Ah", responde Tang, desviando o olhar. "Eu... invejo a sua clareza de visão."
+			
+			>! continue3
+			
+		** "Estou apenas vivendo um dia de cada vez."
+		
+			"Hum," concorda Tang. "Que existência miserável a que nos submetemos."
+			
+			>! continue3
+			
+		** "Não. Eu odeio este lugar."
+		
+			Tang sorri tristemente. "Eu entendo. É... difícil aceitar a situação em que nascemos, não é?"
+			
+			>! continue3
+			
+	*= continue3
+		~set left = tang_sad
+	
+		"Sinceramente", continua Tang, "eu _detesto_ as _realidades físicas_ de viver aqui: o cheiro; os espaços apertados; a constante ameaça de ataque, de doenças; as discussões interpessoais sem sentido de todos, amplificadas pela proximidade e pelo estresse. Eu posso sentir isso, me oprimindo."
+		
+		Ela ri, sem humor. "Mas não temos escolha, certo? Portanto, a única decisão racional é aproveitar ao máximo o que temos. Aceitar o contrário é aceitar a miséria e a morte."
+		
+		-
+		// Tang's focus 3
+		~set card = tang3
+		
+		Essa é a Tangent que você tão bem conhece. Você pode confiar que ela manterá a calma e o foco, não importa o caos que o amanhã possa trazer.
+		
+		-
+		
+		[if !mem_dead_dys]
+			Você caminha até que o frio da noite penetre em sua pele, e então desce das muralhas e retorna aos alojamentos. Tang hesita na entrada. Outra pessoa talvez não tivesse notado, mas você _conhece_ Tang... provavelmente melhor do que qualquer outra pessoa na colônia, até mesmo seu próprio irmão.
+		[else]
+			Você caminha até que o frio da noite penetre em sua pele, e então desce das muralhas e retorna aos alojamentos. Tang hesita na entrada. Outra pessoa talvez não tivesse notado, mas você _conhece_ Tang... provavelmente melhor do que qualquer outra pessoa na colônia.
+		[end]
+		
+		** "O que aconteceu?"
+		
+			[if mem_dysLeft]
+				Tang suspira, profundamente. "Eu... não gosto de ficar no meu quarto. Isso me lembra que meu irmão se foi, e que nós nunca..."
+				
+				Ela se vira para o outro lado e você ouve um leve soluço, apenas uma vez.
+			[elseif mem_tangVirus]
+				"Não é... nada", responde Tang. "Estou apenas cansado, suponho. Estou trabalhando em um projeto com o Engenheiro-Chefe que é maior do que qualquer coisa em que já trabalhei antes... pode mudar o destino da colônia. Até mesmo da humanidade."
+				
+				Ela olha para você e lhe dá um sorriso discreto. "É muita coisa para se pensar. E quando estou sozinha, _tudo_ o que eu faço é pensar nisso."
+			[else]
+				"Ah, nada," diz Tang, com uma risada forçada. "Estava apenas pensando, o que não é novidade."
+				
+				Ela olha para você com um sorriso discreto. "Você, provavelmente mais do que qualquer outra pessoa na colônia, sabe como é esconder seus verdadeiros sentimentos por trás de uma fachada serena. Não quero ofender, mas... somos semelhantes, nesse sentido. Não consigo evitar sentir-me perturbada por... tudo o que ainda temos que enfrentar."
+				
+				Tang ri. " 'Desconfortável' é uma palavra imprecisa."				
+			[end]
+			
+			*** "Você quer um abraço?"
+				~set left = tang_happy // more like surprised
+				
+				O silêncio desconfortável de Tang revela que ela precisa refletir profundamente sobre isso.
+				
+				"Sim", ela diz, finalmente. "Na verdade, sim."
+				
+				-
+				
+				Você envolve Tang em um abraço suave. Após alguns segundos de choque e imobilidade, Tang envolve seus braços fracamente ao seu redor. Você abre seus braços e a abraça com mais força, tentando transmitir a energia certa para confortá-la e quebrar as barreiras que a protegem.
+				
+				Ou você cede, ou ela desiste, mas Tang apoia a cabeça na sua e suspira. "É aqui que eu falo sobre como o contato físico estimula a produção de ocitocina", ela murmura, "que é um hormônio que promove a ligação e proporciona sentimentos de calma e segurança."
+				
+				-
+				
+				Você pode sentir o sorriso dela em seu cabelo. "Eu sei que você sabe disso, mas vou apenas dizer que isso é bom. Obrigado."
+				
+				> continue4
+			
+			*** "Sinto muito."
+				~if mem_dysLeft
+				~set left = tang
+				
+				"Obrigada", ela murmura. "Eu sei que não nos demos bem, mas ele é... era... meu irmão. Meu gêmeo. Não sei se estou lamentando a perda dele, ou o relacionamento que perdemos há anos."
+				
+				Ela olha para os pés e, por um momento, me lembra de Dys. "Eu não paro de pensar nele. Espero que ele esteja vivo. E espero... que ele esteja feliz."
+				
+				Tang suspira, com um tom que revela autodepreciação. "Ou, suponho, _realizada_. Seja lá o que isso signifique."
+				
+				> continue4
+				
+			*** "Tudo vai ficar bem."
+				~if !mem_dysLeft
+				~set left = tang
+				
+				Tang tenta manter a calma. "Sim, você está certa", ela diz. "Os diamantes são formados sob grande pressão."
+				
+				> continue4
+				
+	*= continue4
+		~set left = tang
+	
+		Tang ajeita sua roupa. "Eu... estou ciente de que não sou a pessoa mais fácil de se aproximar", ela admite. "Entre minhas muitas qualidades admiráveis, sou frequentemente fria, direta e pouco diplomática. Agradeço a você por ter dedicado tempo para entender isso. Não sei por que você se importou, mas... sou grata."
+		
+		Ela olha para a área de convivência, como se estivesse se preparando para algo.
+
+		** "Você não precisa ficar sozinho(a) esta noite."
+			"Ah. Uma proposta interessante", responde Tang. "O que você quer dizer, exatamente?"
+			
+			*** "Nosso trauma compartilhado... pode ser romântico."
+				~if !mem_date_tang
+				~if mem_relationship != monogamous
+				~set mem_flirt_tang
+				~set mem_tang10Ultimate_confess
+				// let you start a relationship now if you haven't for some reason
+				~call story(tangConfess)
+				
+			*** "Podemos fazer companhia um ao outro."
+			
+				Tang examina seu rosto em busca de qualquer sinal de intenção oculta. Convencida de que você não tem nenhuma, seus ombros caem. "Eu gostaria, obrigada", ela diz, com um tom de derrota.
+				
+				-
+				
+				~set bg = otherQuarters
+				~set left = tang
+				
+				Você retorna aos aposentos de Tang: um quarto de dormir praticamente sem vida, com poucos toques humanos, exceto por algumas plantas negligenciadas e um cobertor desgastado que você reconhece como o tipo que a diretora Anne costumava tricotar à mão para todas as crianças.
+				
+				Existe uma fotografia que mostra Tang e Instance posando juntos de forma um tanto desajeitada, como se estivessem trabalhando em algo e tivessem sido interrompidos para fazer uma pausa e sorrir para a câmera.
+				
+				-
+				~set charas = none
+				~set effect = dim
+				
+				Você permanece na companhia de Tang por algumas horas, trocando algumas palavras até que o sol comece a nascer. Você olha para ela e vê que seus olhos estão fechados, e seu rosto finalmente relaxou em um sono muito necessário.
+				
+				Você cobre-a com o cobertor e fecha os olhos também, para conseguir algumas horas de descanso antes de ambos terem que voltar ao trabalho.
+			
+		** "Boa noite, Tang."
+		
+			"Sim, boa noite", responde Tang. "Que a manhã nos traga forças renovadas para os desafios que nos aguardam."
+
+	
+/******************************************************************************* }*/
+/** Tang - Low Priority *************************************************************/
+/******************************************************************************* {*/
+
+=== tangRepeat ==============================================
+	~if chara = low_tang
+	~if repeat
+	
+	[if season = glow]
+		// newship only
+		[if random!]
+			"Finalmente, uma estação agradável", diz Tang, parecendo relaxada pela primeira vez em todo o ano. "Não muito quente, não muito fria... se apenas fosse assim o ano todo."
+		
+		[else]
+			"Faz sentido que haja algum tipo de ataque neste Glow, assim como houve em outros anos", diz Tang, olhando para as paredes.
+			
+			"Minha hipótese é que cada ataque se intensificará até que sejamos expulsos do planeta ou nos tornemos a espécie dominante. Considerando o quão difícil este ano foi para nossos suprimentos de alimentos, estamos certamente entrando nesta fase em uma posição desfavorável."
+			
+		[else]
+			Tang está parada, com os braços cruzados, observando a escuridão. "Não posso deixar de sentir um certo alívio com a presença dos soldados", ela diz. "Talvez tenhamos mais chances durante o próximo ataque."
+		[end]
+	
+	[else if age == 10]
+		[if random!]
+			Tangent fareja o ar. "Está um cheiro horrível aqui."
+			
+			"Não é apenas um odor. Todos os dias é um novo cheiro. Hoje, está com cheiro de..." ela enruga o nariz, "como daquela vez que a unidade de tratamento de resíduos quebrou. Que nojo."
+			
+			Você não notou o cheiro. Ela certamente é muito sensível. Ou talvez ela simplesmente prefira o ar viciado do interior do navio.
+			
+		[else]
+			Tangent olha para o céu e cobre os olhos com a mão. "Está muito claro", ela reclama, "e está muito quente. E as noites são frias. Viver na Estratosfera significava que nunca tínhamos que enfrentar desconforto. Me lembre, por que não estamos usando nossos recursos para consertar a nave?"
+			
+		[else]
+			"Você já saiu da colônia?", pergunta Tang. "Ouvi coisas terríveis. De qualquer forma, não temos permissão para nos afastar dos portões, a menos que estejamos em uma expedição."
+			
+			Tang revira os olhos. "Mas isso não impede meu irmão."
+			
+		[else if season == pollen]
+			"Desculpe, não posso conversar agora", diz Tangent, ignorando você. "Estou trabalhando no meu projeto para a feira de ciências. Vamos apresentar os projetos durante o festival de Vertumnalia, que será realizado em Dust. Tenho muito pouco tempo. Por favor, me deixe em paz."
+			
+		[else if season == wet]
+			"Chuva...", diz Tang, com evidente desinteresse. Ela estende a mão debaixo do guarda-chuva e deixa que as gotas de chuva se acumulem na palma da mão.
+			
+			"Não posso dizer que sou fã. Estar molhado é uma tortura."
+			
+		[end]
+		
+	[elseif age == 12]
+	
+		[if random!]
+			Tang observa as paredes da colônia com desconfiança. "Se queremos fazer desta colônia nosso lar, devemos estar mais preparados para a possibilidade de que aquilo que já existia aqui tentará nos expulsar. Quem garante que os alienígenas não estejam, neste exato momento, planejando um segundo ataque?"
+		
+		[else]
+			"Este planeta é como um corpo", reflete Tang, "e nós somos um invasor estrangeiro, assim como um vírus. Assim como um vírus, nós buscamos apropriar os sistemas deste planeta para nosso próprio benefício, explorando seus ciclos de crescimento, utilizando seus recursos para construir, e assim por diante."
+			
+			Ela cruza os braços e olha atentamente para a região selvagem. "Não é surpresa que tenhamos provocado uma resposta imunológica?"
+			
+		[else]
+			"Não," diz Tang, assim que você abre a boca para falar. Ela levanta um dedo em tom de repreensão.
+			
+			"Estou prestes a ter uma grande descoberta. Por favor, não me interrompa, a menos que seja algo muito importante."
+			
+		[else]
+			Tang está considerando seriamente a possibilidade de usar uma folha de papel grande. "Uma das assistentes de laboratório me disse que é impossível dobrar uma folha de papel ao meio mais de sete vezes", ela afirma. "Isso é um mito. Na verdade, é possível dobrar uma folha de papel ao meio doze vezes."
+			
+			Tang franze a testa. "Não posso tolerar que pessoas que se consideram 'mais inteligentes' do que eu espalhem boatos e lendas urbanas como se fossem fatos. É dever de todos os cientistas questionar aquilo que é apresentado como 'verdade'."
+			
+		[else]
+			Tang está inclinando a cabeça, observando tudo o que consegue ver da colônia a partir das portas do laboratório. "Você viu meu irmão?", ela pergunta. "Ele saiu da aula hoje, _novamente_."
+			
+			Ela aperta a ponta do nariz. "Tudo o que fiz foi apontar que ele comete consistentemente o mesmo erro matemático e oferecer um mnemônico para ajudar sua memória no futuro. Não vejo como sou o monstro aqui."
+			
+		[else]
+			"Eu _não_ gosto de brincar", diz Tang, observando Anemone e algumas das crianças menores correndo pela colônia atrás de uma bola. "Por que eu me esforçaria para correr atrás de uma bola idiota, ficando suado e cansado? Para _me divertir_?"
+			
+			Ela estremece. "Eu preferiria gastar meu tempo fazendo algo _importante_."
+			
+		[else if season == pollen]
+			Tang está trabalhando arduamente em seu projeto de ciências para a feira de Vertumnalia. "Eu reconheço que, embora eu tenha superado a concorrência no ano passado com meu projeto sobre a radiação ultravioleta proveniente dos dois sóis do planeta, sempre há espaço para melhorias."
+			
+			Ela levanta os olhos do seu dispositivo holográfico. "Por favor, me deixe em paz. Se eu precisar de alguém para me ajudar com a edição e formatação, eu avisarei."
+		
+		[end]
+		
+	[elseif age == 13]
+	
+		[if random!]
+			"A ciência é a linguagem de todas as coisas, mesmo em um planeta como este", afirma Tang. "Por mais estranho que pareça, todos os seres vivos agem de acordo com sua biologia."
+			
+			Tang inclina a cabeça. "E, como a biologia é simplesmente química aplicada, que por sua vez é física aplicada, isso significa que tudo o que é observável – e muitas coisas que não são – é regido pelas leis da matemática, que são tão elegantes e constantes quanto no momento em que o universo começou."
+			
+		[else]
+			"O cérebro exige um fornecimento quase constante de glicose", afirma Tang. "A glicose é frequentemente encontrada em alimentos que percebemos como _doces_, e é por isso que a humanidade evoluiu para desejar alimentos ricos em açúcar."
+			
+			Tang levanta os olhos do seu dispositivo holográfico, com uma expressão pensativa. "Eu tenho pouquíssima vontade de consumir doces", ela pondera. "Isso significa que meu cérebro é mais eficiente do que o de outros seres humanos?"
+			
+		[else]
+			"Eu já tento passar o mínimo de tempo possível perto de outros adolescentes", Tang resmunga, com desdém. "Mas agora, com todo mundo cheirando e crescendo pelos em lugares inoportunos? Definitivamente, não."
+			
+			Seus lábios se contraem em desgosto. "Que piada cósmica: hormônios que nos incentivam a sermos íntimos uns com os outros, ao mesmo tempo em que nos transformam em criaturas nojentas, suadas e fedorentas. Eca, não, obrigado. Eu nunca permiti que minha biologia definisse quem eu sou, e não pretendo começar agora."
+			
+		[else]
+			Você encontra Tang encostada na parede do laboratório, observando a agitação da colônia. "A tia Seedent tentou conversar comigo sobre a _puberdade_ hoje", ela diz, revirando os olhos. "Foi um prazer dizer a ela que, aparentemente, não estou sofrendo nenhum efeito colateral dessa condição."
+			
+			Ela cruza os braços e encolhe os ombros, de forma desdenhosa. "Talvez haja um limite para a terapia de recombinação genética, já que eu não pareço estar sofrendo os efeitos comuns entre aqueles que _nascem_ com essa combinação de hormônios. Devo informar a Chefe Engenheira."
+			
+		[else]
+			Tang está trabalhando no laboratório, fazendo anotações sobre uma amostra vibrante de Vertumnan. "A Chefe de Engenharia me concedeu muita liberdade intelectual", ela afirma. "Ela não vê minha idade como um obstáculo para minhas contribuições. Na verdade, ela valoriza minha juventude; ela diz que são os mais velhos que devem buscar orientação nos mais jovens, já que _nós_ não estamos presos às tradições."
+			
+			Tang permite-se um sorriso raro. "De certa forma, ela é a mãe que eu sempre quis," ela acrescenta, em tom baixo. "Minha própria mãe... carregava muitos fardos."
+			
+		[else if season == pollen]
+			Tang levanta o olhar de seus experimentos. Parece que tudo está indo bem, pois ela até mesmo esboça um sorriso. "O projeto deste ano para a feira de ciências Vertumnalia está correndo perfeitamente", ela diz. "Até eu mesma estou um pouco impressionada."
+			
+		[elseif season = pollen]
+			Tang está usando uma máscara facial e um protetor facial completo. "Saudações, ser humano", ela diz, levantando a mão de forma semelhante aos vídeos holográficos de pequenos alienígenas cinzentos. É difícil saber se ela está sendo irônica.
+			
+			"A engenheira-chefe utilizou uma impressora de nanopadrões para produzir equipamentos de proteção individual para todos os assistentes do laboratório", explica Tang, gesticulando para o macacão que veste. "Se contaminarmos as amostras com pólen, perderemos um ano de trabalho."
+		
+		[end]
+		
+	[elseif age == 14]
+	
+		[if random!]
+			Tang levanta o olhar do trabalho, segurando a barriga enquanto ela ronca audivelmente. "O que... de novo? Quem me amaldiçoou com essa forma mortal? Eu não pedi isso."
+			
+			Ela pega na bolsa e retira uma barra de proteína. "A desvantagem de precisar de menos sono é que o corpo queima mais calorias enquanto está acordado", ela diz, dando uma mordida. "Minha ingestão calórica é muito maior, semelhante à de um fisiculturista. O que é apropriado, já que _eu_ tenho o cérebro mais forte da colônia."
+			
+		[else]
+			"A quebra de uma ligação química tanto exige quanto libera energia. O que for maior determina se a reação é exotérmica ou endotérmica", diz Tang, batendo os dedos na mesa do laboratório. "Me pergunto se existem classificações semelhantes para quando os laços familiares são rompidos e novos laços são criados com outras pessoas."
+			
+			Ela suspira. "A equipe de engenharia, liderada pelo engenheiro-chefe, é o que mais se aproxima do que uma _família_ deveria ser."
+		
+		[else]
+			"Apesar de representar apenas dois por cento do peso médio de um adulto saudável, o cérebro consome, em repouso, vinte por cento de toda a energia produzida pelo corpo", afirma Tang, olhando para a barra de proteína que segura em sua mão.
+			
+			"Tantos recursos são necessários para manter um órgão relativamente pequeno. Isso é ineficiente, não é mesmo? Se qualquer um de _nós_ exigisse uma parcela tão grande dos recursos da colônia, seríamos repreendidos."
+			
+		[else]
+			Tang observa uma barata correndo atrás de algumas caixas próximas, com uma expressão de extremo nojo no rosto. "Eu _odeio_ este lugar", ela cospe, tremendo. "Insetos gigantes. Perigo constante. O _clima_. Estávamos melhores a bordo do navio."
+			
+			Ela faz uma careta. "Muitas pessoas acreditam erroneamente que somos grandes exploradores, mas não consigo entender como isso pode ser verdade. Seria melhor se pudéssemos realizar fotossíntese, ou respirar gases diferentes do oxigênio, ou suportar uma gama maior de temperaturas. Não, vocês entendem... o único ponto positivo para a humanidade sempre foi que, até agora, tivemos números suficientes para que muitas pessoas morressem de maneira estúpida, sem comprometer nossa capacidade geral de reprodução."
+			
+		[else if story_tang7Holoeye]
+			Tang pisca os olhos, como se estivesse saindo de um transe, e faz um gesto para dispensar a interface que apenas ela consegue ver através de seu visor holográfico. "Ótima notícia, [Name]", ela diz. "De acordo com a avaliação ultrapassada e culturalmente insensível de capacidade mental que os humanos na Terra costumavam usar – e por isso me refiro a testes de QI – eu sou oficialmente considerada uma gênio."
+			
+			Ela encolhe os ombros. "Me diga algo que eu não saiba."
+			
+		[else if !story_tang7Holoeye]
+			Tang está digitando em uma tela holográfica, sorrindo para si mesma. "Ótima notícia, [Name]", ela diz. "De acordo com a avaliação ultrapassada e culturalmente insensível da capacidade mental que os humanos da Terra costumavam usar – e por isso me refiro aos testes de QI – eu sou oficialmente considerada uma gênio."
+			
+			Ela encolhe os ombros. "Me diga algo que eu não saiba."
+			
+		[else if mem_starve]
+			Tang aperta a ponta do nariz. "As dores de fome são insuportáveis", ela reclama. "Só porque eu não estou lá, me esforçando como um animal sob o sol, não significa que minha necessidade mínima de calorias seja menor."
+			
+			"Se algo, é _mais avançada_... a _ciência_ é a resposta para a nossa escassez de alimentos. É míope limitar o potencial das maiores mentes da colônia, restringindo nossa ingestão de calorias."
+			
+		[else if mem_starve && season == pollen]
+			"Os Vertumnálios não se resumem apenas à colheita", Tang resmunga, cruzando os braços. "Falando como alguém que venceu a feira de ciências por três anos consecutivos, cancelar o evento só por causa de uma colheita ruim é punir todos que participam das outras atividades."
+			
+		[else if !mem_starve && season == pollen]
+			"Se nada mais, a feira de ciências deste ano, que acontecerá durante a festa de Vertumnalia, será a competição mais acirrada de todos os tempos", diz Tang. Ela parece quase entusiasmada com a perspectiva. "Eu, obviamente, vou vencer, mas pensem nas inovações científicas que serão realizadas _apenas_ neste ano."
+			
+		[end]
+		
+	[elseif age == 15]
+	
+		[if random!]
+			"Não sei se minha mãe sabia, quando eu nasci, o quão útil seria a minha modificação genética em momentos de crise", diz Tang, esfregando os olhos com o antebraço para não contaminar suas luvas. "Eu consigo trabalhar três vezes mais tempo do que os outros assistentes do laboratório, com uma diminuição muito pequena na função cognitiva."
+		
+		[else]
+			Tang parece não ter derramado uma lágrima desde o dia em que nasceu. "A ala de engenharia escapou do ataque relativamente ilesa", ela afirma. "Ainda temos energia e abrigo... mas, o mais importante, temos nosso conhecimento."
+			
+			Ela acena com a cabeça, determinada. "Se algo pode nos tirar dessa situação difícil, será a tecnologia."
+			
+		[else]
+			Tang franze a testa ao ver um grupo de soldados da Heliopause passar por ela. "Uma nave inteira cheia de idiotas teimosos e amantes da guerra", ela resmunga. "Que alívio! Com certeza, todos os nossos problemas simplesmente desaparecerão se dispararmos lasers contra eles."
+			
+		[else]
+			Tang está envolvida em uma conversa profunda com a Engenheira-Chefe Instance, enquanto ambas observam uma tela holográfica. Tang diz algo que faz Instance sorrir e colocar a mão no ombro dela, que então gesticula para que ela desligue seu dispositivo holográfico e se afasta.
+			
+			Você se aproxima de Tang, que parece visivelmente nervosa. "Ah, olá, [Name]", ela diz. As pontas de suas orelhas estão rosadas. "Precisa da minha ajuda?"
+			
+		[else]
+			"É bom ver que o restante da colônia finalmente reconhece o trabalho que realizamos aqui", diz Tang. "Certamente, a agricultura e a infraestrutura foram necessárias para nossa sobrevivência inicial, mas o ataque ocorrido no último ciclo de luz deixou claro que a simples subsistência não nos salvará dos alienígenas."
+			
+			Ela fecha o punho. "Precisamos ser mais espertos que eles."
+			
+		[else]
+			Tang quase não percebe sua aproximação. Ela está olhando para o horizonte, como se estivesse em um estado de semiconsciência, com os olhos abertos.
+			
+			Ela sai do seu estado de choque ao ouvir seus passos. "Ah, [Name]," ela diz, "é você. O que você precisa?"
+			
+		[else if season == pollen]
+			"Os Jogos de Vertumno? Ah, não", diz Tang, balançando a cabeça. "Estou muito ocupada para algo tão infantil como uma feira de ciências. Não seria suficiente a prova da minha inteligência tudo o que faço todos os dias no laboratório?"
+			
+		[else if mem_dead_hal]
+			"Estou curiosa para saber quem irá dar as aulas do Professor Hal agora", Tang reflete, batendo o dedo no queixo. "A idade certamente não é um indicador de capacidade. Talvez eu possa ser chamada para compartilhar o que sei."
+			
+			Ela inclina a cabeça, como se uma ideia acabasse de surgir em sua mente. "Claro, é uma pena que ele tenha partido."
+			
+		[end]
+		
+	[elseif skill_reasoning < 30 && love_tang < 40] // if your intellect is below a certain point and you haven't made friends with her after you're 15, tang only talks down to you
+	
+		[if love_tang < 20] // hint to become better friends
+			Tang franze a testa ao me ver se aproximar. "Você, de novo?", ela diz. "Por que você insiste em me incomodar? Não é como se você tivesse feito algo para me convencer da sua utilidade."
+			
+			Ao ver sua expressão de confusão, Tang revira os olhos. "O que eu quero dizer é... nós não somos _amigos_."
+			
+		[elseif skill_reasoning > 25] // hint to work on your intellect
+			"Que pena", diz Tang, olhando para você com um desprezo quase disfarçado. "Eu já pensei que você tinha potencial para ser um igual intelectual, mas você se deixou distrair."
+			
+		[else]
+		
+			[if random!]
+				Se Tang não prestasse atenção em você, ela simplesmente te ignoraria. "Posso ajudar?"
+				
+			[else]
+				"Não tenho tempo para perder explicando conceitos simples para pessoas com dificuldades mentais", Tang resmunga. "Se você está aqui para me fazer uma pergunta, por favor, seja breve."
+				
+			[else]
+				"Estou ocupada", diz Tang, com a voz monótona. "O que você precisa?"
+				
+			[else]
+				"Ah, ótimo", diz Tang, mal levantando os olhos do microscópio, "mais um indivíduo ignorante vindo interromper meu trabalho. O que _você_ quer?"
+				
+			[else]
+				"Estou ocupado salvando a colônia", diz Tang, passando por você. "O que _você_ está fazendo?"
+				
+			[end]
+		
+		[end]
+		
+	[elseif !mem_date_tang && mem_casualsex_tang] 
+		// if you slept with her on the roof in L9, she becomes hardened and distant
+	
+		[if random!]
+			Tang está inserindo dados em uma tela holográfica fixada na parede, com uma expressão concentrada.
+			
+			"O que você precisa?", ela pergunta, com um tom irritado. "Se você está procurando por mais uma daquela... confusão no telhado, eu estou muito ocupada."
+		
+		[else]
+			Você observa Tang ajustando cuidadosamente os controles em um dos experimentos realizados em ambiente fechado. Seus olhos se voltam para você por um instante, e logo retornam ao trabalho. "O que você quer?", ela pergunta, de forma direta. "Estou muito ocupada para lidar com distrações como a sua."
+			
+		[else]
+			Tang e Instance estão discutindo sobre um experimento. Instance te vê primeiro, e sua insatisfação é evidente em seu rosto.
+			
+			Tang levanta o olhar e sorri por um instante, mas a expressão de Instance faz com que seu rosto se torne novamente inexpressivo. "O que você precisa, [Name]? É importante? Não devo ser interrompida por... visitantes."
+			
+		[else]
+			Você acaba cruzando o caminho de Tang, que está correndo de volta para o laboratório. "O que foi, [Name]?", ela pergunta, puxando o jaleco com força. "Se você está pensando em continuar o que começamos no telhado, terá que procurar outro lugar. Estou ocupada."
+			
+		[else]
+			"Argh!" Tang rosna, quase derrubando o experimento em que está trabalhando, frustrada. "De novo! Toda vez, o mesmo resultado! O que estou fazendo de errado?"
+			
+			Ela te vê observando e faz uma careta. "Você! Você só se importa com o que eu posso fazer por você. Você é igual a todo mundo. Se você quer ir embora tanto assim, vá sozinho. Eu não estou mais interessada."
+			
+		[else]
+			"Devo quase tudo que sou à Engenheira-Chefe Instance", afirma Tangent. "Ela me enxerga como eu realmente sou."
+			
+			Tang passa a ponta dos dedos pelo queixo. "Sem ela, provavelmente estaria tão triste e isolada quanto meu irmão, ou tão devastada quanto minha mãe. Eu lhe devo... a vida. Faria qualquer coisa que ela me pedisse."
+			
+		[end]
+		
+	[elseif age == 16]
+	
+		[if random!]
+			Tang está envolvida em uma conversa acalorada com alguém da Heliopause, fazendo anotações em seu dispositivo holográfico. O soldado se retira, e Tang se volta para você e reconhece sua presença com um pequeno sorriso.
+			
+			"Talvez eu tenha sido muito rápida em julgar os soldados", ela disse. "No passado, grandes avanços científicos foram realizados em benefício das forças militares. Ultrassons, o forno de micro-ondas, transfusões de sangue... até mesmo a internet, que foi a precursora da conectividade holopalm."
+			
+			Ela bate os dedos no queixo. "Pode haver uma maneira de trabalharmos juntos, em prol da humanidade."
+		
+		[else]
+			Você e Tang estão conversando quando um grupo de crianças passa correndo e barulhentamente por perto de vocês. Tang revira os olhos.
+			
+			"Sempre me orgulhei de não agir como outras adolescentes", ela afirma. "Eu simplesmente não sou _como_ outras adolescentes." 
+			
+		[else]
+			Tang está sentada logo em frente ao laboratório, com os olhos fechados e a cabeça balançando ao som de uma música que apenas ela consegue ouvir. Você toca em seu ombro e ela se assusta. "Oh, [Name]!", ela exclama, gesticulando para desligar seu dispositivo de audição. "Eu estava apenas fazendo uma pausa para relaxar. O cérebro pode não ser um músculo, mas também precisa de descanso, assim como ele."
+			
+		[else]
+			Tang está de mau humor do lado de fora do laboratório, embora seja difícil perceber, considerando sua atitude habitual. "Não posso fazer uma jornada tripla", ela murmura. "Só porque todo mundo é fraco e precisa dormir, não significa que eu deva ser submetida aos mesmos padrões."
+			
+		[else]
+			Tang gesticula em direção às cúpulas de geopotencial. "Estamos fazendo coisas realmente incríveis com culturas geneticamente modificadas", ela diz, com orgulho. "O DNA recombinante é fascinante. Podemos pegar os genes que conferem resistência em plantas de Vertumnan e inseri-los no genoma de plantas terranas mais comuns, com maior produtividade, como as batatas."
+			
+			"Ah!" ela diz, fechando os olhos, "ou até grãos de café!"
+			
+		[else]
+			Tang mal levanta os olhos do que está fazendo. "Precisa de alguma coisa?", ela pergunta. "Estou tentando alcançar um estado de fluxo, que é um estado mental perfeito de estimulação contínua. Dizem que é muito eficaz para criativos e pesquisadores."
+			
+		[else]
+			"Estou pensando em mudar meus hábitos de sono", diz Tang. "Se eu preciso dormir apenas oito horas a cada, digamos, trinta e seis a quarenta e oito horas, será que preciso dormir tudo de uma vez? Imagine a eficiência de tirar uma soneca de quinze minutos a cada quatro horas, em vez disso. Isso é praticamente nada de tempo."
+			
+		[else if mem_date_marz]
+			Tang sorri e surpreende. "A Marz me contou que vocês dois estão juntos agora", ela diz. "Acho que devo avisá-la de que os boatos sobre nós eram verdadeiros. Nós tivemos... um relacionamento intermitente. Poderíamos dizer que foi uma série de encontros mutuamente vantajosos."
+			
+			Tang ri e volta para o seu experimento. "Ela é uma parceira exigente. Você pode achar que isso interfere no seu tempo de estudo."
+		
+		[end]
+		
+	[elseif age == 17]
+	
+		[if random!]
+			"Devo quase tudo que sou à Engenheira-Chefe Instance", afirma Tangent. "Ela me enxerga como eu realmente sou."
+			
+			Tang passa a ponta dos dedos pelo queixo. "Sem ela, provavelmente estaria tão triste e isolada quanto meu irmão, ou tão devastada quanto minha mãe. Eu lhe devo... a vida. Faria qualquer coisa que ela me pedisse."
+			
+		[else]
+			"Então, estamos em guerra, certo?", diz Tang, mexendo em seu microscópio. "Estou com sentimentos conflitantes. Primeiramente, a natureza está em conflito conosco desde o dia em que chegamos, então, se for preciso uma declaração oficial para garantir mais recursos para a engenharia, eu aceito. Bem-vindos à luta, administração."
+			
+			Ela se afasta do microscópio e pisca, esfregando os olhos. "Por outro lado, é ridículo declarar guerra a um inimigo intangível. É como declarar guerra ao envelhecimento."
+			
+		[else]
+			Tang está sentada em frente a uma série de telas holográficas, todas exibindo gráficos diferentes. "Tomar decisões com base nos erros dos humanos que deixamos intencionalmente na Terra é uma tolice", ela diz, entre mordidas de sua barra de proteína. "Poderíamos muito bem pedir orientação às estrelas, como os astrólogos. Não, não farei perguntas neste momento."
+			
+		[else]
+			Tang está servindo algo de um jarro que, pelo aroma amargo, só pode ser café forte e puro. "No início, era bem forte," Tang admite, "mas agora eu o bebi por tempo suficiente para que ele comece a parecer agradável. Quase relaxante."
+			
+			Ela olha para a garrafa com algo próximo à afeição. "Como preciso de pouco sono, duvido que eu me torne dependente dela. A dependência é um problema na minha família, sabe. No entanto, esta é uma indulgência que posso me permitir."
+			
+		[else if !mem_dead_dys]
+			"Você viu meu irmão, que sempre se mete em confusão?", pergunta Tang, já visivelmente irritada. "Ele _tinha_ que comparecer para tomar suas vacinas antes de partir para outra expedição. O médico Instance me enviou uma mensagem, como se eu fosse a _responsável_ por ele, ou algo parecido, o que é ridículo."
+			
+			Ela suspira e pressiona a ponta do nariz com o dedo. "Eu _já chega_ de me preocupar com ele. Se ele quer tossir pétalas de flores por três semanas ou qualquer outra coisa que possa nos contaminar, que ele se vire para descobrir por conta própria."
+			
+		[else if mem_tammyPregnant]
+			"Então, Tammy está grávida", diz Tang, olhando para cima de sua caixa de amostras. "Sim, claro que eu sabia. Nós armazenamos as amostras de esperma de doadores de Terran aqui, no laboratório. Eu vi o Chefe de Serviço Antecedent e a Dra. Instance escolhendo uma para ela."
+			
+			Ela inclina a cabeça. "O Chefe de Serviço parecia quase extasiado de alegria. Será que é realmente um milagre? _Qualquer_ animal, por mais sujo que seja, pode se reproduzir."
+			
+			[if mem_calTammyDate]
+				A boca de Tang se contrai com uma de suas raras expressões de bom humor. "Falando em animais sujos, tenho certeza de que _Cal_ é perfeitamente capaz disso. Eu me pergunto se eles esperaram a inseminação acontecer antes de resolver o problema por conta própria, por assim dizer."
+			[end]
+			
+		[else if mem_date_marz]
+			Tang sorri e surpreende. "A Marz me contou que vocês dois estão juntos agora", ela diz. "Acho que devo avisá-la de que os boatos sobre nós eram verdadeiros. Nós tivemos... um relacionamento intermitente. Poderíamos dizer que foi uma série de encontros mutuamente vantajosos."
+			
+			Tang ri e volta para o seu experimento. "Ela é uma parceira exigente. Você pode achar que isso interfere no seu tempo de estudo."
+			
+		[else if mem_date_tang]
+			"Eu sinto um aumento de dopamina quando te vejo", diz Tang, entrelaçando sua mão na minha. "Ou, talvez seja a ocitocina, o hormônio do vínculo. Você sabia que existem quatro hormônios principais que desempenham um papel no que nós percebemos como _felicidade_?"
+			
+			Ela sorri para você, e então parece recobrar a compostura. "O que eu quero dizer é: neste momento, estou feliz. Estar com você me faz feliz."
+		
+		[end]
+		
+	[elseif age == 18]
+	
+		[if random!]
+			"Não consigo dizer se é arrogância acreditar que a humanidade se tornará a espécie dominante em Vertumna como éramos na Terra." Tang reflete, observando um dorbsmoth passar voando. "Se não for outra coisa, certamente é viés de sobrevivência - a árvore genealógica das espécies humanoides tem muitos galhos mortos, por assim dizer."
+			
+			"Os humanos são frágeis, indefesos, vulneráveis, ineficientes e têm uma vida curta", afirma Tang. "E isso é apenas uma pequena parte de nossas muitas falhas. No entanto, nós dominamos a Terra. Tenho que acreditar que é possível fazer o mesmo aqui."
+			
+		[else]
+			Tangent não percebe que você se aproxima, estando absorta em observar sua própria mão. Ela a flexiona algumas vezes e toca o polegar em cada uma das pontas dos dedos.
+			
+			Quando ela percebe sua presença, ela demonstra surpresa por um momento, antes que sua expressão se suavize novamente. "O corpo é uma máquina notável", ela diz. "Tão fraco na infância, depois tão forte em sua plenitude, e então devastado por sua própria biologia imperfeita, até que literalmente se desfaz ao nosso redor. E, no entanto, de alguma forma, nós chegamos às estrelas. E depois, aqui."
+			
+			Ela fecha o punho. "Imagine o que poderíamos fazer se não fôssemos limitados por nossos corpos físicos."
+			
+		[else]
+			"Faz algum tempo que não vejo meu irmão", reflete Tang. "Tenho certeza de que ele está vivo, caso contrário, as expedições teriam levantado o alarme, mas eu? Pessoalmente?"
+			
+			Ela encolhe os ombros e volta a analisar seus experimentos. "Não tenho tempo para procurá-lo e implorar, com lágrimas de arrependimento, para ser amada como uma irmã deveria ser. Se ele quer se redimir, ele sabe onde me encontrar. _Eu_ não sou a pessoa impossível de ser encontrada."
+		
+		[else if mem_tammyBaby]
+			"Sim, eu _vi_ a criança abençoada", diz Tang, mal levantando os olhos do microscópio. "É verdadeiramente um milagre como um organismo vivo pode, de alguma forma, trocar material genético com outro organismo vivo, resultando na criação de outro organismo vivo, um processo que os organismos vivos vêm realizando desde tempos imemoriais."
+			
+			Ela faz um círculo com o dedo no ar. "Que ótimo", ela diz, com um tom completamente apático.
+			
+		[else if mem_tammyBaby]
+			"Ao contrário da nossa Tammy, eu não tenho o desejo de ter filhos," diz Tang. "Na verdade, não tenho certeza se meu corpo é capaz de isso. No entanto, eu trabalho para garantir um futuro para todas as crianças em Vertumna."
+			
+			Ela fecha o punho ao lado do corpo. "Eu não sou mãe, e não sou soldado. Sou uma cientista, acima de tudo, e é essa _convicção_ que uso para proteger o nosso futuro. É o _meu_ legado."
+		
+		[else if mem_date_marz]
+			Tang sorri e surpreende. "A Marz me contou que vocês dois estão juntos agora", ela diz. "Acho que devo avisá-la de que os boatos sobre nós eram verdadeiros. Nós tivemos... um relacionamento intermitente. Poderíamos dizer que foi uma série de encontros mutuamente vantajosos."
+			
+			Tang ri e volta para o seu experimento. "Ela é uma parceira exigente. Você pode achar que isso interfere no seu tempo de estudo."
+			
+		[else if mem_date_tang]
+			Tang está olhando para um microscópio, aparentemente alheia ao mundo ao seu redor. Você pigarreia e ela levanta a cabeça de repente, piscando os olhos de forma distraída ao te encarar.
+			
+			"Oh!", ela exclama, limpando os olhos com a manga limpa do seu jaleco. "Olá, [Name]! É bom te ver por aqui no laboratório. Sinto sua falta quando você não está presente. Não é estranho? Não é como se você estivesse sempre muito longe."
+		
+		[end]
+		
+	[elseif age == 19]
+	
+		[if random!]
+			Tang está parada na porta do laboratório, olhando para as paredes e para a área selvagem que se estende além. "Nós fizemos tudo o que podíamos", ela diz, e então suspira. "Eu não sei mais o que fazer. Talvez a inspiração venha se eu me esforçar mais."
+		
+		[else]
+			"Acho que finalmente aprendi a amar verdadeiramente este planeta", diz Tang, olhando para o céu. "Certamente, ele pode ser desconfortável ou até perigoso em alguns momentos, mas..."
+			
+			Ela sorri, timidamente. "Tenho ideias maravilhosas do que isso poderia se tornar."
+			
+		[else]
+			Tang está dormindo em sua mesa, com a cabeça apoiada nos braços. É verdade que nem todos são imunes ao poder de uma soneca.
+			
+			Um dos assistentes de laboratório te vê e toca no ombro de Tang, que acorda assustada. "Eu não estava dormindo!", ela insiste. "É crucial descansar os olhos para manter níveis adequados de umidade."
+		
+		[else if mem_wallGoBoom]
+			Tang observa o buraco deixado na parede pela explosão. "Eu não entendo...", ela diz, em voz baixa. Uma brisa suave, vinda da área selvagem ao redor, bagunça seus cabelos. "Como alguém pode fazer algo assim com o próprio povo..."
+			
+			Ela fecha o punho. "Para seus próprios familiares..."
+			
+		[else if mem_tangVirus]
+			Tang está trabalhando arduamente no laboratório, como de costume. É quase impossível lembrar de uma época em que você a viu em outro lugar. Quando você pergunta se ela está bem, ela apenas pisca para você, como se estivesse acordando de um sono de anos, sem saber onde está. "Claro que estou bem", ela diz, esfregando os olhos. "Estou lançando as bases do legado da humanidade em Vertumna. Como me sinto é irrelevante."
+		
+		[else if mem_tangVirus]
+			Você avista Tang no telhado do laboratório e sobe pela escada de acesso para se juntar a ela. Ela mal olha para você quando você se aproxima.
+			
+			"Logo tudo isso vai acabar", ela murmura, olhando para a vastidão da natureza. "Não há como impedir. Eu só quero que todos saibam que... nós não tínhamos escolha."
+			
+		[else if mem_stoppedVirusGovernor]
+			Tang está sentada em uma caixa, em frente ao laboratório, com as mãos juntas e a cabeça baixa, quase tocando os ombros. Ela permanece completamente imóvel, de uma forma perturbadora.
+			
+			A cabeça dela se ergue ao som dos seus passos, e ela solta um suspiro e esfrega os olhos. "Ah, olá, [Name]", ela diz. "Eu estava apenas pensando... em tudo."
+			
+			Com essa declaração enigmática, Tang suspira. "Não consigo acreditar que fui tão facilmente manipulada para destruir o planeta", ela diz. "A humanidade não estava destinada a deter esse poder."
+			
+		[else if mem_stoppedVirusGovernor]
+			Você ouve gritos vindos do laboratório: a voz de Tang, e também a de Instance. Há o som de vidro quebrando, e alguns segundos depois, Tang sai correndo do laboratório. Ela amassa o jaleco e o joga para longe.
+			
+			"A história da humanidade é uma história de genocídio", ela exclama, indignada. "Não aprendemos nada com o nosso passado? Deixamos a Terra _especificamente_ para começar uma nova vida... uma vida livre dos fracassos da humanidade, que nos pesam como uma âncora."
+			
+			Tang para e apoia o rosto nas mãos. "E ser enganada a ponto de quase repetir essas coisas... é inaceitável."
+			
+		[else if mem_dysLeft]
+			Tang está curvada sobre sua estação de trabalho, com as pontas dos dedos pressionadas contra as pálpebras. Quando ela levanta a cabeça ao me ver, ela rapidamente enxuga os cantos dos olhos e solta um fungo. "O-o que foi?", ela pergunta. "Você já soube alguma notícia de Dys?"
+			
+		[else if mem_dysLeft]
+			Você ouve a voz de Tang antes de vê-la. "Eu já disse a você, não faço ideia de para onde Dys foi. Talvez ele esteja morto."
+			
+			Você entra no laboratório e vê Tangent conversando com alguém da sede, enquanto a Dra. Instance observa com uma expressão preocupada. Tangent está firme em sua posição. "Eu sei que é horrível dizer, ou mesmo pensar, mas se eu disser isso, vocês finalmente vão me deixar em paz? Onde quer que ele esteja, ele está mais feliz por causa disso."
+			
+			Tang chama a atenção e pede licença, aproximando-se de você. "Finja que precisa de mim para alguma coisa", ela sussurra, com a voz trêmula. "Eu gostaria de escapar dessas pessoas."
+			
+		[else if mem_date_tang]
+			Tang está sentada do lado de fora do laboratório, aproveitando seu almoço em uma lancheira cuidadosamente preparada. Ela te vê e sorri. "[Name]," ela diz, com carinho, "Eu estava pensando em você. Venha, sente-se comigo um pouco."
+		
+		[end]
+		
+	[else]
+		Se Tang não prestasse atenção em você, ela simplesmente te ignoraria. "Posso ajudar?"
+		
+	[end]
+
+	* É hora de agir...
+		// don't show if you have never shown interest
+		// set back to false if you fail the confession
+		~if mem_flirt_tang
+		// you must help her with the virus to date tang
+		~if story_tangVirusStart
+		~if mem_relationship != monogamous
+		~set mem_flirt_tang // for the icon
+		~call story(tangConfess)
+		
+	* "Aqui, tenho algo para você."
+		~if mem_foundCollectible
+		~ifd call_canGift(tang)
+		~call preventSeenSkip
+		~call chooseGift(tang)
+		
+		**= card_whiteFlower
+			"Interessante", comenta Tangent, examinando cuidadosamente as delicadas pétalas brancas. "Foi seca e preservada, mas ainda parece tão fresca como se tivesse sido colhida recentemente. Você cuidou muito bem deste espécime. Obrigado, [Name]."
+		
+		**= card_roots
+			[if call_charaBirthday(tang)]
+				"Parece que você se lembrou do meu aniversário", diz Tang, pegando as raízes e examinando-as com as mãos. Ela faz uma careta de desgosto ao ver a sujeira que ainda está grudada nelas. "Que atencioso da sua parte. Tenho muito a fazer hoje, mas vou guardar essas raízes para analisar mais tarde."
+			
+			[else]
+				"Isso é... interessante", diz Tang, pegando as raízes e examinando-as com as mãos. Seus lábios se curvam em desgosto ao ver a sujeira que ainda está grudada nelas.
+				
+				"Não, de verdade", ela protesta, ao perceber a expressão no seu rosto. "Vou analisar essas raízes para ver se elas possuem alguma propriedade útil. Elas podem ter propriedades medicinais."
+			[end]
+			
+			Ela se vira para ir embora, mas então se lembra de algo. "Obrigada", ela acrescenta, quase como uma reflexão.
+				
+		**= card_yellowflower
+			[if call_charaBirthday(tang)]
+				"Parece que você se lembrou do meu aniversário. Que atencioso da sua parte", diz Tang, aceitando a flor com uma expressão de dúvida. "Vou guardar esta flor para analisar mais tarde. Tenho interesse nas propriedades de toda a flora de Vertumna."
+			[else]
+				"Acho que isso pode ter interesse científico", diz Tang, analisando a flor. Ela retira uma pétala e a examina. "Sim, vou precisar dar uma olhada nisso sob um microscópio."
+			[end]
+			
+			*** "Espero que você ache útil."
+				~set !mem_flirt_tang
+			
+				Ela se vira para ir embora, mas então se lembra de algo. "Obrigada", ela acrescenta, quase como uma reflexão.
+			
+			*** "Você é mais linda do que qualquer flor..."
+				// for another chance to run tangConfess
+				~set mem_flirt_tang
+				~set left = tang_angry
+			
+				Ela faz uma careta. "Por favor, não diga isso."
+			
+				Ela se vira para ir embora, mas então se lembra de si mesma. "Obrigada pela flor", ela acrescenta, de forma formal.
+			
+		// tang hates nothing but reacts with "meh" to most things
+			
+		**= card_cake
+			[if call_charaBirthday(tang)]
+				"Você se lembrou do meu aniversário", ela diz, pegando o bolo e colocando-o imediatamente em uma bancada lateral, bem longe de qualquer amostra. "Eu não como sobremesas, mas o que importa é a intenção."
+			[else]
+				Tang pega o bolo e o coloca imediatamente em uma bancada lateral, bem longe de qualquer amostra. "O que você está fazendo, trazendo comida para um ambiente limpo?", ela repreende. "Ah, na verdade, eu não gosto muito de sobremesas... mas obrigada, suponho? Eu vou encontrar algo para fazer com isso."
+			[end]
+			
+		**= card_default
+			[if call_charaBirthday(tang)]
+				Tang está surpresa que você se lembrou do aniversário dela. Ela olha para o presente com um olhar hesitante por um momento, e então sorri para você. "Não era necessário, mas... obrigada, [Name]."
+			[else]
+				Tang encolhe os ombros. "Você provavelmente deveria simplesmente ficar com isso. Eu nem sei o que faria com isso."
+				
+				Quando você insiste para que ela guarde o objeto, ela encolhe os ombros novamente. "Claro. Talvez eu encontre alguma utilidade para ele."
+			[end]
+	
+	* "Quer estudar junto?"
+		~ifd skill_reasoning >= 20
+		~if mem_tangUnlock == 0 && !mem_newShip
+		~set mem_tangUnlock = 1
+		~set card = holopalming
+		
+		Você e Tangent sincronizam seus dispositivos holográficos e jogam juntos, competindo para montar compostos químicos usando uma linguagem de programação simples. Tangent é _muito bom_ nisso e avança pelos níveis com facilidade, quase sem se esforçar.
+		
+		-
+		~set left = tang_happy
+		~set love_tang++
+		~set skill_reasoning++
+		
+		É possível perceber que ela está contendo um sorriso quando olha por cima do seu ombro para te ajudar com um algoritmo particularmente complicado. 
+		
+	* "Quer estudar junto?"
+		~ifd skill_reasoning >= 40
+		~if mem_tangUnlock == 1 || mem_tangUnlock == 0 && mem_newShip
+		~set mem_tangUnlock = 2
+		~set card = smart // Smart for my Age
+		
+		Você se oferece para ajudar a Tangent com os trabalhos escolares, mas ela simplesmente ignora você. "Eu não estou mais preocupada com a _escola_", ela diz. "A Chefe Engenheira afirma que sou _inteligente para a minha idade_, e meus talentos estão sendo desperdiçados na escola."
+		
+		Ela abre seu dispositivo holográfico e mostra algumas de suas anotações de laboratório. "Ah, é _muito_ trabalho", ela reclama. "Sinceramente, talvez fosse melhor ser como todo mundo. As pessoas menos inteligentes parecem mais felizes."
+		
+		-
+		~set love_tang++
+		~set skill_reasoning++
+		
+		[if mem_newShip]
+			Naquele momento, [=mem_anemoneNick] passa correndo com um grupo de soldados, todos marchando em sincronia. Ela acena para você, mas logo se encolhe quando a líder grita para que ela mantenha os olhos fixos para frente.
+		[else if mem_met_nougat]
+			Naquele momento, [=mem_anemoneNick] e Nougat passaram correndo, carregando uma bola esportiva, gritando com toda a força.
+		[else]
+			Naquele momento, [=mem_anemoneNick] e uma criança da creche passaram correndo, empurrando uma bola esportiva, gritando com toda a força.
+		[end]
+		
+		Tang estremece. "Na verdade, esqueçam o que eu disse. Vou continuar sendo esperto, obrigado."
+		
+	* "Como está a pesquisa?"
+		~ifd skill_reasoning >= 80
+		~if mem_tangUnlock == 2
+		~set mem_tangUnlock = 3
+		~set card = geniusDeduction
+		
+		Tangente dá de ombros. "Muito bem", ela admite, "mas confesso que na verdade acertei uma espécie de bloqueio. Tenho certeza de que a resposta está bem na minha frente, mas não consigo entendê-la."
+		
+		Você observa o trabalho dela. Imediatamente, você chega à conclusão de que aquilo estava além do alcance dela.
+		
+		-
+		~set love_tang++
+		~set skill_reasoning++
+		
+		Tang esfrega os olhos. "Nossa, você _é_ impressionante", ela diz, "eu estava abordando a questão de forma errada o tempo todo."
+		
+		Ela digita algumas notas em seu dispositivo holográfico e sorri. "Obrigada por ser alguém nesta rocha ridícula em quem posso confiar e saber que sabe o que está fazendo."
+			
+	* "Você tem algum tempo livre?"
+		~if mem_date_tang
+		~if !story_date_tang || story_date_tang > 6
+		~if season != glow
+		~set mem_flirt_tang // for the icon
+		~call preventSeenSkip
+		~call story(date_tang)
+	
+	* "Eu quero terminar com você."
+		~if mem_date_tang
+	
+		Tangent olha para você como se você fosse algo sob um microscópio. "Sério?", ela pergunta. "Por quê?"
+		
+		** "...estou só brincando?"
+		
+			Tangent revira os olhos. "Isso foi uma tentativa de provocar uma reação minha? Não aprecio isso."
+			
+		** "Eu simplesmente não estou me sentindo à vontade com isso."
+			~set mem_date_tang = false
+			~set mem_relationship = single
+		
+			"Tudo bem", responde Tangent, aparentemente sem se importar. "De qualquer forma, acho meu trabalho mais interessante do que você."
+	
+	* Concluído.
+		

@@ -1,0 +1,775 @@
+		
+/******************************************************************************* }*/
+/** Glow **************************************************************************/
+/******************************************************************************* {*/
+
+// only a single years worth of set events, same map as exploreNearby during helio
+
+// age 16+... or at least age 17 or 18 right? spreadsheet says 16
+
+=== exploreGlowStart ==============================================
+	~if job = exploreGlow
+	~if mapspot = high_start
+	
+	~set sprite = dirt
+	~set bg = glow_close
+	
+	Durante o período conhecido como “Glow”, ninguém é autorizado a sair da colônia. Portanto, se você permanecer fora do alcance dos vigias, não haverá ninguém para pegá-lo.
+	
+	Isso também significa que você está sozinho aqui. Se você se envolver em problemas, serão problemas _graves_. Você espera que saiba o que está fazendo.
+	
+	-
+	~set bg = glow_alt
+	
+	Durante o evento Glow, o que é familiar se torna estranho. O céu está escuro, exceto pela luz fantasmagórica do buraco de minhoca, que parece muito mais próximo do que normalmente é, e a penumbra intensifica as sombras, tornando-as mais profundas e misteriosas.
+	
+	É tão silencioso que você consegue ouvir até os movimentos dos animais: o bater de asas leves, um _som abafado_ de algo grande à distância.
+	
+	* Que som estranho é esse?
+		~if skill_bravery >= 50
+		
+		> continue
+	
+	* “Bwaaah! Que diabos foi isso?!”
+		~set skill_stress + 5
+		
+		> continue
+		
+	*= continue
+	
+		É apenas uma mariposa “dorbsmoth” alçando voo.
+
+		Sua plumagem, geralmente discreta, transforma-se em um arco-íris iridescente, brilhando intensamente na escuridão de Glow. Ela desliza lentamente entre as árvores de cogumelos.
+		
+		-
+		
+		Desde que você chegou aqui, foi ensinado a ter medo da estação de “Glow”. Diziam que havia _monstros_ por aqui, circulando a colônia e atacando tudo o que vissem.
+		
+		Mas... é muito mais tranquilo do que você esperava. Será que eles estavam errados? Ou estavam mentindo para você?	
+	
+	
+=== exploreGlowBeautiful ==============================================
+	~if job = exploreGlow
+	~if mapspot = bottleneck
+	// only a couple things respawn if you come in both year 18 and 19
+	~if repeat
+	
+	~set sprite = plant
+	~set bg = glow
+	
+	Você se surpreende com a tranquilidade do lugar. Não é nada do que você esperava.
+	
+	Mantenha-se fora do alcance das torres de vigilância e deslize entre as árvores. O silêncio é quase palpável, como se a floresta estivesse prendendo a respiração em expectativa.
+	
+	É realmente lindo aqui, com todas as plantas e animais brilhando – especialmente o buraco de minhoca que preenche o céu acima de você.
+	
+	* Olhe para cima e admire o buraco de minhoca.
+		~set skill_stress + 20
+		~set card = wormhole
+		
+		Você inclina a cabeça para cima para observar o buraco de minhoca. Ele é tão grande que você começa a sentir tontura e acaba tropeçando em uma raiz retorcida. Ai!
+		
+		Enquanto você está deitado de costas, sentindo a dor, ainda está fascinado pelo buraco de minhoca. Ele é escuro contra o céu noturno, mas, à medida que se move, irradia um milhão de cores que se misturam em um movimento lento e fluido ao redor do buraco negro perfeito no centro.
+		
+		_Uau_.
+		
+		> continue
+		
+	* Admire a flora em detalhes.
+		~ifd skill_perception >= 50
+		~set card = beautiful
+		
+		As árvores luminescentes emitem sua própria luz, resultado de uma reação química quase tão intensa quanto a da sua palmeira holográfica. Diversos tipos de pequenos insetos voadores são atraídos por elas, o que facilita a polinização. Outras plantas espalham sementes luminosas que flutuam e dançam acima de você, como se estivessem vivas. Talvez elas realmente estejam!
+		
+		-
+		~set skill_biology++
+		
+		As árvores de gnarlwood têm essas protuberâncias brilhantes – será que há insetos dentro? Dá para ver algo pulsando ali, como uma lagarta viscosa se transformando em borboleta. Que estranho!
+		
+		> continue
+	
+	* Cuidado onde você pisa.
+		~ifd skill_perception >= 10
+		~set skill_perception++
+		
+		> continue
+		
+	*= continue
+	
+		Embora você não possa ver, foi informado de que o buraco de minhoca, localizado acima, está emitindo luz ultravioleta. Essa luz é invisível ao olho humano, mas é absorvida e reemitida como luz visível pela flora e fauna ao seu redor.
+		
+		Seu holopalm chama isso de _luz negra_, e diz que as pessoas na Terra costumavam usar luzes semelhantes, mas muito mais concentradas, para decoração. Até mesmo suas roupas brilham fracamente!
+	
+	
+=== exploreGlowWorms ==============================================
+	~if job = exploreGlow
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = creature
+	~set bg = glow_alt
+	
+	Você chega a uma parte densa da trilha, onde a vegetação rasteira a sua volta a envolve, bloqueando o céu e o buraco de minhoca acima. Longos fios que se assemelham a cabelos pendem das árvores. Estranho... você nunca viu isso em outras épocas do ano.
+	
+	Você terá que passar por isso...
+	
+	* Observe com mais atenção.
+		// what min perception to even get here?
+		~ifd skill_perception >= 80
+		
+		As fibras são pegajosas, como uma teia de aranha. Tão pegajosas e grossas, na verdade, que você ficaria preso se tentasse passar por elas.
+		
+		** Abri caminho à força.
+			~ifd skill_combat >= 50
+			
+			Sua habilidade com o cortador a plasma é muito útil, pois você consegue cortar um buraco do tamanho de um [Name] nessas fibras pegajosas sem espalhá-las por todo o seu corpo.
+			
+			Sério, essa substância é como cola superforte, e as fibras são extremamente resistentes. Se você pegar um pedacinho na calça, pode ter certeza de que ele nunca mais vai sair.
+		
+		** Melhor não, então!
+			~call keep
+	
+	* Avance, supere-os.
+		~set skill_stress + 20
+		
+		Você levanta o braço na frente do corpo para tentar afastar os fios, e percebe que eles são muito mais pegajosos e resistentes do que parecem. Você tenta remover os fios do seu braço esquerdo com o braço direito, e... agora você está _realmente_ preso!
+		
+		Com horror, você levanta os olhos e vê criaturas semelhantes a insetos emergindo de seus ninhos brilhantes, que se assemelham a gemas, nos galhos da árvore. Dezenas de vermes finos e luminosos, do tamanho do seu antebraço, se desenrolam e avançam lentamente em direção ao topo dos fios, prendendo você, e então começam a... sugá-los.
+		
+		-
+		
+		Centímetro por centímetro, você é elevado em direção às suas bocas famintas.
+		
+		** Pânico e agitação!
+			~set skill_stress + 20
+			
+			Em suas lutas, você fica com uma gosma pegajosa no cabelo e em todos os outros lugares, mas eventualmente você quebra fios suficientes e cai com um _whoomp_ na grama macia abaixo.
+			
+			Ótimo. E agora você está completamente coberto por uma cola para insetos incrivelmente forte. Pelo menos, agora há uma abertura por onde você pode passar.
+			
+		** Finja que está morto.
+			~ifd skill_bravery >= 50
+			
+			Fique completamente imóvel, tentando evitar que a situação se complique ainda mais. Talvez eles pensem que você é apenas um tronco ou algo assim.
+			
+			Eles continuam apertando, cada vez mais.
+			
+			> still
+	
+		** Aplaudam pela Sym!
+			~if mem_met_sym && !mem_dead_sym
+			~set var_sym
+			~set speaker = sym
+			
+			"Relaxe, querido(a)", você ouve, com a voz vindo de algum lugar próximo. "Você não é a presa deles, nem sequer é comestível para eles. Apenas fique quieto(a) e eles vão te deixar ir."
+			
+			Ele estava _observando_ você o tempo todo? Não poderia ter intervindo um pouco antes?! Mas você precisa se acalmar e ficar quieta, como ele sugere.
+			
+			> still
+			
+		**= still
+			~set skill_animals++
+		
+			As minhocas te puxam diretamente até a estrutura em forma de cogumelo da árvore, sugando o líquido viscoso das fibras até que suas bocas quase toquem você.
+			
+			Então, um dos vermes se desprende, inclina-se e cheira você. Ele dá uma pequena mordida na sua mão. Ai!
+			
+			-
+			~set skill_stress + 10
+			~set effect = screenShake
+			~setif var_sym ? left = sym
+			
+			Então, ela se retrai como se estivesse enojada e corta seu fio, assim como todas as outras ao mesmo tempo.
+			
+			Você cai na grama macia abaixo com um forte _estrondo_. Você está bem, mas a parte de trás está bastante machucada.
+			
+			[if var_sym]
+				E o seu orgulho, só um pouquinho. Sym te ajuda a se levantar, tomando cuidado para evitar qualquer resíduo pegajoso. Ele sorri de forma travessa. "Eu não disse que eles seriam delicados com isso."
+			[end]
+		
+	* Evite.
+		~call keep
+	
+	
+=== exploreGlowRiver ==============================================
+	~if job = exploreGlow
+	~if mapspot = bottleneck
+	~if !mem_exploreGlowRiver_done
+	~if repeat
+	
+	~set sprite = dirt
+	~set bg = glow
+	
+	Você se depara com um rio estranho, que emite um brilho, no céu, flutuando logo acima das copas das árvores que se assemelham a cogumelos.
+	
+	Isso te lembra os antigos vídeos da Terra sobre a Via Láctea ou as auroras boreais. Ele se estende para a esquerda e para a direita, como um rio de névoa luminosa. Abaixo dele, uma cortina de minúsculas partículas brilhantes cai lentamente sobre a floresta abaixo.
+	
+	* Risque-o.
+	
+		Ao atravessar o rio cintilante sob o céu, você se surpreende ao ver o [=mem_anemoneNick] passando por você.
+		
+		-
+		
+		~set left = anemone1_happy
+		
+		"Ei, devagar!" ela diz, virando-se para te chamar. "Você vai perder o jogo! Anda!"
+		
+		-
+		
+		~set bg = sportsball
+		~set left = anemone1
+		
+		Você é convidado para um jogo de esportes com seus amigos. Até a Tammy está presente, distribuindo biscoitos e suco.
+		
+		É um dia lindo, com o calor do sol na nuca contrabalanceado por uma brisa agradável. Os adultos começam a se reunir na sombra do Stratospheric para assistir ao jogo.
+		
+		Tudo parece... perfeito.
+		
+		-
+		
+		E está errado.
+		
+		Tudo começa com uma sensação incômoda enquanto você passa a bola para Marz. Algo nessa situação não parece estar totalmente _correto_.
+		
+		-
+		~set bg = glow
+		~set skill_stress + 10
+		
+		Você balança a cabeça, voltando da sua fantasia e percebendo que está em um matagal, tentando quicar um cogumelo como se fosse uma bola.
+		
+		É um alívio voltar à realidade... embora se sinta um pouco triste por ter perdido a juventude.
+		
+		O estranho rio no céu parece ter desaparecido. Você teve apenas uma breve exposição a ele, apenas uma pequena quantidade daquelas minúsculas partículas brilhantes... mas você se pergunta o que teria acontecido se você tivesse recebido uma dose maior.
+	
+	* Siga!
+		~set mem_glowTrack++
+		~set mem_exploreGlowRiver_done
+		
+		Parece haver uma concentração maior à esquerda e um fluxo mais lento à direita, então você decide seguir para a esquerda, em direção ao que provavelmente é a fonte.
+		
+		-
+		
+		Você se afasta do caminho. O terreno é difícil de percorrer sob a tênue luminescência.
+		
+		O rio se torna mais denso e começa a brilhar um pouco, como as nuvens de esporos que você às vezes vê em Pollen. Você tem cuidado para não se aproximar demais das partículas que caem dele.
+		
+		-
+		
+		A névoa parece estar vindo de algo próximo ao chão, em algum lugar à frente.
+		
+		É algo _muito grande_.
+		
+		-
+		
+		Algo grande e _em movimento_.
+		
+		-
+		
+		O estranho rio de luz está fluindo de _algo_ no próximo planalto. Ele está indo para o leste, e deixando para trás essa poeira brilhante – talvez algum tipo de esporo.
+		
+		Você pode descer para o desfiladeiro neste ponto e tentar seguir por ele, ou pode atravessar com segurança por baixo do riacho sinistro e continuar no caminho que estava seguindo antes.
+		
+		** Continue!
+			~set skill_stress + 10
+			~set skill_toughness++
+			
+			Após uma viagem difícil por um desfiladeiro lamacento, você finalmente alcança o próximo platô... apenas para descobrir que o “rio celestial” desapareceu. Você não encontra nenhum vestígio do que o causou. Ah, que pena.
+		
+		** Atravesse por baixo dele.
+			Você permanece próximo ao chão e se move rapidamente sob a névoa luminosa e sinistra. Quando você chega a outro ponto de onde poderia observá-la, ela já se dissipou.
+	
+	* Evite isso e volte.
+		~call keep
+
+	
+=== exploreGlowManticore ==============================================
+	~if job = exploreGlow
+	~if mapspot = miniboss
+	~if !mem_exploreGlowManticore_done
+	~if repeat
+	
+	~set sprite = manticore
+	~set bg = glow_close
+	~set effect = night
+	
+	Você está atravessando uma área selvagem onde as plantas não emitem tanta luz quanto em outras partes. Está muito escuro aqui.
+	
+	Você usa seu holopalm como uma lanterna, concentrando a luz em um feixe para iluminar o caminho e avançar lentamente pela vegetação densa.
+	
+	-
+	~set left = manticore
+	
+	[if mem_xeno_manticore]
+		O feixe do seu holopalmeiro varre uma forma familiar: uma mantícora! Seu coração dispara ao encontrar essa fera temível na escuridão.
+	[else]
+		O feixe do seu holopalmeiro varre uma criatura leonina colossal, com uma crista de flores e duas garras semelhantes às de um caranguejo. Seu estômago se revira – uma mancorce!
+	[end]
+	
+	-
+	
+	~set mem_xeno_manticore
+	
+	_Essa_ mancorrente não é a assassina implacável das histórias de advertência da colônia. Na verdade, ela parece estar aterrorizada.
+	
+	Ele se encolhe contra uma árvore, aterrorizado, com os olhos arregalados em pânico.
+	
+	* "Boo!"
+		~if skill_bravery >= 50
+		~set var_brave
+		~set charas = none
+		
+		A mantícora emite guinchos semelhantes aos de um animal muito menor e desaparece rapidamente na floresta.
+		
+		Você realmente o assustou, não é?
+		
+		> biggun
+	
+	* Mantenha o foco nisso.
+		
+		Você está com muito medo de afastar sua lanterna, convencido de que a criatura irá atacar nas sombras. Você tenta manter a lanterna firme, mas está tremendo.
+		
+		O mesmo se aplica à mantícora.
+		
+		Então você percebe: a criatura nem sequer está olhando para você. Ela está fixando o olhar na floresta à direita. Lentamente, você compreende que a mantícora não tem medo _de você_, mas sim de algo mais...
+		
+		-
+		~set charas = none
+		
+		De repente, ela emite um grito de medo e foge rapidamente para a esquerda.
+		
+		> biggun
+	
+	* Volte atrás e deixe isso de lado.
+		~call keep
+		
+	*= biggun
+		~setif !var_brave ? skill_stress + 10
+		~set mem_glowTrack++
+		~set mem_exploreGlowManticore_done
+	
+		Você ouve um barulho absolutamente enorme vindo das árvores à direita, onde a mantícora estava olhando. É um som grave e estrondoso, como se árvores antigas estivessem se esfregando umas nas outras ao vento. Exceto que... não há vento.
+		
+		Você desliga a lanterna e prende a respiração.
+		
+		-
+		~set skill_bravery++
+		
+		Você ouve um único _estrondo_ alto, e então, novamente, o silêncio.
+		
+		Você espera em completo silêncio por longos vinte minutos.
+		
+		-
+		~set effect = none
+		
+		Gradualmente, os cantos dos insetos e outros sons da floresta retornam, e as vagalumes voltam lentamente para o ar. Você nem percebeu que elas tinham ido embora, como se toda a selva estivesse prendendo a respiração.
+		
+		O que quer que tenha acontecido, parece que já passou.
+	
+	
+=== exploreGlowTrapped ==============================================
+	~if job = exploreGlow
+	~if mapspot = miniboss
+	~if !mem_exploreGlowTrapped_done
+	~if repeat
+	
+	~set sprite = manticore
+	~set bg = glow_close
+	~set mem_xeno_eyebeast
+	
+	Você se depara com uma serraria que está fechada para a temporada. Há movimento no interior, e algo lá dentro está emitindo sons de latidos e gemidos de dor.
+	
+	Você se aproxima com cuidado e descobre que uma criatura semelhante a um cão ficou presa na máquina. Ela rosna para você e pisca os olhos – depois, os outros olhos, e então, _mais_ olhos. Nossa, essa criatura tem _muitos_ olhos.
+	
+	-
+	
+	Os lenhadores não voltarão por semanas, então essa criatura certamente morrerá lentamente e de forma dolorosa. Ela já parece exausta, mas ainda é perigosa.
+	
+	* Assista a isso.
+		~set skill_animals++
+		
+		Você se senta para assistir, esperando aprender mais sobre ele... ou, pelo menos, uma maneira de libertá-lo sem se colocar em perigo.
+		
+		A criatura obviamente está lutando há muito tempo. Assim que percebe que você não está ali para comê-la, ela se encolhe para tirar uma soneca. Você sente um desejo irresistível de fazer o mesmo e cai em um estado de transe.
+		
+		> shadow
+	
+	* Solte
+		~ifd skill_animals >= 30
+		~setif first ? skill_empathy++
+		
+		Você tenta se aproximar, mas ele morde com ferocidade, quase arrancando sua mão. Você não consegue encontrar uma maneira segura de libertá-lo.
+		
+		>>>
+	
+	* Acabe com o sofrimento.
+	
+		Ao usar seu cortador de plasma, uma fadiga incomum toma conta de você.
+		
+		Você sente como se estivesse preso naquela serralheria há dias, lutando e falhando em tentar escapar. Você está tão sedento e fraco por causa da fome, e sente que está gradualmente começando a aceitar que nunca conseguirá sair dali.
+		
+		Você sente uma vontade irresistível de simplesmente desistir. Você se joga no chão, quase em transe, e senta-se, observando o animal preso.
+		
+		> shadow
+		
+	* Deixe-o.
+		~call keep
+		
+	*= shadow
+		~set mem_glowTrack++
+		~set mem_exploreGlowTrapped_done
+		~set left = faceless_silhouette
+		~set effect = dream
+		
+		Então, algo estranho acontece.
+		
+		Uma enorme sombra se move para dentro do depósito de madeira, ficando entre você e a criatura. Você sente a _presença_ de algo imenso, algo massivo, mas elegante. Você não tem certeza se está sonhando, mas sente que está preso ao chão, e estranhamente calmo. É como se você estivesse entorpecido.
+		
+		-
+		
+		A sombra permanece por um momento, observando você com curiosidade. Em seguida, ela se afasta novamente.
+		
+		-
+		~set charas = none
+		~set effect = none
+		
+		Você pisca, despertando do seu transe. O que aconteceu? Você adormeceu?
+		
+		Você olha novamente para a máquina e percebe que a criatura com olhos, que estava presa, desapareceu! Você não tem certeza se deve se sentir aliviado ou aterrorizado – será que ela foi libertada? Ou foi devorada? – mas você decide sair dali o mais rápido possível e deixar essas perguntas para depois.
+		
+	
+=== exploreGlowFairyCircle ==============================================
+	~if job = exploreGlow
+	~if mapspot = miniboss
+	~if !mem_exploreGlowFairyCircle_done
+	~if repeat
+	
+	~set sprite = pond
+	
+	~set bg = glow_close
+	
+	Esta área é pontilhada por grandes círculos de cogumelos luminescentes, cada um com quase um metro de diâmetro. A grama rala no centro dos círculos parece incrivelmente exuberante.
+	
+	* Observe com mais atenção!
+		// hella perception required just to get here so...
+		~ifd skill_perception >= 80
+		~set skill_biology++
+		~set mem_glowTrack++
+		~set mem_exploreGlowFairyCircle_done
+		~set card = weird
+		
+		Você se abaixa para examinar os cogumelos. É uma espécie que você não reconhece, mas o seu dispositivo de comunicação indica que eles vivem a maior parte do ano no subsolo e só aparecem durante a estação das “luzes”.
+		
+		Nesse ponto, você percebe que toda a área dentro do círculo está afundada, e a grama foi achatada... quase como uma _pegada_. Mas o que seria grande o suficiente para causar isso?
+		
+		-
+		
+		Você decide não esperar para descobrir.
+		
+	* Entre em um...
+		Você se lembra de ter lido em histórias que círculos de cogumelos indicam atividade sobrenatural – que entrar em um deles o transportaria para o reino das fadas, onde você ficaria preso fora do tempo e seria mantido como um brinquedo por seres mágicos maliciosos.
+		
+		Você tem certeza?
+		
+		** Sim!
+			~set card = weird
+			~set skill_bravery++
+			~set mem_glowTrack++
+			~set mem_exploreGlowFairyCircle_done
+		
+			Você respira fundo, se prepara e entra no círculo.
+			
+			-
+			~set effect = screenShake
+			
+			...de repente, você está em outro lugar!
+			
+			-
+			~set skill_stress + 5
+			
+			Na verdade, você está no mesmo lugar... apenas um pouco mais baixo. Você tropeçou ao entrar no círculo e caiu de cara. A grama exuberante escondia uma depressão profunda no chão, e você caiu nela como se fosse uma armadilha. Ou... talvez fosse apenas uma pegada.
+		
+			Não há nada de particularmente especial em estar no centro disso, mas de repente você sente que não quer mais estar aqui. Qualquer coisa grande o suficiente para construir essa armadilha – ou deixar essa marca – é algo que você não deseja encontrar.
+			
+		** Na verdade... não.
+			~call preventDoneCancel()
+			~call keep
+	
+	* Encontre outra rota para contorná-los.
+		~call keep
+	
+	
+=== exploreGlowBoss ==============================================
+	~if job = exploreGlow
+	~if mapspot = boss
+	// before the real boss is unlocked (or after it is done)
+	~if !hog_timelordVision || mem_glowTrack < 3 || mem_exploreGlowTimeLord_done
+	~if repeat
+	
+	~set sprite = fog
+	~set bg = glow
+	
+	Você sobe até um planalto cercado por árvores retorcidas. A vista é fantástica: daqui, é possível ver todo o vale que fica nesse lado da colônia.
+	
+	[if hog_timelordVision]
+		Você tem uma sensação estranha... de lembrar deste lugar. Não é de seus sonhos, mas... não! É de uma visão que você teve, bem no interior de uma pirâmide peculiar!
+		
+		Algo importante acontecerá aqui. Mas ainda não... ainda não.
+	[else]
+	
+		Aqui, a sensação é... _única_, como se algum ritual pudesse ser realizado neste planalto quando as condições forem as ideais.
+	[end]
+	
+	* Tire algumas fotos.
+		~set skill_creativity++
+		
+		É simplesmente _lindo_ aqui. Que pena que não se pode compartilhar isso sem levantar suspeitas. Ninguém é autorizado a sair da colônia durante o período de “Brilho”. _Ninguém_.
+		
+		Se você se machucou, e a Utopia ou os outros tiveram que vir te resgatar e se feriram no processo... bem, existem boas razões para não deixar ninguém se preocupar. Você terá que guardar na memória a lembrança deste lugar maravilhoso.
+		
+		> snippet_doneboss
+	
+	* Colete algumas amostras.
+		~set skill_biology++
+		~set skill_kudos + 5
+		
+		Sua busca por conhecimento continua, então você coleta algumas amostras e as analisa com seu dispositivo de leitura. Há coisas _estranhas_ aqui. Existem cogumelos luminescentes que você nunca viu antes, e uma quantidade incomum de árvores caídas – como se tivesse havido uma espécie de tornado localizado.
+		
+		Você está registrando dados de localização falsos para que pareça que você encontrou essas coisas dentro da colônia. Utopia ficaria muito chateada se soubesse onde e quando você realmente conseguiu isso.
+		
+		> snippet_doneboss
+	
+	* Sair.
+		~call keep	
+	
+	
+=== exploreGlowTimeLord ==============================================
+	~if job = exploreGlow
+	// it will appear as soon as glowTrack reaches 3, without having to leave and come back
+	~if mapspot = high_boss
+	// find 3 of possible 4 (one is optional) places in events
+	~if mem_glowTrack >= 3
+	// from end of artifacts but doesn't need to be this run
+	~if hog_timelordVision
+	~if !mem_exploreGlowTimeLord_done
+	~if repeat
+	
+	// miyazaki style nature-god Faceless has broken free of Noctilucent and gone to seed, and may help you open the gateway to infinity in your mind which is paradoxically the cause of all your visions in the first place. The Gardeners can never fully understand or control nature, the wormhole, or you.
+	
+	~set sprite = faceless
+	
+	~set bg = glow_alt
+	
+	Suas explorações o levam constantemente para cima, até que você se encontra em um planalto com vista para o vale. A colônia é uma pequena mancha escura abaixo, uma interrupção no magnífico brilho natural de Glow.
+	
+	De tão perto que estamos daqui, o buraco de minhoca parece tão próximo que você poderia tocá-lo.
+	
+	-
+	~setif !first ? midleft = faceless
+	~setif !first ? midright = spacer
+	~setif !first ? right = hidden
+	~setif !first ? effect = night
+	
+	[if first]
+		Você não está sozinho aqui em cima. Seu coração dispara ao avistar algo, uma silhueta escura contra o fundo escuro, sob a luz sinistra do buraco de minhoca:
+		
+		Sem rosto.
+		
+	[else]
+		É aqui que você viu, ou _achou_ que viu, a figura sem rosto antes.
+		
+		Você avança com cuidado, tentando se manter nas sombras que se agarram às antigas e retorcidas árvores.
+	[end]
+	
+	* Corra para casa e avise os guardas!
+		~if first
+		> warn
+			
+	* Fique para assistir.
+		~if first
+		~ifd skill_bravery >= 50
+	
+		~set midleft = faceless
+		~set midright = spacer
+		~set right = hidden
+		
+		No topo desse alto planalto, cercado por árvores retorcidas, a criatura colossal permanece imóvel, observando o céu. Enquanto você a observa, hipnotizado, alguns de seus tentáculos ondulantes se abrem e uma poeira brilhante exala deles, elevando-se como fumaça na noite.
+		
+		-
+		~set charas = none
+		~set effect = none
+		
+		Então... isso desaparece?
+		
+		-
+		
+		Toda a organização “Faceless” simplesmente... desapareceu, num piscar de olhos. Ou será que você imaginou tudo isso?
+		
+		Você esfrega o rosto, aliviando a tensão repentina que surgiu atrás de seus olhos.
+		
+		** Aproxime-se do local onde ele estava.
+			> approach
+			
+		** Corra para casa e avise os guardas!
+			> warn
+			
+		** Saia do planalto.
+			~call keep
+	
+	* Saia silenciosamente.
+		~if first
+		~call keep
+		
+	* Aproxime-se do centro do planalto.
+		~if !first
+		> approach
+		
+	* Não, de jeito nenhum!
+		~if !first
+		~call keep
+	
+	*= warn
+		~set bg = expeditionsReturn
+		
+		Você volta correndo pela floresta, o mais rápido que pode, deixando um rastro de esporos brilhantes para trás. Se um “Sem Rosto” está por perto, o ataque não deve estar muito longe!
+		
+		Você será facilmente notado pelos guardas, e Utopia e Rhett estarão esperando por você nos portões principais.
+		
+		-
+		
+		~set left = rhett
+		~set midleft = utopia
+		~set mem_defense++
+				
+		Inicialmente, eles ficam irritados por você ter escapado, mas, à medida que você tenta explicar o que viu, suas expressões se endurecem. Rhett ordena que a colônia entre em estado de alerta máximo.
+
+		** Volte para casa.
+			~call goHome()
+	
+	*= approach
+		~set mem_exploreGlowTimeLord_dejavu++
+		~set bg = glow
+		
+		Há pegadas aqui. Pegadas _gigantes_, cada uma cercada por cogumelos empurrados para cima pelo peso da criatura, vindos do solo úmido. Você percebe, com cuidado, que está em cima de uma delas.
+		
+		A Criatura Indefinida – se é que ela estava realmente presente aqui antes – poderia esmagá-lo como se fosse a grama sob seus pés.
+		
+		-
+		
+		É possível observar outros sinais disso: as árvores foram derrubadas em um padrão circular neste local, e os arbustos e gramíneas foram empurrados para formar um grande monte, deixando o restante do planalto livre.
+		
+		[if mem_exploreGlowTimeLord_dejavu == 1]
+			Você... você _lembra_ deste lugar agora. Pelas suas visões. De dentro da pirâmide em Wresting Ridges, e de muito antes disso. Você sente como se sempre soubesse. Algo importante acontecerá aqui. Em breve.
+		[end]
+		
+		** Aguarde.
+			=wait 
+			~set var_wait++
+			// just +18, anything higher would be cruel after so many hurdles
+			~setif var_wait < 10 ? skill_stress + 2
+			
+			[if var_wait == 1]
+				Você olha para cima, para o buraco de minhoca, imenso no céu acima, exatamente como você se lembra de ter feito em sua visão.
+				
+				Você espera.
+				
+			[else if var_wait == 3]
+				Você espera.
+				
+				Você boceja e verifica seu dispositivo holográfico. É difícil controlar o tempo durante o evento “Glow”, mas já está ficando tarde. Você olha ao redor, mas nada mudou; as árvores permanecem completamente imóveis.
+				
+			[else if var_wait == 5]
+				Você espera.
+				
+				O buraco de minhoca parece incrivelmente grande neste momento. Será que ele sempre foi tão... enorme? Dá para imaginar que se possam ver galáxias inteiras em seus braços que giram lentamente, enquanto minúsculas partículas de luz colorida são sugadas para o buraco negro no centro. Mas ele está muito mais perto do que uma galáxia, tão perto que poderia engolir você e toda a cidade de Vertumna em sua boca faminta e etérea.
+				
+			[else if var_wait == 8]
+				Você espera.
+				
+				A floresta parece ficar mais silenciosa, como se estivesse esperando algo. O buraco de minhoca se expande enquanto você o observa atentamente. Já se passaram horas, e já é bem tarde da noite. Você está exausto, mas não consegue desviar o olhar. Você se sente hipnotizado.
+			
+			[else if var_wait >= 10]
+				Você espera.
+				
+				Você _sempre_ esteve esperando. Você sempre _irá_ esperar, olhando para o buraco de minhoca, sendo sugado para suas profundezas.
+				
+				Uma sombra paira sobre você.
+			
+			[else]
+				Você espera.
+			[end]
+			
+			*** Aguarde.
+				~ifd skill_stress < 100
+				~if var_wait < 10
+				> wait
+				
+			*** Observe a sombra.
+				~if var_wait >= 10
+				~set left = faceless_silhouette
+			
+				Você lentamente desvia o olhar do buraco de minhoca, para o qual vinha fixando a atenção há horas, sentindo o pescoço rígido e dolorido. À sua frente, o que você havia pensado ser apenas a sombra de uma árvore, na verdade é a Criatura Sem Rosto.
+				
+				Ele estava ali o tempo todo, observando você.
+				
+				> faceless
+				
+			*** Volte para casa.
+				~if skill_stress >= 100
+				~call goHome()
+		
+		** Sair.
+			~call keep
+		
+	
+	*= faceless
+		~set mem_exploreGlowTimeLord_done
+	
+		Ela dá um passo firme para frente, depois outro. Move-se suavemente, seus pés afundando no solo macio e empurrando fungos luminescentes de baixo, que explodem na superfície em anéis de luz vibrante.
+		
+		Você não se move enquanto ele se aproxima. Foi preciso todo o seu esforço para desviar o olhar do buraco de minhoca, mas você ainda está completamente fascinado.
+		
+		-
+		~set left = faceless
+		
+		A criatura sem rosto se ergue sobre você, tão grande quanto um edifício. Seu pescoço, com a abertura do zíper, parece grotesco, e seus tentáculos se movem suavemente no ar, explorando-o, sentindo-o, cheirando-o... cheirando _você_. As extremidades de dois tentáculos se abrem, e uma névoa estranha e luminosa emerge deles.
+		
+		Ela se inclina...
+		
+		-
+		
+		Ela o envolve com seus tentáculos, cada um do tamanho dele, e ele inala seus esporos.
+		
+		Sob o céu noturno eterno de Glow, o buraco de minhoca parece engolir vocês _inteiros_ – e todo o planeta, além de um número infinito de universos. Você sente um chamado dentro de si, uma curiosa sensação em algum lugar da sua caixa torácica... um desejo que você não consegue descrever.
+		
+		** Resista ao infinito.
+			> resist
+		
+		** Abrace isso (O Fim).
+			~call endGame(timeLord)
+		
+	*= resist
+		
+	
+		Você ainda não está pronto. Uma pequena parte de você insiste em permanecer aqui, neste plano de consciência.
+		
+		Você prende a respiração e traz sua mente de volta ao presente. Você permite que a Criatura Sem Rosto o toque suavemente com seus tentáculos até que pareça satisfeita de que você tomou sua decisão, e então ela se retira.
+		
+		-
+		
+		// might be the first you've heard of breeding tanks, but maybe don't mention Noctilucent (its creator) or the Gardeners in case you don't know them somehow at least in this run?
+		
+		Ao se desconectar lentamente dessa criatura gentil, você pode sentir suas emoções... sua _história_.
+		
+		Você entende que ele nasceu como os outros da sua espécie, em um tanque de reprodução subterrâneo. Embora tenha sido enviado aqui para destruir sua colônia, algo _mudou_ nele, e essa mudança é irreversível.
+		
+		Você vê novamente a imagem da criatura sem rosto, olhando fixamente para o buraco de minhoca, exatamente como você estava. Ela não sente mais a influência das linhas de energia, dos dispositivos de pulso, das forças que eram usadas para controlá-la. Ela não é mais uma construção ou um avatar, mas um ser livre. Agora, ela sente apenas a dança do buraco de minhoca e os ritmos naturais da própria vida.
+		
+		-
+		~set bg = glow_alt
+		~set midleft = faceless
+		~set midright = spacer
+		~set right = hidden
+		
+		Você permanece completamente imóvel, paralisado pela súbita compreensão que o invade.
+
+		A criatura sem rosto se retira para o grande monte de gramíneas e arbustos localizado na outra extremidade da planície. Uma criatura filhote, também sem rosto, espreita a cabeça do ninho, movendo seus tentáculos em um gesto de saudação para sua mãe.

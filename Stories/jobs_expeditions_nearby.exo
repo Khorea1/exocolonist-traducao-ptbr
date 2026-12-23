@@ -1,0 +1,2683 @@
+	
+/******************************************************************************* }*/
+/** Explore Nearby - Sneak Only **************************************************/
+/******************************************************************************* {*/
+
+=== sneakStart ==============================================
+	~if job = sneak
+	~if mapspot = high_start
+	~if mem_chiefSurveyor == tonin
+	~if !story_sneakStartDysBoss
+	
+	~set sprite = dys
+	~set bg = nearby
+	
+	Você escapou pelo cano de esgoto e saiu da colônia antes que alguém o visse.
+	
+	Qualquer um, ou quase. Exceto por uma figura escura que o observa das árvores próximas. Seria...? Seria ele, Dys?
+	
+	-
+	
+	Ele se vira e desaparece na mata.
+	
+	Agora você tem certeza – definitivamente era ele, o Dys! Ele também não tem permissão para sair da colônia...
+	
+	* Grite o nome dele.
+		[if mem_chiefSurveyor = tonin]
+			Espere – você se interrompe. Não deve gritar muito alto, porque o Tio Tonin ou a Utopia podem ouvir você.
+		[else]
+			Espere – você se interrompe. Não deve gritar muito alto, porque o Inspetor-Chefe Utopia pode ouvir você.
+		[end]
+	
+		>>>
+		
+	* Siga-o.
+		~set skill_stress + 5
+		
+		Você corre atrás dele pela mata, sem se importar com os galhos e espinhos que arranham seus braços e pernas. Sem um traje de proteção adequado, você acaba ficando todo arranhado.
+		
+		-
+		~set skill_perception++
+		
+		Este garoto é muito rápido! Você rapidamente perde Dys de vista e não consegue mais encontrá-lo, mas você aprende algo ao tentar.
+		
+	* Ignore-o.
+		~set skill_bravery++
+		
+		É só o Dys sendo o Dys. Provavelmente ele está se divertindo sozinho na floresta, como um nerd. Talvez você o encontre mais tarde e ele possa te contar sobre seu mago de nível 40. Tanto faz.
+		
+		Você tem suas próprias aventuras pela frente!
+	
+	
+=== sneakTonin ==============================================
+	~if job = sneak
+	~if mapspot = bottleneck
+	~if mem_chiefSurveyor == tonin
+	~if repeat
+	
+	~set sprite = tonin
+	
+	~set bg = nearby_close
+	~set midleft = tonin
+	
+	Você avista o Tio Tonin – o próprio Tonin, o _engenheiro responsável pelo levantamento topográfico_ – atrapalhado, preparando alguns equipamentos de levantamento topográfico automatizados em uma clareira.
+	
+	Ele é muito cauteloso, quase nervoso, mas está fazendo muito barulho. A cada poucos minutos, ele para para ouvir e verificar o que o cerca, e depois volta a fazer barulho.
+	
+	Ele não deve ser difícil de evitar, especialmente se você não quiser ser pego tentando sair sorrateiramente.
+	
+	* Volte pelo caminho que você veio.
+		~call keep
+		
+		Você não quer arriscar ser pego. Sua mãe ficaria muito brava!
+		
+		Você terá que encontrar outra maneira de lidar com ele.
+	
+	* Passe sorrateiramente por ele.
+		~call battle(perception_8)
+		
+		**= win
+			~set skill_perception++
+			
+			Você consegue passar sorrateiramente pelo chefe de topografia, Tonin, caminhando enquanto ele faz barulho e se abaixando sempre que ele para para observar os arredores.
+		
+		**= lose
+			~call keep
+			~set skill_stress + 5
+			
+			Você quebra um galho e ele olha diretamente para você. Em pânico, você corre de volta pelo caminho que veio. Felizmente, o tio Tonin não te segue.
+			
+			Você precisará encontrar outra rota para contorná-lo.
+		
+		
+=== sneakUtopia ==============================================
+	~if job = sneak
+	~if mapspot = bottleneck
+	~if mem_chiefSurveyor == tonin
+	~if repeat
+	
+	~set sprite = utopia
+	
+	~set bg = nearby_close
+	~set midleft = utopia
+	
+	Você avista a Surveyor Utopia no caminho. Parece que ela está montando algum tipo de equipamento. Se ela te pegar esgueirando, você certamente terá problemas!
+	
+	Você tropeça em uma raiz e a cabeça de Utopia se levanta. Ela observa as árvores na sua direção.
+	
+	* Fugir!
+		~call keep
+	
+		A Utopia não vai atrás de você. Provavelmente, ela só pensa que você é algum animal selvagem.
+		
+		Você terá que encontrar outro caminho para contorná-la.
+	
+	* Aproxime-se sorrateiramente e observe o que ela está fazendo.
+		~ifd skill_perception >= 20
+		~set skill_perception++
+	
+		Ela está montando uma base de lançamento para drones fotográficos. Ela desembala uma caixa em formato de pirâmide e se afasta. Ao ativá-la, centenas de pequenos robôs voadores são lançados da parte superior e se espalham pela área, tirando fotos e coletando dados de tudo que está presente. Em poucas horas, eles retornarão e combinarão automaticamente seus dados da área e de tudo que nela se encontra.
+		
+		Você faz uma anotação para permanecer escondido enquanto eles estiverem ativos. Você não quer ser descoberto.
+	
+	* Tente passar despercebido por ela.
+		~call battle(perception_15)
+		
+		**= win
+			~set skill_perception++
+			~set skill_bravery++
+			
+			É difícil – várias vezes você precisa se abaixar para se proteger quando Utopia te olha. Mas você consegue se espremer e passar sem ser notado.
+		
+		**= lose
+			~set skill_perception++
+			~set card = caught
+			
+			Por um breve momento, você sente a glória, a liberdade...
+			
+			De repente, Utopia surge de trás de uma árvore e te agarra pela parte de trás da camisa.
+			
+			[if !mem_sneakUtopiaCaught]
+				"Entendi!", ela sorri. "Parece ser um animal selvagem! Você é o [Name], certo?"
+			[else]
+				"Entendi!", ela sorri. "Você de novo! Ah, [Name], quando você vai aprender..."
+			[end]
+			
+			-
+			
+			Você abaixa a cabeça, derrotado. Capturado pelo inimigo.
+			
+			A Utopia acompanha vocês até os portões.
+			
+			-
+			~set bg = expeditionsReturn
+			~set right = utopia
+			~set midleft = tonin_angry
+			~set left = dad_angry
+			~set mem_sneakUtopiaCaught
+			
+			Lá, ela o entrega ao chefe de topografia, Tonin... e ao seu pai. Ambos parecem estar horrorizados.
+			
+			[if !mem_sneakUtopiaCaught]
+				"O que você estava pensando, [Name]!", seu pai implora. "Você sabe que é perigoso lá fora!"
+				
+				Tonin parece estar muito abalado. "Existem placas de aviso... nós nunca teríamos deixado o [eles|a dela|ele] sair se soubéssemos... É realmente um lugar inadequado para crianças."
+			[else]
+				"De novo??" Seu pai lhe lança um olhar de decepção. "Ah, [Name]..."
+			[end]
+			
+			
+			-
+			
+			"Na verdade...", murmura Utopia, "parecia que o [eles|ela|ele] estava funcionando bem..."
+			
+			As outras duas a olham com reprovação.
+			
+			-
+			~set skill_rebellion++
+			~set status = grounded
+			
+			É claro que você está impedido de sair por toda a semana e, pelo que parece, por um bom tempo. Você não poderá fazer muito além de ficar em seus aposentos e relaxar.
+		
+			*** Que pena.
+				~call goHome()
+
+				
+=== nearbyBossToninDeath ==============================================
+	// only sneak should be unlocked before age 12 but just in case
+	~if job = sneak || job = exploreNearby
+	~if mapspot = high_boss
+	~if season = wet
+	~if age == 11
+	~if !mem_toninStayHome
+	
+	~set sprite = manticore
+	
+	~set bg = nearby_close
+	
+	Você ouve gritos vindos de pouco além da próxima elevação. Gritos _humanos_.
+	
+	-
+	
+	~set bg = pinup_tonin
+	~set effect = screenShake
+	
+	~set mem_xeno_manticore++
+		
+	[if mem_xeno_manticore > 1]
+		Você alcança o topo do penhasco e vê o pai de Tammy, o chefe de topografia Tonin. Ele está sendo atacado por... não pode ser, será que é... uma mantícora?
+	[else]
+		Você alcança o topo do penhasco e vê o pai de Tammy, o chefe de topografia Tonin. Ele está sendo atacado por algo que você nunca viu antes: uma criatura de quatro patas, com uma enorme crista de flores, um rosto reptiliano ameaçador e duas garras afiadas.
+		
+		“O que... o que é isso...? Uma mancorrente? Você já ouviu falar de criaturas ferozes como essa, lá fora, nos arredores, mas nunca imaginou que chegaria a _ver_ uma de perto!”
+	[end]
+	
+	O que está fazendo tão perto da colônia?!
+	
+	-
+	// ~set midright = tonin_sad
+	
+	O tio Tonin está preso sob uma das pernas pontudas da criatura. Ele está se esforçando para se libertar, mas a manticore continua a se movimentar ao redor, como se estivesse brincando com a presa. Dá para ouvir daqui seus rosnados e o clique de suas mandíbulas.
+	
+	-
+	
+	Mas... você _escapou_! Se você tentar ajudar, ele vai saber que você escapou, e seus pais ficarão _muito_ chateados se descobrirem que você está aqui.
+	
+	Um pânico toma conta do seu peito... como você _poderia_ ajudá-lo? É um monstro enorme e perigoso!
+	
+	* Tente distraí-lo.
+		~set skill_stress + 10
+		~set var_distract
+		
+		Você se esconde atrás de uma árvore e atira uma pedra nela. A pedra ricocheteia inofensivamente no flanco da quimera e cai no chão. A quimera permanece impassível, o que é mais do que se pode dizer de você.
+		
+		O tio Tonin grita de dor. Vocês estão ficando sem tempo!
+		
+		>>>
+		
+	* Atque o monstro!
+		~if var_distract
+		~ifd skill_bravery >= 10
+		
+		~call battle(combat_10)
+		
+		**= win
+			~set bg = nearby_close
+			~set midleft = manticore
+			~set mem_savedTonin = true
+			
+			Você ultrapassa a linha de árvores, gritando seu grito de guerra.
+			
+			A mantícora levanta o olhar de sua sessão de aterrorizar Tonin e decide que você também poderia usar um pouco de terror. Ela ruge – um som profundo e furioso que você pode sentir vibrar em suas entranhas.
+			
+			-
+		
+			Com absolutamente nada no corpo, exceto algumas pedras que você pode encontrar na clareira, você consegue irritar a feroz mantícora a ponto de ela decidir te atacar em vez de outros alvos. Ou talvez ela simplesmente pense que vai caçar a presa menor e mais fácil antes de voltar para a “refeição principal”.
+			
+			De qualquer forma, ele se solta do “Tio” Tonin e começa a se aproximar de você.
+			
+			Enquanto você se prepara para enfrentar essa criatura na batalha mais desigual da sua vida, você sente o cheiro característico de ozônio no ar e ouve o uivo de dor da manticore.
+			
+			-
+			~set charas = none
+			~set midleft = tonin
+			~call cheevo(save_tonin)
+			
+			Tio Tonin! Você deve ter distraído a quimera por tempo suficiente para que ele pudesse pegar seu rifle de plasma. A quimera se vira e foge, e você corre para o lado do Tio Tonin.
+			
+			"[Name]!", ele exclama. "Não sei por que você está aqui, mas estou feliz em te ver!"
+			
+			-
+			
+			Juntos, vocês conseguem levá-lo de volta aos portões. Ele ficará bem depois de passar a tarde em uma unidade de tratamento, o que é um alívio, mas vocês ficam ainda mais aliviados quando _não_ são punidos por terem escapado!
+			
+			Você não sabe o que ele disse para sua mãe, mas foi um milagre que você não tenha sido punida para sempre.
+			
+			*** Volte para casa.
+				~call goHome()
+		
+		**= lose
+			~set bg = nearby_close
+			~set left = manticore
+			
+			Você ultrapassa a linha de árvores, gritando seu grito de guerra.
+			
+			A mantícora levanta o olhar de sua sessão de aterrorizar Tonin e decide que você também poderia usar um pouco de terror. Ela ruge – um som profundo e furioso que você pode sentir vibrar em suas entranhas.
+			
+			-
+			
+			Não satisfeita com sua refeição, que consistiu em um pai solteiro de meia-idade, a mantícora se afasta do Tio Tonin e vai atrás de você.
+			
+			Você... bem, você está despreparado, para colocar de forma gentil.
+			
+			-
+			~set effect = fadeToBlack
+			~set bg = darkness
+			
+			A única coisa que se pode dizer sobre a mantícora é que ela é uma assassina ineficiente. Enquanto ela rasga sua carne, provocando um medo primitivo e aterrorizante de ser devorado, ela guarda seus órgãos vitais para o final.
+			
+			Essa provavelmente é a única coisa que pode te ajudar.
+			
+			-
+			~set bg = nearby_close
+			~set skill_stress + 30
+			~set status = injured
+			~set var_wounded
+			
+			Você sente o cheiro característico do ozônio no ar, e acima do rugido de dor da quimera, você ouve vozes humanas próximas. Ao tentar abrir os olhos, você vê mais flashes de luz e alguns membros da força de defesa da colônia perseguindo a quimera em direção às árvores.
+			
+			De alguma forma, você ainda está vivo. Você não consegue sentir nada abaixo do umbigo, mas está vivo.
+
+			> dying
+			
+	* Observar impotente.
+		~if var_distract
+		~set skill_stress + 10
+		
+		Você se esconde atrás de uma árvore e testemunha, com pesar, o fim da vida do seu tio Tonin.
+		
+		Ele uiva e chora como... bem, como um homem morrendo. É um som horrível.
+		
+		Quando você pensa que a mantícora o deixará em paz, você ouve vozes humanas gritando – e então, o som característico de um rifle de plasma. O ar crepita com ozônio, e com um rugido gutural, a mantícora salta para longe, em direção às árvores do outro lado da clareira.
+		
+		> dying
+		
+	* Peça ajuda!
+		~set bg = nearby
+	
+		Você se vira e foge, abrindo caminho pela vegetação densa até o último lugar onde viu o grupo da Expedições.
+		
+		Quando você retornar com a assistente de topógrafo Utopia e outras pessoas, o tio Tonin estará dando seus últimos suspiros e a quimera terá desaparecido.
+		
+		É tarde demais.
+		
+		> dying
+		
+	* Vá embora e finja que não viu nada.
+		~if !var_distract
+		~set bg = nearby
+		~set card = toninDeath
+	
+		Você saiu escondido e pode se meter em muitos problemas. A atitude infantil, mas inteligente, seria fugir.
+		
+		-
+		
+		A negação é uma coisa poderosa. Quando você volta a entrar sorrateiramente pelos muros, você consegue convencer a si mesmo de que _não_ aconteceu, ou, pelo menos, de que você não poderia ter estado lá para testemunhar.
+		
+		// hear about tonin dying with everybody else as if this event never happened
+
+	*= dying
+		~set skill_stress + 20
+		~set mem_dead_tonin = Killed by xenofauna while exploring, when you were 11.
+		~set mem_chiefSurveyor = utopia
+		~call charafact(utopia, more)
+		~set hog_dead_tonin
+		~set mem_watchedToninDie
+		~set bg = nearby_close
+		~set charas = none
+		
+		Os potenciais socorristas se dispersam, examinando a linha de árvores em busca de sinais de que a criatura possa estar voltando para terminar o que começou.
+		
+		[if var_wounded]
+			Você se arrasta, apoiado nos cotovelos, em direção ao Tio Tonin. Ele está gravemente ferido; você gostaria de aplicar pressão, mas não há mais nada _para_ aplicar pressão. É terrivelmente horrível de se ver e de _sentir o cheiro_, e isso ficará gravado em sua memória para sempre, como uma granada de impacto, deixando você tonto.
+		[else]
+			Você corre até o Tio Tonin e ajoelha-se ao lado dele. Ele está terrivelmente ferido; você tentaria estancar o sangramento, mas não há mais nada _para_ pressionar. É horrivelmente chocante de se ver e de _sentir o cheiro_, e isso ficará gravado em sua memória para sempre, como uma granada de efeito, deixando você tonto.
+		[end]
+		
+		-
+		
+		Ele se estende em sua direção de forma desajeitada, com os olhos vidrados e sem foco. "Tammy?", ele murmura. "Tammy? Tu... tammy...?"
+		
+		** "Estou aqui, pai."
+		
+			O homem está morrendo. O mínimo que você pode fazer é fingir ser a filha dele.
+		
+			Você segura a mão dele, coberta de sangue, em ambas as suas mãos e fala suavemente com ele enquanto ele ofega de dor. É fácil fingir ser a Tammy... vocês duas cresceram sob o olhar atento dele na creche. Você conta histórias doces sobre a infância de vocês até que a expressão de dor e medo no rosto dele se transforma em uma expressão de profunda e eterna paz.
+			
+			>! dyingContinue
+		
+		** "A Tammy morreu, tio."
+			~if mem_dead_tammy
+			
+			Parece que o tio Tonin não está ouvindo você.
+			
+			"Tammy... Tammy...", ele continua murmurando, articulando as palavras quando sua voz falha. Eventualmente, após um longo e silencioso suspiro, sua expressão de dor e medo dá lugar a uma expressão de profunda e eterna paz. O tio Tonin segue sua filha para o grande desconhecido.
+			
+			>! dyingContinue
+		
+		** "Você verá a Tammy em breve."
+			
+			[if mem_dead_tammy]
+				A única coisa que conforta é a esperança de que, se houver algo após esta vida, eles se encontrarão novamente.
+				
+				"Tammy... Tammy...", ele continua murmurando, articulando as palavras quando sua voz falha. Eventualmente, após um longo e silencioso suspiro, sua expressão de dor e medo dá lugar a uma expressão de profunda e eterna paz, enquanto ele segue sua filha para o grande desconhecido.
+			[else]
+				É uma mentira, mas você não sabe o que mais dizer. O homem está morrendo.
+				
+				"Tammy... Tammy...", ele continua murmurando, articulando as palavras quando sua voz falha. Eventualmente, após um longo e silencioso suspiro, sua expressão de dor e medo dá lugar a uma expressão de profunda e eterna paz.
+			[end]
+			
+			>! dyingContinue
+			
+	*= dyingContinue
+		
+		[if var_wounded]
+			Os outros adultos chamam por assistência médica. Você é colocado no compartimento traseiro de um veículo Expeditions e levado diretamente para a enfermaria.
+		[else]
+			Os outros adultos se aproximam e te afastam do corpo, colocando você em um veículo da Expeditions. Ninguém questiona o motivo de você estar ali; eles estão apenas aliviados por você ainda estar vivo.
+		[end]
+		
+		-
+		
+		~setif var_wounded ? bg = medbay : bg = expeditionsReturn
+		~set card = toninDeath
+		
+		[if var_wounded]
+			Você passa semanas em uma cama de recuperação enquanto o aparelho lentamente reconstrói seu corpo. Suas feridas vão cicatrizar, mas o Tio Tonin se foi.
+		[else]
+			Mesmo que o tio Tonin tenha falecido.
+		[end]
+		
+		** Volte para casa.
+			~call goHome()
+			
+			
+=== sneakStartDysBoss ==============================================
+	~if job = sneak // age 10-11
+	~if mapspot = high_boss
+	
+	~set bg = nearby_close
+	~set sprite = dys
+	~set left = dys
+	
+	Você avista Dys sentado em uma clareira, mas ele te vê primeiro. Em vez de se esconder como de costume, ele permanece imóvel enquanto você se aproxima, como se fosse completamente natural que ele estivesse sentado no meio da selva, tão longe das muralhas da colônia.
+	
+	-
+	
+	Agora que você parou para pensar, você está um pouco feliz em vê-lo. Você está _tão_ longe que não consegue mais ver as paredes, e é muito estranho aqui... e já está ficando tarde.
+	
+	Dys fixa o olhar em você enquanto você se aproxima. "Olá, [Name]", é tudo o que ele diz.
+		
+	* "Sua irmã está preocupada com você."
+		~if mem_quest_dysSneak = start
+		~set left = dys_happy
+		
+		Ele revira os olhos e resmunga. "Divagação?" ele responde, incrédulo. " Duvido. Ela só se preocupa com os estudos dela. Ela _realmente_ não se importa."
+		
+		> continue
+	
+	* "Olá, Dys!"
+		~set left = dys_happy
+	
+		Parece que ele está de bom humor... algo que se vê muito raramente.
+	
+		[if mem_chiefSurveyor == tonin]
+			"Você viu a Utopia por aí?", pergunta Dys. "O chefe de topografia, Tonin, é fácil de evitar, mas a Utopia tem, tipo, uma visão de raio-x ou algo assim. Ela certamente vai te pegar se você chegar muito perto. Ela me pegou uma vez e eu me meti em _muita_ encrenca."
+		[else]
+			"Você viu a Chefe de Levantamento, Utopia, por lá?" pergunta Dys. "Ela tem... tipo, olhos com visão de raio-X, ou algo assim. Ela certamente vai te pegar se você chegar muito perto. Ela me pegou uma vez e eu me meti em _muita_ encrenca."
+		[end]
+		
+		> continue
+	
+	* "Por que você está aqui?"
+		~set left = dys_happy
+	
+		"Eu simplesmente... gosto muito de estar aqui", ele explica, hesitante. "É... é tranquilo. Ninguém tenta conversar comigo."
+		
+		Ele lhe lança um olhar lateral. "Bem, não são tantas pessoas", ele acrescenta.
+		
+		> continue
+	
+	* "Eu vou contar para alguém!"
+		~set left = dys_happy
+	
+		"Isso é ridículo", diz Dys. "Você também vai se meter em problemas."
+		
+		Você se vira para começar a andar de volta. "Espere! Por favor, não conte!" ele implora. "Eu não quero ter problemas novamente. Eu gosto de estar aqui."
+		
+		> continue
+		
+	*= continue
+		~set left = dys
+		
+		// can tell tangent you know he sneaks out now
+		~setif mem_quest_dysSneak != canceled ? mem_quest_dysSneak = done
+	
+		"Que tal eu te mostrar algo interessante? E vamos manter isso em segredo, combinado?"
+		
+		Ele se levanta e caminha um pouco em direção às árvores. Você o segue.
+		
+		-
+		~set bg = nearby
+		
+		A poucos minutos de distância, o terreno desce abruptamente e uma grande formação rochosa se projeta sobre a face de um penhasco. Dys caminha direto até a beira, sem diminuir o ritmo. É uma distância enorme até o chão.
+		
+		"Vamos!" ele diz.
+		
+		** Tente ser corajoso(a).
+			~call battle(bravery_10)
+			
+			***= win
+				~set skill_stress - 30
+				~set skill_perception++
+				~set card = beautifulVista
+				~set love_dys++
+				
+				~set bg = nearby
+				~set left = dys
+				
+				Você, com coragem, pisa na rocha e caminha até a borda, acompanhado por Dys. Vocês dois se sentam, com os pés pendurados no precipício, e contemplam a vista espetacular.
+				
+				É incrível. Você tira uma foto com seu dispositivo holográfico, mas não vai compartilhá-la na internet. Este é o seu segredo. O seu e o da Dys.
+				
+				> snippet_doneboss
+				
+			***= lose
+				~set love_dys++
+				~set skill_bravery++
+				
+				~set bg = nearby
+				~set left = dys
+				
+				Dys percebe que você parou no meio do caminho, quase na beira do precipício, como se tivesse esbarrado em uma barreira invisível, então ele volta até você.
+				
+				"Ah, sim," ele diz, como se estivesse se lembrando. "As pessoas têm medo de altura. Se você continuar tentando... acho que fica mais fácil."
+				
+				Você se levanta e admira a pequena vista que consegue ver dali. Você sente alívio quando consegue recuar para a segurança das árvores.
+				
+				> snippet_doneboss
+		
+		** Desaparecer.
+		
+			Você... você não pode fazer isso. Nem mesmo pode tentar. E se a rocha se soltar e você cair, encontrando uma morte prematura? Sim, o Dys está em cima, mas será que ela suportaria o peso de vocês dois? Só de pensar nisso, você sente um enjoo.
+			
+			Dys encolhe os ombros. "Tudo bem! Nos vemos em casa", ele grita, e se vira para admirar o que você imagina ser uma vista espetacular.
+		
+			> snippet_doneboss
+
+			
+	
+/******************************************************************************* }*/
+/** Explore Nearby or Sneak - Bottleneck ***********************************************/
+/******************************************************************************* {*/
+	
+	
+=== nearbyLittleThings ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = bottleneck
+	~if repeat
+	~if age <= 14
+	
+	~set sprite = dirt
+	~set skill_animals++
+	~set bg = nearby_close
+	
+	Este planeta está _cheio_ de todo tipo de insetos: pequenos vermes, besouros saltadores, criaturas brilhantes e coisas parecidas com lesmas! Oh, meu!
+	
+	Você se abaixa na grama alta e explora um metro quadrado com muitos detalhes. Há tantas coisas para ver! Você nem sabe o que _são_ essas coisas... elas podem nem sequer ter nomes ainda!
+	
+	* Toque em um!
+		~set skill_bravery++
+		
+		Que nojo! Você tocou nisso!
+		
+	* Apenas observe.
+		~set skill_perception++
+		
+		Você observa, com olhos arregalados, as maravilhas do mundo natural.
+		
+	
+=== nearbyHopeyesCute ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = bottleneck
+	~if repeat
+	~if age <= 14
+	
+	~set sprite = hopeye
+	~set mem_xeno_hopeye++
+	~set bg = nearby_close
+	~set left = hopeye
+	
+	[if mem_xeno_hopeye == 1]
+		Você avista um grupo de pequenas criaturas brincando em um campo. Elas têm dois olhos grandes, como os de um sapo, e dois olhos normais, além de caudas longas e bifurcadas, e uma pata forte, provavelmente usada para saltar...
+		
+		...devem ser os “hopeyes”! Você já ouviu as pessoas falarem sobre eles.
+	[else]
+		Você avista um grupo de “hopeyes” brincando em uma clareira.
+	[end]
+	
+	Eles permitem que você se aproxime bastante para observar como eles conversam e se esfregam as narinas. Eles são todos amigos, assim como as pessoas! Mas eles pulam para longe se você se aproximar _demais_.
+	
+	* Percorra o território deles.
+		~call battle(animals_10)
+		
+		**= win
+			~set skill_animals++
+			
+			As gazelas estão inicialmente desconfiadas, mas você se abaixa e imita seus pequenos e adoráveis sons. Você se aproxima delas, e, surpreendentemente... elas não fogem!
+			
+			Você brinca com os “hopeyes” por alguns minutos antes de seguir em frente. Que bichinhos fofos!
+			
+		**= lose
+			~set skill_animals++
+			~set skill_stress + 10
+	
+			O comportamento imprevisível deles causa ansiedade, e você não quer se aproximar demais para correr o risco de ser atacado. Você se afasta rapidamente de seu território.
+	
+	* Volte.
+		// close the event quickly with no text
+		~call keep
+
+	
+=== nearbyHopeyeStrange ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = hopeye
+	~set mem_xeno_hopeye++
+	
+	~set bg = nearby_close
+	~set left = hopeye
+	
+	[if mem_xeno_hopeye == 1]
+		O seu caminho está bloqueado por uma criatura estranha e pequena, com uma perna e quatro olhos grandes, dois dos quais piscam para os lados, no topo da cabeça, como os olhos de um sapo.
+		
+		Ah, deve ser um “hopeye”! Você já ouviu as pessoas falarem sobre eles, mas nunca viu um de perto.
+		
+	[else]
+		Este “hopeye” está agindo de forma muito estranha! Ele não está permitindo que você passe!
+		
+	[end]
+	
+	[if random]
+		Ele continua batendo o pé no chão, fazendo um barulho muito alto.
+	[else]
+		Ele está correndo em círculos, mas para se você der um passo à frente, e então ele sibila para você. Você não sabia que os hopeyes podiam sibilar!
+	[else]
+		Quando você tenta passar por perto, ele morde dolorosamente seus calcanhares! Mas quando você se afasta, ele simplesmente para e fica te encarando.
+	[else]
+		De repente, ele começa a se contorcer como se estivesse com algum problema, mesmo que estivesse tudo bem com ele um segundo antes. Ele continua parando para olhar para você e depois volta a se contorcer.
+	[end]
+	
+	* Qual é o problema?
+		~call battle(animals_10)
+		
+		**= win
+			~set skill_animals++
+			~set skill_perception++
+			
+			Você para de tentar ultrapassá-lo e simplesmente _ouve_...
+			
+			...ah! Você consegue ouvir pequenos ruídos agudos vindo de perto... provavelmente é um aviso para que você se afaste do ninho!
+			
+			Você se aproxima cuidadosamente do ninho, falando em tom suave. O pequeno pássaro, que age como guardião, piia avisos, mas eventualmente permite que você passe.
+			
+	* Supere isso.
+		= lose
+		~set skill_stress + 20
+		~set skill_animals++
+		~set bg = nearby
+		
+		A pequena criatura “hopeye” bate freneticamente o pé no chão, e de repente, sete outras “hopeyes” aparecem ao seu redor. Elas chutam suas canelas e causam hematomas profundos.
+		
+		Você corre por perto deles, gritando: “_O que eu fiz, afinal?_”
+		
+		Você está machucado, mas pelo menos agora está do outro lado. Aquelas pequenas criaturas não vão te perseguir mais.
+	
+	* Encontre outra maneira de contornar isso.
+		// close the event quickly with no text
+		~call keep
+
+			
+=== nearbyHopeyeAggro ==============================================
+	~if job = sneak || job == exploreNearby
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = hopeye
+	
+	~set mem_xeno_hopeye++
+	~set bg = nearby_close
+	~set left = hopeye
+	
+	[if first]
+		Os coelhos-da-esperança são geralmente criaturas dóceis e pequenas, que nem chegam à altura dos joelhos. Eles se alimentam de grama e fogem saltando quando você se aproxima. No entanto, algo parece ter perturbado este grupo. É possível vê-los brigando entre si, aproximando-se, rolando de costas e chutando com suas grandes patas, impulsionando uns aos outros a distâncias de até dois metros.
+		
+		É um comportamento estranho, então você fica sentado e observa, até que de repente percebe que está cercado... eles pararam de brigar entre si e estão todos olhando para você.
+		
+		Eles atacam!
+	[else]
+		Os Hopeyes podem ser perigosos em grande número, como você já deve ter aprendido. Mas também são pequenos e podem se esconder na vegetação rasteira. Você nem percebe que eles o cercaram até que todos o ataquem de uma vez, vindo de todas as direções.
+	[end]
+	
+	* Defenda-se!
+		~call battle(toughness_10)
+		
+		**= win
+			~set skill_toughness++
+			~set skill_animals++
+			
+			Essas criaturinhas fofas podem te dar um chute, mas você pode revidar! Você as faz correr de volta para importunar criaturas menores do que você.
+		
+		**= lose
+			~set skill_stress + 30
+			~set skill_animals++
+			
+			Você se sente sobrecarregado e recebe uma boa “surra” daquelas criaturinhas ferozes, mas ainda assim adoráveis.
+			
+			-
+			
+			De repente, você ouve um barulho alto e repetitivo vindo de perto, como se alguém estivesse batendo ritmicamente no chão.
+			
+			Todos os “hopeyes” erguem suas enormes orelhas em sinal de medo e começam a bater os próprios pés no chão, acompanhando o ritmo. Em seguida, todos desaparecem na selva.
+			
+			-
+			
+			~set charas = none
+			~setif mem_met_sym && !mem_dead_sym ? left = sym : left = stranger_silhouette
+			~set mem_symSaved++
+			~setif mem_symSaved == 1 ? card = stranger
+			~setif mem_symSaved == 2 ? card = stranger2
+			~setif mem_symSaved >= 3 ? card = stranger3
+			
+			Você está machucado por todo o corpo, mas nada está quebrado.
+			
+			[if mem_met_sym && !mem_dead_sym]
+				Uma criatura surge entre as árvores e ajuda você a se levantar.
+				
+				"É fácil assustá-los", ele diz, com um sorriso condescendente. Ele pisa no chão, produzindo o mesmo som de antes. "Eles emitem um chamado de alerta específico. Se você conseguir imitá-lo perfeitamente, eles vão pensar que você é outro exemplar da mesma espécie, alertando sobre a presença de um predador por perto."
+				
+				Boa pegadinha.
+			[else]
+				Ao se levantar com cuidado, você jura ter visto uma figura sombria se esgueirando de volta para a selva.
+			[end]
+		
+		
+=== nearbyFarmPlowing ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = dirt
+	~set bg = nearby
+	
+	Engenheiros da Geoponics instalaram um canteiro de obras neste local, utilizando um arado robótico para preparar o solo para o cultivo.
+	
+	[if job = sneak]
+		Você não quer que eles te vejam! Eles certamente vão te mandar para casa!
+	[end]
+	
+	* Observe com mais atenção.
+		~if once_today
+		~if job != sneak
+		~set skill_biology++
+		
+		Você se aproxima dos agricultores, acenando com a mão, e observa com mais atenção o que eles estão fazendo. Eles perguntam se você gostaria de ajudar.
+		
+		** "Com certeza!"
+			~call battle(toughness_10, winHelp, loseHelp)
+			
+			***= winHelp
+				~set skill_biology++
+				
+				Você se sente revigorado e aprende um pouco mais sobre agricultura!
+			
+			***= loseHelp
+				~set skill_biology++
+				~set skill_stress + 10
+				
+				Uau... o trabalho na fazenda é _extremamente cansativo_! Ou, pelo menos, o trabalho que eles pedem _para você_ fazer. No final, você acaba aprendendo um pouco mais sobre a vida no campo.
+		
+		** "Não, obrigado(a)..."
+			// end and clear the event as normal, walk away with one free bio
+	
+	* Observe com mais atenção.
+		~if once_today
+		~if job = sneak
+		~set skill_biology++
+		
+		Você se aproxima sorrateiramente e tenta descobrir mais sobre essa operação. O arado robótico está fazendo tanto barulho que você se sente à vontade para se aproximar... provavelmente mais do que deveria.
+		
+		Um dos agricultores começa a se aproximar de você...
+		
+		** Torne-se invisível, rapidamente!
+			~call battle(perception_13)
+	
+	* Passe sorrateiramente por eles.
+		~if job = sneak
+		~call battle(perception_10)
+		
+		**= win
+			~set skill_perception++
+			
+			Você se esconde sob as árvores, na borda da área de operação. O barulho alto do arado robótico abafa qualquer som que você possa ter feito.
+			
+		**= lose
+			// will still be here next time you sneak
+			~call keep
+			
+			Você deve permanecer próximo às árvores que delimitam a área de operação.
+			
+			De repente, ouve-se um _estrondo_ alto – a árvore atrás da qual você está escondido tomba! Um lenhador, surpreso, olha para você com os olhos arregalados e, em seguida, grita para os outros.
+			
+			Você foi pego!
+			
+			-
+			~set bg = expeditionsReturn
+			~set left = mom_angry
+			~set status = grounded
+			
+			E suspensa das atividades por um tempo... Você vai ouvir sobre isso por _semanas_ da sua mãe.
+			
+			*** Seja arrastado para casa
+				~call goHome()
+			
+	* Siga por outro caminho.
+		~call keep
+		// close the event quickly with no text
+
+	
+=== nearbyDirtSeasonal ==============================================
+	// these jobs can't be done in glow season
+	~if job = sneak || job = exploreNearby
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = dirt
+	~set bg = nearby
+	
+	[if season = quiet]
+		O caminho, quase imperceptível, afunda-se sob seus pés, envolvendo-o até a altura da cintura em uma grande camada de neve fresca. Você perde uma bota ao se debater na neve e precisa dedicar algum tempo para desenterrá-la.
+		
+	[else if season = pollen]
+		As plantas crescem rapidamente durante a época da polinização. Elas bloquearam o caminho aqui, e não é fácil encontrar uma passagem.
+		
+	[else if season = dust]
+		O caminho aqui está completamente tomado por um redemoinho de poeira! Ele gira e se agita, sem dar sinais de que vai se dissipar.
+		
+	[else if season = wet]
+		A área está lamacenta por causa de toda a chuva recente. É _realmente_ lamacenta. Se você for mais longe, provavelmente será engolido por uma poça horrível de lama roxa.
+		
+	[end]
+	
+	* Analise-o cuidadosamente.
+		~if season = quiet
+		~call battle(perception_10)
+	
+	* Avance entre as plantas.
+		~if season = pollen
+		~call battle(perception_10)
+	
+	* Caminhe na poeira.
+		~if season = dust
+		~call battle(perception_10)
+	
+	* Tente percorrê-lo a pé.
+		~if season = wet
+		~call battle(perception_10)
+	
+	* Dê uma volta.
+		~call keep
+			
+	*= win
+		~set skill_perception++
+		~setif season = quiet ? card = snow
+		~setif season = pollen ? card = lost
+		~setif season = dust ? card = hotSun
+		~setif season = wet ? card = stuckMud
+		
+		[if season = quiet]
+			Você avança cavando na neve estranha, levantando a cabeça a cada certo intervalo para verificar para onde está indo.
+			
+			Algumas criaturas engraçadas aparecem na neve para dizer olá. Elas se parecem com piolhos-de-cobra e têm aproximadamente o tamanho da unha do polegar. Parece que elas estão comendo a neve, e não você, então é melhor deixá-las em paz.
+			
+			De vez em quando, eles se enfrentam e emitem uma pequena explosão de chamas. Não se pode saber se é uma tática de intimidação ou uma demonstração de acasalamento. Você _ouviu_ dizer que a neve era inflamável... hum. Que interessante.
+			
+		[else if season = pollen]
+			Você encontra um galho adequado e, com golpes secos, abre caminho pela vegetação densa. É isso aí, natureza!
+		
+		[else if season = dust]
+			Você fecha os olhos com força para se proteger da poeira que levanta e, de alguma forma, consegue caminhar em linha reta por entre ela.
+			
+			Depois de atravessar a área e dar meia volta, a tempestade de poeira diminui. Você se pergunta se o simples ato de caminhar por ela a fez se dissipar.
+			
+		[else if season = wet]
+			Você salta de um ponto seco para outro. Incrivelmente, você não cai na água!
+			
+		[end]
+		
+	*= lose
+		// have to try again, no reward
+		~call keep
+		~set skill_stress + 5
+		
+		[if season = quiet]
+			Você cava um túnel na neve estranha, mas é um trabalho exaustivo. Acaba indo na direção errada, e é simplesmente um esforço muito grande para cavar de volta _todo_ o caminho.
+		
+		[else if season = pollen]
+			Você se perde na vegetação densa e segue no caminho errado. Você está _muito_ longe da trilha, e não parece haver nenhuma saída.
+		
+		[else if season = dust]
+			Você fecha os olhos e coloca as mãos na frente, caminhando em linha reta pelo meio do tornado. Você esbarra em uma pedra e bate a canela. Quando você consegue abrir os olhos novamente, percebe que está exatamente no mesmo lugar de onde começou.
+		
+		[else if season = wet]
+			Você escorrega e cai na lama, que gruda desconfortavelmente na sua camisa. Você se levanta e volta para o ponto de partida.
+		
+		[end]
+	
+
+	
+=== nearbyFogSeasonal ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = fog
+	~set bg = nearby_close
+	
+	Você está cuidando dos seus próprios assuntos quando...
+	
+	* Você se depara com...
+		~if season = pollen
+		
+		Este vale, com seu relevo baixo, acumulou uma grande quantidade desse pólen espesso. Você tosse e tenta se abrir caminho, mas é pólen em todos os lugares.
+		
+		Os topógrafos recebem capacetes de boa qualidade, com máscaras integradas, mas o seu é apenas um modelo barato. Pelo menos, a quantidade de pólen não é _tão_ alta por aqui.
+	
+		** Tente encontrar uma solução.
+			~call battle(perception_10)
+	
+		** Voltar.
+			~call keep
+	
+	* Você se depara com...
+		~if season = dust
+			
+		Está tão quente! Os dois sóis estão castigando você. O chão está rachado e seco, e você também está sentindo o calor.
+		
+		À frente, há um trecho longo e sem árvores, apenas o calor implacável do sol que queima o chão.
+		
+		** Encontre um riacho para beber.
+			~if skill_perception >= 40
+			
+			~set skill_stress + 10
+			~set skill_animals++
+			
+			Você forma uma concha com a mão e bebe água do riacho...
+			
+			...Eca! Tem um gosto metálico horrível! E é tão ácido que parece que está queimando a boca! O que há de errado com este planeta idiota?!
+			
+			Alguns besouros próximos, com carapaças que brilham como manchas de óleo na água, estão bebendo ali perto. Parece que eles acham tudo isso perfeitamente normal! ... então, um deles solta um pequeno jato de fogo.
+			
+			Ah.
+			
+			>>>
+		
+		** Procure um caminho mais tranquilo e discreto por ali.
+			~call battle(perception_10)
+		
+		** Voltar.
+			~call keep
+		
+	* Você se depara com...
+		~if season = quiet || season = wet
+		
+		Há algo aqui... algo invisível que faz os pelos dos seus braços se arrepiarem. Como uma aura elétrica.
+
+		Conforme você avança, começa a sentir como se algo estivesse mordiscando seus tornozelos... mas quando você olha para baixo, não há nada. Você recua – a sensação desaparece. Você se move para frente – oh! Está pior! A sensação é como pequenas picadas elétricas, e está se tornando mais intensa.
+		
+		Algum tipo de minúsculo inseto? Um campo elétrico de alguma forma? Está causando dor... mas talvez você consiga encontrar uma maneira de evitar isso e atravessar essa área.
+		
+		** Perceba isso.
+			~call battle(perception_10)
+	
+		** Voltar.
+			~call keep
+			
+	*= win
+		~set skill_stress + 5
+		~set skill_perception++
+		
+		[if season = pollen]
+			Que coisa... esse pólen faz a pele coçar! Mas fica tudo mais suportável quando você encontra um caminho para um lugar mais alto e consegue escapar do pior.
+			
+		[else if season = dust]
+			Você gasta algum tempo contornando o caminho, buscando abrigo sob algumas árvores. Ainda está muito quente na sombra, mas não tanto quanto antes.
+		
+		[else]
+			Através de tentativas e erros, e com um pouco de intuição, você encontra um caminho... para o que quer que seja.
+			
+			Os choques parecem ser mais fortes perto de algumas palmeiras de crescimento baixo e com formato fractal. É possível ouvir um zumbido vindo das palmeiras, e parece ser algum tipo de campo elétrico natural. Talvez seja para afastar animais, como você.
+			
+		[end]
+		
+	*= lose
+		~set skill_stress + 5
+		~call keep
+		
+		Você desiste e volta correndo para um lugar seguro.
+	
+	
+=== nearbyPond ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = pond
+	~set bg = nearby_close
+	
+	[if random]
+		Um lago próximo transbordou e inundou a trilha neste local. A trilha continua do outro lado.
+		
+	[elseif season != dust]
+		Um riacho corta o caminho neste ponto. Normalmente, existem pedras para atravessar, mas o nível da água está muito alto para uma travessia segura.
+	
+	[end]
+	
+	* Pule corajosamente por cima!
+		~call battle(bravery_10)
+		
+		**= win
+			~set skill_stress + 5
+			~set skill_bravery++
+			
+			Você entra corajosamente e se molha!
+			
+			Você se arrasta em direção à outra margem, encharcado, mas vitorioso.
+		
+		**= lose
+			~set skill_stress + 5
+			~call keep
+			
+			Muito assustador! Você decide procurar outro caminho para contornar a área.
+	
+	* Volte.
+		~call keep
+		
+		// close the event quickly with no text
+	
+	
+=== nearbyScary ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = creature
+	~set bg = nearby_close
+	
+	// whichever is chosen here (option 1, 2, or 3) will be the same one chosen below
+	[if random]
+		Você para abruptamente, ouvindo um som aterrorizante!
+		
+		Você se esforça para ouvir... será que são mantícoras rugindo ao longe? Ou algo ainda _mais_ perigoso...?
+	[else]
+		Você para abruptamente, ouvindo um som sinistro!
+		
+		_Shu-shu-shu..._ O som fica cada vez mais alto à medida que você avança. Você não consegue _ver_ nada que esteja produzindo o barulho, mas parece que ele vem de todos os lados.
+	[else]
+		Você está caminhando pela trilha quando, de repente... tudo fica em silêncio.
+		
+		A natureza selvagem _nunca_ é silenciosa. Sempre há ruídos de insetos, o canto de répteis... até mesmo o _som do vento nas árvores_ ficou completamente em silêncio.
+		
+		Há algo de estranho e artificial neste lugar.
+	[end]
+	
+	* Continue com coragem.
+		~call battle(bravery_10)
+		
+		**= win
+			~set skill_bravery++
+					
+			[if random]
+				Você não desiste, embora seja preciso muita energia para continuar avançando em direção ao barulho, que você ouve repetidamente, ficando cada vez mais alto!
+				
+				... não é uma quimera. É uma criatura pequena e fofa, toda inchada pelo esforço de rugir, e sua voz é amplificada por um tronco oco. No entanto, o som é _exatamente_ como o de uma quimera. Que característica de sobrevivência estranha! Provavelmente intimida muitos predadores.
+				
+			[else]
+				...sim, são apenas grilos de outro planeta. Ufa!
+				
+				Eles são tão pequenos, mas existem milhões deles. Parecem pequenas lâminas de grama e esfregam seus lados em tudo para produzir aquele barulho de “_shu-shu-shu-shu_”. Você dobra as bainhas da calça para dentro das botas e continua seu caminho.
+				
+			[else]
+				Você caminha pela área tranquila, e então o barulho começa novamente.
+				
+				O mistério terá que permanecer sem solução. Que coisa assustadora!
+				
+			[end]
+		
+		**= lose
+			~set skill_stress + 5
+			~call keep
+			
+			Muito assustador! Você recua.
+	
+	* Volte e fuja!
+		// close the event quickly with no text
+		~call keep
+	
+		
+=== nearbyBlobgrass ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = plant
+	~set bg = nearby_close
+	
+	Enquanto você caminha, sua mente divaga, e de repente você se depara com um campo de uma grama gelatinosa. Totalmente transparente, as folhas pegajosas são difíceis de ver, mas ainda mais difíceis de ignorar, especialmente quando começam a grudar nas suas botas e a te retardar.
+	
+	É como caminhar em lama densa. Você decide, teimosamente, continuar avançando, prestando muita atenção aos sinais visíveis desse campo de gramíneas – e não há muitos, apenas a _ausência_ de outras plantas.
+	
+	* Procure um caminho por entre ele.
+		~call battle(perception_10)
+		
+		**= win
+			~set skill_perception++
+			~set skill_stress + 5
+			
+			Lá está... você pode pular daquela pedra, até aquele tronco caído, e depois escalar por cima daqueles equipamentos de topografia antigos...
+			
+			Você consegue superar aquela massa vegetal maligna!
+			
+			Você gasta muito tempo com isso, e exige um certo equilíbrio, o que pode ser cansativo!
+		
+		**= lose
+			~set skill_stress + 5
+			~call keep
+			
+			Você só fica mais preso na grama! É impossível!
+			
+			Pelo menos, você pode refazer seus passos _para sair_ da grama pegajosa. Você recua.
+	
+	* Volte.
+		~call keep
+		
+		// close the event quickly with no text
+	
+	
+=== nearbySymWarn ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = bottleneck
+	 ~if !mem_dead_sym
+	~if repeat
+	
+	~set sprite = silhouette
+	~set bg = nearby_close
+	
+	Ao chegar em uma curva na trilha, um movimento chama sua atenção no canto do olho. Parece que há algo no topo de uma árvore próxima, coberta por um cogumelo.
+	
+	Você não consegue identificar exatamente o que é, mas...
+	
+	...será que é uma pessoa?
+	
+	-
+	~setif mem_met_sym ? left = sym : left = stranger_silhouette
+	~setif story_nearbySymWarn == 0 ? charas = none
+	
+	[if story_nearbySymWarn == 0]
+		// already once today, but you turned back and now you're here again
+		Não, não, você acha que ele se foi agora.
+		
+		Você se lembra do aviso, no entanto... você tem certeza de que deveria seguir por este caminho?
+	
+	[else if mem_met_sym]
+		O simpático personagem espreita por cima da borda do cogumelo, com um sorriso travesso, como o Gato de Cheshire.
+		
+		"Eu não seguiria por esse caminho, se fosse você", ele advertiu, com um tom de zombaria.
+		
+	[else if !mem_newship]
+		Alguém está espiando pela borda do cogumelo que está acima de você. Você não consegue ver bem os olhos dessa pessoa, mas percebe um cabelo longo e escuro, e um sorriso enorme e provocador.
+	
+		"Eu não seguiria por esse caminho, se fosse você", eles alertam, de forma divertida. Eles têm um sotaque marcante e melodioso que você não consegue identificar.
+		
+		Um estranho? Isso é impossível – vocês são as únicas pessoas por milhares de anos-luz! E o que ele está fazendo aqui? Você sente um arrepio percorrer sua espinha.
+		
+	[else]
+		Alguém está espiando pela borda do cogumelo que está acima de você. Você não consegue ver bem os olhos dessa pessoa, mas percebe um cabelo longo e escuro, e um sorriso enorme e provocador.
+	
+		"Eu não seguiria por esse caminho, se fosse você", ele adverte, com um tom brincalhão. Ele é um estranho, um recém-chegado do Heliopause, talvez? É _possível_ que você ainda não tenha conhecido todas as pessoas...
+	[end]
+	
+	* Ignore-o e siga em frente rapidamente.
+		= slapFirst
+		~if !mem_slapgrass
+		~set mem_slapgrass
+		~set charas = none
+		
+		[if mem_met_sym]
+			Que idiota, o Sym! Ele acha que sabe tudo sobre este planeta. Você não precisa do conselho dele, _nem_ das provocações dele.
+		[else if !mem_newship]
+			Não, não, não. Você conheceu _todas_ as pessoas no Stratospheric. Devia ser algum tipo de... animal, que se parece com uma pessoa. E que soa como uma pessoa.
+			
+			Talvez seja o Dys que esteja manipulando sua voz. Ou talvez você esteja tendo alucinações.
+		[else]
+			Não importa quem seja essa pessoa estranha, ela te deixa desconfortável. Você precisa sair daqui.
+		[end]
+		
+		-
+		~set skill_stress + 5
+		
+		Você faz a curva e imediatamente se arrepende, pois algo comprido e fino _bate_ contra o seu rosto.
+		
+		Então, mais um _golpe_ nas suas costas, e enquanto você se vira para enfrentar seu atacante, _pum pum,_ dois tapas nas suas canelas fazem você cambalear. Não importa o que está atacando, você não consegue ver!
+		
+		Você cai no chão e cobre a cabeça com os braços, tentando se proteger.
+		
+		-
+		
+		Não acontece nada. Apenas silêncio.
+		
+		Quando você olha para cima, não há nenhum agressor à vista, mas as plantas ao seu redor estão todas achatadas no chão. São plantas longas, de cor roxa, com protuberâncias nas bases.
+		
+		-
+		~set skill_stress + 5
+		
+		Conforme você observa, as folhagens começam lentamente a se endireitar.
+		
+		Você cutuca um deles com cuidado, e ele volta a cair no chão, picando sua mão.
+		
+		Atacado por grama. Que constrangedor. Você decide chamá-la de “grama irritante”.
+		
+	* Ignore-o e siga em frente rapidamente.
+		= slapAgain
+		~if mem_slapgrass
+		
+		Você contorna a curva com cuidado, esperando encontrar mais vegetação rasteira como da última vez. Nada. Você avança com cautela por meio de alguns arbustos densos...
+		
+		-
+		
+		De repente, você ouve o rugido de uma manticore, praticamente ao seu lado!
+		
+		-
+		~set bg = nearby
+		~set skill_stress + 10
+		
+		Seu próximo pensamento é: _como eu vou descer desta árvore?_
+		
+		E logo depois: _como eu fui parar aqui, nessa árvore_?
+		
+		Você está envergonhado, mas pelo menos conseguiu escapar da manticore... se é que ela realmente existia.
+		
+	* "Por que não?"
+		// first time today
+		~if story_nearbySymWarn == 0
+		
+		Você começa a perguntar o porquê, mas ele desaparece novamente, sumindo por trás da borda do cogumelo. Você grita, mas não há resposta. Você nem consegue encontrar uma maneira de chegar até lá. Será que esse cara consegue voar?
+		
+		Ou será que era apenas uma ilusão? Você sente que pode estar vendo coisas...
+	
+		** Ignore o conselho dele e continue.
+			~if !mem_slapgrass
+			> slapFirst
+			
+		** Ignore o conselho dele e continue.
+			~if mem_slapgrass
+			> slapAgain
+			
+		** Encontre outra solução.
+			> leave
+	
+	* Encontre outra solução.
+		= leave
+		
+		~call keep
+		
+	
+=== nearbyRain ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = dirt
+	~set bg = nearby_close
+	
+	[if season = quiet]
+		A neve cintilante tem estado pairando ao seu redor o dia todo, provocando pequenos brilhos onde toca o chão, mas agora ela realmente começou a cair com força. Uma força intensa, como granizo, e não suave, como a neve.
+		
+		Exceto que essa granizo, ao entrar em contato com superfícies sólidas, não apenas se derrete, mas sim “explode”.
+		
+	[else if season = wet]
+		A chuva tem caído em forma de garoa durante todo o dia, mas agora ela realmente começou a engrossar. Gotas grandes e quentes caem sobre seus ombros e deixam pequenas marcas no chão onde tocam.
+		
+		O solo está se transformando rapidamente em lama, e pequenos riachos estão correndo pelo seu caminho.
+		
+	[else]
+		Não há uma única nuvem no céu, mas mesmo assim começou a chover. Não se consegue saber de onde está vindo, ou mesmo se é _água_. Considerando como este planeta está cheio de surpresas, provavelmente é alguma migração de animais ou seiva de árvore transportada pelo ar. Quem sabe?!
+		
+		Você sente um forte desejo de _não_ estar exposto a isso.
+	
+	[end]
+	
+	* Procure um abrigo e espere a situação melhorar.
+		~set skill_stress + 10
+		~set skill_animals++
+		
+		[if season == quiet]
+			Essa chuva de granizo não dá trégua! Você pode passar horas sentado sob uma grande árvore com copas largas, observando a granizo aumentar as já consideráveis camadas de neve.
+			
+			Você ouve um chiado vindo de cima – existe uma família de insetos vivendo nas brânquias deste cogumelo! Eles esfregam suas pernas, produzindo uma pequena e agradável sinfonia de sons. Um deles desce até o seu ombro e, em seguida, volta para cima rapidamente, como se estivesse preso a um fio. _Ziiiiip!_
+		[else]
+			Essa chuva não dá trégua! Você pode passar horas sentado sob uma grande árvore com um dossel em forma de cogumelo, observando pequenos seres cegos, como minhocas, que se movem na lama e nadam nas poças que acabaram de se formar.
+		
+			Quando dois desses vermes se encontram, eles se alinham lado a lado, como se estivessem comparando seus tamanhos. Em seguida, o verme mais curto morde a extremidade da cauda do verme mais longo. Dessa forma, eles gradualmente se unem, formando uma única criatura longa que preenche toda a poça.
+		[end]
+	
+	* Encontre algo que possa servir como um guarda-chuva.
+		~ifd skill_perception >= 20
+		~set skill_perception++
+		
+		Você arranca uma folha grande do caule e a segura acima da sua cabeça. Ela produz um som agradável, como um zumbido suave, enquanto as gotas de água caem sobre ela.
+	
+	* Não há nada de errado com um pouco de neve!
+		~if season = quiet
+		
+		A neve “spark” é, na verdade, surpreendentemente agradável, considerando que é _neve_. Você continua avançando, abaixando a cabeça enquanto o granizo atinge suas costas.
+		
+		-
+		~set skill_stress + 20
+		
+		Você ainda está se sentindo orgulhoso por ter sido tão forte e racional, quando de repente um monte de neve prende seu pé e você torce o tornozelo de forma inadequada.
+	
+		Ai, ai, ai!
+		
+	* Não há nada de errado com um pouco de chuva!
+		~if season != quiet
+		~set skill_toughness++
+		
+		A chuva, na verdade, está bem agradável e morna, e pelo menos você não vai sentir sede.
+		
+		-
+		~set skill_stress + 20
+		
+		Você ainda está se parabenizando por ser tão forte e racional, quando, de repente, escorrega na lama e torce o tornozelo de forma inadequada.
+		
+		Ai, ai, ai!
+		
+	
+=== nearbySymWatch ==============================================
+	~if job = sneak || job == exploreNearby
+	~if mapspot = bottleneck
+	~if !mem_met_sym
+	~if !mem_nearbySymWatch_success
+	~if repeat
+	
+	~set sprite = silhouette
+	~set bg = nearby
+	
+	No topo de uma elevação, a leste, você acha que vê alguém observando você.
+	
+	Eles estão vestidos de preto... será que são os Dys? Mas eles parecem muito altos para serem os Dys.
+	
+	Talvez seja necessário contratar outro especialista em levantamentos.
+	
+	-
+	
+	Você pisca os olhos e a figura desaparece.
+	
+	* Devia ser coisa da minha imaginação.
+		~set skill_bravery++
+		
+		As áreas selvagens daqui são um pouco assustadoras, mas você não sente medo.
+	
+	* Caminhe até lá e procure por pistas.
+		~if !mem_nearbySymWatch_success
+		~set mem_nearbySymWatch_success
+		~set skill_perception++
+		~set skill_stress + 5
+		~set bg = nearby_close
+		
+		Você desce por uma trilha improvisada até o fundo do vale e sobe pelo outro caminho, até o local onde você achava que os havia visto.
+		
+		-
+		~set mem_symSaved++
+		~setif mem_symSaved == 1 ? card = stranger
+		~setif mem_symSaved == 2 ? card = stranger2
+		~setif mem_symSaved >= 3 ? card = stranger3
+		
+		Não havia sinais de um acampamento, nem de nada óbvio, como uma mochila perdida. Não havia nenhum bilhete dizendo “_Estou observando você, assinado: Figura Misteriosa_”.
+		
+		Assustador.
+		
+
+=== nearbyHole ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = dirt
+	~set bg = nearby_close
+	// 50-50 chance of a good or bad outcome, always same on same date
+	~setif random ? var_outcome = good : var_outcome = bad
+	
+	A lama esconde insetos interessantes e outros tesouros... para aqueles que estiverem dispostos a colocar as mãos nos lugares certos. Você está?
+	
+	* Dê uma olhada dentro daquele buraco.
+		~set skill_perception++
+		
+		Hum. Parece escuro.
+		
+		** Observe com mais atenção.
+			~ifd skill_perception >= 20
+		
+			[if var_outcome = good]
+				Você já colocou as mãos em buracos suficientes para saber: este provavelmente é seguro. Não se ouve nenhum barulho vindo de dentro.
+			[else]
+				Você já colocou as mãos em buracos suficientes para saber: este parece... ocupado.
+			[end]
+			
+			>>>
+	
+		** Coloque a mão ali dentro.
+			~if var_outcome = good
+			// food increase only max once ever
+			~if !mem_nearbyHoleFood
+			~set mem_nearbyHoleFood
+			~set skill_kudos + 5
+			~set mem_food++
+			
+			Que legal! Literalmente! O buraco está cheio de bactérias que causam cáries!
+			
+			Essas bolinhas macias, do tamanho da palma da mão, exalam um xarope doce quando você as pressiona. Você enche uma garrafa com esse xarope e depois as solta novamente. Isso certamente merece alguns elogios para a [=mem_anneNick] na cozinha.
+		
+		** Coloque a mão ali dentro.
+			~if var_outcome = good
+			// second+ time no food instead collectible
+			~if mem_nearbyHoleFood
+			~set card = roots
+			
+			Doce... algumas... raízes medicinais?
+			
+			Você arranca um punhado de raízes do buraco. Espero que nenhuma planta estivesse usando essas raízes!
+		
+		** Coloque a mão ali dentro.
+			~if var_outcome = bad
+			
+			Você enfia a mão no buraco e procura por algo...
+			
+			-
+			~set effect = screenShake
+			~set skill_stress + 10
+
+			...ai! Você foi mordido e o buraco atravessou a sua luva inteira!
+			
+			Não importa o que estivesse lá dentro, _não_ parece que está feliz com você.
+		
+		** Pensando melhor, não.
+			// remove it because this is a bottleneck
+			
+	* Deixe como está.
+		// remove it because this is a bottleneck
+	
+	
+=== nearbyDig ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = dirt
+	~set bg = nearby
+	
+	[if season == quiet]
+		Você percebe um monte de neve cintilante com uma forma estranhamente _uniforme_. Será que algo está enterrado por baixo?
+		
+	[else]
+		Você nota um monte de terra com uma forma estranhamente _uniforme_. Será que algo está enterrado ali?
+
+	[end]
+	
+	Poderia ser perigoso, no entanto.
+	
+	* Desenterre-o imediatamente.
+		~set skill_bravery++
+		
+		Você mergulha sem hesitação, cavando com as mãos protegidas por luvas.
+		
+		-
+		
+		[if season == quiet]
+			Acontece que era apenas um monte de neve, nada mais.
+		[else]
+			Acontece que era apenas um monte de terra, nada mais.
+		[end]
+	
+	* Empurre com um pedaço de pau.
+		~set skill_perception++
+		
+		Com cuidado, você quebra um galho e o usa para tocar o monte suspeito, observando atentamente qualquer sinal de movimento.
+		
+		Nada.
+		
+		-
+		
+		[if season == quiet]
+			Você investiga mais a fundo e descobre que, na verdade, é apenas um monte de neve comum, nada mais.
+		[else]
+			Você investiga mais a fundo e descobre que, na verdade, é apenas um monte de terra comum, nada mais.
+		[end]
+
+	* Evite.
+		// walk away and remove the bottleneck
+	
+	
+=== nearbyFloatcowSick ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = bottleneck
+	~if repeat
+	
+	~set sprite = floatcow
+	~set mem_xeno_floatcow++
+	~set bg = nearby
+	~set right = floatcow_upsidedown
+	
+	[if mem_xeno_floatcow == 1]
+		Uma criatura grande, azul e peluda está... flutuando aqui, a um metro do chão. Parece estar de cabeça para baixo, o que está causando-lhe algum desconforto. Suas pernas segmentadas se movem inutilmente no ar enquanto ela tenta se endireitar.
+		
+		Isso deve ser uma “floatcow”! A colônia está trabalhando para domesticar esses animais, embora você ainda não tenha visto um de perto.
+		
+		Seus olhos amendoados fixam-se em você, implorando. Ela emite um som baixo e aflito e tenta novamente se virar, mas não consegue.
+	[else]
+		Você se depara com uma “floatcow” que parece estar doente. Ela está flutuando de cabeça para baixo, a um metro do chão, e chuta suas pernas segmentadas para o ar periodicamente, como se estivesse tentando se endireitar.
+		
+		Seus olhos amendoados fixam-se em você, implorando. Ela emite um som baixo e desesperado e tenta novamente se virar, mas parece que a proporção de gás para líquido em seu corpo está desequilibrada.
+	[end]
+	
+	* Descubra o que está acontecendo com ela.
+		~ifd skill_animals >= 10
+		
+		Você examina a “floatcow” com mais atenção. Você ouviu dizer que elas flutuam usando uma certa proporção de líquido e gás em suas bolsas membranosas, então, após alguma reflexão, você percebe que a bolsa em suas costas deve estar _excessivamente_ cheia de líquido.
+		
+		>>>
+	
+	* Extraia o leite da vaca flutuante.
+		~ifd skill_animals >= 20
+		~set skill_animals++
+		
+		É difícil ordenhar uma vaca flutuante que está de cabeça para baixo! Ela se debate e chuta com as patas enquanto você tenta virá-la o suficiente para alcançar as tetas, mas, graças a uma combinação de força e empatia, você consegue acalmá-la.
+		
+		Ela ainda está doente – o leite deveria se acumular na parte inferior de sua ubre, e não na bexiga! Mas, pelo menos, ela está estável agora, e tem uma chance de se recuperar sozinha.
+		
+	* Solte a bóia.
+		~set skill_animals++
+		
+		Não há outra alternativa. É preciso furar a bexiga dorsal dela e permitir que o líquido escorra, caso contrário, ela nunca conseguirá se virar.
+		
+		Ela se debate e grita enquanto você pega sua faca utilitária e a enfia em sua bexiga. Imediatamente, você é banhado por uma explosão quente do que você _espera_ que seja leite.
+		
+		-
+		~set skill_stress + 10
+		
+		Que nojo! Que nojo! _Que nojo!_ A “floatcow” se afasta em espiral enquanto o lançamento repentino de líquido a impulsiona para longe de você.
+		
+		Você espera que ela fique bem? Mas você definitivamente _não_ está se sentindo bem com o seu cheiro agora.
+
+	* Deixe-o.
+		~call keep
+	
+	
+/******************************************************************************* }*/
+/** Explore Nearby or Sneak - Miniboss ************************************************/
+/******************************************************************************* {*/
+
+	
+=== nearbySeeds ==============================================
+	~if job = sneak || job == exploreNearby
+	~if mapspot = miniboss
+	~if repeat
+	
+	~set sprite = dirt
+	~set bg = nearby_close
+	
+	Você para para o almoço e saboreia uma delícia cultivada em suas próprias estufas: uma melancia! Deliciosa e doce, como uma vagem de batata mais consistente.
+	
+	Você come, mastigando, e cospe as sementes.
+	
+	* De repente...
+		~if mem_met_sym
+		~if !mem_dead_sym
+		// once ever
+		~if !mem_seedsSym
+		~set mem_seedsSym
+		
+		~set midleft = sym
+		
+		Sym emerge das árvores. "Olá, [Name]! É algo novo...? Ah. O que você está fazendo?"
+		
+		Ele se abaixa e pega uma pequena bolinha preta. "Isso é a semente dela, certo? [Name], esta é uma planta terrestre! Ela não pertence a este lugar."
+		
+		Ele coloca a semente na boca e a mastiga entre os dentes. "Não estou aqui para fazer de _guarda-parque_, mas, afinal, é o meu trabalho."
+			
+		** Peça desculpas.
+			~set skill_perception++
+			
+			Você promete a ele que prestará mais atenção da próxima vez.
+		
+		** Arremesse sementes nele.
+			~set skill_combat++
+			
+			"Pffff!", ele exclama, afastando-as com a mão. "Vocês só estão me dando mais trabalho, vocês sabem."
+			
+			Você tem uma boa pontaria com essas coisas.
+			
+	* Pratique cuspir sementes.
+		~if !mem_met_sym || mem_seedsSym
+		~set skill_combat++
+		
+		Você leva o desafio a sério, alinhando os alvos e controlando a pontuação. Sua precisão melhora.
+		
+		[if mem_seedsSym]
+			Você não precisa se preocupar com a repreensão de Sym. _Não seria ótimo_ se as melancias crescessem livremente em todos os lugares? Quem não gosta de melancia?
+		[end]
+	
+	* Relaxe.
+		~if !mem_met_sym || mem_seedsSym
+		~set skill_stress - 30
+		
+		Relaxe e aproveite seu descanso da tarde, apreciando a beleza do ambiente ao seu redor.
+		
+	* Pegue todas as sementes.
+		~if mem_seedsSym
+		
+		Você se interrompe no meio do ato de cuspir, lembrando do aviso de Sym sobre espécies invasoras.
+
+
+=== nearbyHillRock ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = miniboss
+	~if repeat
+	
+	~set sprite = dirt
+	~set bg = nearby_close
+	
+	À frente, a estrada faz uma curva para a direita, e há uma colina íngreme que se estende para a esquerda. Tenho certeza de que a vista do topo é realmente espetacular, mas chegar lá vai exigir bastante esforço.
+	
+	* Suba até o topo!
+		~set skill_stress + 5
+		
+		Você deixa sua mochila em alguns arbustos na base para ficar mais leve, e então começa a caminhada. É cansativo, e até mais íngreme do que parece de baixo, mas algumas árvores com copas largas e em formato de cogumelo oferecem sombra.
+		
+		-
+		
+		~set skill_perception++
+		~set bg = nearby
+		
+		A vista do topo é espetacular. Em uma direção, é possível ver até as muralhas da colônia, e, na outra, uma pequena serraria.
+		
+		Então você o avista: a rocha. O bloco de pedra mais perfeito que você já viu, equilibrado precariamente na borda da encosta que você acabou de escalar. Ele é quase tão alto quanto você e deve pesar pelo menos dois mil quilos.
+		
+		Mas parece que está quase _desequilibrada_... você acha que, com força suficiente, conseguiria empurrá-la para o outro lado.
+		
+		** Empurre a pedra morro abaixo.
+			~ifd skill_toughness >= 10
+			~set skill_toughness++
+		
+			Chega um momento na infância de cada um em que é preciso agarrar a vida com força e simplesmente _empurrar a pedra_. Você a empurra com toda a sua força, fincando os dedos no chão duro e se inclinando.
+			
+			-
+			
+			A rocha começa a deslizar.
+			
+			-
+			
+			E de repente, ele parte com um solavanco satisfatório, descendo a colina em disparada, ganhando velocidade a cada instante, derrubando arbustos e...
+			
+			Droga! Sua mochila! A pedra acabou rolando por cima dela!
+			
+			-
+			
+			~set bg = nearby_close
+			~set skill_kudos - 5
+			~set skill_stress + 10
+	
+			Você desce a colina de volta para pegar sua mochila, que agora está completamente destruída, assim como todo o seu conteúdo.
+			
+			[if !mem_dead_mom && !mem_dead_dad]
+				Ah, que situação. Você vai ter muita dificuldade em explicar isso para seus pais. E você vai precisar de um novo pacote.
+			[else if !mem_dead_mom]
+				Ah, que situação. Você vai ter dificuldades para explicar isso para sua mãe. E você vai precisar de uma nova embalagem.
+			[else]
+				Ah, que pena. Você vai precisar de uma nova embalagem.
+			[end]
+			
+		** Resista às suas tentações.
+			Não hoje, rock. Não hoje.
+	
+	* Continue seu caminho.
+		// end
+
+	
+=== nearbyLogging ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = miniboss
+	~if repeat
+	
+	~set sprite = dirt
+	~set bg = nearby
+	
+	Você sai da trilha e se esconde entre alguns arbustos para chegar a uma das pequenas serrarias que pontilham essa região.
+	
+	É uma operação pequena, mas movimentada: três pessoas alimentam toras de madeira em uma espécie de máquina, enquanto uma quarta pessoa controla um robô com quatro pernas, que possui uma serra a plasma na parte frontal.
+	
+	* Fique e observe o que eles estão fazendo.
+		~set card = knowMushwood
+		
+		[if job = sneak]
+			Você permanece escondido e observa como eles fazem. Quando uma árvore cai, quase parece que as outras estão... se contorcendo de dor. Mas provavelmente é apenas sua imaginação.
+		
+		[else]
+			Você pode ver como eles escolhem quais árvores cortar e como fazem isso. Quando uma árvore cai, quase parece que as outras estão... se contorcendo de dor. Mas provavelmente é apenas sua imaginação.
+		
+		[end]
+		
+		
+		Eles não estão plantando novas mudas, nem deixando nenhuma para trás. Vocês sabem que as árvores da espécie “mushtree” se regeneram a cada ano, mas será que elas ainda conseguem se regenerar quando se corta _tudo_ dessa forma?
+		
+		-
+		~set skill_perception++
+		
+		Até mesmo as árvores e arbustos menores estão sendo triturados para virar cobertura morta, com uma máquina de moer enorme que faz um barulho assustador, como o de uma fera rugindo.
+		
+		Todo o processo pode causar certa apreensão, mas também enche de orgulho ao ver o quão produtiva é a sua colônia.
+	
+	* Oferecer ajuda.
+		~if job = exploreNearby
+		~set skill_stress + 5
+		~set skill_toughness++
+		~set skill_rebellion--
+		~set card = wood
+		
+		Os lenhadores agradecem a sua ajuda, mesmo que ensiná-lo como realizar o trabalho de extração de madeira acabe retardando todo o processo.
+		
+		Quando terminam de cuidar de você, eles lhe dão um pedaço de madeira e pedem que você o leve de volta para a colônia em seu nome.
+
+	* Explique a eles sobre o desmatamento em larga escala.
+		~if job = exploreNearby
+		~set skill_rebellion++
+		~set skill_persuasion++
+		~set midleft = utopia
+		
+		Uma das lenhadoras tira o capacete e a proteção para os olhos. Ah, é a Utopia. Você está prestes a receber uma “contra-aula”.
+		
+		"Esta colônia precisa se expandir _em algum lugar_," ela diz, arrastando as palavras. "Desmatar a área dessa forma cria mais espaço para a agricultura e nos ajuda a verificar se algo está saindo da floresta em nossa direção."
+		
+		Esses são pontos importantes...
+	
+	* Deixe com nojo
+		~set skill_rebellion++
+		
+		Você prefere a floresta como ela é, completamente selvagem e natural.
+		
+	
+=== nearbyLoggingAlone ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = miniboss
+	~if repeat
+	
+	~set sprite = dirt
+	~set bg = nearby
+	
+	[if season == glow]
+		Em Glow, não há muitas árvores de “mushtree” – as chuvas em Wet as tornam, bem, _molengas_ – mas você pode encontrar um grupo de árvores de “mushtree” que parecem ter escapado desse destino. Elas parecem estar maduras para a colheita.
+	[elseif season == wet]
+		As árvores de musho estão mais altas em Wet, e você se depara com um conjunto delas que parecem estar maduras para a colheita.
+	[else]
+		Você se depara com um conjunto de árvores de _mushtree_. Elas ainda não estão totalmente crescidas, mas já são _bastante_ grandes... talvez seja bom colhê-las antes que fiquem muito feias e moles durante a estação chuvosa.
+	[end]
+	
+	[if job = sneak]
+		Se você fosse mais velho, provavelmente conseguiria podá-los e receberia elogios por isso.
+	[end]
+	
+	* Abata essas árvores.
+		~if job = exploreNearby
+		
+		~set skill_stress + 10
+		~set skill_kudos + 5
+		~set skill_toughness++
+		~set card = wood
+	
+		Você passa o dia cortando árvores de musgo. Elas são tão leves, mesmo antes de estarem completamente secas. Você as arrasta em direção ao acampamento de extração de madeira, onde é elogiado pelo seu trabalho.
+		
+	* Dê a eles um carinho amigável.
+		~set skill_perception++
+		~set skill_animals++
+		
+		Você gosta das árvores mushtree!
+		
+		Você toca em um deles e se surpreende quando ele se move sob a sua mão! Não é a árvore, mas sim uma criatura camuflada que está encostada no tronco. É pequena e se parece um pouco com um polvo ou uma estrela-do-mar: tem muitas pernas longas, que estão enroladas em volta da árvore, como se estivesse abraçando-a.
+	
+	* Volte mais tarde.
+		// no text just leave
+		~call keep
+		
+	
+=== nearbyFarming ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = miniboss
+	~if age >= 11
+	~if repeat
+	
+	~set sprite = dirt
+	~set bg = nearby
+	
+	~set skill_perception++
+	
+	Algumas áreas de terra arável se estendem para além das paredes. Os campos não parecem estar em boas condições.
+	
+	Não há ninguém por perto neste momento. Na verdade, parece um pouco abandonado.
+	
+	[if first]
+		Existem algumas plantações que parecem fracas e estão prontas para a colheita, mas os animais já começaram a atacá-las.
+	[else]
+		Não cresce mais nada aqui. Nem mesmo há pasto suficiente para os animais.
+	[end]
+	
+	* Resgate.
+		// can get food exactly once from here and only if you do it the firs time
+		~if first
+		~set mem_food++
+		
+		Você retira um punhado de tubérculos enrugados. Provavelmente, deveriam ser batatas, eventualmente – ou talvez inhames. É difícil dizer.
+		
+		Você procura um pouco mais, mas já está tudo praticamente revirado. _Os coletadores estão felizes com a ajuda._ [if job != sneak] [end]
+		
+	* Tente plantar algo.
+		~set skill_biology++
+		~set skill_stress + 5
+		~setif job != sneak ? midleft = utopia
+		
+		[if job = sneak]
+			Você é apenas uma criança fingindo ser um fazendeiro. Você brinca por algumas horas, plantando algumas coisas que _parecem_ sementes, mas... é improvável que alguma delas realmente cresça aqui.
+			
+		[else]
+			"O que você está fazendo, procurando alguma coisa por aqui?"
+			
+			Utopia surge da floresta, com um grande sorriso no rosto. "Vocês estão _cultivando_? Vocês estão no lugar errado... esses campos não são trabalhados há anos. Todo mundo se mudou para dentro das muralhas, pessoal."
+			
+			Ela chuta um pedaço de terra cinza-rosa. "O solo aqui não é adequado para o cultivo de plantas terrestres. Além disso, os animais chegam à plantação mais rápido do que nós podemos afastá-los."
+			
+			"Se você quiser ajudar, pode entrar em contato com a Geoponics."
+		[end]
+		
+	* Ignore-o.
+		 // end
+	
+	
+=== nearbyUnisaur ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = miniboss
+	~if repeat
+	
+	~set sprite = unisaur
+	~set bg = nearby_close
+	~set right = unisaur
+	~set mem_xeno_unisaur++
+	
+	[if first]
+		Lá, naquele espaço aberto – a criatura mais majestosa que você já viu! É como um unicórnio dos livros de histórias do seu pai... mas com a pele escamosa de um réptil que brilha quando a luz a atinge. Ela se move tão suavemente, como se nem sequer perturbasse o chão.
+		
+		Poderia ser perigoso, mas você quer ver o que ele faz.
+	[else]
+		Você entra em uma clareira e imediatamente para no lugar. Há um dinossauro unissauro aqui!
+		
+		Você já os viu antes, mas eles ainda despertam em você um sentimento de admiração.
+	
+	[end]
+	
+	* Mantenha o máximo de silêncio possível.
+		~call battle(perception_10)
+		
+		**= win
+			~set skill_animals++
+			
+			Enquanto você se acomoda para observá-lo de trás de um conjunto de árvores, o dinossauro unicórnio levanta a cabeça em sua direção, assustado com o seu movimento. Você tenta ficar completamente imóvel e controlar a respiração.
+			
+			-
+			
+			Após um momento de tensão, o animal volta às suas atividades. Primeiro, ele procura uma árvore adequada e esfrega as glândulas odoríferas do seu pescoço contra ela, de forma completa.
+			
+			[if job == sneak]
+				Então, ela urina – como uma cascata de cristal – sobre uma rocha. Tudo o que ela faz parece mágico! Você tira uma foto discretamente com seu dispositivo holográfico, mas sabe que não pode compartilhá-la, pois seria descoberta por ter escapado.
+			[else]
+				Então, ele urina – como uma cascata de cristal – sobre uma rocha. Tudo o que ele faz parece mágico.
+			[end]
+			
+			-
+			~set skill_animals++
+			
+			Em seguida, o animal afia seu chifre contra uma rocha, que apresenta marcas de ter sido utilizada para esse propósito anteriormente. Essa deve ser a rocha favorita dele para afiar.
+			
+			Você percebe o inchaço na barriga dele – deve ter feito uma refeição enorme recentemente.
+			
+			-
+			~set skill_stress - 30
+			
+			Eventualmente, ele se enrola para tirar uma soneca. Você se afasta silenciosamente.
+			
+			Isso foi maravilhoso! Vertumna é um lugar mágico.
+			
+		**= lose
+			> noise
+	
+	* Coma alguns petiscos enquanto assiste.
+		~set skill_stress - 30
+		
+		Você faz uma pausa e pega alguns lanches da sua mochila.
+		
+		> noise
+		
+	* Ataque!
+		~ifd skill_combat >= 20
+		~if job = exploreNearby
+		~set skill_stress + 5
+		
+		Em sua excitação, você pisa em uma pilha de fezes brilhantes e coloridas de um “unisaur”. Você escorrega e acaba sujando toda a sua calça. Que nojo!
+		
+		O unicórnio se assusta com suas palavras e foge rapidamente.
+		
+		Infelizmente, as fezes do “unisaur” têm um cheiro horrível, assim como as fezes comuns.
+		
+	*= noise
+	
+		As orelhas do dinossauro se movem para frente e para trás, e ele gira a cabeça para olhar diretamente para você.
+		
+		Há um momento de tensão em que você não sabe se deve correr ou ficar parado. Eventualmente, o “unisaur” (uma criatura com um único chifre) vira e foge da clareira.
+		
+		Ah...
+	
+	* Sair.
+		// just end
+
+/******************************************************************************* }*/
+/** Explore Nearby or Sneak - Boss ***********************************************/
+/******************************************************************************* {*/
+	
+		
+=== nearbyBossLiarFlower ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = boss
+	~if age <= 14
+	
+	~set sprite = plant
+	~set bg = nearby_close
+	
+	Você avista a flor mais espetacular que já viu. Ela tem quase um metro de diâmetro, com tons vibrantes de rosa e reflexos iridescentes, como uma camada de óleo cintilante. Quando o vento a move, o brilho é de tirar o fôlego.
+	
+	Você _precisa_ ter isso. Para...
+	
+	* O jardim da sua mãe.
+		~if !mem_dead_mom
+		
+		[if job = sneak]
+			Ela adoraria, e certamente perdoaria o fato de você ter ido buscar sem avisar. Basta cavar a lâmpada e trazê-la de volta. É simples.
+		[else]
+			Ela adoraria isso para o jardim dela. Basta desenterrar a lâmpada e levá-la com você. É muito simples.
+		[end]
+		
+		> continue
+	
+	* Sua própria coleção.
+	
+		Você quer isso. Você precisa disso. Você vai guardar isso no seu quarto, e você será a única criança a possuir uma peça tão magnífica da flora alienígena. A Marz vai ficar tão invejosa.
+		
+		> continue
+	
+	* A emoção de destruir algo belo.
+		~set skill_rebellion++
+		
+		Às vezes, quando você vê algo bonito, é impossível resistir. Você sente vontade de saber como é a sensação de esmagar aquelas pétalas macias e brilhantes em suas mãos; de arrancar a flor do caule e transformar tudo em pó, misturando-o à terra sob sua bota... 
+		
+		> continue
+		
+	* Você sabe que não deve tocar nisso.
+		~ifd skill_animals >= 20
+		~set card = gutFeeling
+		
+		Inteligente. Você resiste ao encanto da flor.
+		
+		> snippet_doneboss
+			
+	*= continue
+		~set mem_xeno_liarflower++
+	
+		Você se inclina para observar a flor e estende a mão para tocá-la, quando, de repente, ela começa a se dobrar sobre si mesma.
+		
+		Que diabos?
+		
+		-
+		~set skill_stress + 5
+		~set skill_animals++
+		
+		As pétalas retraem com um _som_, e por baixo estão fileiras e fileiras de minúsculos dentes!
+		
+		Você está encarando uma enorme abertura! Ela se lança em sua direção.
+		
+		** Tente não entrar em pânico.
+			~call battle(bravery_13)
+				
+			***= win
+			
+				Você consegue controlar a situação, mas isso não te salva.
+			
+				Aquela criatura com flores é muito rápida para você. Você está agora na boca dela, e ela está usando aquelas centenas de dentes para te empurrar lentamente para dentro de seu estômago, onde ela irá te digerir por completo.
+				
+				Você definitivamente está prestes a morrer.
+				
+				> rescue
+				
+			***= lose
+				~set skill_stress + 50
+				~set var_piss = true
+			
+				Você vai se fazer xixi na calça.
+				
+				Você nem percebe que fez isso, mas com certeza está escorrendo pela sua perna agora. Está quente e molhado e, sim, _definitivamente_ é seu.
+				
+				Você está agora na boca dessa criatura, e ela está usando aquelas centenas de dentes para te empurrar lentamente para dentro de seu estômago, onde ela irá te digerir por inteiro.
+				
+				> rescue
+				
+	*= rescue
+		~set mem_symSaved++
+		~setif mem_symSaved == 1 ? card = stranger
+		~setif mem_symSaved == 2 ? card = stranger2
+		~setif mem_symSaved >= 3 ? card = stranger3
+		
+		~set midleft = stranger_silhouette
+		~set effect = screenShake
+		
+		Os dentes param brevemente o movimento, e então – bum! Você sente um choque, e outro, e a estrutura em forma de flor o ejeta, e você observa, atordoado, enquanto ela se move bruscamente para dentro dos arbustos.
+		
+		Acima de você, está um homem vestindo roupas totalmente pretas. Em sua visão turva, ele parece uma sombra viva.
+		
+		-
+		
+		"Hum", você murmura.
+		
+		Ele olha para você, balança a cabeça e, em seguida, corre atrás da criatura.
+		
+		-
+		~set charas = none
+		
+		[if mem_met_sym && !mem_dead_sym]
+			Aquele era o Sym! ...ou pelo menos, é o que parece.
+		[else]
+			Quem é aquele rapaz? Ele faz parte das equipes de pesquisa? Você não o reconhece, e você conhece _todo mundo_.
+		[end]
+		
+		[if var_piss]
+			Bem, você deve estar feliz que ele não ficou para ver você se encharcar de medo, como uma criança pequena.
+			
+			Você ficaria mais envergonhado com isso, mas está tão ocupado tremendo, chorando e rindo de alívio, tudo ao mesmo tempo. Vertumna é um lugar assustador.
+		[else]
+			Você ouve um barulho estranho e percebe que é você mesma, tremendo, chorando e rindo de alívio, tudo ao mesmo tempo. Vertumna é um lugar assustador.
+		[end]
+		
+		> snippet_doneboss
+
+		
+=== nearbyBossDysCamp ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = boss
+	~if age <= 14
+	
+	~set sprite = dys
+	~set bg = nearby_close
+	~set left = dys
+	
+	O segundo sol está começando a se pôr, e você está planejando o caminho de volta para os portões quando avista Dys à distância. Ele faz um gesto para você se aproximar.
+	
+	"Olá, [Name]", ele diz, com um tom de tristeza.
+	
+	Ele suspira. "Queria que não precisássemos voltar para casa. Queria que pudéssemos ficar aqui para sempre."
+	
+	* "Sim, eu também."
+		> continue
+	
+	* "Eu sentiria falta dos meus pais."
+		~if !mem_dead_mom && !mem_dead_dad
+		> continue
+		
+	* "Eu sentiria falta da minha mãe."
+		~if !mem_dead_mom && mem_dead_dad
+		> continue
+		
+	* "Eu sentiria muita falta do meu pai."
+		~if mem_dead_mom && !mem_dead_dad
+		> continue
+	
+	* "Eu ficaria muito assustado."
+		> continue
+		
+	*= continue
+	
+		"E se...", ele começa. "E se nós não voltássemos para casa? Hoje, quero dizer. E se nós ficássemos aqui e acampássemos durante a noite?"
+		
+		Ele gesticula em direção à mochila que está nas suas costas.
+		
+		"Eu trouxe uma barraca... só por precaução. E um sensor de perímetro. E encontrei um local bem próximo ao depósito que parece seguro..."
+		
+		** "Sim! Acampamento! Acampamento!"
+			~set skill_rebellion++
+			> camp
+			
+		** "Tudo bem, acho que..."
+			> camp
+		
+		** "De jeito nenhum, nós teríamos problemas."
+			~set skill_rebellion--
+			> refuse
+		
+		** "De jeito nenhum, isso seria muito perigoso!
+			=refuse
+			~set left = dys_sad
+		
+			"Sim... talvez você esteja certo", ele responde, com um olhar de decepção.
+			
+			"Eu... eu te vejo de volta na colônia. Preciso fazer uma coisa primeiro..."
+			
+			-
+			
+			Você volta em direção ao depósito. Você se pergunta se Dys vai tentar ficar sozinho e se ele ficará bem sem você.
+			
+			> snippet_doneboss
+			
+	*= camp
+		~set effect = night
+	
+		Enquanto você posiciona as estacas ao redor da área, o Dys monta a barraca. Se algo ultrapassar essa barreira invisível que protege seu acampamento, você pelo menos será avisado.
+		
+		-
+		~set skill_bravery++
+		~set charas = none
+		
+		Sem sequer dizer boa noite, Dys entra na barraca, tira sua jaqueta e a coloca atrás da cabeça, depois se encolhe em uma bola, virado para a parede. Ele adormece quase imediatamente.
+		
+		Você se aconchega ao lado dele e cobre-se com um cobertor térmico. Você está exausta após um dia inteiro de caminhada na selva, então, apesar da emoção de estar na natureza _à noite_, você rapidamente adormece.
+		
+		-
+		~set left = dys
+		
+		Vocês dois acordam com um alarme estridente e luzes fortes que iluminam o acampamento.
+		
+		É o alarme de perímetro! Algo deve ter acionado-o!
+		
+		Dys se senta bem ereta e olha para você com os olhos arregalados. _Você deveria ir até lá para verificar?_
+		
+		** Encontre a coragem para olhar para além do que você conhece.
+			~call battle(bravery_10)
+		
+			***= win
+				~set love_dys++
+				
+				Vocês dois abrem a porta com cuidado e espiam pela fresta.
+				
+				Não sei o que era. Seja o que for, as luzes e o barulho devem ter assustado a criatura e a feito fugir.
+				
+				> afterBattle
+			
+			***= lose
+				~set skill_stress + 10
+			
+				Você se esconde pateticamente sob o cobertor, enquanto a Dys espia pela porta.
+				
+				"...nada", ele diz, após alguns segundos. "Não importa o que fosse, as luzes e o barulho assustaram a criatura e a fizeram ir embora."
+				
+				> afterBattle
+	
+	*= afterBattle
+		~set love_dys++
+		~set card = camping
+		~set effect = none
+	
+		O sol está quase nascendo, e você _definitivamente_ não vai conseguir voltar a dormir depois disso, então vocês dois comem rações de soja e observam juntos o nascer do sol sobre a selva.
+		
+		-
+		~set bg = expeditionsReturn
+		
+		Quando os técnicos de topografia abrem os portões e começam a preparar o trabalho para o dia, você guarda seus equipamentos e volta para casa.
+		
+		Você esperava o pior, mas ninguém sequer notou que você tinha ido embora! Você deixou a cortina do seu quarto fechada, e seus pais provavelmente entraram tarde e saíram cedo, pensando que você estava dormindo ali o tempo todo.
+		
+		Você tem sorte, mas isso também te deixa um pouco triste.
+		
+		** Volte para casa.
+			~call goHome()
+
+	
+=== nearbyBossSpiderRock ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = boss
+	~if age <= 14
+	
+	~set sprite = dys
+	~set bg = nearby
+	~set right = dys
+	
+	Você encontra Dys sentado em uma grande pedra plana no topo de uma colina, comendo um sanduíche e parecendo completamente à vontade, longe das muralhas da colônia.
+	
+	* Junte-se a ele discretamente.
+		Você senta-se ao lado de Dys e pega seu próprio almoço: alguns cubos de queijo de soja e biscoitos da cantina. Você escuta os sons da selva e pensa em como é bom estar livre, ao ar livre, e não confinado em uma pequena caixa que viaja pelo espaço.
+		
+		De repente, sem qualquer aviso, a rocha em que vocês dois estão sentados levanta e começa a descer a colina.
+		
+		Ah, entendi...
+		
+		> continue
+	
+	* Converse com ele.
+		~set right = dys_angry
+		
+		Você senta-se ao lado dele e começa a falar, fazendo a Dys todas as perguntas sobre a selva e o que ele já viu por aqui, e contando para ele todas as coisas incríveis que você já viu.
+		
+		Dys tem uma expressão de dor no rosto, como se quisesse que você fosse embora... e então, de repente, a rocha em que você está sentado se levanta e começa a descer a colina.
+		
+		Ah, entendi...
+		
+		> continue
+	
+	*= continue
+		~set effect = screenShake
+		~set right = dys
+	
+		Você se abaixa e olha por cima da borda da rocha. Você está a alguns metros do chão, equilibrando-se em pernas finas, como as de uma aranha. São oito... dez delas, dispostas de forma uniforme.
+		
+		-
+		~set effect = screenShake
+		~set card = stressfulMoment
+		~set skill_stress + 5
+		
+		Você percebe que a rocha também tem olhos em pontos regulares, que você havia confundido com pequenas pedras pretas brilhantes incrustadas na pedra. Um deles se move para encarar você. Você engole em seco e tenta não gritar.
+		
+		Dys se levanta com dificuldade, tentando manter o equilíbrio enquanto a criatura abaixo de vocês avança lentamente. Ele segura sua mão para ajudá-la a se levantar.
+		
+		** Tente ser corajoso(a).
+			~call battle(bravery_10)
+			
+			***= win
+			
+				Você engole em seco e tenta controlar o medo. Mal consegue. Na verdade, isso é...
+				
+				**** Que legal!
+					Dys parece estar calma também. Vocês seguram as mãos para se estabilizarem enquanto a rocha viva se move sob vocês. Depois de um minuto, a criatura se abaixa para observar algo, e vocês dois pulam para fora.
+					
+					Assim que você se sente seguro, uma onda de adrenalina o atinge.
+					
+					Nossa! Você poderia ter morrido, talvez.
+					
+					> winContinue
+				
+				**** Absolutamente fascinante do ponto de vista biológico!
+					~ifd skill_biology >= 20
+					~set skill_animals++
+					~set charas = none
+					
+					Você está tão ocupado fazendo anotações mentais sobre a anatomia e o comportamento dessa criatura que não está se preocupando com a sua própria segurança.
+					
+					Ela se move com dificuldade, usando suas longas pernas para se locomover entre os arbustos e o terreno irregular. É provável que ela tenha dobrado as pernas sob o corpo para se camuflar perfeitamente como uma rocha.
+					
+					-
+					
+					Após um minuto, a criatura se abaixa para observar algo, e vocês dois pulam.
+					
+					> winContinue
+					
+				****= winContinue
+					~set right = dys_angry
+					~set love_dys++
+					
+					Você ficou impressionado com a calma de Dys e você o parabeniza por isso.
+					
+					"Na verdade," ele disse, "eu estava, por dentro, bastante nervoso."
+					
+					Você ri e diz que também. É engraçado; o Dys pode ser problemático com pessoas, mas é meio “badass” quando se trata de coisas que não são pessoas.
+					
+					> leave
+				
+			***= lose
+				~set skill_stress + 10
+				~set right = dys_happy
+				
+				Você está tremendo de medo, e a vontade de estar com seus pais é tão grande que chega a ser engraçado. Você se agarra a Dys em busca de conforto. Ele parece calmo e confiante, como um adulto.
+				
+				Após um minuto, a criatura se abaixa para observar algo, e ele o ajuda a descer antes de descer por conta própria.
+				
+				-
+				
+				[if mem_dead_mom]
+					Você está muito abalada. Só quer ir para casa, para um lugar seguro. Você murmura algo sobre precisar do seu pai...
+				[else]
+					Você está muito abalada. Só quer ir para casa, para um lugar seguro. Você murmura algo sobre precisar dos seus pais...
+				[end]
+				
+				-
+				~set right = dys
+				
+				[if mem_dead_mom]
+					"Seu _pai?_" Dys debocha. "Vamos, você está bem! Não há motivo para ficar chorando e pedindo ajuda, como um _bebê_."
+				[else]
+					"Seus _pais?_" Dys debocha. "Vamos, você está bem! Não há motivo para correr para a mamãe, como um _bebê_."
+				[end]
+				
+				Seus olhos se enchem de lágrimas silenciosas e frustradas. Você não consegue acreditar que o Dys acabou de te chamar de bebê. O Dys, o garoto que chora se alguém simplesmente _olha_ para ele!
+				
+				Dys. Liguei para você. Um bebê.
+				
+				-
+				~set right = dys_sad
+				
+				Você quer muito ir embora, mas está com muito medo de ficar sozinha. Você fecha os lábios com força e tenta não chorar.
+				
+				Quando ele vê isso, Dys suspira e olha para os pés.
+				
+				"Eu... desculpe, [Name]", ele murmura. "Eu estava me divertindo. Eu vou voltar com você."
+				
+				-
+				
+				Você se anima ao se aproximar das paredes, e Dys aponta o caminho secreto que ele usa para voltar. É preciso admitir, ele é um cara muito corajoso... só não quando se trata de lidar com pessoas.
+				
+				**** Volte para casa.
+					~call goHome()
+			
+	* Encontre sua própria paixão.
+	
+		Você tem seus próprios planos e objetivos. A dislexia apenas dificulta um pouco a sua forma de fazer as coisas.
+		
+		As cólicas menstruais: o estilo de _todas_.
+		
+		> leave
+	
+	*= leave
+		
+		> snippet_doneboss
+
+	
+=== nearbyBossHopeye ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = boss
+	// repeat until you adopt it once
+	~if !mem_rescuedHopeye
+	~if !call_hasPet(hopeye)
+	~if repeat
+	
+	~set sprite = hopeye
+	~set bg = nearby_close
+	~set left = hopeye
+	
+	~set mem_xeno_hopeye++
+	
+	Você ouve um som triste de soluços e o segue até encontrar um Hopeye doente. Ele está encolhido, com a pata completamente escondida sob o corpo, e está tremendo incontrolavelmente.
+	
+	Seus enormes olhos se movem descontroladamente, demonstrando confusão e medo ao perceber sua aproximação.
+	
+	* Deixe-o confortável.
+		~set skill_animals++
+		
+		Você coloca água em uma folha, formando uma espécie de recipiente, e coloca algumas folhas por cima para dar sombra e proteção.
+		
+		Esta é a melhor coisa que você pode fazer por ela, essa pobre criatura. Você espera que ela não seja devorada por nada, mas a vida é dura aqui, na natureza.
+		
+	* Empurre com um pedaço de pau.
+		~set skill_animals++
+		
+		Ele faz um barulho estridente. Fascinante.
+		
+		Você cutuca novamente, e ele morde o galho com ferocidade, antes de saltar para dentro dos arbustos, emitindo gemidos. Parece que a criaturinha ainda tinha alguma vitalidade.
+	
+	* Tente levá-lo para casa com você.
+		~call battle(animals_13)
+		
+		**= win
+			O peixe-cobra sibila e tenta morder você. Ele não quer ser tocado.
+		
+			Você joga sua jaqueta por cima, então pega cuidadosamente e coloca na sua mochila. Você abre um pouco o zíper para que ele tenha um pouco de ar fresco.
+			
+			-
+			~set bg = colony
+			
+			[if !mem_dead_dad]
+				Seu pai ajuda você a construir um pequeno ninho para ele em uma área vazia dos galpões da Geoponics. Todos os dias, você leva comida e água para ele, e aos poucos, o ajuda a se recuperar.
+			[else]
+				Você o mantém em uma área vazia dos galpões da Geoponics. Todos os dias, você lhe oferece comida e água, e gradualmente o ajuda a se recuperar.
+			[end]
+			
+			-
+			~set bg = barn
+			~set left = cal
+			~set love_cal++
+			
+			Cal demonstra grande interesse na recuperação. "A Utopia diz que os 'hopeyes' não têm, de fato, um gênero...", ele diz, enquanto vocês lavam a caneta juntos. "Ou talvez ela tenha dito... que são ambos? E que são muito sociais."
+			
+			"Então, como você vai chamá-los?", ele pergunta.
+			
+			// sync these names and choices with engineeringTangEggsEnd
+			
+			*** "Senhora Hoppington."
+				~set mem_hopeyeName = Missus Hoppington
+				
+				Um nome perfeito para essa criaturinha delicada, com as patinhas minúsculas e as garras mais adoráveis.
+				
+				> continuePet
+				
+			*** "Sir Hopsalot."
+				~set mem_hopeyeName = Sir Hopsalot
+				
+				Um corajoso companheiro, pronto para lutar ao seu lado! Pelo menos... quando os inimigos que você enfrenta são tão pequenos.
+				
+				> continuePet
+				
+			*** "Hoptimus Prime."
+				~set mem_hopeyeName = Hoptimus Prime
+				
+				Um companheiro leal que oferece muito mais do que aparenta... perfeito.
+				
+				> continuePet
+				
+			*** "Hop Solo."
+				~set mem_hopeyeName = Hop Solo
+				
+				Um andarilho! Um vigarista! Um rufião com um coração de ouro! Isso te faz parecer um [Name]-bacca?
+				
+				> continuePet
+			
+			*** Mais alguma coisa...
+				~call setInputMem(hopeyeName, continuePet)
+				
+				Como você deve chamar seu novo animal de estimação, um “hopeye”?
+			
+			***= continuePet
+				~set charas = none
+				~set midright = hopeye
+				~set speaker = cal
+				~set mem_rescuedHopeye
+				~set card = hopeye
+			
+				Cal oferece ao esperançoso um pedaço de bobberfruit. "Bonitinho!"
+				
+				[=mem_hopeyeName] pega a fruta da mão de Cal e pula para o seu colo, aconchegando-se e mordiscando-a. Cal tira uma foto com seu dispositivo holográfico e a compartilha, legendando-a com a frase “_Amigos para sempre_”.
+				
+				**** Que fofo!
+					~call goHome()
+			
+		**= lose
+			~set skill_stress + 10
+			
+			Você tenta agarrá-lo desajeitadamente, mas o peixe-boi, mesmo doente, se agita, chutando fracamente e mordendo. Você o solta.
+			
+			Ela se afasta cambaleando em direção aos arbustos, emitindo gemidos, e desaparece. O estresse adicional que você impõe a ela certamente não é bom para o animal.
+	
+	* Alimente seu dinossauro robótico.
+		~if call_hasPet(unisaur)
+		~set charas = none
+		~set skill_animals++
+		
+		Não desperdice, não te faltará. Afinal, essa é a forma como as coisas aconteceriam na natureza.
+		
+
+=== nearbyLowBoss ==============================================
+	~if job = sneak || job = exploreNearby
+	~if mapspot = low_boss
+	~if repeat
+	
+	~set sprite = dirt
+	~set bg = nearby
+	
+	Você passou tantos dias e semanas explorando. Alguns dias você sente que já viu tudo, embora não tenha se afastado muito da colônia. Você tem seus lugares favoritos, e está indo para um deles agora.
+	
+	Você gosta disso porque:
+	
+	* É lindo.
+		~set skill_stress - 30
+		~set bg = nearby_close
+		
+		Muitas coisas em Vertumna são bonitas, mas este lugar é _realmente_ especial.
+		
+		Você relaxa e desfruta de uma vista fantástica. Ah, essa é a vida.
+			
+		> leave
+	
+	* Somente você sabe como encontrá-lo.
+		~call battle(perception_13, winPerception, losePerception)
+		
+		**= winPerception
+			~set skill_perception++
+			
+			Você tenta se lembrar do caminho: vira à esquerda na árvore podre, depois segue em direção à subida por um tempo...			
+			
+			Aqui está!
+			
+			-
+			~set bg = nearby_close
+			~set card = yellowFlower
+			~set card = yellowFlower
+			~set skill_stress - 30
+			
+			Você chega a um prado repleto de flores amarelas perfumadas. Encontra um local macio para se deitar no meio delas e inspira profundamente, apreciando o aroma.
+			
+			Cheira bem!
+			
+			> leave
+		
+		**= losePerception
+			~set skill_perception++
+			~set skill_stress + 5
+		
+			Às vezes, o que importa mais é a jornada, e não o destino.
+			
+			Pelo menos, é isso que você se diz quando se perde _novamente_ e não consegue nem mesmo encontrar o local.
+			
+			> leave
+			
+	* É emocionante chegar lá.
+		~call battle(bravery_13, winBravery, loseBravery)
+		
+		**= winBravery
+			~set skill_bravery++
+			
+			Para chegar lá, você precisa atravessar um tronco caído que se estende sobre um desfiladeiro profundo. Hoje, você consegue atravessar, controlando seu medo e caminhando com firmeza, sem tremer.
+			
+			Aqui está!
+			
+			***...
+				~if !mem_nearbyLowBossFood
+				~set mem_nearbyLowBossFood
+			
+				~set bg = nearby_close
+				~set card = fruit
+				~set card = fruit
+				~set skill_stress - 30
+				~set mem_food++
+				
+				Você chega a um pomar de bobberfruit. O aroma doce e cítrico emana das frutas vermelhas, que balançam de forma convidativa nas pontas de longos galhos.
+				
+				Você verifica cuidadosamente se há animais por perto – já viu um antílope-da-savana territorial aqui antes – mas parece que a área está livre. Você pode escolher e comer à vontade.
+				
+				> leave
+				
+			***...
+				~if mem_nearbyLowBossFood
+			
+				~set bg = nearby_close
+				~set skill_stress - 50
+				
+				O pomar de bobberfruits, com suas árvores exuberantes, continua tão belo como sempre, mas parece que alguém já esteve aqui antes de você e colheu todas as frutas.
+				
+				Bem, isso significa que você terá mais tempo para relaxar e apreciar a paisagem.
+				
+				> leave
+		
+		**= loseBravery
+			~set skill_bravery++
+			~set skill_stress + 5
+			
+			Para chegar lá, você precisa atravessar um tronco caído que se estende sobre um desfiladeiro profundo. Alguns dias, você consegue atravessar, mas hoje não é um desses. Você avança um pouco, mas então fica paralisado. Você comete o erro de olhar para baixo, e seu coração dispara no peito enquanto seu estômago se contorce de angústia.
+			
+			Você sente um calafrio e recua cuidadosamente em direção à segurança. Talvez na próxima vez.
+			
+			> leave
+	
+	*= leave
+		> snippet_doneboss
+
+	
+/******************************************************************************* }*/
+/** Explore Nearby - Explore Only *************************************************/
+/******************************************************************************* {*/
+	
+
+=== nearbyStart ==============================================
+	~if job = exploreNearby
+	~if mapspot = high_start
+	~if mem_chiefSurveyor == utopia
+	
+	~set sprite = utopia
+	~set bg = nearby
+	~set left = utopia
+	
+	A Utopia está localizada perto dos portões. Esta área foi considerada segura o suficiente para que crianças façam caminhadas, desde que retornem antes do anoitecer e _nunca_ saiam durante o período de “Glow”.
+	
+	"Não _há_ muito para ver por lá", ela diz. "Um acampamento de extração de madeira, alguns campos, alguns mirantes bonitos..."
+	
+	[if mem_work_sneak > 2]
+		Você já esteve aqui antes, mas naquela época você não deveria estar... então, mesmo assim, você permitiu que ela lhe desse seus conselhos.
+	[end]
+	
+	-
+	~set card = wood
+	
+	"Fiquem atentos a objetos úteis, como aquele tronco de madeira," ela aponta para um pedaço de madeira leve e resistente à beira da estrada. "Deve ter caído do caminhão que transportava madeira."
+	
+	-
+	
+	"É relativamente seguro por lá, mas isso não significa que seja totalmente seguro", ela adverte. "Não se afastem muito! E se vocês virem algo que cause medo, corram o mais rápido que puderem e façam muito barulho!"
+	
+	Ela ajuda a ajustar as alças da sua mochila. "O que você espera encontrar por aí, querida?"
+	
+	* "Coisas para colecionar."
+	
+		Utopia ri. "_Não levem nada além de fotos, não deixem nada além de pegadas_", ela provoca.
+		
+		"Imagine que seja diferente, em um planeta completamente novo como este," ela diz. "Nós realmente _precisamos_ de amostras de... basicamente de tudo, especialmente de coisas que possam ser comestíveis."
+		
+		Ela lhe dá um tapa nas costas. "As coisas crescem muito rápido por aqui", ela acrescenta. "Se você já explorou um lugar completamente, espere um ano – aposto que vai parecer que você nunca esteve ali."
+		
+	* "Coisas para lutar!"
+	
+		Utopia debocha e revira os olhos. "Não tem muita coisa por aqui, ultimamente", ela diz. "Nós já limparamos bem essa área. Você terá que ir para os Pântanos Subaquáticos para ter uma _verdadeira_ luta."
+		
+		[if !mem_job_hunt]
+			Ela olha nos seus olhos. "Mas... não ainda, meus queridos. Cuidem-se."
+		[end]
+		
+	* "Estou apenas dando uma olhada."
+	
+		"Exatamente, exatamente", diz Utopia, dando-lhe um tapinha nas costas. "Falando como um verdadeiro explorador. Mantenha seus olhos e ouvidos atentos... você pode aprender algo!"
+
+		"As coisas crescem muito rápido por lá", ela continua. "Se você limpou completamente um determinado local, espere um ano – aposto que vai parecer que você nunca esteve ali."
+		
+	* "Não, não tem graça."
+		~if !mem_job_forage && !mem_job_artifacts && !mem_job_hunt
+		
+		Ela não vai deixar você explorar _nenhum_ lugar _interessante_.
+		
+		O sorriso de Utopia se torna um pouco condescendente. "Bem, desculpe, [Name], mas não posso simplesmente deixá-la ir para o meio do nada. É muito perigoso por aí para crianças. Este é um lugar mais seguro, para que você possa aprimorar suas habilidades."
+		
+		-
+		
+		[if mem_job_survey]
+			"Se você realmente quisesse," ela acrescenta, "poderia se juntar a uma equipe de pesquisa e ir para as Planícies Monótonas. Isso certamente despertaria seu espírito aventureiro."
+		[end]
+		
+		"Além disso, as coisas crescem muito rápido por lá", ela continua. "Se você limpou completamente um local, espere um ano – aposto que vai parecer que você nunca esteve ali."
+
+		
+=== nearbyUtopiaTonin ==============================================
+	~if job = exploreNearby
+	~if mapspot = start
+	~if story_nearbyStart
+	~if age <= 14
+	
+	~set sprite = utopia
+	~set bg = nearby
+	~set midright = utopia
+	~setif !mem_dead_tonin ? left = tonin
+	~setif !mem_dead_tonin ? speaker = tonin : speaker = utopia
+	
+	[if mem_dead_tonin]
+		A Utopia está te ajudando a se preparar para explorar a selva próxima, quando ela interrompe o que está fazendo e suspira. "Ah, eu acabei de lembrar que dei o último cinto de utilidades para a Cinnamon", ela diz. "Você terá que carregar sua faca e cantil na mochila, desculpe."
+		
+		"Sinto muito a falta do Tio Tonin", ela diz. "Ele era um excelente técnico. Ele organizava todas as equipes, planejava os cronogramas, monitorava as condições climáticas... Eu vivo cometendo erros ao agendar equipamentos e isso deixa as pessoas irritadas. É muito trabalho."
+		
+	[else]
+		Você ouve Utopia e Tonin conversando sobre a logística no escritório das Expedições – que, na verdade, é mais uma garagem, localizada perto do terminal de ônibus. Eles estavam revisando as políticas de empréstimo de equipamentos, agora que a área está segura o suficiente para que mais pessoas possam fazer caminhadas na selva próxima.
+		
+		[if mem_chiefSurveyor = utopia]
+			"As pessoas terão que se acostumar a controlar melhor as coisas", explica Tonin, com paciência. "Eu confio em vocês para que consigam lidar com isso. Não deixe que as pessoas te desanimem, Pia. Você é a líder, agora."
+		[else]
+			"Vamos ter que acompanhar as coisas com mais atenção", explica Tonin, com paciência. "Confio em vocês para que consigam lidar com isso. Não se deixe abater pelas pessoas, Pia. Isso faz parte do trabalho."
+		[end]
+
+	[end]
+	
+	-
+	
+	[if mem_dead_tonin]
+		A Utopia nasceu na Terra, mas... por pouco. Sendo a primeira – e por um tempo, a _única_ – criança na creche, ela e o Tio Tonin provavelmente eram muito próximos.
+		
+	[else]
+		Utopia sorri e abaixa a cabeça. Ela nasceu na Terra, mas... quase não. Sendo a primeira – e por um tempo, a _única_ – criança na creche, ela e o Tio Tonin são muito próximos.
+
+	[end]
+	
+	-
+	
+	[if mem_chiefSurveyor = utopia]
+		A Utopia não costuma reclamar, mas tem sido difícil para ela assumir o lugar do Tio Tonin. Ela _adora_ explorar – voar rapidamente e observar a fauna alienígena – mas ser Chefe de Expedições envolve muito mais do que isso.
+	[else]
+		Utopia raramente reclama, mas deve ser difícil para ela ser a segunda em comando do Tio Tonin. Ela _adora_ explorar – voar em alta velocidade e observar a fauna alienígena – mas ser a Chefe de Expedições envolve muito mais do que isso.
+	[end]
+	
+	Deve ser difícil estar em uma posição intermediária, entre “os adultos” e “as crianças”. Para você, ela é uma adulta, mas para os adultos, ela sempre será a pequena Pia, mesmo tendo [=call_charaage(utopia)] anos.
+	
+
+		

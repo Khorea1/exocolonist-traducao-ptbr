@@ -1,0 +1,1844 @@
+
+/******************************************************************************* }*/
+/** Expeditions *************************************************************/
+/******************************************************************************* {*/
+
+=== snippet_doneboss ==============================================
+	// used at the end of every boss
+	
+	* Continue explorando.
+		~ifd skill_stress < 100
+		~call preventSeenSkip
+		~call preventDoneCancel()
+	
+	* Volte para casa.
+		~call preventSeenSkip
+		~call goHome()
+		
+	
+=== expeditions ==============================================
+	~if location = none
+	~call keep // needed when this appears on a permanent mapspot
+	
+	~set bg = expeditions
+	
+	// get stopped by an adult before age 13 (and tonin is sad then angry/unhappy after his daughter dies)
+	~setif season != glow && !mem_job_survey ? var_stopped
+	~setif var_stopped ? left = tonin
+	~setif var_stopped && mem_dead_tammy ? left = tonin_angry
+	~setif var_stopped && mem_dead_tammy && story_main_tammyDie <= 5 ? left = tonin_sad
+	~setif var_stopped && mem_chiefSurveyor == utopia || mem_dead_tonin ? left = utopia
+	
+	[if season = glow]
+		// clicked on the closed gates during glow season, nothing here
+	
+		[if mem_newShip]
+			“Glow” não é um lugar para se explorar. É _extremamente_ perigoso. Os portões estão fechados e as expedições de reconhecimento foram suspensas até que a luz retorne em algumas semanas.
+			
+			[if mem_job_exploreGlow]
+				Que bom que você conhece outra maneira de sair daqui...
+			[end]
+		[else]
+			Você está com muito medo de sair de casa durante a temporada do Glow. Além disso, os portões estão fechados.
+		[end]
+	
+	[else if !mem_expeditionsUnlock]
+		// must have toughness >= 10 to leave the colony before any explore job including sneak
+		
+		Você avança com cautela pelos portões da colônia.
+		
+		[if mem_chiefSurveyor != utopia && !mem_dead_tonin]
+			// age 10 - 11, too young anyway, only sneak possible
+			[if mem_dead_tammy && story_main_tammyDie <= 5]
+				// he's sad after tammy dies
+				"[Name]."
+				
+				O tio Tonin suspira enquanto bloqueia seu caminho. Ele parece não ter dormido. "Sinto muito, mas você não deveria estar aqui. Nossas crianças são tão pequenas, e... e tão preciosas. Tão frágeis. Por favor, fique perto do navio."
+				
+			[else if mem_dead_tammy]
+				// he's still tired for the rest of the game
+				"Olá, [Name]."
+				
+				O tio Tonin tenta esboçar um sorriso. "Tenho medo que seja melhor você continuar praticando esportes por enquanto, tudo bem? O mundo lá fora é um lugar difícil."
+			[else]
+				"Olá, garoto!"
+				
+				O tio Tonin bloqueia o seu caminho com um sorriso. "Temo que as expedições estejam proibidas por enquanto. Não é seguro para crianças por lá. É melhor você se fortalecer para poder participar das equipes quando for mais velho!"
+			[end]
+			
+		[else]
+			// age 12 - 19, surveyor job unlocks at age 13 and will be available after you pass the toughness gate
+			"[Name]! Tudo bem, pequeno [parceiro|sis|irmão]?"
+			
+			O inspetor-chefe Utopia surge casualmente para bloquear seu caminho, como se fosse um acidente. "Ei, espere! Não sei se você está pronto para ir para lá e se juntar aos inspetores. Por que você não volta para dentro e continua praticando esportes dentro das muralhas por enquanto?"
+			
+			Ela massageia as pontas dos dedos no seu couro cabeludo e, em seguida, te manda embora.
+			
+		[end]
+	
+	[else if !mem_job_survey]
+		// you're tough enough but still too young before age 13
+		// sneaking out is handled via the drainpipe near the garrison once unlocked via dys
+		
+		Você avança com cautela pelos portões da colônia.
+		
+		[if mem_chiefSurveyor != utopia && !mem_dead_tonin]
+			[if mem_dead_tammy]
+				"Você é uma pequena e curiosa plantinha, não é, [Name]?"
+				
+				O tio Tonin bloqueia seu caminho. Seus olhos parecem distantes, mas ele força um sorriso tímido para você. "Quer saber mais sobre as expedições? Temo que você ainda seja muito jovem para participar das equipes, mas você será um ótimo mapeador em breve. Talvez em alguns anos, certo?"
+			[else]
+				O tio Tonin te impede com uma risada. Ele é um homem grande e está bloqueando a passagem pelos portões.
+				
+				"Quer dar uma olhada no mapa ou no bestiário, meu querido? Não posso deixar você sair, você ainda é muito pequeno para isso!"
+			[end]
+		[else]
+			[if random]
+				O Inspetor-Chefe Utopia te impede, colocando a mão na sua testa. "Calma aí, garoto! Eles me matariam se eu te deixasse sair da colônia. Desculpe, pequeno, você terá que esperar até ter idade suficiente. Eu sei que é difícil."
+			[else]
+				Você não vai pegar a Inspetora-Chefe Utopia de surpresa. Ela consegue identificar uma criança tentando escapar pelos portões a uma distância de quinhentos metros. Ela sorri e faz um gesto com os dedos, indicando para a criança “voltar”.
+			[else]
+				A inspetora-chefe da Utopia simplesmente cruza os braços e balança a cabeça. Você _sabe_ que não tem permissão para sair, mas... mas...
+			[end]
+		[end]
+		
+	[end]
+	
+	// no room for text after age 13
+	
+	* "Eu sou forte o suficiente!"
+		~if !call_isdemo
+		~if !mem_expeditionsUnlock
+		~ifd skill_toughness >= 20
+		~call story(expeditionsUnlock)
+	
+	* "Eu sou corajoso o suficiente!"
+		~if !call_isdemo
+		~if !mem_expeditionsUnlock
+		~ifd skill_bravery >= 20
+		~call story(expeditionsUnlock)
+	
+	* "Eu sou forte o suficiente!"
+		// easier skill gate for demo
+		~if call_isdemo
+		~if !mem_expeditionsUnlock
+		~ifd skill_toughness >= 10
+		~call story(expeditionsUnlock)
+	
+	* "Eu sou corajoso o suficiente!"
+		// easier skill gate for demo
+		~if call_isdemo
+		~if !mem_expeditionsUnlock
+		~ifd skill_bravery >= 10
+		~call story(expeditionsUnlock)
+	
+	* Entre em contato com o chefe Rhett.
+		~if mem_expeditionsUnlock
+		~if mem_huntFacilityWon
+		~if age >= 19
+		~call story(huntUltimateStart)
+		
+	* Candidate-se para a vaga de coletor de alimentos.
+		~if mem_expeditionsUnlock
+		~if story_surveyUnlockForage
+		~if !mem_job_forage
+		~call story(surveyUnlockForage)
+		
+	* Candidate-se para ser caçador.
+		~if mem_expeditionsUnlock
+		// so you can say no forever to remove this option
+		~if mem_jobready_hunt
+		~if !mem_job_hunt
+		~call story(exploreUnlockHunt)
+		
+	* Visualizar o mapa.
+		~call preventSeenSkip
+		> map
+	
+	* Visualizar o Bestiário.
+		~call preventSeenSkip
+		> bestiary
+	
+	* Escapule pelo cano de esgoto.
+		// Sneak out to Explore is called from the drainpipe event sneakDrainpipe
+		// but players can't find it so put it here too
+		~if mem_job_sneak
+		~ifd season != glow
+		~ifd status != stressed
+		~ifd status != grounded
+		~ifd status != mourning
+		~ifd status != injured
+		~call cheevo(general_sneak_out)
+		~call job(sneak)
+		
+	* Saia sorrateiramente para explorar o Glow.
+		// at all ages not allowed out in glow unless unlocked in the ridges pyramid
+		// no longer a perk because you could conceivably get any perk at age 10
+		~if season == glow
+		~if mem_job_exploreGlow
+		~ifd status != stressed
+		~ifd status != grounded
+		~ifd status != mourning
+		~ifd status != injured
+		~ifd skill_bravery >= 30
+		~call job(exploreGlow)
+	
+	* Explore os arredores.
+		// mostly same as above but don't call it sneaking after age 12
+		~if mem_expeditionsUnlock
+		~if mem_job_exploreNearby
+		~ifd season != glow
+		~ifd status != stressed
+		~ifd status != grounded
+		~ifd status != mourning
+		~ifd status != injured
+		~call job(exploreNearby)
+	
+	* Explore as planícies.
+		~if mem_expeditionsUnlock
+		~if mem_job_survey
+		~ifd season != glow
+		~ifd status != stressed
+		~ifd status != grounded
+		~ifd status != mourning
+		~ifd status != injured
+		~call job(survey)
+	
+	* Explore o Vale.
+		~if mem_expeditionsUnlock
+		~if mem_job_forage
+		~ifd season != glow
+		~ifd status != stressed
+		~ifd status != grounded
+		~ifd status != mourning
+		~ifd status != injured
+		~call job(forage)
+	
+	* Explore a crista.
+		~if mem_expeditionsUnlock
+		~if mem_job_artifacts
+		~ifd season != glow
+		~ifd status != stressed
+		~ifd status != grounded
+		~ifd status != mourning
+		~ifd status != injured
+		~call job(artifacts)
+	
+	* Caça nos pântanos.
+		~if mem_expeditionsUnlock
+		~if mem_job_hunt
+		~ifd season != glow
+		~ifd status != stressed
+		~ifd status != grounded
+		~ifd status != mourning
+		~ifd status != injured
+		~call job(hunt)
+		
+	* Sair.
+		// in case you somehow end up outside during glow or with hal blocking the way in
+		~callif season == glow || !mem_expeditionsUnlock || !mem_job_survey ? movePlayerTo(exploreGlow)
+		
+	*= map
+		// ~call delayText(2) // gets called every time or not at all don't bother
+		~call preventSeenSkip
+		~set bg = expeditions_map
+		
+		Uma janela informativa aparece no seu dispositivo Holopalm quando você se aproxima. O que você gostaria de saber?
+		
+		** As Planícies Monótonas.
+			~call preventSeenSkip
+		
+			As Planícies Monótonas estão localizadas bem ao norte da colônia, onde a maior altitude e a inclinação natural do planeta fazem com que a neve, rica em bromo, caia de forma mais regular em todas as estações.
+			
+			Apesar de ser uma região sujeita a repentinas tempestades, as Planícies são um lugar relativamente seguro para explorar, habitado principalmente por fauna alienígena herbívora.
+			
+			>> map
+		
+		** O Vale da Vertigem.
+			~call preventSeenSkip
+		
+			O Vale da Vertigem é uma depressão localizada a leste, densamente coberta por árvores que produzem pólen. Há uma grande variedade de alimentos comestíveis disponíveis aqui, tanto de origem vegetal quanto animal, o que levou alguns dos exploradores a chamar este lugar de “o celeiro de Vertumna”.
+			
+			Existem diversos animais aqui que a Geoponics poderia ter interesse em domesticar.
+			
+			>> map
+
+		** A Cordilheira Ocidental de Luta Livre.
+			~call preventSeenSkip
+		
+			Esta região, com seu nome difícil de pronunciar, é a “coluna vertebral” fragmentada do planeta, lar de paisagens tanto de alturas vertiginosas quanto de profundidades abissais. É sempre quente e árido aqui, independentemente da estação do ano.
+			
+			Atravessar esses desfiladeiros íngremes é perigoso e só deve ser feito por pessoas com treinamento adequado em parapente. No entanto, existem algumas ruínas interessantes para explorar na região.
+			
+			>> map
+		
+		** O Pântano Subaquático.
+			~call preventSeenSkip
+		
+			Ao sul, encontra-se uma vasta área pantanosa e selvagem, habitada por animais perigosos e sujeita a condições climáticas adversas. A exploração dessa região só deve ser realizada com extrema cautela.
+			
+			>> map
+			
+		** Voltar.
+			~call preventSeenSkip
+			> start
+		
+	*= bestiary
+		~set left = none
+	
+		** Airsquid.
+			~if mem_xeno_airsquid
+			~call preventSeenSkip
+			
+			_Airsquid - Xenolevis cephalopoda_
+			
+			Criaturas grandes e volumosas, com pele cinza e áspera, preenchidas com bolsas de hélio. Flutuam acima da linha das árvores, capturando presas desprevenidas com seus longos tentáculos.
+			
+			>>>
+
+		** Balneário.
+			~if mem_xeno_balneal
+			~call preventSeenSkip
+			
+			_Balneário - Xenosynth Balneário_
+			
+			Esses animais, de tamanho colossal e surpreendentemente ágeis, são filtradores e também capazes de realizar fotossíntese, graças à pelagem densa e semelhante a grama que cobre suas costas. Muitas vezes, servem de lar para colônias de aves, que aguardam que a baleia jorre água por sua espiráculo e capturam os pequenos animais aquáticos que ficam presos dentro.
+			
+			>>>
+			
+		** Bounceweasel.
+			~if mem_xeno_bounceweasel
+			~call preventSeenSkip
+			
+			_Bounceweasel - Xenomustela saltus_
+			
+			Predadores comunitários agressivos e territoriais, com aparência semelhante a mustelídeos terrestres como a doninha. São capazes de cair de grandes alturas e “quicar” com seus corpos ao atingir o solo.
+			
+			[if mem_bounceweaselRecording]
+				Um chamado de caça característico e agudo é utilizado para assustar e desorientar suas presas.
+			[end]
+			
+			>>>
+		
+		** Escova de dentes.
+			~if mem_xeno_bristleslug
+			~call preventSeenSkip
+			~set left = bristleslug
+
+			_Bristleslug - Gastrópode da espécie Xenosynth_
+		
+			Lentos, de pouca inteligência e calmos, exceto durante a época de reprodução; seus espinhos e frutos são completamente comestíveis, assim como a carne.
+			
+			>>>
+		
+		** Bushbub.
+			~if mem_xeno_bushbub
+			~call preventSeenSkip
+		
+			_Bushbub - Xenosynth arborescens_
+			
+			Criaturas que combinam características de animais, plantas e minerais. Inteligentes e, em grande parte, pacíficas, elas cuidam da floresta, abrindo caminhos ao coletar detritos e outros objetos interessantes para seus “altares”.
+			
+			>>>		
+		
+		** Dillypillar.
+			~if mem_xeno_dillypillar
+			~call preventSeenSkip
+			~set left = dillypillar
+			
+			_Dillypillar - Xenosaurus poliped_
+			
+			[if mem_socksFood]
+				Criaturas dóceis, semelhantes a lagartas, que crescem rapidamente em comprimento. Os “dillypillars” totalmente desenvolvidos podem atingir centenas de metros de comprimento.
+			[else]
+				Criaturas dóceis, semelhantes a lagartas, que crescem rapidamente em comprimento.
+			[end]
+			
+			>>>
+			
+		** Dorbsmoth.
+			~if mem_xeno_dorbsmoth
+			~call preventSeenSkip
+			
+			_Dorbsmoth - Xenomoth amicus_ (Nome científico da espécie)
+			
+			Pragas dóceis do tamanho de um cachorro, com grandes asas de pelo azul e bigodes semelhantes aos de um bagre. São capazes de se espremer por espaços pequenos.
+			
+			>>>
+		
+		** Eyebeast.
+			~if mem_xeno_eyebeast
+			~call preventSeenSkip
+			
+			_Eyebeast - Xenocanide ocular_
+			
+			Criaturas semelhantes a cães, com pele oleosa e escura que parecia ondular, e com múltiplas protuberâncias oculares espalhadas por todo o corpo.
+			
+			>>>
+	
+		** Sem rosto.
+			~if mem_xeno_faceless
+			~call preventSeenSkip
+			~set left = faceless
+			
+			_Sem rosto - Xenosynth horrificus_
+			
+			Horrores quiméricos. Seus corpos massivos não terminam em uma cabeça, mas em uma abertura repleta de dentes e tentáculos. Incrivelmente resistentes e agressivos.
+			
+			>>>
+		
+		** Floatcow.
+			~call preventSeenSkip
+			~set left = floatcow
+			
+			_Vaca flutuante - Xenolevis bovidae_
+			
+			Essas criaturas, que aparentam ser pesadas, são, na verdade, mais leves que o ar, devido às grandes bolsas de hélio localizadas nas partes dorsal e ventral. O equilíbrio cuidadoso entre o hélio e a urina permite que elas controlem sua altitude.
+			
+			Eles produzem uma substância leitosa, rica em proteínas e com sabor salgado, que serve para alimentar seus filhotes e que também é nutritiva para os humanos.
+			
+			>>>
+			
+		** Hopeye.
+			~call preventSeenSkip
+			~set left = hopeye
+			
+			_Onça-pintada-de-uma-pata - Xenofelis monopodus_
+			
+			Uma criatura social, com dois conjuntos distintos de olhos e uma perna forte utilizada tanto para locomoção quanto para defesa.
+			
+			Embora sejam inofensivos, esses pequenos seres podem ser bastante agressivos quando estão em grupo.
+			
+			>>>
+			
+		** Flor da Mentira.
+			~if mem_xeno_liarflower
+			~call preventSeenSkip
+			
+			_Flor Mentirosa - Xenosynth mendacia_
+			
+			Um caçador astuto, disfarçado como uma enorme flor com um aroma doce e cinco pétalas grandes.
+			
+			>>>
+		
+		** Manticora.
+			~call preventSeenSkip
+			~set left = manticore
+			
+			_Manticora - Xenofelis Tyrannus_
+			
+			Altamente inteligentes e predadores. A plumagem dessas aves varia de acordo com a estação do ano.
+			
+			O corpo deles é composto quase inteiramente por armas perigosas. Não se aproxime.
+		
+			>>>
+			
+		** Muckwalker. 
+			~if mem_xeno_muckwalker
+			~call preventSeenSkip
+			
+			_Muckwalker - Xenoichthys ambluae_
+			
+			Criaturas semelhantes a peixes que vivem na lama. Podem ser observadas em terra, entre as árvores, em áreas como Wet, quando grande parte da floresta é inundada.
+	
+			>>>
+			
+		** Squeedger Hive.
+			~if mem_xeno_squeedger
+			~call preventSeenSkip
+			
+			_Squeedger - Mãe-colmeia Xenohiveal_
+			
+			Fêmeas maduras de “squeedgers” que passaram por uma metamorfose, transformando-se em uma espécie de “colmeia” imóvel para a próxima geração. Elas secretam um “mel” doce de seus poros profundos, semelhantes a túneis, para alimentar suas larvas, e também liberam uma névoa ácida para protegê-las.
+			
+			>>>
+		
+		** Snapbladder.
+			~if mem_xeno_snapbladder
+			~call preventSeenSkip
+			
+			_Snapbladder - Tumores Xenohiveais_
+			
+			Criaturas gelatinosas e espinhosas que caçam emboscando suas presas. Tenha cuidado com seus ninhos, onde estão os filhotes, que não são tão indefesos quanto aparentam. São altamente venenosas.
+			
+			>>>
+			
+		** Sugarbug.
+			~if mem_xeno_sugarbug
+			~call preventSeenSkip
+			
+			_Sugarbug Comum - Xenohiveal Saccharum_
+			
+			Pequenas criaturas gelatinosas, semelhantes a esferas, encontradas em grandes colônias. Quando perturbadas, excretam um xarope doce e comestível.
+			
+			>>>
+		
+		** [=mem_surveyPhotosynthsName]
+			~if mem_xeno_sunbaskers
+			~call preventSeenSkip
+			
+			Seu próprio _[=mem_surveyPhotosynthsName] - Xenosynth Helianthus!_
+			
+			Um mamífero imponente, com uma mandíbula inferior proeminente em forma de pá e uma cabeça que lembra um crânio. Vive em grandes grupos e gosta de se banhar ao sol.
+			
+			>>>
+		
+		** Trippet.
+			~if mem_xeno_trippet
+			~call preventSeenSkip
+			~set left = trippet
+			
+			_Trippet - Haste de xenosintria._
+			
+			Mais vegetal do que animal, mas capaz de uma pequena quantidade de movimento e consciência. Comunica-se com outros seres através de assobios emitidos por seus poros.
+			
+			>>>
+			
+		** Unisaur.
+			~if mem_xeno_unisaur
+			~call preventSeenSkip
+			~set left = unisaur
+			
+			_Unissauro - Unicórnio Xenossauro_
+			
+			Geralmente, são répteis carnívoros de temperamento dócil, mas se tornam extremamente perigosos quando estão com fome. Alimentam-se a cada duas semanas, utilizando uma abertura na parte interna da garganta para sugar suas presas, como uma enguia.
+			
+			>>>
+			
+		** Vriki.
+			~if mem_xeno_vriki
+			~call preventSeenSkip
+			~set left = vriki
+		
+			_Vriki - Amigo de Xenaraneae_
+			
+			A vriki, que só se move em sua fase juvenil, é uma criatura curiosa e, em grande parte, inofensiva, que possui crescimentos fúngicos simbióticos.
+			
+			[if story_forageVrikiTree]
+				Em algum momento de seu ciclo de vida, a planta _vriki_ se fixa e inicia uma lenta transformação, tornando-se uma espécie de “árvore-mãe”, dando origem a centenas de milhares de pequenas plantas semelhantes a sementes.
+			[end]
+			
+			>>>
+			
+		** Voltar.
+			~call preventSeenSkip
+			> start
+		
+		
+=== sneakDrainpipe ==============================================
+	// attached to a trigger mapspot near garrison, while job_sneak is active, during strato age 10-14 only
+	~if location = none
+	
+	~set bg = walls
+	~setif season = glow ? left = dys
+
+	[if season = glow]
+		"Ei, o que você está fazendo?", diz Dys, vendo você tentando remover a grade da tubulação que leva para fora das paredes. "Não seja tolo! Você não viu os guardas extras nas paredes? Eles certamente vão te ver, e então eles descobrirão nossa saída secreta, e ela desaparecerá para sempre!"
+		
+		Você provavelmente acha que ele está certo. Eles _realmente_ têm intensificado as patrulhas durante o período do “Glow”... você não gostaria de ser pego.
+		
+	[else if status = grounded]
+		Você se meterá em _muita_ encrenca se for pega tentando sair de casa enquanto estiver de castigo. Diria até _muito mais_ encrenca. É melhor não arriscar.
+	
+	[else]
+		Você já viu como Dys usa esse cano de esgoto atrás da fortaleza para se esgueirar pelas paredes. Há uma grade de metal que pode ser removida para que você possa passar por ali.
+		
+		Você quer sair para lá?
+	[end]
+
+	* Saia sorrateiramente para explorar os arredores.
+		// call it sneaking before age 12
+		~if mem_job_sneak
+		~ifd season != glow
+		~ifd status != stressed
+		~ifd status != grounded
+		~ifd status != mourning
+		~call cheevo(general_sneak_out)
+		~call job(sneak)
+	
+	* Sair.
+		~call forceDoneCancel
+		// empty
+
+
+=== sneakDrainpipeReturn ==============================================
+	// attached to a trigger mapspot on NearbyStrato
+	~if location = none
+	
+	~set bg = walls
+	
+	O cano de escoamento que atravessa a parede ainda está aberto, e não há ninguém por perto.
+	
+	Você quer voltar para trás?
+	
+	* Volte para casa.
+		Tem certeza? Isso encerrará o mês.
+			
+		** Não, continue explorando.
+			~call preventSeenSkip
+			~call forceDoneCancel
+			// end
+		
+		** Sim, volte para casa.
+			~call preventSeenSkip
+			~call goHome()
+		
+	* Continue explorando.
+		~call preventSeenSkip
+		~call forceDoneCancel
+		// end
+		
+	
+=== home ==============================================
+	~if location = none
+	// at autobus depot at start of expedition maps including nearby, leads home
+	
+	~set bg = expeditionsReturn
+	
+	[if job = sneak]
+		Você se aproxima sorrateiramente do escritório de Expedições, nos portões da colônia. Ninguém o viu… _ainda_. O movimento agitado nos portões faz você sentir falta dos seus amigos que estão lá dentro.
+		
+		Se você quiser ir para casa, pode tentar voltar sorrateiramente por aquele cano de esgoto agora.
+	
+	[else if biome = nearby]
+		Você se aproxima dos portões da colônia.
+	
+	[else]
+		Este pequeno pavilhão funciona como uma área de espera para os transportadores automatizados, que se movem continuamente entre este local e a colônia. Uma placa indica:
+		
+		[if job = survey]
+		
+			"_Autobus Depot: Planícies Corriqueiras_"
+			
+			// Xenofauna activity: low
+			// Environmental hazards: xenofauna in circular pools
+			// Local resources: mushwood, spark snow
+			
+			A vegetação rala torna esta região ideal para a exploração de recursos naturais.
+			
+			A “neve” azul é levemente ácida e pode corroer equipamentos em caso de exposição prolongada. Por favor, lave os trajes de proteção após o uso.
+			
+			
+		[else if job = forage]
+		
+			"_Autobus Depot: Vale da Vertigem_"
+			
+			// Xenofauna activity: medium
+			// Environmental hazards: xenoflora pollen
+			// Local resources: fruit, botanicals
+			
+			Atenção! Filtros de ar são obrigatórios nesta área.
+			
+			A fruta é abundante, mas, por favor, identifique as espécies antes de colher, pois algumas podem reagir de forma agressiva.
+			
+			A fauna alienígena pode apresentar um comportamento mais agressivo nessa área. É sempre importante abordar animais selvagens com cautela.
+			
+			
+		[else if job = artifacts]
+		
+			"_Depósito de ônibus: Western Wrestling Ridge_"
+			
+			// Xenofauna activity: medium
+			// Environmental hazards: cliff edges, dehydration
+			// Local resources: minerals
+			
+			O drone Watercatch e 4 litros de água por dia são necessários nesta região.
+			
+			Caso você experimente tonturas, alucinações ou perda de memória, por favor, informe o local para que possamos realizar estudos adicionais.
+			
+		[else if job = hunt]
+		
+			"_Autobus Depot: Pântano Subaquático_"
+			
+			// Xenofauna activity: high
+			// Environmental hazards: xenofauna, electrical storms
+			// Local resources: mushwood, animal products
+			
+			Atenção! Presença de fauna exótica perigosa nesta área. Recomenda-se o uso de equipamentos de proteção. Proceda com cautela próximo a áreas com água.
+			
+			Descargas elétricas são comuns durante tempestades. Verifique regularmente o sistema de aterramento do seu traje de proteção!
+			
+		[end]
+	[end]
+	
+	* Volte para casa.
+	
+		Tem certeza? Isso encerrará o mês.
+	
+		** Não, continue explorando.
+			~call preventSeenSkip
+			~call forceDoneCancel
+			// end
+		
+		** Sim, volte para casa.
+			~call preventSeenSkip
+			~call goHome()
+		
+	* Continue explorando.
+		~call preventSeenSkip
+		~call forceDoneCancel
+		// end
+
+
+=== bossReturnFlag ==============================================
+	// attached to empty boss spots on partial update after cleared
+	~if location = none
+	
+	~set bg = explore
+	~set sprite = flag
+	
+	Você chegou ao final desta área...
+	
+	* Continue explorando.
+		~ifd skill_stress < 100
+		// to avoid +15 stress
+		~call preventSeenSkip
+		~call keep 
+	
+	* Volte para casa.
+		~call preventSeenSkip
+		~call goHome()
+		
+		
+		
+=== exploreStressMax ==============================================
+	// can only be called directly
+	~if location = none
+	
+	~set bg = explore
+	
+	[if status = injured]
+		Você está muito ferido para continuar! Você precisa ir para casa agora...
+	
+	[else]
+		Você está muito exausto e cansado para continuar! Você precisa ir para casa agora...
+	
+	[end]
+	
+	* Volte para casa.
+		~call goHome()
+	
+			
+=== sneakEnd ==============================================
+	~if job = high_sneak
+	// only twice, probably the 2nd and 4th time you sneak out
+	~if mem_work_sneak > 0
+	~if mem_work_sneak != 2
+	~if mem_sneakEnd < 2
+	~if !mem_dead_tonin
+	// unless utopia just caught you or you camped out or saved tonin ever
+	~if status != grounded
+	~if story_nearbyBossDysCamp != 0
+	~if !story_nearbyBossToninDeath
+	
+	~set mem_sneakEnd++
+	~set bg = sportsball
+	
+	Você se arrasta pelo grande tubo de escoamento que fica atrás do campo de esportes, deslizando cuidadosamente a grade de metal de volta para o lugar atrás de você, e então:
+	
+	* Verifique cuidadosamente se a área está livre e segura.
+		~ifd skill_perception >= 20
+		~set skill_perception++
+	
+		[if first]
+			Que bom! Porque o Tio Tonin está passando por aqui a caminho da base militar. 
+			
+			Você se encolhe nas sombras e espera que ele vá embora. Quase!
+		[else]
+			Você vê sua _mãe_ saindo da guarnição. Ela está balançando a cabeça em frustração e murmurando para si mesma.
+			
+			Espere um pouco mais antes de sair e se sacudir para tirar a poeira. Que bom que você verificou antes!
+		[end]
+	
+	* Saia do cano.
+		~setif first ? midleft = tonin : midleft = mom
+		~setif first ? skill_stress + 10
+		~setif !first ? status = grounded
+		~setif !first ? mem_sneakEnd_mom
+		
+		[if first]
+			-e diretamente para o peito largo do Chefe de Levantamento, Tonin.
+			
+			"Hum, hum, hum", ele diz, e tenta exibir sua expressão mais séria. Mas não consegue. "Estamos nos perguntando para onde você sumiu, [Name]. Enviei a nave Utopia com alguns drones de reconhecimento para procurá-lo há horas. Você tem sorte que seus pais ainda não perceberam. Provavelmente deveria avisá-los..."
+			
+			Você começa a suar.
+			
+			"Mas talvez você já tenha aprendido a lição", ele diz, com um sorriso. Sua grande mão bate em seu ombro. "Sem mais brincadeiras fora dos portões, entendeu?"
+			
+		[else]
+			... e diretamente para a sua mãe.
+			
+			"[Name]!", ela grita, furiosa. "Eu _sabia_ que você estava brincando lá fora. Quantas vezes precisamos te dizer: é _muito perigoso para as crianças_ ficarem por aí!"
+			
+			Você começa a protestar, mas ela levanta a mão. "Você está _suspenso_. A partir de agora. E eu _nunca_ quero mais ouvir que você esteve aqui, entendeu?"
+		[end]
+		
+		** "Sinto muito..."
+			~set skill_rebellion--
+			
+		** "Ah, tanto faz..."
+			~set skill_rebellion++
+			
+			
+=== expeditionsUnlock ==============================================
+	~if location = none
+	
+	// you proved you're tough enough to unlock explore maps
+	~set mem_expeditionsUnlock
+	~set bg = expeditions
+	
+	~setif mem_dead_tammy ? left = tonin_angry : left = tonin // not smiling if tammy is dead
+	~setif mem_chiefSurveyor == utopia ? left = utopia
+
+	// unlock survey and exploring instead of sneaking after birthday 13
+	~setif mem_couldSurvey ? mem_job_survey = true
+	~setif mem_couldSurvey ? mem_job_exploreNearby = true
+	~setif mem_couldSurvey ? mem_job_sneak = false
+	
+	[if mem_chiefSurveyor == tonin]
+		[if mem_dead_tammy]
+			"Bem, então você é," responde o Tio Tonin, com a voz embargada, enquanto o observa com orgulho. "Você está crescendo, não é."
+			
+			Ele acena com a cabeça e coloca a mão no seu ombro, e você sabe que ele está pensando em Tammy.
+		[else]
+			"Ora, então você é!", exclama o tio Tonin, afastando-se para admirar você com orgulho. "Sabe, eu diria que você pode estar passando por um período de crescimento, [Name]. Eles precisam ficar de olho em você no campo de esportes!"
+		[end]
+		
+		"Escute," ele diz a você, "eu vejo que você é uma pessoa determinada, e adoraria ter você na minha equipe de topógrafos no _futuro_... mas você terá que esperar mais alguns anos. Volte a me procurar quando for mais velha, tudo bem, garoto?"
+		
+	[else]
+		"Bem, _nossa,_" diz Utopia, com uma voz arrastada, enquanto te provoca de forma divertida. "Você não está mentindo, garoto: você tem _coragem_."
+		
+		[if !mem_job_survey]
+			// age 12 still too young to survey
+			"Escute," ela diz a você, "eu vou conversar com seus pais. Você ainda é um pouco jovem, mas eu diria que no _próximo_ ano você poderá participar das equipes de levantamento topográfico para iniciantes, certo? Apenas espere até lá. Desculpe, pequeno."
+		[else]
+			Ela consulta uma lista em seu dispositivo holográfico. "Sim, parece que você está aprovada para começar com as equipes de levantamento de dados. E você parece ser resistente, não vai desanimar com o primeiro contato com a grama urticante. Vamos mantê-la perto de nós no início, por aqui e nas Planícies Monótonas. Venha me procurar quando estiver pronta para receber uma missão."
+		[end]
+	[end]
+	
+	*...
+		// encounter Dys if you're too young still
+		~if !mem_job_survey
+		~if !mem_job_sneak
+		~set charas = none
+		~set speaker = dys
+		
+		Desanimado, você arrasta os pés enquanto caminha de volta pelos portões, em direção à _segurança_.
+		
+		"Psst!"
+		
+		O que é isso? Você olha ao redor, demonstrando curiosidade.
+		
+		-
+		~set left = dys
+		
+		"Psst!"
+		
+		É o Dys! Ele está... escondido atrás de alguns arbustos? Isso é tão típico dele. Ele coloca o dedo nos lábios e faz um gesto para que você o siga. “Claro”, você pensa, “por que não...”.
+		
+		-
+		~set bg = walls
+		~set left = dys
+		
+		Ele te guia silenciosamente ao longo das paredes, em direção à guarnição, e então se abaixa nos arbustos, entre o campo de esportes e o pavilhão de segurança, para mexer em algo.
+		
+		De repente, ele desapareceu.
+		
+		_O quê?!_
+		
+		-
+		~set charas = none
+		~set mem_job_sneak = true
+		// teleport player over to the drain pipe so they know where it is
+		// ~call movePlayerTo(sneak) // no players just think this is a bug they don't get it
+		
+		Você verifica para ter certeza de que ninguém mais notou, e então se aproxima do local onde você o viu pela última vez. Atrás de alguns arbustos de flores coloridas, há um cano de escoamento na parede, grande o suficiente para que alguém possa rastejar por ele. Uma grade pesada impede a entrada de animais, mas ela está solta. Você poderia movê-la para passar.
+		
+		Você poderia _escapar sorrateiramente!_
+		
+		-
+		
+		Se os adultos não permitirem que você visite o Vale da Vertigem, as Zonas Úmidas Submersas ou outros lugares interessantes que os topógrafos têm a oportunidade de conhecer... bem, você poderia entrar sorrateiramente por aqui para explorar a área logo fora das muralhas da colônia.
+		
+		Se a Dys fizer isso, quão perigoso isso poderia ser?
+	
+	*...
+		// you can't explore for reals but already know how to sneak out, remind you
+		~if !mem_job_survey
+		~if mem_job_sneak
+		
+		Desanimado, você arrasta os pés enquanto caminha de volta pelos portões, em direção à _segurança_.
+		
+		Bem, ainda existe uma maneira secreta de escapar, através do cano de esgoto próximo à guarnição. Se os adultos não permitirem que você visite o Vale da Vertigem, as Zonas Submersas ou outros lugares interessantes que os pesquisadores mais experientes podem frequentar... você ainda pode se esgueirar por ali para explorar a área logo fora das muralhas da colônia.
+		
+	* Concluído.
+		~if mem_job_survey
+		// just leave if you were successful
+
+	
+/******************************************************************************* }*/
+/** Anywhere High Quests *********************************************************/
+/******************************************************************************* {*/
+
+=== exploreSymMeet ==============================================
+	// not sneak, so minimum age 13, in various biome maps except hunting or glow
+	~if job == exploreNearby || job == survey || job == forage || job == artifacts || job == hunt
+	// in random miniboss spot not on sym chara, which will appear only after this event sets mem_met_sym
+	~if mapspot = high_miniboss
+	// must be saved several times before you meet him, or if you've explored a ton
+	~if mem_symSaved >= 3 || mem_symSaved >= 1 && mem_work_expeditions >= 15
+	// you could meet sym in huntUltimate2, in which case skip this and show him on map
+	~if !mem_map_sym
+	
+	~set sprite = silhouette
+	
+	~set bg = nearby_close
+	
+	Você já foi salvo algumas vezes de um destino certo – ou, pelo menos, de um _desconforto_ – e isso não pode ter sido uma coincidência. Algo, ou _alguém_, demonstrou interesse em você.
+	
+	Você está sendo seguido.
+	
+	[if job == artifacts]
+		Você está começando a entender este lugar e seus perigos, então, da próxima vez que ouvir o lamento melancólico de um “airsquid” que passa, você deve se aproximar dele em vez de se afastar, mantendo um olhar atento para ver se alguém está observando você dos penhascos.
+	[else]
+		Você está começando a entender este lugar e seus perigos. Então, da próxima vez que você ouvir o som característico de um ninho de “snapbladders” famintos, você deve caminhar diretamente em direção a ele, mantendo os olhos abertos para ver se alguém está observando você das árvores.
+	[end]
+	
+	-
+	
+	~set left = stranger_silhouette
+
+	[if job == artifacts]
+		Lá! Justamente quando você pensa que terá que agarrar seus tentáculos e usá-lo como uma pipa para que seu salvador apareça, você vê uma figura humanoide sombria surgir em uma crista próxima.
+		
+		Você estabelece contato visual e ambos ficam paralisados. Seus olhos amendoados se arregalam em seu rosto, que quase não parece humano, e ele desaparece novamente.
+
+	[else]
+		Lá! Justamente quando você pensa que terá que entrar naquele ninho infernal para que seu salvador apareça, você vê uma figura humanoide sombria se movendo rapidamente atrás de uma árvore.
+		
+		Você estabelece contato visual e ambos ficam paralisados. Seus olhos amendoados se arregalam em seu rosto, que quase não se assemelha ao de um humano, e ele desaparece na mata.
+
+	[end]
+	
+	* Chame a atenção da Symbiosis.
+		~if hog_metSym
+		~set left = sym_sad // questioning
+		~set var_knewName
+		
+		Você levanta a voz e o chama pelo nome. O homem, chamado Symbiosis, você o conhece de seus sonhos sobre uma vida passada.
+		
+		Após alguns segundos, Sym reaparece com uma expressão suspeita no rosto. "Como... você sabe meu nome?"
+		
+		** "É uma história longa."
+			> continue2
+			
+		** "Eu aprendi isso em um sonho."
+			Sym acena com a cabeça, como se aquilo fizesse sentido para ele.
+			>! continue2
+	
+	* Corram atrás dele!
+		~set charas = none
+		
+		[if job == artifacts]
+			Você o persegue pela encosta, fazendo todo tipo de barulho, enquanto a figura misteriosa salta com agilidade sobre as trepadeiras retorcidas e as dunas movediças.
+		[else]
+			Você se move com dificuldade pela vegetação rasteira, fazendo todo tipo de barulho, enquanto a figura misteriosa salta com agilidade pela selva, logo à sua frente, quase sem emitir som.
+		[end]
+		
+		Você perde a visão dele...
+		
+		-
+		
+		~set effect = screenShake
+		~set left = manticore
+		~set skill_stress + 20
+		
+		...e de repente, são atacados por uma manticore! Provavelmente, ela foi atraída por todo aquele barulho que vocês fizeram.
+		
+		Você cai no chão, em meio a galhos quebrando e cipós chicoteando, o peso do predador no topo esmagando o ar de seus pulmões.
+
+		-
+		
+		~set right = manticore
+		~set left = stranger_silhouette
+		
+		Seu salvador retorna no momento em que a mantícora está prestes a abrir seu crânio como se fosse uma lata.
+		
+		Ele grita algo em uma língua que você não reconhece, e então pula nas costas da enorme criatura. A quimera ruge e se afasta de você, sacudindo o estranho até que ele perca o equilíbrio e caia com um baque a poucos metros de distância. A quimera desaparece na mata.
+		
+		-
+		~set charas = none
+		
+		O homem está caído no chão, sem fôlego.
+		
+		Você aproveita a oportunidade para confrontá-lo diretamente. Dessa vez, ele não vai escapar!
+	
+		> pinup
+		
+	* Acompanhe-o com cuidado
+		~ifd skill_perception >= 10
+		~set charas = none
+		
+		Em vez de persegui-lo apressadamente, você utiliza suas habilidades de rastreamento para seguir cuidadosamente o seu caminho e se aproximar sorrateiramente.
+		
+		Você avança como uma quimera e os dois caem no chão. Você imobiliza os braços dele.
+		
+		-
+		= pinup
+		~set bg = pinup_sym
+		~call cheevo(love_meet_sym)
+	
+		Você finalmente consegue observar bem o rosto dele. As feições longas e delicadas. O tom estranho da sua pele, quase arroxeado. E seus olhos brilhantes e alienígenas. Antes que ele possa responder às suas perguntas, você se solta dele e se afasta.
+		
+		[if hog_metSym]
+			Espere... este homem... você o viu em seus sonhos. Parece que você o conhece... o nome dele está na ponta da sua memória, mas está um pouco distante...
+		[else]
+			Quem... _o que_ ele é?
+		[end]
+	
+		> continue
+	
+	*= continue
+		~set bg = exploreClose
+		~set midleft = sym
+		
+		Ele sacode a sujeira das roupas e se levanta, mantendo a postura.
+		
+		...muito alto. É preciso dar mais um passo para trás para conseguir vê-lo bem. É possível vislumbrar um pulso de um tom lilás pálido sob as mangas pretas rasgadas – delicado, como ossos de pássaro.
+		
+		"Eu sou um _Jardineiro_", ele ronrona. "E você está invadindo o meu planeta."
+		
+		-
+		
+		[if hog_metSym]
+			Você observa o homem à sua frente e uma lembrança repentina o atinge. Você o conhece... o nome dele é...
+		[else]
+			Agora que você pode ver... tudo dele, você confirma que ele definitivamente não é humano. Além da tonalidade roxa em sua pele, ele também é... construído de forma diferente: parece humano, mas _não é_, e, considerando todos esses pequenos detalhes, eles se somam a algo que é, sem dúvida,... alienígena.
+		[end]
+		
+		** "Você é um alienígena?!"
+			~if !hog_metSym
+			~set hog_metSym
+			~set var_firstSym
+			~set left = sym_happy
+			
+			Ele ri, um riso leve e contagiante que soa mais animal do que humano. O riso se prolonga por um tempo um pouco exagerado. Você pensa que ele pode estar zombando de você.
+		
+			"Na verdade, _você_ é o alienígena aqui, se você pensar bem."
+		
+			Você deveria pensar sobre isso. Ele está certo.
+		
+			> continue2
+			
+		** "É um prazer revê-la novamente, Sym."
+			~if hog_metSym
+			~set left = sym_sad // curious
+			~set var_knewName
+			
+			Sym sorri para você, parecendo confusa. "Eu... como você sabe meu nome?"
+			
+			*** "É uma história longa."
+				> continue2
+			
+			*** "Eu aprendi isso em um sonho."
+				Sym acena com a cabeça, como se aquilo fizesse sentido para ele.
+				>! continue2
+		
+		**= continue2
+			~set left = sym
+			
+			Ele salta para cima de uma grande rocha e se abaixa, observando você com atenção.
+			
+			"Vamos fazer um acordo", ele diz.
+			
+			-
+			
+			Ele fala com uma entonação estranha, enfatizando as palavras de forma inadequada, mas as palavras em si fluem facilmente para ele.
+			
+			"Eu não deveria estar falando com você", ele diz. "Isso é contra as regras. Mas, já que você me pegou... posso conceder a você _um_ desejo."
+			
+			Ele sorri de forma travessa... será que isso é uma piada?
+			
+			*** "Gostaria de saber mais sobre você."
+				~set left = sym_happy
+			
+				Ele lhe lança um olhar astuto. "Com o tempo, [Name]. Espero. Nós..."
+				
+				> continue3
+				
+			*** "Eu desejo receber mil elogios."
+				~set left = sym_happy
+			
+				"Uau! Eu adoraria, [Name], com certeza. O único problema é... o que é um “Kudo”?"
+				
+				Ele solta outra risada.
+				
+				"Você é uma pessoa particularmente divertida. Eu acho..."
+				
+				> continue3
+			
+			*** "Eu queria que você parasse de rir de mim!"
+				~set left = sym_happy
+			
+				"Vamos lá, [Name]", ele ri. "O mundo é um lugar tão sério. Às vezes, é preciso rir dele, não é mesmo..."
+				
+				> continue3
+		
+	*= continue3
+		~set left = sym
+		// after you met sym face to face he'll show himself in random savior events
+		~set mem_met_sym = true
+		~set mem_map_sym = true // can appear on the map too
+	
+		Ele faz uma pausa e seus olhos perdem o foco por um instante. Ele fixa o olhar à frente, sem piscar.
+		
+		Então, ele se alonga lentamente, como um gato, e se levanta. "Bem, isso foi divertido, mas, infelizmente, o dever me chama."
+		
+		[if var_knewName]
+			Ele faz uma reverência imaginária em sua direção. "Estou ansioso para ouvir a história de como você conheceu meu nome."
+		[else]
+			Ele faz uma reverência imaginária em sua direção. "A propósito, meu nome é Symbiosis, ou Sym, se preferir."
+		[end]
+		
+		-
+		
+		~set charas = none
+		
+		Ele salta atrás da rocha e desaparece.
+		
+		Literalmente, ele desapareceu. Você pode procurar por toda parte, mas não encontra nenhum vestígio de para onde ele pode ter ido, ou de como.
+		
+		-
+		
+		[if var_firstSym]
+			_Pessoal_, vocês acabaram de conhecer um _alienígena!!_
+		[else]
+			Você é tomado por uma súbita sensação de lembrança, tão forte que precisa parar e segurar a cabeça. Encontrar Sym novamente... é exatamente como era antes.
+		[end]
+
+
+=== expeditionsMutiny ==============================================
+	~if job == exploreNearby || job == survey || job == forage || job == artifacts || job == hunt
+	~if mapspot = high_start
+	~if mem_mutiny
+	
+	~set sprite = utopia
+	
+	~set bg = expeditionsReturn_day
+		
+	Você consegue se unir à própria Chefe de Levantamento em sua próxima expedição. É a oportunidade perfeita para conversar com ela sobre o Governador Lum, mas ela toma a iniciativa e começa a conversa antes de você.
+	
+	-
+	~set bg = explore
+	~set left = utopia
+	
+	"Uau! Era mais fácil caminhar quando tínhamos as motobikes voadoras", diz Utopia, enquanto se esforça para subir um trecho particularmente difícil do terreno. Ela se estende para te ajudar a subir. "Aquele vilão Lum está usando todas elas para procurar alienígenas, como se fosse encontrar uma agulha em um palheiro. Ele enviou metade das minhas equipes para os pântanos agora."
+	
+	Ela gesticula em direção à sua _holster_ vazia. "_Sem_ armas, para constar! Ele está nos esgotando, aqui."
+	
+	-
+	
+	Ela passa a parte de trás da mão pela boca. "Aquele sujeito traiçoeiro acha que tudo é uma guerra. Eu também não gosto de ser atacada por animais, mas sinto falta de poder explorar este planeta sem que o Lum coloque suas patas em _minha_ divisão e use _meus_ recursos para sua guerra desastrosa."
+	
+	* "É curioso você mencionar..."
+	
+		Você conta para Utopia sobre o plano de Marz de derrubar Lum durante a próxima festa de Vertumnalia. Ela parece entusiasmada com a possibilidade – você se esquece de como ela é jovem, comparada aos outros membros do Conselho.
+		
+		"Parece ótimo", ela diz, batendo nas suas costas. "A única pergunta é... quem você tem em mente para substituí-lo?"
+		
+		** "Bem... sou eu."
+			~set var_vote = me
+			
+			"Você?", diz Utopia, arrastando as palavras, e então solta uma risada. "Desculpe, não quero ser rude, mas... você não é um pouco jovem demais para essa função?"
+			
+			Ela enxuga os olhos, ainda sorrindo. "Bem, eu tinha apenas vinte e dois anos quando me tornei a principal engenheira, então, imagino. Não é tão descabido. Mas por que você? O que você vai fazer de diferente daquela idiota machista? Me convença."
+			
+			>! continue
+		
+		** "Marzipã."
+			~set var_vote = marz
+			
+			"Marz?", pergunta Utopia, arrastando as palavras. "Sério? Ela não é um pouco... digamos... jovem demais?"
+			
+			Ela cruza os braços e reflete. "Bem, eu tinha apenas vinte e dois anos quando me tornei a principal topógrafa, então, imagino que não seja tão absurdo. Mas por que a Marz? O que ela fará de diferente daquela idiota chauvinista? Me convença."
+			
+			>! continue
+		
+	*= continue
+		** "A caça é um desperdício perigoso de recursos!"
+			~ifd mem_work_expeditions > 10
+			~if mem_work_hunt == 0 && job != hunt
+			~if once
+			
+			"Com certeza," diz Utopia, olhando para a floresta. "Para ser sincera, eu só quero minhas equipes de pesquisa de volta. Elas estão lá fora, se expondo a perigos e perturbando a fauna local. Aqueles caçadores são um perigo."
+			
+			Ela se vira para você. "Então, você vai garantir que a caça seja proibida?"
+			
+			*** "Sim, claro."
+				~set mem_mutinyHuntingBan
+				~set mem_mutinyVotes++
+				
+				[if var_vote = marz]
+					Utopia reflete sobre isso e, em seguida, acena com a cabeça. "Tudo bem", ela diz, "então Marz tem meu voto. Boa sorte, pessoal."
+				[else]
+					Utopia pensa sobre isso e, em seguida, acena com a cabeça. "Tudo bem", ela diz, "então você tem meu voto. Boa sorte, garoto."
+					
+					Ela coloca o braço em volta do seu ombro. "Aqui vai um conselho, de uma jovem para outra: não deixe que ninguém diga que você é muito jovem", ela diz. "Você está aqui em Vertumna há tanto tempo quanto qualquer um de nós."
+				[end]
+			
+			*** "Não, não posso prometer isso."
+				~set left = utopia_angry
+			
+				"Quem te ensinou a fazer um acordo?", responde Utopia, colocando as mãos nos quadris. "Você precisa dar algo para receber algo, garoto. Essa é a primeira regra."
+				
+				> continue
+			
+		** "A caça é um desperdício perigoso de recursos!"
+			~ifd mem_work_expeditions > 10
+			// mem_work is set after and you might be hunting right now
+			~if mem_work_hunt > 0 || job == hunt
+			~if once
+			~set left = utopia_angry
+			
+			"Hum, hum", responde Utopia, arqueando a sobrancelha em descrença. "É por isso que eu te vi por aí com o Vace, matando tudo o que se move? Causando confusão e colocando todos os meus pesquisadores e coletadores em perigo? Você não consegue enganar _a mim_."
+			
+			Ela bate a língua. "Eu prefiro ter um sujeito forte e rude no comando do que uma pessoa traiçoeira. É assim que vocês pretendem administrar essa colônia? Com mentiras?"
+			
+			>>>
+			
+		** "Lembra do que o Lum fez com a sua _mão_?"
+			~if once
+			~set left = utopia_angry
+			
+			Utopia aperta a palma da mão instintivamente.
+			
+			"Eu não disse que ele não é um canalha", ela diz, com um tom calmo. "Estou perguntando se vocês sabem o que estão fazendo aqui, ou se isso é apenas uma brincadeira que vocês, crianças, estão inventando esta semana."
+			
+			-
+			
+			Utopia coloca a mão no seu ombro e te encara fixamente. "O Governador tem aqueles soldados completamente sob seu controle. Metade das minhas equipes também. Ele diz para pular, e a guarnição vai pular."
+			
+			"Ele diz para eles pularem em _você_, o que você acha que vai acontecer?"
+			
+			-
+			~set left = utopia
+			
+			"Talvez tenhamos apenas uma chance de derrubar esse _babaca_, " ela sorri, " então, vamos lá, garoto, _me conte o que você sabe_."
+			
+			> continue
+		
+		** "Certo, deixe-me explicar o que vamos fazer..."
+			~call battle(persuasion_easy)
+			
+			***= win
+				// whatever biome you're in
+				~set bg = exploreClose
+				
+				[if var_vote = me]
+					Você e Utopia partem para um dia de trabalho árduo, realizando levantamentos. Enquanto trabalham, você explica seu plano e como fará tudo o que estiver ao seu alcance para proteger Vertumna assim que se tornar Governador.
+				[else]
+					Você e Utopia partem para um dia de trabalho árduo, realizando levantamentos. Enquanto trabalham, explique seu plano e como Marz fará tudo o que estiver ao seu alcance para proteger Vertumna assim que ela se tornar governadora.
+				[end]
+				
+				Utopia ouve atentamente sua proposta e está disposta a lhe dar tempo para explicar sua posição. Quando o segundo sol começar a se pôr e for hora de retornar ao local de embarque, você terá conquistado uma aliada valiosa.
+				
+				-
+				~set mem_mutinyVotes++
+				~set left = utopia
+				
+				Utopia coloca o braço em volta do seu ombro enquanto vocês caminham de volta. "Deixe-me dar um conselho, de uma jovem para outra: nunca deixe que ninguém diga que você é muito jovem", ela diz. "Você está aqui em Vertumna há tanto tempo quanto qualquer um de nós."
+				
+			***= lose
+				// whatever biome you're in
+				~set bg = exploreClose
+			
+				[if var_vote = me]
+					Você e Utopia partem para um dia de trabalho árduo, realizando levantamentos. Enquanto trabalham, você explica seu plano e como fará tudo o que estiver ao seu alcance para proteger Vertumna assim que se tornar Governador.
+				[else]
+					Você e Utopia partem para um dia de trabalho árduo, realizando levantamentos. Enquanto trabalham, explique seu plano e como Marz fará tudo o que estiver ao seu alcance para proteger Vertumna assim que ela se tornar governadora.
+				[end]
+				
+				-
+				~set left = utopia_angry
+				
+				Utopia ouve atentamente sua proposta, buscando seu voto, mas... você percebe que ela não está impressionada. Quando é hora de ir embora, ela balança a cabeça e coloca a mão no seu ombro. 
+				
+				[if var_vote = marz]
+					"Sinto muito, [Name], eu já ouvi o suficiente. Quero que aquele monstro Lum seja removido da ponte tanto quanto qualquer um, mas precisamos do momento certo e do candidato adequado. Marz não é o candidato certo."
+				[else]
+					"Sinto muito, [Name], eu já ouvi o suficiente. Quero que aquele monstro Lum seja removido da ponte tanto quanto qualquer um, mas precisamos do momento certo e do candidato adequado. E você não é o candidato."
+				[end]
+				
+				-
+				
+				= fail
+				~set bg = command
+				~set right = marz
+				
+				Marz suspira ao saber que você não conseguiu o voto de Utopia. "Droga...", ela murmura, fazendo uma anotação em seu dispositivo holográfico. "Eu tinha certeza de que conseguiríamos convencê-la. Será que ela _esqueceu_ como ele quebrou sua mão na frente de toda a colônia? Se alguém que o odeia _tanto_ não se alia a nós..."
+				
+				Ela parece desapontada. "Eu não sei, [Name]. Eu realmente não sei."
+				
+
+=== surveyUnlockForage ==============================================
+	~if job == exploreNearby || job == survey || job == forage || job == artifacts || job == hunt
+	~if mapspot = start
+	// mem_job_forage auto unlocks at 14-pollen-1 but you can start earlier...
+	~if age >= 13
+	~if !mem_job_forage
+	// this is at least your 2nd time surveying
+	~if story_surveyStart >= 2
+	
+	// random while exploring (first time) or at the colony (later)
+	
+	~set sprite = utopia
+	
+	~set bg = expeditionsReturn_day
+	~set left = utopia
+	
+	[if first]
+		[if !mem_dead_dys]
+			Utopia está separando os itens que os coletores trouxeram, colocando-os em recipientes para que sejam analisados ou levados diretamente para as cozinhas. "Oi, pessoal", ela diz, sem sequer levantar a cabeça. "Vocês vão sair? Cuidem um do outro por aí, combinado?"
+		[else]
+			Utopia está separando os itens que os coletores trouxeram, colocando-os em recipientes para que sejam analisados ou levados diretamente para as cozinhas. "Oi, pessoal", ela diz, sem sequer levantar a cabeça. "Vocês vão sair? Cuidado por aí, tá?"
+		[end]
+		
+		Ela suspira. "Tenho que terminar tudo isso antes do final do dia", ela diz. "Isso vai me tomar o dia inteiro... a menos que você queira ajudar?"
+		
+	[else]
+		// after choosing "Apply to be a forager" later
+		
+		Você encontra Utopia examinando alguns dos produtos colhidos. "Você vai se juntar aos coletores? Ajudaria bastante, para ser sincero. _Se_ você tiver boa visão, claro."
+		
+	[end]
+	
+	* Com certeza.
+	
+		Utopia apresenta uma variedade de cogumelos. "Muito bem, aqui está uma pergunta simples: qual desses cogumelos é venenoso?"
+	
+		** Escolha os corretos.
+			~ifd skill_perception >= 20
+			~set card = edible
+			
+			Cogumelos? Você consegue identificar. Você sabe que tipo de cogumelos são servidos no refeitório, e é fácil diferenciá-los da variedade oferecida.
+			
+			-
+			~set mem_job_forage = true
+			
+			[if mem_starve]
+				"Ótimo trabalho, pessoal!" Utopia exclama, com um grande sorriso no rosto. "Nossa, estou muito feliz... nós _poderíamos_ realmente usar mais pessoas para coletar alimentos. Tudo o que pudermos trazer ajudará."
+			[else]
+				"Excelente trabalho, pessoal!" Utopia exclama, com um grande sorriso no rosto. "Vocês são uns verdadeiros porcos – não se preocupem, é um elogio. Na Terra, antigamente, usavam porcos para farejar cogumelos enterrados. Vão lá e encontrem alguns para nós, que tal?"
+			[end]
+				
+			"Termine o que você estava fazendo na equipe de levantamento, mas volte no próximo mês e eu te colocarei com os coletores," ela diz. "Você estará no Vale da Vertigem. É um dos melhores lugares para coletar frutas silvestres e outros alimentos."
+			
+		** Escolha aleatoriamente.
+		
+			Você faz isso, com resultados variados.
+			
+			"Você está apenas adivinhando, não é?", diz Utopia, com um sorriso irônico. "Tudo bem. Vá para a equipe de pesquisa e mantenha os olhos abertos. Você vai aprender rapidinho!"
+			
+	* "Não, obrigado."
+	
+		Utopia dá de ombros. "Tudo bem", ela diz. "Mas saiba que... estou sempre procurando novos membros para a equipe de coleta. Se você tiver interesse em se candidatar mais tarde, me avise."
+	
+	
+=== surveyUnlockArtifactsStart ==============================================
+	~if job == exploreNearby || job == survey || job == forage || job == artifacts || job == hunt
+	~if mapspot = start
+	~if age >= 15
+	// keep repeating in the wild until you find it and have high enough perception
+	~if !mem_job_artifacts
+	~if !mem_dead_dys
+	~if repeat
+	
+	~set sprite = utopia
+
+	~set bg = plains_close
+	~set left = utopia
+	~set right = dys
+	~set speaker = utopia
+
+	A inspetora-chefe Utopia para você e Dys perto do depósito. "Você sentiu isso?", ela pergunta.
+
+	Você _pode_ sentir uma espécie de batida distante e sinistra, que pulsa regularmente através do chão. Se você ficar parado, pode sentir essa vibração se propagando pelo seu próprio corpo, como um pulso global massivo.
+
+	[if mem_thumper]
+		Deve haver um equipamento de vibração por perto.
+	[end]
+	
+	-
+	~setif first ? speaker = utopia : speaker = dys
+	
+	[if first]
+		"Hum," diz Utopia, verificando uma leitura em seu dispositivo holográfico.
+		
+		"Acho que é algo que ocorre naturalmente", ela conclui. "Mas, mesmo assim, isso está me deixando muito nervosa. Vocês dois precisam verificar isso. Cuidado para ficarem juntos e coletarem dados ao longo do caminho, caso seja perigoso."
+		
+		Você e Dys se olham, ambos animados.
+	[else]
+		Dys parece animado. "Dessa vez, vamos descobrir com certeza do que se trata."
+		
+		Utopia se despede de vocês dois e se concentra em suas leituras.
+
+	[end]
+	
+	-
+	~set bg = plains
+	~set right = dys
+	
+	Você segue o som forte – agora audível e cada vez mais alto – em direção ao oeste, até ter uma ideia aproximada de sua localização. Você sabe que está se aproximando, mas parece que o som vem de todos os lados, e seus instrumentos não são precisos o suficiente para ajudar.
+	
+	* "O que você acha que é?"
+		~if first
+	
+		Dys abre as mãos. "Alienígenas", ele diz, com seriedade.
+		
+		[if story_dysSym]
+			Vocês dois riem. "Não, quero dizer, provavelmente é alguma coisa da Gardener, certo?", ele diz. "Tem que ser."
+		[elseif mem_met_sym]
+			Você se pergunta se ele sabe o quão certo ele está... isso _definitivamente_ tem algo a ver com a Sym, certo?
+		[end]
+	
+		>>>
+	
+	* Siga o som.
+		~ifd skill_perception >= 30
+		~call battle(perception_15)
+
+	* Desistir.
+		= lose
+		~set skill_stress + 10
+		// can try again later, not immediately because keep and multi-biome events don't mix
+		
+		Aquele som está vindo de _todo_ lugar. Você não faz a menor ideia.
+		
+		Dys está frustrado. "Vamos, deve estar _algum lugar_!", ele grita, mas o planeta não revela seus segredos.
+		
+	*= win
+		~set bg = plains_close
+		~set charas = none
+		~set left = thumper
+		
+		~set card = thumper
+		~set mem_thumper
+	
+		Você encontra uma... máquina? Uma _antiga_ máquina, em ruínas, como uma pequena construção em forma de pirâmide feita de algum tipo de pedra escura ou osso que parece ter crescido daquela forma.
+		
+		-
+		
+		Exceto que... não está quebrada. Ela está apenas muito antiga e coberta de vegetação, a ponto de parecer mais um monte de escombros e raízes do que um edifício, um motor ou qualquer outra coisa que possa ter sido. No entanto, um barulho forte vem de dentro. As vibrações são intensas aqui, e isso pode causar uma sensação estranha no seu corpo.
+		
+		-
+		
+		No início, você pode não perceber, mas há um caminho peculiar no chão que se estende para longe da máquina: uma faixa de cerca de meio metro de largura onde a terra está um pouco mais desgastada e exposta. Ele segue em linha reta para o oeste. Ou... vindo do oeste.
+		
+		Será que os animais criaram essa trilha? Ou o próprio equipamento de detecção?
+		
+		** Analise o dispositivo vibratório.
+			~ifd skill_engineering >= 20
+			~set skill_kudos + 10
+			~set skill_engineering++
+			
+			Definitivamente _não_ é natural. Em algumas partes do dispositivo, é possível ver o que pode ter sido uma inscrição, gravada profundamente em uma substância que se assemelha a rocha. Deve ter _milhares_ de anos de idade. Qualquer parte que ainda funcione está bem no seu interior.
+			
+			Ele também tem um cheiro peculiar, doce, como algo fermentado. Bolhas de ar saem de aberturas próximas ao topo, em sincronia com o som abafado.
+			
+			-
+			
+			Você também observa que os animais aqui são _muito_ mais agressivos do que o normal. Até mesmo os insetos zumbem de forma mais irritante acima de você. Seus scanners registram níveis mais altos de feromônios de ataque.
+			
+			Não importa o que esteja acontecendo, a fauna também não está gostando disso.
+			
+			> utopia
+			
+		** Maravilhe-se com isso
+			~set skill_engineering++
+			
+			Você passa a mão pela superfície irregular e vibrante. Como algo tão incrivelmente antigo ainda pode funcionar? Definitivamente, não é algo natural – você pode até ver algo parecido com escrita gravado profundamente na substância que se assemelha a rocha.
+			
+			Dys começa a fazer ruídos baixinhos, como “_unce unce unce_”, em sincronia com o ritmo da máquina.
+			
+			É um ritmo bem legal.
+			
+			> utopia
+		
+	*= utopia
+		~set bg = expeditionsReturn_day
+		~set right = dys
+		
+		Eventualmente, você retorna para compartilhar suas descobertas com Utopia.
+		
+		"_Completamente_ uma civilização alienígena", insiste Dys.
+		
+		-
+		~set left = utopia
+		
+		Utopia coça a cabeça. "Eu _supongo_... _talvez_," ela diz. "Você disse que parece antigo, certo? _Talvez_ tenha havido outra civilização aqui há muito tempo. Nós encontramos outros sinais... mas nada _ativo_ como isso."
+		
+		-
+		~set mem_job_artifacts = true
+		
+		"Parece que está apontando para o oeste, ou talvez esteja recebendo alguma coisa..." Ela bate os dedos. "Existem algumas formações rochosas bem feias por ali que nos impediram de explorar naquela direção, mas... nós temos planadores! E motivação! Isso já é metade da batalha!"
+		
+		Ela faz uma anotação em seu dispositivo holográfico. "Vou liberar a região das Montanhas de Luta do Oeste para os topógrafos", ela diz, e então sorri. "Hoo! Tentem dizer isso três vezes rápido!"
+		
+		** "O Dys está certo – definitivamente são alienígenas."
+			~set speaker = dys
+
+			[if story_dysSym]
+				Dys lança um olhar significativo, mas não diz nada.
+			[elseif mem_met_sym]	
+				Dys acena com a cabeça, em silêncio. Você gostaria de poder contar a ele sobre Sym.
+			[else]		
+				Dys acena com a cabeça, em silêncio e com solenidade.
+			[end]
+		
+		** "Vamos ter que ficar juntos lá fora."
+			~set right = dys_sad // mid=surprised, adult=eyes down
+			~set speaker = dys
+		
+			Dys olha para você com curiosidade. "Claro, se você estiver com medo", ele diz.
+					
+		** "Se eu encontrar algo, receberei os elogios."
+			~set right = dys_angry
+			~set speaker = dys
+		
+			Dys revira os olhos para você. "Pode enfiar seus elogios estúpidos", ele murmura.
+	
+	
+=== exploreUnlockHunt ==============================================
+	~if job == exploreNearby || job == survey || job == forage || job == artifacts || job == hunt
+	~if mapspot = start
+	~if !mem_job_hunt
+	~if mem_war
+	
+	// first time on the map, after that from expeditions
+	
+	// can be set to false if you want to be nonviolent
+	~set mem_jobready_hunt = true
+	
+	~set sprite = utopia
+	
+	~setif first ? bg = expeditionsReturn_day : bg = expeditions
+	~set left = utopia
+	~setif first ? midleft = rhett
+	~setif first ? right = vace
+	~set speaker = utopia
+	
+	[if first]
+		Você deve se dirigir à tenda das Expedições para encontrar não apenas Utopia, mas também o chefe de segurança, Rhett, e Vace.
+		
+		"Eu simplesmente não posso alocar mais pessoas", explicou Utopia para eles. "Vocês já retiraram quase todos os responsáveis pela coleta de alimentos, e já estamos com equipes muito reduzidas nas áreas montanhosas."
+	
+	[else]
+		Utopia suspira quando você lhe diz que está procurando por Rhett.
+		
+		"Bem, eu não posso impedir vocês, minhas queridas. Rhett está no quartel, ali perto. Não gosto que ele venha por aqui tentando “roubar” meus funcionários."
+	[end]
+	
+	-
+	= decision
+	
+	~setif !first ? bg = garrison
+	~setif !first ? left = rhett
+	~setif !first ? midleft = vace
+	~set speaker = rhett
+	
+	[if first]
+		"Existe uma pessoa que você pode indicar", responde Rhett, virando-se para você. "Olá, [Name]... gostaria de integrar um dos meus grupos de caça? A Utopia me diz que você é uma das suas melhores exploradoras. Poderíamos usar alguém como você."
+		
+		Ele aponta para Vace. "Preciso de alguém que consiga acompanhar o ritmo dele." Vace infla o peito, orgulhoso.
+	[else]
+		Você vai até a guarnição.
+		
+		"Ah, é você de novo", diz Rhett. "Vai tentar se inscrever para a expedição de caça novamente, não é?"
+		
+		Vace levanta o olhar de onde estava limpando um rifle de plasma e franze a testa ao te ver.
+	[end]		
+	
+	* "Minha resposta final é não!"
+		~if !first
+		// removes applying from the expeditions main screen
+		~set mem_jobready_hunt = false
+		~set speaker = vace
+		
+		Vace zomba. "O que vocês esperavam de alguém que veio de uma colônia?", ele murmura. "São fracos demais para se defender e proteger sua colônia."
+		
+		-
+		
+		Rhett nem sequer demonstra surpresa. Embora ele seja um Strato, assim como você, ele mal tenta defender sua escolha.
+		
+		"Este planeta precisa de todos os tipos", Rhett lembra a Vace, e então se volta para você. 
+		
+		"Faça como achar melhor, [Name]. Sempre defendi que a colônia deveria ter um papel mais ativo na sua própria defesa, mas não posso forçá-los. Ainda não."
+		
+	* "Eu jamais mataria uma criatura viva!"
+		~if first
+		~set speaker = vace
+		
+		Vace zomba. "Mesmo que estivesse tentando matar vocês? Eu sabia que vocês, crianças do Strato, eram moles... eu não sabia que vocês eram suicidas também."
+		
+		-
+		
+		~set speaker = rhett
+		
+		"Nem todo mundo está preparado para situações de vida ou morte", diz Rhett, e então se volta para você.
+		
+		"Sabe, [Name], nem tudo é matar", ele continua. "Às vezes, trata-se de rastrear e identificar criaturas perigosas antes que elas cheguem às nossas instalações. Nem sempre seria necessário matá-las."
+		
+		Ele levanta a mão. "Mas vocês não precisam decidir agora. Conversem com a Utopia mais tarde, caso mudem de ideia."
+	
+	* "Por que precisamos matá-los?"
+		~if once
+		~set speaker = vace
+		
+		Você ri. "Porque eles estão nos _matando_, [Name], preste atenção."
+		
+		Ele fecha o punho. "É a luta clássica entre a humanidade e a natureza", ele diz. "A natureza não é só flores e arco-íris – na Terra, _tudo_ e _todos_ estavam tentando matar uns aos outros. Pela sobrevivência, por comida... caramba, até mesmo por _diversão_."
+		
+		"Mal posso esperar para abater um troféu xeno de verdade", ele ri, gesticulando com as mãos como se estivesse emoldurando uma pintura na parede. "O primeiro veado com dez pontas em Vertumna."
+		
+		** "Eu não quero matar animais por diversão!"
+			~set speaker = rhett
+		
+			Rhett olha para Vace com desaprovação. "Você não vai matar essas pessoas por diversão. Você vai matá-las para defender a colônia."
+			
+			Vace revira os olhos.
+			
+			>> decision
+			
+		** "Parece ótimo para mim!"
+		
+			> yes
+	
+	* "Com certeza, adoraria caçar!"
+		= yes
+		
+		~setif mem_xeno_vriki ? var_seenVriki
+		~setif !first ? mem_xeno_vriki++
+		~set charas = none
+		~set left = rhett
+		~set midleft = vace
+		~set speaker = rhett
+		
+		Rhett acena com a cabeça. "Ótimo. Fico feliz em ouvir isso", ele diz, e então se volta para Vace. "Mas, antes, preciso ter certeza de que você conhece o básico. Vace, traga o vriki."
+		
+		-
+		
+		~set charas = none
+		~set midright = vriki
+		~set speaker = rhett
+
+		[if var_seenVriki]
+			Você se aproxima de uma tenda e traz de volta um “vriki” preso a uma longa corrente. Ele é ágil, tem olhos brilhantes, e alguns poderiam até dizer que é _fofo_, chegando quase à sua cintura.
+
+			Vace parece orgulhoso de seu papel como “portador de monstros”.
+		[else]
+			Você se aproxima de uma tenda e retira um “vriki” preso a uma longa corrente. É uma criatura rosa, semelhante a uma aranha, que chega quase à sua altura. Cada par de pernas é especializado para uma tarefa diferente: agarrar dedos, pernas segmentadas para saltar, tentáculos e muito mais.
+			
+			Ela pisca seus muitos olhos para você e emite um som de chilrear. Alguns podem chamar essa criatura de _fofa_.
+		[end]
+		
+		-
+		
+		"Eu mesmo capturei este exemplar", Rhett diz a você. "Estou adicionando-o ao zoológico de treinamento, então não o machuque, mas sinta-se à vontade para tocá-lo um pouco. Depois, me diga: quais são suas fraquezas? Quais são seus pontos fortes? Como você o derrotaria em uma luta?"
+		
+		** Analise a criatura.
+			~ifd skill_animals >= 30
+		
+			~call battle(animals, winAnimals, loseAnimals)
+		
+		** Ataque-o.
+			~ifd skill_combat >= 30
+		
+			~call battle(combat, winCombat, loseCombat)
+		
+		** Tente adivinhar.
+			> loseAnimals
+	
+	*= winAnimals
+		Você observa a criatura por um longo tempo. Ela parece nervosa, movendo-se de um lado para o outro e emitindo um som de clique. Você joga um galho em direção a ela, e ela salta e o agarra com suas mandíbulas. Ela rasga o galho em dois com raiva, e então a encara com um olhar ameaçador.
+		
+		[if call_hasPet(vriki)]
+			Você pensa em seu próprio organismo, o [=mem_vrikiName]. Este é maior e se assemelha a um fungo, talvez até próximo do fim do ciclo de vida móvel. Você sabe que um dia todos os vrikis devem enraizar e se tornar “árvores-mães” para a próxima geração.
+			
+			Você enumera alguns outros fatos que aprendeu ao usar o [=mem_vrikiName], e Rhett acena com a cabeça.
+			
+		[else if var_seenVriki]
+			Você realiza mais alguns testes e reflete sobre outras vezes em que já viu um “vriki” na natureza. É uma das muitas criaturas em Vertumna que parecem ser mais fungos do que animais. Você os viu em todos os tamanhos, desde pequenos seres que cabem na palma da sua mão até predadores que saltam, e até mesmo “árvores” gigantes que servem de abrigo e estão fixas em um único local.
+			
+			Este espécime é muito grande, então provavelmente está agitado por ter sido retirado de seu habitat natural nesta fase do seu ciclo de vida. Provavelmente, ele quer se fixar em breve.
+			
+		[else]
+			Você nunca viu um vriki pessoalmente, mas eles estão bem documentados nos arquivos holográficos. É uma das muitas criaturas em Vertumna que parecem ser mais fungos do que animais. Você já os viu em todos os tamanhos, desde pequenos seres que cabem na palma da sua mão até predadores que saltam, e até mesmo “árvores” gigantes que servem de abrigo e estão enraizadas em um único local.
+			
+			Você enumera alguns fatos que se lembra de ter estudado, e Rhett acena com a cabeça.
+		[end]
+		
+		-
+		~set skill_animals++
+		~set mem_job_hunt = true
+		~set charas = none
+		~set left = rhett
+		
+		"Ótimo", diz Rhett. "Vamos ver se você é tão bom em caçar essas criaturas quanto é em identificá-las. Venha se juntar à equipe de caça no próximo mês e veremos como você se sai nos pântanos."
+
+	*= winCombat
+	
+		[if call_hasPet(vriki)]
+			Você se lembra das vezes em que brincou de luta com seu próprio animal de estimação, [=mem_vrikiName]. Esta criatura é muito maior e muito mais agressiva, então você terá que ter cuidado.
+			
+		[else]
+			Seria fácil abatê-lo, mas Rhett disse para não matá-lo, então você se aproxima do Vriki desarmado. Ele o observa nervosamente, suas enormes mandíbulas estalando, e um fino filete de saliva escorre delas. Você espera que não seja venenoso, mas mesmo assim, uma mordida causaria um grande ferimento.
+		
+		[end]
+		
+		Você se move para a esquerda, depois para a direita e agarra a corrente da criatura, puxando-a com força. Quando a vriki tropeça, você se joga atrás dela e envolve um laço da corrente em volta do pescoço.
+		
+		-
+		~set charas = none
+		~set left = rhett
+		~set skill_combat++
+		~set mem_job_hunt = true
+		
+		"Já chega!" Rhett te interrompe. "Muito bem, [Name]. Você parece ser exatamente o que estamos procurando. Junte-se à equipe de caça no próximo mês e veremos como você se sai nos pântanos."
+	
+	*= loseAnimals
+		
+		Seus pequenos olhos esbugalhados piscam para você com desconfiança, enquanto ele se afasta, assustado, ao seu toque.
+		
+		Você o estuda por um tempo, mas seus segredos permanecem desconhecidos para você.
+		
+		> fail
+	
+	*= loseCombat
+	
+		Você pega um galho e vai até a criatura, pisando com força, para acertá-la com ele.
+		
+		A criatura Vriki salta e agarra o bastão com suas poderosas mandíbulas, quebrando-o em dois. Em seguida, ela se lança sobre o seu peito, jogando você com força para trás e tirando o ar dos seus pulmões.
+		
+		-
+		~set charas = none
+		~set right = vace
+		
+		Você puxa a corrente da criatura com força, arrancando-a de você com um grito no momento em que suas mandíbulas estão prestes a atacar sua garganta.
+		
+		>! fail
+			
+	*= fail
+		~set charas = none
+		~set right = vace
+		~set skill_stress + 5
+		
+		"Que idiota", Vace murmura baixinho, balançando a cabeça. "Você nem consegue lidar com um vriki."
+		
+		-
+		
+		~set left = rhett
+		
+		Rhett suspira. "Acho que você não é tão forte quanto eu pensava", ele diz. "Talvez, se você treinar, participar dos treinos de defesa e dedicar um tempo para estudar esses animais, você estará pronta. Converse com a Utopia novamente quando estiver."
+		
+		-
+		
+		~set speaker = vace
+		
+		Vace revira os olhos.
+		
+		"Sim, flexões e estudo", ele diz com um tom de deboche. "Isso _vai_ ajudar o [eles|a dela|ele]."
+
+	
+/******************************************************************************* }*/
+/** General Collectibles ********************************************************/
+/******************************************************************************* {*/
+
+// these fill mapSpotType = Collectible spots and appear only as text over player's head
+
+=== exploreCollectibleWood ==============================================
+	~if mapspot = collectible_wood
+	~if repeat
+	
+	~set sprite = wood
+	~set card = wood
+	~set mem_foundCollectible
+	
+	// line breaks to wrap text nicely in a small box
+	
+	Você colhe uma planta resistente.
+	Tronco de Carvalho.
+	
+		
+=== exploreCollectibleFruit ==============================================
+	~if mapspot = collectible_fruit
+	~if repeat
+	
+	~set sprite = fruit
+	~set card = fruit
+	~set mem_foundCollectible
+	
+	Você colhe uma fruta madura.
+	Fruta Bobber Azul.
+	
+		
+=== exploreCollectibleEgg ==============================================
+	~if mapspot = collectible_egg
+	~if repeat
+	
+	~set sprite = egg
+	~set card = egg
+	~set mem_foundCollectible
+	
+	Você encontra uma quantia considerável.
+	Ovo Xeno Vermelho.
+	
+		
+=== exploreCollectibleCrystal ==============================================
+	~if mapspot = collectible_crystal
+	~if repeat
+	
+	~set sprite = crystal
+	~set card = crystal
+	~set mem_foundCollectible
+	
+	Você encontra algo brilhante.
+	Agrupamento de cristais.
+	
+		
+=== exploreCollectibleRoots ==============================================
+	~if mapspot = collectible_roots
+	~if repeat
+	
+	~set sprite = roots
+	~set card = roots
+	~set mem_foundCollectible
+	
+	Você desenterra um monte de...
+	Raízes medicinais.
+	
+		
+=== exploreCollectibleFlower ==============================================
+	~if mapspot = collectible_yellowFlower
+	~if repeat
+	
+	~set sprite = yellowFlower
+	~set card = yellowFlower
+	~set mem_foundCollectible
+	
+	Você escolhe cuidadosamente um...
+	Flor amarela.
+	
+		
+=== exploreCollectibleDevice ==============================================
+	~if mapspot = collectible_device
+	~if repeat
+	
+	~set sprite = device
+	~set card = device
+	~set mem_foundCollectible
+	
+	O que é isso?
+	Dispositivo estranho.
+	
+		
