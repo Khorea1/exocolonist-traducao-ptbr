@@ -302,6 +302,8 @@ def main():
     db = sqlite3.connect(a.cache) if a.apply else None
     if db:
         db.execute('CREATE TABLE IF NOT EXISTS cache_v41 (policy TEXT NOT NULL, source TEXT NOT NULL, target TEXT NOT NULL, engine TEXT NOT NULL, PRIMARY KEY(policy, source))')
+        # Separate metadata keeps existing cache_v41 readers and writers compatible.
+        db.execute('CREATE TABLE IF NOT EXISTS cache_v46_fallback (policy TEXT NOT NULL, source TEXT NOT NULL, target TEXT NOT NULL, engine TEXT NOT NULL, branch INTEGER NOT NULL, PRIMARY KEY(policy, source))')
         db.execute('CREATE TABLE IF NOT EXISTS rejected_v43 (policy TEXT, source TEXT, engine TEXT, PRIMARY KEY(policy, source, engine))')
         db.execute('CREATE INDEX IF NOT EXISTS cache_v41_source ON cache_v41(source)')
         db.commit()
@@ -337,9 +339,15 @@ def main():
             if dest.exists() and not a.replace_output:
                 print(f'Skipping existing output: {dest}',flush=True); continue
             for s in segments:
-                candidates = db.execute('SELECT policy,target,engine FROM cache_v41 WHERE source=?',(s,)).fetchall()
+                candidates = db.execute("""
+                    SELECT c.policy,c.target,c.engine,f.source IS NOT NULL
+                    FROM cache_v41 c LEFT JOIN cache_v46_fallback f
+                      ON c.policy=f.policy AND c.source=f.source
+                      AND c.target=f.target AND c.engine=f.engine AND f.branch=?
+                    WHERE c.source=?
+                """,(s in BRANCHES,s)).fetchall()
                 ranked = []
-                for key,target,origin in candidates:
+                for key,target,origin,fallback in candidates:
                     try: version, old_engines, model, url = json.loads(key)
                     except (ValueError, TypeError): continue
                     if version not in ('v4.6','v4.5','v4.4','v4.3','v4.2'): continue
@@ -347,8 +355,11 @@ def main():
                         rank = engines.index('ollama')
                     elif origin in engines and origin != 'ollama': rank = engines.index(origin)
                     else: continue
-                    if valid(target,s) and not quality(target,s): ranked.append((rank, -version_number(version),target))
-                if ranked: segments[s] = min(ranked)[2]
+                    if not valid(target,s): continue
+                    reason = quality(target,s)
+                    if not reason or (fallback and not quality(target,s,retry=True)):
+                        ranked.append((bool(reason),rank,-version_number(version),target))
+                if ranked: segments[s] = min(ranked)[3]
             pending = deque(s for s,t in segments.items() if t is None)
             total = len(pending)
             active = {}
@@ -423,7 +434,14 @@ def main():
                             print(f'{engine}: {exc}; failures {failures[engine]}; cooldown {delay:.0f}s',file=sys.stderr,flush=True)
                             continue
                         with db:
-                            db.executemany('INSERT OR REPLACE INTO cache_v41 VALUES (?,?,?,?)', ((policy,s,t,a.model if engine=='ollama' else engine) for s,t in zip(batch,targets)))
+                            origin = a.model if engine=='ollama' else engine
+                            db.executemany('INSERT OR REPLACE INTO cache_v41 VALUES (?,?,?,?)', ((policy,s,t,origin) for s,t in zip(batch,targets)))
+                            db.executemany('DELETE FROM cache_v46_fallback WHERE policy=? AND source=?', ((policy,s) for s in batch))
+                            # A successful request may have relaxed style on retry,
+                            # but unmarked (including legacy) rows remain strict.
+                            db.executemany('INSERT INTO cache_v46_fallback VALUES (?,?,?,?,?)',
+                                           ((policy,s,t,origin,s in BRANCHES) for s,t in zip(batch,targets)
+                                            if quality(t,s) and not quality(t,s,retry=True)))
                         with db:
                             db.executemany('DELETE FROM rejected_v43 WHERE policy=? AND source=? AND engine=?', ((policy,s,engine) for s in batch))
                         segments.update(zip(batch,targets)); done+=len(batch); failures[engine]=0
