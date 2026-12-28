@@ -320,6 +320,7 @@ def main():
     stop = False
     try:
         for f in files:
+            BRANCHES.clear()  # Branch-style validation is local to this file.
             raw = f.read_bytes(); text = raw.decode('utf-8')
             segments = {}
             def collect(s):

@@ -14,14 +14,14 @@ POLICY = json.dumps(["v4.6", ["ollama"], "translategemma:12b", "http://127.0.0.1
 
 
 class CacheReuseTest(unittest.TestCase):
-    def run_translation(self, root, out):
+    def run_translation(self, root, out, *, source=None, output_name="sample.exo", again="De novo!"):
         spec = importlib.util.spec_from_file_location("translator", SCRIPT)
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         calls = []
         replies = {
             "We will try ZXM0000XZ today.": "Vamos tentar ZXM0000XZ hoje.",
-            "Again": "De novo!",
+            "Again": again,
             "Later": "Mais tarde",
             "We will _try_ again today.": "Vamos tentar novamente hoje.",
         }
@@ -34,7 +34,7 @@ class CacheReuseTest(unittest.TestCase):
                 done=True, done_reason="stop", response=replies[source]
             )).encode())
 
-        argv = [str(SCRIPT), str(root / "sample.exo"), "--apply", "--strict",
+        argv = [str(SCRIPT), str(source or root / "sample.exo"), "--apply", "--strict",
                 "--output", str(root / out), "--cache", str(root / "cache.db"),
                 "--reject-log", str(root / "reject.jsonl"),
                 "--warning-log", str(root / "warning.jsonl")]
@@ -42,7 +42,28 @@ class CacheReuseTest(unittest.TestCase):
             mod.urllib.request, "urlopen", fake_urlopen
         ), patch.object(mod.subprocess, "run", side_effect=AssertionError("Unexpected external process")):
             mod.main()
-        return calls, (root / out / "sample.exo").read_bytes()
+        return calls, (root / out / output_name).read_bytes()
+
+    def test_skipped_file_does_not_classify_later_plain_text_as_branch(self):
+        # The same cache row must be usable whether a plain file is rebuilt
+        # alone or after an earlier file whose output already exists.
+        for whole_directory in (False, True):
+            with self.subTest(whole_directory=whole_directory), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root / "a.exo").write_text("We will try [Again|Later] today.\n", encoding="utf-8")
+                (root / "b.exo").write_text("Again\n", encoding="utf-8")
+                (root / "out").mkdir()
+                sentinel = root / "out" / "a.exo"
+                sentinel.write_bytes(b"existing output\n")
+                with sqlite3.connect(root / "cache.db") as db:
+                    db.execute("CREATE TABLE cache_v41 (policy TEXT NOT NULL, source TEXT NOT NULL, target TEXT NOT NULL, engine TEXT NOT NULL, PRIMARY KEY(policy, source))")
+                    db.execute("INSERT INTO cache_v41 VALUES (?,?,?,?)",
+                               (POLICY, "Again", "De novo!", "translategemma:12b"))
+                calls, output = self.run_translation(
+                    root, "out", source=root if whole_directory else root / "b.exo",
+                    output_name="b.exo", again="De novo")
+                self.assertEqual(sentinel.read_bytes(), b"existing output\n")
+                self.assertEqual((calls, output), ([], "De novo!\n".encode()))
 
     def test_retry_accepted_branch_is_reused(self):
         with tempfile.TemporaryDirectory() as tmp:
