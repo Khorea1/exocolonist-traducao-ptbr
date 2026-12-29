@@ -383,6 +383,10 @@ def main():
                         future = pool.submit(request,engine,batch,a,any(attempts.get((engine,s),0) for s in batch))
                         active[future]=engine; batches[future]=batch; calls+=1
                     if not active:
+                        # Provider outages are not content rejections. Stop before
+                        # publishing a partial file when every engine is disabled.
+                        if pending and len(disabled) == len(engines):
+                            raise SystemExit('All engines failed; cache preserved.')
                         for source in list(pending):
                             if all(e in disabled or attempts.get((e,source),0)>=2 for e in engines):
                                 pending.remove(source); rejected.add(source); segments[source]=source
