@@ -8,6 +8,10 @@ Tradução de fã, **não oficial**, dos arquivos de história de
 > necessários para aplicar a tradução sobre uma cópia legítima, no formato de
 > mod de texto suportado pelo próprio jogo.
 
+> **Build suportada:** esta tradução usa o suporte oficial a mods de texto
+> do jogo e requer uma build com menu de mods (agosto/2026 em diante) para
+> ser ativada por esse menu. Veja a seção Instalação abaixo.
+
 ## Estado
 
 - **Parcial:** 27 dos 29 arquivos `Stories/*.exo` traduzidos
@@ -63,6 +67,21 @@ backup antes de instalar continua sendo boa ideia.
   jogo atualizar os arquivos de história, esta tradução pode ficar
   desatualizada ou quebrar eventos — nesse caso, desative o mod.
 - Não usa ExoLoader; é só mod de texto.
+
+## Reportar erro de tradução
+
+Achou um trecho errado, em inglês ou que soa estranho? Abra uma issue neste
+repositório incluindo, na medida do possível:
+
+- **Arquivo:** o `.exo` onde o trecho está (por exemplo,
+  `Stories/nome_do_arquivo.exo`), se souber;
+- **Cena/personagem:** em que cena o trecho aparece e quem está falando;
+- **Trecho atual:** o texto exatamente como aparece hoje na tradução;
+- **Sugestão:** como você acha que deveria ficar — ou, se não tiver uma
+  sugestão pronta, o que soou estranho no trecho.
+
+Com arquivo, cena e trecho atual dá para localizar o erro sem precisar
+rejogar a cena inteira; a sugestão acelera a correção.
 
 ## Contribuindo
 
